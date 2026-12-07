@@ -7,16 +7,16 @@ window.SCIENCE = {
   title: 'العلوم · كيف يتولد الصوت',
   en: 'How is sound produced?',
   parts: [
-    'https://chef-vdyho4bs4x.brewpage.app/p0.mp4',
-    'https://chef-vdyho4bs4x.brewpage.app/p1.mp4',
-    'https://chef-vdyho4bs4x.brewpage.app/p2.mp4',
-    'https://chef-vdyho4bs4x.brewpage.app/p3.mp4'
+    'https://doctornasireg.github.io/audio/science/p0.mp4',
+    'https://doctornasireg.github.io/audio/science/p1.mp4',
+    'https://doctornasireg.github.io/audio/science/p2.mp4',
+    'https://doctornasireg.github.io/audio/science/p3.mp4'
   ],
   total: 540
 };
 (function () {
   var S = window.SCIENCE;
-  var U = 'https://chef-vdyho4bs4x.brewpage.app/';
+  var U = 'https://doctornasireg.github.io/audio/science/';
   // نفس محرّك الدرس: الفيديو متقسّم ٤ أجزاء، وكل جزء ١٣٥ ثانية
   S.partsMeta = [
     { src: U + 'p0.mp4', start: 0, end: 135 },
