@@ -65,13 +65,13 @@ function render(screen,arg){const el=document.getElementById('app');window.scrol
    (e.cards?'<button class="btn gold" onclick="go(\'cards\',{title:\'كروت الأخلاقيات\',list:A.ethics.cards})">كروت المراجعة — '+e.cards.length+' كارتًا</button>':'<div class="card soon"><h3>الكروت</h3><div class="sub">قريبًا</div></div>')+
    (e.questions?'<button class="btn gold" onclick="go(\'quiz\',{title:\'أسئلة الأخلاقيات\',list:A.ethics.questions})">الأسئلة — '+e.questions.length+'</button>':'<div class="card soon"><h3>الأسئلة</h3><div class="sub">قريبًا</div></div>')+
    '<button class="btn" onclick="go(\'audio\',{title:\'شرح الأخلاقيات\',list:A.ethics.audio})">الشرح الصوتي — '+e.audio.length+' أجزاء</button>'+
-   '<div class="card soon"><h3>الملخصات PDF</h3><div class="sub">قريبًا</div></div>';return}
+   e.pdfs.map(x=>'<a class="btn" style="text-decoration:none" href="'+x[1]+'" target="_blank" rel="noopener">'+x[0]+' ↗</a>').join('');return}
  if(screen==='topic'){const t=A.topics.find(x=>x.id===arg);setBar(t.title);
   el.innerHTML='<div class="big">'+esc(t.title)+'</div>'+
    (t.cards?'<button class="btn gold" onclick="go(\'cards\',{title:\''+esc(t.title)+'\',list:A.topics.find(x=>x.id===\''+t.id+'\').cards})">كروت الدراسة — '+t.cards.length+'</button>':'<div class="card soon"><h3>كروت الدراسة</h3><div class="sub">قريبًا</div></div>')+
    (t.questions?'<button class="btn gold" onclick="go(\'quiz\',{title:\''+esc(t.title)+'\',list:A.topics.find(x=>x.id===\''+t.id+'\').questions})">أسئلة الامتحان — '+t.questions.length+'</button>':'<div class="card soon"><h3>أسئلة الامتحان</h3><div class="sub">قريبًا</div></div>')+
    (t.audio.length?'<button class="btn" onclick="go(\'audio\',{title:\''+esc(t.title)+'\',list:A.topics.find(x=>x.id===\''+t.id+'\').audio})">الشرح الصوتي — '+t.audio.length+' أجزاء</button>':'<div class="card soon"><h3>الشرح الصوتي</h3><div class="sub">قريبًا</div></div>')+
-   '<div class="card soon"><h3>الملخص PDF</h3><div class="sub">قريبًا</div></div>';return}
+   (t.pdf?'<a class="btn" style="text-decoration:none" href="'+t.pdf+'" target="_blank" rel="noopener">الملخص PDF ↗</a>':'<div class="card soon"><h3>الملخص PDF</h3><div class="sub">قريبًا</div></div>');return}
  if(screen==='cards'){setBar(arg.title);let i=0,open=false;
   function draw(){const c=arg.list[i];el.innerHTML='<div class="count">كارت '+(i+1)+' من '+arg.list.length+'</div>'+
     '<div class="q">'+esc(c[0])+'</div>'+
