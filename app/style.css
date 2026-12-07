@@ -193,3 +193,7 @@ textarea:focus{outline:3px solid var(--g)}
 .unithead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:18px 0 8px;padding:10px 14px;border-radius:16px;background:linear-gradient(90deg,#1f6f5c,#2f8f75);color:#fff}
 .unithead h2{margin:0;font-size:1.15rem;line-height:1.5;font-weight:700}
 .unithead .tag{background:rgba(255,255,255,.2);color:#fff;border:none}
+
+/* شريط الرجوع العام في الشاشات اللي ملهاش رجوع في رأسها */
+.backbar{display:flex;justify-content:flex-start;margin:0 0 8px}
+.backbar #gback{font-size:.95rem;padding:8px 16px}

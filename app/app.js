@@ -72,7 +72,7 @@ function norm(s) {
 /* ---------- صوت المعلم ----------
    الصوت بيمشي على مرحلتين: الأول ملف صوت جاهز (مضمون على أندرويد كروم)،
    ولو مفيش ملف للنص بنستخدم صوت المتصفح بعد ما نصلّحه. */
-const VER = '104';
+const VER = '105';
 const VOICE_MAP = (window.VOICE || {});
 // التطبيق قاعد في مكانه. باكات الصوت الكبيرة بس بتتحمّل من هوست تاني،
 // ولو الهوست مش موجود بنرجع لصوت الجهاز عادي.
@@ -531,7 +531,7 @@ let SECTIONS = [
   { id: 'f2', name: 'الجبل', a: 37.88, b: 54.5, img: 'img/sec_f2.jpg' },
   { id: 'f3', name: 'التل', a: 54.5, b: 72.44, img: 'img/sec_f3.jpg' },
   { id: 'f4', name: 'الهضبة', a: 72.44, b: 90.46, img: 'img/sec_f4.jpg' },
-  { id: 'f5', name: 'إزاي تفرقي بينهم', a: 90.46, b: 108.68, img: 'img/sec_f5.jpg' },
+  { id: 'f5', name: 'إزاي تفرق بينهم', a: 90.46, b: 108.68, img: 'img/sec_f5.jpg' },
   { id: 'f6', name: 'سانت كاترين والمقطم', a: 108.68, b: 127.22, img: 'img/sec_f6.jpg' },
   { id: 's1', name: 'الجزيرة', a: 127.22, b: 143.92, img: 'img/sec_s1.jpg' },
   { id: 's2', name: 'شبه الجزيرة', a: 143.92, b: 174.16, img: 'img/sec_s2.jpg' },
@@ -689,6 +689,59 @@ function restoreNav() {
 /* ---------- العرض ---------- */
 let S = null; // الجلسة الحالية
 let SCIWATCH = null;
+/* ---------- زر الرجوع العام: كل شاشة ليها رجوع ---------- */
+const BNAV = [{ n: 'home', a: [] }];
+let BPOP = false;
+function bpush(n, a) {
+  if (BPOP) { BPOP = false; return; }
+  const top = BNAV[BNAV.length - 1];
+  if (top && top.n === n) { top.a = a || []; return; }
+  BNAV.push({ n: n, a: a || [] });
+  if (BNAV.length > 40) BNAV.shift();
+}
+function bgo(name, args) {
+  const a = args || [];
+  try {
+    switch (name) {
+      case 'home': return home();
+      case 'subject': return subject(a[0] || 'social-3');
+      case 'intro': return intro(a[0] || 'social-3');
+      case 'sectionsPage': return sectionsPage(a[0] || 'social-3');
+      case 'defsHome': return defsHome();
+      case 'testsHome': return testsHome();
+      case 'bookHome': return bookHome();
+      case 'bookGroup': return bookGroup(a[0], a[1]);
+      case 'sciIntro': return sciIntro(a[0]);
+      case 'reviewPage': return reviewPage();
+      case 'parentsGate': return parentsGate();
+      case 'parentView': return parentView();
+      case 'mapHome': return mapHome(a[0]);
+    }
+  } catch (e) {}
+  return home();
+}
+function goBack() {
+  if (BNAV.length < 2) return;
+  BNAV.pop();
+  const t = BNAV[BNAV.length - 1];
+  BPOP = true;
+  bgo(t.n, t.a);
+}
+function wireBackBar() {
+  if (BNAV.length < 2) return;
+  if ($app.querySelector('#back') || $app.querySelector('#gback')) return;
+  const bar = document.createElement('div');
+  bar.className = 'backbar';
+  const b = document.createElement('button');
+  b.className = 'btn alt small'; b.id = 'gback'; b.textContent = 'رجوع ↩';
+  b.onclick = function () { goBack(); };
+  bar.appendChild(b);
+  $app.insertBefore(bar, $app.firstChild);
+}
+function wrapScreen(name, fn) {
+  return function () { bpush(name, Array.prototype.slice.call(arguments)); return fn.apply(null, arguments); };
+}
+
 function h(html) {
   if (SCIWATCH) { try { SCIWATCH(); } catch (e) {} SCIWATCH = null; }
   stopAllAudio();          // أي تنقّل بين الشاشات بيوقف أي صوت أو فيديو شغّال
@@ -696,6 +749,7 @@ function h(html) {
   try { if (Meter && Meter.stop) Meter.stop(); } catch (e) {}
   try { if (MicEngine && MicEngine.release) MicEngine.release(); } catch (e) {}
   $app.innerHTML = html; window.scrollTo(0, 0); document.body.classList.remove('playing');
+  try { wireBackBar(); } catch (e) {}
   const v = document.getElementById('ver');
   if (v) v.textContent = 'نسخة ' + AR(VER);
 }
@@ -895,7 +949,7 @@ function sectionsOverlay() {
   ov.className = 'ovpage'; ov.style.display = 'block';
   ov.innerHTML = `<div class="idxhead"><h2>أجزاء الدرس</h2><button class="btn alt small" id="xidx">رجوع للشرح ▶</button><button class="btn alt small" id="xquit">خروج من الدرس</button></div>
     <div class="secs">${SECTIONS.map(s => `<button class="sectile" data-sec="${s.id}"><img src="${s.img}" alt=""><span>${esc(s.name)}</span></button>`).join('')}</div>`;
-  document.getElementById('xquit').onclick = async () => { if (await appConfirm('تخرجي من الدرس؟', 'أيوه، اخرجي', 'لأ، كمّلي')) { stopAllAudio(); home(); } };
+  document.getElementById('xquit').onclick = async () => { if (await appConfirm('تخرج من الدرس؟', 'أيوه، اخرج', 'لأ، كمّل')) { stopAllAudio(); home(); } };
   document.getElementById('xidx').onclick = () => {
     ov.style.display = 'none'; ov.className = 'overlay';
     S.mode = 'explain'; Attention.setCounting(S.rec.camera === 'on');
@@ -950,7 +1004,7 @@ async function beginSession(lessonId, wantCam, startAt) {
   } else S.rec.camera = wantCam ? 'refused' : 'skipped';
   Attention.onChange(onAttention);
   const notes = [];
-  if (MON && S.rec.camera !== 'on') notes.push('الكاميرا مش شغّالة، فهسألك من وقت للتاني "لسه معايا؟" وتضغطي على الزرار.');
+  if (MON && S.rec.camera !== 'on') notes.push('الكاميرا مش شغّالة، فهسألك من وقت للتاني "لسه معايا؟" وتضغط على الزرار.');
   if (S.rec.mic !== 'on') notes.push('الميكروفون مش شغّال، فهتجاوب بالضغط على الإجابة.');
   S.startNotes = notes;
   buildSessionUI();
@@ -968,7 +1022,7 @@ function buildSessionUI() {
     <div class="pbar">
       <button class="pbtn" id="idx" aria-label="أجزاء الدرس">${IC.list(26)}<span>الأجزاء</span></button>
       <button class="pbtn" id="pp" aria-label="توقّف">‖</button>
-      <button class="pbtn" id="rep" aria-label="أعيدي الجزء">↻</button>
+      <button class="pbtn" id="rep" aria-label="أعد الجزء">↻</button>
       <span class="pname" id="segname"></span>
       <button class="pbtn" id="quit" aria-label="خروج">✕</button>
     </div>
@@ -992,7 +1046,7 @@ function buildSessionUI() {
 function appConfirm(msg, yes, no) {
   return new Promise(res => {
     const w = document.createElement('div'); w.className = 'appdlg';
-    w.innerHTML = '<div class="appdlg-box" role="dialog" aria-modal="true"><p>' + esc(msg) + '</p><div class="appdlg-row"><button class="btn" id="adY">' + esc(yes || 'أيوه') + '</button><button class="btn alt" id="adN">' + esc(no || 'لأ، كمّلي') + '</button></div></div>';
+    w.innerHTML = '<div class="appdlg-box" role="dialog" aria-modal="true"><p>' + esc(msg) + '</p><div class="appdlg-row"><button class="btn" id="adY">' + esc(yes || 'أيوه') + '</button><button class="btn alt" id="adN">' + esc(no || 'لأ، كمّل') + '</button></div></div>';
     document.body.appendChild(w);
     const done = v => { w.remove(); res(v); };
     w.querySelector('#adY').onclick = () => done(true);
@@ -1212,7 +1266,7 @@ function micCheckpoint(seg) {
   const p = panel(`
     <div class="cp">
       <div class="cprow">${stepBackHTML()}</div>
-      <div class="qrow"><button class="icobtn" id="replay" aria-label="أعيدي السؤال">${IC.spk(34)}</button>
+      <div class="qrow"><button class="icobtn" id="replay" aria-label="أعد السؤال">${IC.spk(34)}</button>
         ${qlineHTML({ en: def.sayEn, text: def.say })}</div>
       ${isEnPrimary() ? '<p class="note enans">Answer in English · جاوب بالإنجليزي</p>' : ''}
       <div id="area"></div>
@@ -1281,7 +1335,7 @@ function micCheckpoint(seg) {
     if (res === 'unclear') { S.rec.speechErr = 'unclear'; return recordFallback('مش عارف أفهم الكلمة. خلّينا نسمع صوتك انت.'); }
     if (res === 'open' && def.open) {
       record({ id: seg.id, type: 'mic', via: 'voice', prompt: def.say, answer: raw, correct: null, solved: true, right: def.options[def.right], open: true, sec: def.sec });
-      return feedback(p, 'شكراً إنك جاوبتي بصوتك! ' + def.ok);
+      return feedback(p, 'شكراً إنك جاوبت بصوتك! ' + def.ok);
     }
     const ok = res === 'right';
     record({ id: seg.id, type: 'mic', via: 'voice', prompt: def.say, answer: raw, correct: ok, solved: ok, right: def.options[def.right], sec: def.sec });
@@ -1345,7 +1399,7 @@ function micCheckpoint(seg) {
 function quizCheckpoint(seg) {
   const q = Q[seg.id];
   const p = panel(`<div class="cp"><div class="cprow">${stepBackHTML()}${seg.final ? '<span class="tag">اختبار الفهم</span>' : ''}</div>
-    <div class="qrow"><button class="icobtn" id="replay" aria-label="أعيدي السؤال">${IC.spk(34)}</button>
+    <div class="qrow"><button class="icobtn" id="replay" aria-label="أعد السؤال">${IC.spk(34)}</button>
       ${qlineHTML(q)}</div>
     ${q.pin ? mapSvg(q.pin) : ''}<div id="qa"></div><div id="fb"></div></div>`);
   wireStepBack();
@@ -1470,7 +1524,7 @@ function finish() {
   const cps = S.rec.checkpoints; const bad = cps.filter(c => c.correct === false);
   const topic = bad.length
     ? `<div class="card"><h3>نراجعها سوا بالصور</h3>${bad.map(c => `<div class="revrow">${c.sec && SEC[c.sec] ? `<img src="${SEC[c.sec].img}" alt="">` : ''}<div><p>${esc(c.prompt)}</p><p class="ok">${esc(c.right)}</p></div></div>`).join('')}</div>`
-    : '<p class="ok">جاوبتي على كل الأسئلة كويس. ممتاز!</p>';
+    : '<p class="ok">جاوبت على كل الأسئلة كويس. ممتاز!</p>';
   const gallery = L3.teaching.map(t => `<div class="card"><h3>${esc(t.heading)}</h3><img class="imgc" src="${t.img}" alt="${esc(t.alt)}"><ul>${t.pts.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
   endSession(false);
   h(`<div class="card" style="text-align:center"><div>${IC.star(110)}</div><h1>برافو! خلّصت الدرس</h1></div>
@@ -1686,7 +1740,7 @@ function defsHome() {
 /* ---------- مطابقة التعريف بالمعنى، مش بالحرف ----------
    الهدف: نحكم إذا كانت المعاني الأساسية للتعريف وصلت ولا لأ.
    مفيش شطب لكلمات ولا «غلط» على كلمة. بنقولها: الحتة دي وصلت، والحتة دي لسه. */
-const AR_STOP = new Set(('من في علي على عن الي اللي هو هي مع او و ثم ان انه انها كل بعض بين عند قد لان لكن ما لا مش دي ده هذا هذه ذلك التي الذي مثل زي ال انتي انت انا احنا هم بي به لها له فيه فيها بيه بها بيها عليهم منها ليها ولها وله وهو وهي وكذلك كذلك جدا ايضا كمان عشان وعشان كده كدا بتاع بتاعت حاجه حاجة اي أي اللي').split(' ').filter(Boolean));
+const AR_STOP = new Set(('من في علي على عن الي اللي هو هي مع او و ثم ان انه انها كل بعض بين عند قد لان لكن ما لا مش دي ده هذا هذه ذلك التي الذي مثل زي ال انت انت انا احنا هم بي به لها له فيه فيها بيه بها بيها عليهم منها ليها ولها وله وهو وهي وكذلك كذلك جدا ايضا كمان عشان وعشان كده كدا بتاع بتاعت حاجه حاجة اي أي اللي').split(' ').filter(Boolean));
 const AR_NUM = { 'الف': '1000', 'الفين': '2000', 'مئه': '100', 'ميه': '100', 'مائه': '100', 'مليون': '1000000', 'متر': 'متر', 'كيلو': 'كيلو' };
 const AR_SYN = [
   ['ارتفاع', 'مرتفع', 'عاليه', 'عالي', 'عليا', 'مرتفعه', 'علا', 'يرتفع', 'ارتفاعها'],
@@ -1951,7 +2005,7 @@ function defCard(k) {
     <div class="bar"><i style="width:${Math.round(k * 100 / DEFS.length)}%"></i></div>
     <h1 class="term">${esc(d.term)}</h1>
     <div class="card">
-      ${teacherSays('قولي ورايا: يعني إيه ' + esc(d.term) + '؟')}
+      ${teacherSays('قول ورايا: يعني إيه ' + esc(d.term) + '؟')}
       ${isEnPrimary() ? '<div class="row" style="margin:6px 0"><button class="btn alt small" id="dlang"></button></div>' : ''}
       <div class="micwrap">
         <button class="mic" id="dm" aria-label="ميكروفون">${IC.mic(72)}</button>
@@ -1966,7 +2020,7 @@ function defCard(k) {
       </div>
     </div>`);
   const q = (s) => document.querySelector(s);
-  const say = () => speak('يعني إيه ' + d.term + '؟ قولي ورايا.');
+  const say = () => speak('يعني إيه ' + d.term + '؟ قول ورايا.');
   say();
   const hearBtn = q('#hear'); if (hearBtn) hearBtn.onclick = say;
   if (isEnPrimary()) {
@@ -2032,7 +2086,7 @@ function defCard(k) {
     const m = q('#dm'), dp = q('#dp');
     if (!m || m.disabled) return;
     stopSpeak(); m.classList.add('on'); m.disabled = true;
-    dp.textContent = 'بسمعك… قولي ورايا';
+    dp.textContent = 'بسمعك… قول ورايا';
     q('#done2').style.display = 'inline-block';
     const dres = q('#dres');
     if (dres) dres.innerHTML = '<div class="card listen"><h3>اللي بسمعه منك</h3><p class="live" id="live">بسمعك… اتكلم</p><p class="note" id="lhint">هكتب اللي بتقوله هنا وهو بيتكلم.</p></div>';
@@ -2649,7 +2703,7 @@ function examAll(n, pool, label) {
     saveTest({ date: Date.now(), type: TITLE, total: qs.length, right: solved, wrong: wrong.map(w => ({ prompt: w.q.text, right: w.r.rightText, answer: w.r.answer, sec: w.r.sec })) });
     h(`<div class="top"><h3>${TITLE}</h3><button class="btn alt small" id="back">رجوع ↩</button></div>
     <div class="card" style="text-align:center">${IC.star(100)}<h1>${AR(solved)} صح من ${AR(qs.length)}</h1>${retried > 0 ? `<p class="note">منهم ${AR(retried)} جاوبتيهم صح بعد محاولة تانية.</p>` : ''}</div>
-    ${wrong.length ? `<div class="card"><h3>نراجعها بالصور</h3>${wrong.map(w => `<div class="revrow">${w.r.sec && SEC[w.r.sec] ? `<img src="${SEC[w.r.sec].img}" alt="">` : ''}<div><p>${esc(w.q.text)}</p><p class="ok">${esc(w.r.rightText)}</p></div></div>`).join('')}</div>` : '<p class="ok">جاوبتي على كل الأسئلة كويس. ممتاز!</p>'}
+    ${wrong.length ? `<div class="card"><h3>نراجعها بالصور</h3>${wrong.map(w => `<div class="revrow">${w.r.sec && SEC[w.r.sec] ? `<img src="${SEC[w.r.sec].img}" alt="">` : ''}<div><p>${esc(w.q.text)}</p><p class="ok">${esc(w.r.rightText)}</p></div></div>`).join('')}</div>` : '<p class="ok">جاوبت على كل الأسئلة كويس. ممتاز!</p>'}
     <div class="row"><button class="btn" id="again">أعيدي الاختبار</button><button class="btn alt" id="back2">رجوع</button></div>`);
     document.getElementById('back').onclick = testsHome;
     document.getElementById('back2').onclick = testsHome;
@@ -2676,7 +2730,7 @@ function examAll(n, pool, label) {
     const head = `<div class="top"><h3>${TITLE}</h3><button class="btn alt small" id="back">رجوع ↩</button></div>
       <div class="bar"><i style="width:${Math.round(k * 100 / qs.length)}%"></i></div>
       <div class="cp"><span class="tag">${AR(k + 1)} من ${AR(qs.length)}</span>
-      <div class="qrow"><button class="icobtn" id="replay" aria-label="أعيدي السؤال">${IC.spk(34)}</button>
+      <div class="qrow"><button class="icobtn" id="replay" aria-label="أعد السؤال">${IC.spk(34)}</button>
         ${qlineHTML(q)}</div>
       ${q.pin ? mapSvg(q.pin) : ''}`;
     if (r) {
@@ -3045,14 +3099,14 @@ function parentView() {
 function voiceTexts() {
   const out = [], seen = {};
   const add = (t) => { const x = spokenOf(t); if (!x || seen[x]) return; seen[x] = 1; out.push(x); };
-  DEFS.forEach(d => { add(d.term + '. ' + d.def); add('يعني إيه ' + d.term + '؟ قولي ورايا.'); });
+  DEFS.forEach(d => { add(d.term + '. ' + d.def); add('يعني إيه ' + d.term + '؟ قول ورايا.'); });
   Object.keys(MIC || {}).forEach(id => { const m = MIC[id]; if (!m) return; add(m.say); add(m.ok); add(m.no); });
   (L3.quiz || []).forEach(q => { add(q.text); add('برافو! ' + q.why); add('مفيش مشكلة. ' + q.why); });
   // باقي الدروس: نفس القاعدة، عشان كل درس يتولّد صوته وقت البناء
   const L4 = window.L4 || {}, SC = window.SCIENCE || {};
   (L4.quiz || []).forEach(q => { add(q.text); add('برافو! ' + q.why); add('مفيش مشكلة. ' + q.why); add('برافو! ' + (q.why || q.hint)); add('مفيش مشكلة، خلّينا نفهمها سوا. ' + (q.why || q.hint)); });
   Object.keys(L4.mic || {}).forEach(id => { const m = L4.mic[id]; if (m) { add(m.say); add(m.ok); add(m.no); } });
-  (L4.defs || []).forEach(d => { add(d.term + '. ' + d.def); add('يعني إيه ' + d.term + '؟ قولي ورايا.'); });
+  (L4.defs || []).forEach(d => { add(d.term + '. ' + d.def); add('يعني إيه ' + d.term + '؟ قول ورايا.'); });
   ((L4.book && L4.book.groups) || []).forEach(g => (g.items || []).forEach(it => { add(it.q); add(it.w || it.a); }));
   (SC.quiz || []).forEach(q => { add(q.en || q.text); add('برافو! ' + q.why); add('مفيش مشكلة. ' + q.why); add(q.why); });
   Object.keys(SC.mic || {}).forEach(id => { const m = SC.mic[id]; if (m) { add(m.sayEn || m.say); add(m.ok); add(m.no); } });
@@ -3125,6 +3179,19 @@ setTimeout(() => { if (!INSTALL_EVT) showInstallBar('hint'); }, 2500);
 
 window.__app = { sciIntro, sciPlay, voiceTexts, bookGroup, defCard, diffCard, wordDiff, defsHome, home, finish, resetLesson, resetLessonStatus, clearDef, clearDefs, removeTest, onAttention, sayAway, stopAway, subject, intro, beginSession, sectionsPage, sectionsOverlay, testsHome, bookHome, reviewPage, micCheckpoint, quizCheckpoint, playRange, speak, recognize, get SEGMENTS() { return SEGMENTS; }, get SECTIONS() { return SECTIONS; }, get SEC() { return SEC; }, get MIC() { return MIC; }, get Q() { return Q; }, get QLIST() { return QLIST; }, get BOOK() { return BOOK; }, get CUR() { return CUR; }, get PARTS() { return PARTS; }, useLesson, get S() { return S; }, get PLAY() { return PLAY; } };
 // التطبيق بيبدأ دايمًا من شاشة اختيار المادة، عشان مفتاح المراقبة يبقى أول حاجة قدامك
+home = wrapScreen('home', home);
+subject = wrapScreen('subject', subject);
+intro = wrapScreen('intro', intro);
+sectionsPage = wrapScreen('sectionsPage', sectionsPage);
+defsHome = wrapScreen('defsHome', defsHome);
+testsHome = wrapScreen('testsHome', testsHome);
+bookHome = wrapScreen('bookHome', bookHome);
+bookGroup = wrapScreen('bookGroup', bookGroup);
+sciIntro = wrapScreen('sciIntro', sciIntro);
+reviewPage = wrapScreen('reviewPage', reviewPage);
+parentsGate = wrapScreen('parentsGate', parentsGate);
+parentView = wrapScreen('parentView', parentView);
+mapHome = wrapScreen('mapHome', mapHome);
 forgetNav();
 home();
 })();
