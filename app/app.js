@@ -2092,7 +2092,7 @@ function defCard(k) {
   q('#dm').onclick = async () => {
     const m = q('#dm'), dp = q('#dp');
     if (!m) return;
-    if (window.__dmic) { try { window.__dmic.stop(); } catch (e) {} return; }
+    if (window.__dmic) { try { window.__dmic.stoppedByUser = true; window.__dmic.stop(); } catch (e) {} return; }
     stopSpeak(); m.classList.add('on');
     dp.textContent = 'بسمعك… قول ورايا';
     q('#done2').style.display = 'inline-block';
@@ -2111,15 +2111,20 @@ function defCard(k) {
     q('#done2').onclick = () => { try { ctl.stop(); } catch (e) {} };
     const r = await pr;
     window.__dmic = null;
-    { const rv = q('#reveal'); if (rv) rv.disabled = false; }
     window.__recLang = '';
     if (lvl) lvl.classList.remove('anim');
     m.classList.remove('on'); m.disabled = false;
     const dn = q('#done2'); if (dn) dn.style.display = 'none';
+    // ضغطة تانية على المايك = وقّف السمع ورجّع الصفحة زي ما كانت
+    if (ctl.stoppedByUser) {
+      const dres = q('#dres'); if (dres) dres.innerHTML = '';
+      if (dp) dp.textContent = 'اضغط على الميكروفون، وقول التعريف بصوتك';
+      return;
+    }
     tries++;
     const raw = String(r.text || '').replace(/\s+/g, ' ').trim();
     if (r.err === 'unsupported') DEFMIC = 'off';
-    if (raw && norm(raw).length >= 2) return showDiff(raw);
+    if (raw && norm(raw).length >= 2) { const rv = q('#reveal'); if (rv) rv.disabled = false; return showDiff(raw); }
     return micFail(r, raw);
   };
 }
