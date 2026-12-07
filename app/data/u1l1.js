@@ -7,8 +7,8 @@ window.U1L1 = {
   short: 'الدرس ١',
   hasMap: false,
   ready: true,
-  video: 'media/u1l1_v5.mp4',
-  videoParts: ['media/u1l1_v5.mp4'],
+  video: 'media/u1l1_v6.mp4',
+  videoParts: ['media/u1l1_v6.mp4'],
   sections: [
     { id: 'r1', name: 'تحديد الاتجاهات بالشمس والنجوم', page: 10, img: 'img/u1_r1.svg' },
     { id: 'r2', name: 'البوصلة والبوصلة الرقمية', page: 13, img: 'img/u1_r2.svg' },
