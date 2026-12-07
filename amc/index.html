@@ -55,7 +55,7 @@ function render(screen,arg){const el=document.getElementById('app');window.scrol
    '<div class="card" onclick="go(\'psy\')"><h3>Psychiatry</h3><div class="sub">11 topics · 95 cards · 41 questions</div></div>'+
    '<div class="card" onclick="go(\'eth\')"><h3>Ethics</h3><div class="sub">30 cards · 20 questions · voice notes · summaries</div></div>'+
    '<div class="card" onclick="go(\'bio\')"><h3>Biostatistics</h3><div class="sub">46 cards · 31 questions · voice notes · summaries</div></div>'+
-   '<p class="small">All voice notes are in Sadaltager. Any section still being wired says “Coming soon”.</p>';return}
+   '<p class="small" dir="ltr" style="text-align:left">Audio is in Egyptian Arabic. Any section still being prepared says “Coming soon”.</p>';return}
  if(screen==='psy'){setBar(PSY_NAME);let h='<div class="big">All Psychiatry</div>'+
    '<button class="btn gold" onclick="go(\'cards\',{title:\'All cards\',list:A.all.cards})">Review cards — 95</button>'+
    '<button class="btn gold" onclick="go(\'quiz\',{title:\'امتحان شامل\',list:A.all.questions})">Mock exam — 41 questions</button>'+
