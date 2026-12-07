@@ -1703,11 +1703,9 @@ let DEFMIC = micSupported() ? 'on' : 'off';
 
 function defScreen(html, onExit) {
   stopSpeak();
-  h(`<div class="top"><h3>${esc(CUR.short)} · حفظ التعريفات</h3><button class="btn alt small" id="dq">رجوع ↩</button><button class="btn alt small" id="dhome">الرئيسية</button></div>${html}`);
-  const b = document.getElementById('dq');
+  h(`<div class="top"><h3>${esc(CUR.short)} · حفظ التعريفات</h3><button class="btn alt small" id="back">رجوع ↩</button></div>${html}`);
+  const b = document.getElementById('back');
   if (b) b.onclick = () => { Meter.stop(); (onExit || defsHome)(); };
-  const hb = document.getElementById('dhome');
-  if (hb) hb.onclick = () => { Meter.stop(); home(); };
 }
 
 function defsHome() {
@@ -2025,7 +2023,7 @@ function defCard(k) {
       <div class="row" style="justify-content:center;margin-top:12px">
         <button class="btn small" id="done2" style="display:none">خلصت ✔</button>
         <button class="btn alt small" id="said" style="display:none">قلتها ✔</button>
-        <button class="btn alt small" id="reveal">وريني التعريف</button>
+        <button class="btn alt small" id="reveal" disabled title="اسمعك الأول، وبعدين يظهر التعريف">وريني التعريف</button>
       </div>
     </div>`);
   const q = (s) => document.querySelector(s);
@@ -2093,8 +2091,9 @@ function defCard(k) {
   }
   q('#dm').onclick = async () => {
     const m = q('#dm'), dp = q('#dp');
-    if (!m || m.disabled) return;
-    stopSpeak(); m.classList.add('on'); m.disabled = true;
+    if (!m) return;
+    if (window.__dmic) { try { window.__dmic.stop(); } catch (e) {} return; }
+    stopSpeak(); m.classList.add('on');
     dp.textContent = 'بسمعك… قول ورايا';
     q('#done2').style.display = 'inline-block';
     const dres = q('#dres');
@@ -2102,6 +2101,7 @@ function defCard(k) {
     const lvl = q('#lvl'); if (lvl) lvl.classList.add('anim');
     setTimeout(() => { const l = q('#live'); if (l) { try { l.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {} } }, 200);
     const ctl = {};
+    window.__dmic = ctl;
     window.__recLang = DEF_LANG;
     const pr = listenLong(45000, ctl, (txt) => {
       const l = q('#live'); if (l) l.textContent = txt || 'بسمعك… اتكلم';
@@ -2110,6 +2110,8 @@ function defCard(k) {
     }, (st) => { const hn = q('#lhint'); if (hn && st === 'again') hn.textContent = 'بسمعك تاني…'; });
     q('#done2').onclick = () => { try { ctl.stop(); } catch (e) {} };
     const r = await pr;
+    window.__dmic = null;
+    { const rv = q('#reveal'); if (rv) rv.disabled = false; }
     window.__recLang = '';
     if (lvl) lvl.classList.remove('anim');
     m.classList.remove('on'); m.disabled = false;
@@ -2183,7 +2185,7 @@ function useLesson(id) {
   if (id === 'arabic-u3l3' && ar1.quiz && ar1.quiz.length) {
     Q = Object.fromEntries(ar1.quiz.map(q => [q.id, q]));
     QLIST = ar1.quiz.slice();
-    DEFS = (ar1.defs || []).slice();
+    DEFS = (ar1.defs || []).map(function(d){ return (d && d.term) ? d : { term: (d && (d.w || d.q)) || '', def: (d && (d.m || d.a)) || '' }; });
     BOOK = ar1.book || { groups: [], maps: [] };
     SECTIONS = ar1.sections.slice();
     SEC = Object.fromEntries(SECTIONS.map(s => [s.id, s]));
