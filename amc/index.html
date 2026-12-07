@@ -59,6 +59,9 @@ function render(screen,arg){const el=document.getElementById('app');window.scrol
    '<button class="btn gold" onclick="go(\'quiz\',{title:\'امتحان شامل\',list:A.all.questions})">الامتحان الشامل — 41 سؤالًا</button>'+
    '<div class="big">المواضيع</div>';
   A.topics.forEach((t,i)=>{h+='<button class="btn" onclick="go(\'topic\',\''+t.id+'\')">'+(i+1)+'. '+esc(t.title)+'</button>'});
+  h+='<div class="big">إضافات</div>'+
+   '<a class="btn" style="text-decoration:none" href="https://files.instinct.com/rdz1tvb54lsw-psychiatry-add-on-gaps-from-the" target="_blank" rel="noopener">ملخص الإضافات — الفراغات من بنك الأسئلة ↗</a>'+
+   '<a class="btn" style="text-decoration:none" href="https://files.instinct.com/5dszjux6zbw2-mood-and-psychosis-omars-family-step" target="_blank" rel="noopener">حالة عمر وأسرته — 7 مشاهد تفاعلية ↗</a>';
   el.innerHTML=h;return}
  if(screen==='eth'){setBar('الأخلاقيات');const e=A.ethics;
   el.innerHTML='<div class="big">'+esc(e.title)+'</div>'+
