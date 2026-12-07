@@ -2836,7 +2836,7 @@ function reviewPage() {
     <p class="note">${rv.fromWrong ? AR(rv.fromWrong) + ' سؤال من اللي محتاجين مراجعة' : AR(rv.pool.length) + ' سؤال من الدرس'}</p>
     <div class="row" style="margin-top:12px"><button class="btn" id="rvgo">يلا نراجع ◀</button></div></div>` : ''}
   <div class="card"><h3>كل جزء بصورة</h3><p class="note">اضغط على أي صورة تشغّل الجزء بتاعها.</p>
-    <div class="secs">${SECTIONS.map(sec => `<button class="sectile" data-sec="${sec.id}"><img src="${sec.img}" alt=""><span>${esc(sec.name)}</span></button>`).join('')}</div>
+    <div class="secs">${SECTIONS.map(sec => `<button class="sectile" data-sec="${sec.id}">${sec.img ? `<img src="${sec.img}" alt="">` : '<span class="noimg" aria-hidden="true">◼</span>'}<span>${esc(sec.name)}</span></button>`).join('')}</div>
   </div>`);
   document.getElementById('back').onclick = testsHome;
   const go = document.getElementById('rvgo');
