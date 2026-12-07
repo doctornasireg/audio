@@ -204,3 +204,25 @@ textarea:focus{outline:3px solid var(--g)}
 .fsexit{position:fixed;top:10px;right:12px;z-index:62;width:46px;height:46px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:20px;line-height:46px;text-align:center;padding:0}
 .fsnote{position:fixed;bottom:6px;left:0;right:0;margin:0;text-align:center;color:#cfe3f5;font-size:14px;z-index:61;opacity:.85}
 .fsplay .attnov{position:absolute;inset:0}
+
+/* شريط أدوات المشغل: تقديم/تأخير، سرعة، وقت */
+.fsctl{position:fixed;left:0;right:0;bottom:0;z-index:62;display:flex;align-items:center;gap:10px;padding:10px 12px 16px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.72));transition:opacity .25s;opacity:1}
+.fsplay.hide .fsctl,.fsplay.hide .fsexit,.fsplay.hide .fsnote{opacity:0;pointer-events:none}
+.fsbtn{flex:0 0 auto;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:18px;line-height:44px;padding:0}
+.fsseek{flex:1 1 auto;height:34px;-webkit-appearance:none;appearance:none;background:transparent}
+.fsseek::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:rgba(255,255,255,.35)}
+.fsseek::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;margin-top:-8px;border:0}
+.fsseek::-moz-range-track{height:6px;border-radius:3px;background:rgba(255,255,255,.35)}
+.fsseek::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:0}
+.fstime{flex:0 0 auto;color:#fff;font-size:13px;direction:ltr;font-variant-numeric:tabular-nums;opacity:.9}
+.fsspd{flex:0 0 auto;background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:10px;padding:8px 6px;font-family:inherit;font-size:14px}
+.fsexit{width:56px;height:56px;line-height:56px;font-size:22px;background:rgba(0,0,0,.6);border:2px solid rgba(255,255,255,.5)}
+.fsnote{bottom:76px}
+.rot{position:fixed;top:50%;left:0;right:0;transform:translateY(-50%);text-align:center;color:#fff;font-size:20px;z-index:63;display:none}
+
+/* رأس الصفحة ثابت عشان زرار الرجوع يفضل في المتناول وانت بتقرا لتحت */
+.top{position:sticky;top:0;z-index:20;background:#f7f9fc;padding-top:6px;padding-bottom:6px}
+
+/* الخيار الثانوي في صفحة الدرس: أهدى من الزرار الأساسي */
+.tile.quiet{background:#fff;border:1px solid #d7e2ee;box-shadow:none}
+.tile.quiet h3{font-weight:600;color:#2a4a63}

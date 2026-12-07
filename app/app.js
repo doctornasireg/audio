@@ -731,13 +731,19 @@ function goBack() {
   bgo(t.n, t.a);
 }
 function wireBackBar() {
-  if (BNAV.length < 2) return;
-  if ($app.querySelector('#back') || $app.querySelector('#gback')) return;
+  // زرار رجوع واحد بس في الصفحة
+  $app.querySelectorAll('.backbar').forEach(function (n) { n.remove(); });
+  if ($app.querySelector('#back')) { const g0 = $app.querySelector('#gback'); if (g0) g0.remove(); return; }
+  if ($app.querySelector('#gback')) return;
+  if (BNAV.length < 2) {
+    // أول صفحة في التطبيق: زرار رجوع برضه، بيرجع للرئيسية
+    if ($app.querySelector('.home') || $app.dataset.home === '1') return;
+  }
   const bar = document.createElement('div');
   bar.className = 'backbar';
   const b = document.createElement('button');
   b.className = 'btn alt small'; b.id = 'gback'; b.textContent = 'رجوع ↩';
-  b.onclick = function () { goBack(); };
+  b.onclick = function () { if (BNAV.length >= 2) goBack(); else home(); };
   bar.appendChild(b);
   $app.insertBefore(bar, $app.firstChild);
 }
@@ -885,8 +891,7 @@ function intro(lessonId) {
     <div class="row"><button class="btn" id="go">يلا نبدأ ◀</button></div>
   </div>
   <div class="grid">
-    <button class="tile" data-o="video"><h3>شرح الدرس بالفيديو</h3><p>${vids.length ? AR(vids.length) + ' أجزاء فيديو ورا بعض' : 'الفيديو لسه مش جاهز'}</p></button>
-    <button class="tile" data-o="session"><h3>شرح تفاعلي</h3><p>بطاقات وسؤال بين كل جزء</p></button>
+    <button class="tile quiet" data-o="session"><h3>شرح تفاعلي من غير فيديو</h3><p>بطاقات وسؤال بين كل جزء</p></button>
     <button class="tile" data-o="defs"><h3>التعريفات بصوتك</h3><p>${AR(DEFS.length)} تعريف تحفظهم بالتسميع</p></button>
     <button class="tile" data-o="sections"><h3>ابدأ من جزء معيّن</h3><p>تختار الجزء اللي عايز تراجعه</p></button>
     <button class="tile" data-o="quick"><h3>اختبار سريع</h3><p>${AR(8)} أسئلة عشوائية من الدرس</p></button>
@@ -2609,17 +2614,53 @@ function partsPlay(title, parts, lessonId, backFn, startIdx, startAt) {
   const st = store();
   st.lessons[lessonId] = Object.assign({}, st.lessons[lessonId] || {}, { status: 'part', date: Date.now() });
   saveStore();
-  h(`<div class="fsplay">
+  h(`<div class="fsplay" id="fswrap">
     <video id="lv" playsinline preload="auto"></video>
     <div class="attnov" id="attnov"><div class="attnbox"><h2>بص على الشاشة</h2><p>الفيديو واقف، وهيكمل لوحده أول ما ترجع تبص.</p></div></div>
     <button class="fsexit" id="back" aria-label="رجوع">✕</button>
+    <p class="rot" id="rot">لف الموبايل بالعرض</p>
+    <div class="fsctl" id="fsctl">
+      <button class="fsbtn" id="pp" aria-label="تشغيل">▶</button>
+      <input class="fsseek" id="seek" type="range" min="0" max="1000" value="0" aria-label="تقديم الفيديو">
+      <span class="fstime" id="tt">0:00 / 0:00</span>
+      <select class="fsspd" id="spd" aria-label="سرعة العرض"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+    </div>
     <p class="fsnote" id="pt">الجزء ١ من ${AR(parts.length)}</p>
   </div>`);
   const v = document.getElementById('lv');
   const pt = document.getElementById('pt');
   const ov = document.getElementById('attnov');
-  let i = 0, pausedByAtt = false;
-  v.addEventListener('click', () => { if (v.paused) v.play().catch(() => {}); else v.pause(); });
+  const wrap = document.getElementById('fswrap');
+  const seek = document.getElementById('seek');
+  const tt = document.getElementById('tt');
+  const pp = document.getElementById('pp');
+  const spd = document.getElementById('spd');
+  const rot = document.getElementById('rot');
+  let i = 0, pausedByAtt = false, hideT = null, wasOrient = null;
+  const fmt = (x) => { if (!isFinite(x)) x = 0; const m = Math.floor(x / 60), q = Math.floor(x % 60); return m + ':' + String(q).padStart(2, '0'); };
+  const showCtl = () => {
+    wrap.classList.remove('hide');
+    clearTimeout(hideT);
+    if (!v.paused) hideT = setTimeout(() => wrap.classList.add('hide'), 2600);
+  };
+  const lockLand = () => {
+    try {
+      wasOrient = screen.orientation && screen.orientation.type;
+      const p = screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape');
+      if (p && p.catch) p.catch(() => { rot.style.display = 'block'; setTimeout(() => rot.style.display = 'none', 4500); });
+    } catch (e) { rot.style.display = 'block'; setTimeout(() => rot.style.display = 'none', 4500); }
+  };
+  const unlockLand = () => { try { screen.orientation && screen.orientation.unlock && screen.orientation.unlock(); } catch (e) {} };
+  lockLand();
+  v.addEventListener('timeupdate', () => {
+    if (v.duration) { seek.value = String(Math.round(v.currentTime / v.duration * 1000)); tt.textContent = fmt(v.currentTime) + ' / ' + fmt(v.duration); }
+  });
+  seek.addEventListener('input', () => { if (v.duration) { v.currentTime = v.duration * Number(seek.value) / 1000; showCtl(); } });
+  pp.onclick = () => { if (v.paused) v.play().catch(() => {}); else v.pause(); showCtl(); };
+  spd.onchange = () => { v.playbackRate = Number(spd.value); showCtl(); };
+  v.addEventListener('play', () => { pp.textContent = '❚❚'; showCtl(); });
+  v.addEventListener('pause', () => { pp.textContent = '▶'; wrap.classList.remove('hide'); clearTimeout(hideT); });
+  v.addEventListener('click', () => { if (v.paused) v.play().catch(() => {}); else v.pause(); showCtl(); });
   const setPart = (k) => {
     i = k; v.src = parts[i];
     pt.textContent = 'الجزء ' + AR(i + 1) + ' من ' + AR(parts.length);
@@ -2635,7 +2676,7 @@ function partsPlay(title, parts, lessonId, backFn, startIdx, startAt) {
     saveStore();
     pt.textContent = 'خلصنا الفيديو ✔';
   });
-  document.getElementById('back').onclick = () => { try { Attention.stop(); } catch (e) {} backFn(); };
+  document.getElementById('back').onclick = () => { try { Attention.stop(); } catch (e) {} unlockLand(); backFn(); };
   if (firstOff > 0.1) {
     const go = () => { try { v.currentTime = firstOff; } catch (e) {} v.play().catch(() => {}); };
     if (v.readyState >= 1) go(); else v.addEventListener('loadedmetadata', go, { once: true });
