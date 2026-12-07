@@ -42,6 +42,7 @@
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('sw.js').then(r => r.update()).catch(() => {});
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (!window.__swR) { window.__swR = 1; location.reload(); } });
   });
 }
 </script>
