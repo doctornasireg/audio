@@ -65,7 +65,7 @@ function render(screen,arg){const el=document.getElementById('app');window.scrol
   el.innerHTML=h;return}
  if(screen==='eth'){setBar('Ethics');const e=A.ethics;
   el.innerHTML='<div class="big">'+esc(e.title)+'</div>'+
-   (e.cards?'<button class="btn gold" onclick="go(\'cards\',{title:\'Ethics cards\',list:A.ethics.cards})">Review cards — '+e.cards.length</button>':'<div class="card soon"><h3>Cards</h3><div class="sub">Coming soon</div></div>')+
+   (e.cards?'<button class="btn gold" onclick="go(\'cards\',{title:\'Ethics cards\',list:A.ethics.cards})">Review cards — '+e.cards.length+'</button>':'<div class="card soon"><h3>Cards</h3><div class="sub">Coming soon</div></div>')+
    (e.questions?'<button class="btn gold" onclick="go(\'quiz\',{title:\'Ethics questions\',list:A.ethics.questions})">Questions — '+e.questions.length+'</button>':'<div class="card soon"><h3>Questions</h3><div class="sub">Coming soon</div></div>')+
    '<button class="btn" onclick="go(\'audio\',{title:\'Ethics voice notes\',list:A.ethics.audio})">Voice notes — '+e.audio.length+' parts</button>'+
    e.pdfs.map(x=>'<a class="btn" style="text-decoration:none" href="'+x[1]+'" target="_blank" rel="noopener">'+x[0]+' ↗</a>').join('');return}
