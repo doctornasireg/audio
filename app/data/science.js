@@ -58,17 +58,17 @@ window.SCIENCE = {
       en: 'A ruler vibrates and makes a sound. After a while the vibration gets weaker. What happens to the sound?',
       options: ['يعلى', 'يفضل زي ما هو', 'يضعف لحد ما يقف'],
       optionsEn: ['It becomes louder', 'It stays the same', 'It gets weaker until it stops'], answer: 2,
-      why: 'الاهتزاز لما يضعف الصوت يضعف، ولما يقف الصوت يقف.', hint: 'افتكري تجربة المسطرة.' },
+      why: 'الاهتزاز لما يضعف الصوت يضعف، ولما يقف الصوت يقف.', hint: 'افتكر تجربة المسطرة.' },
     { id: 'su6', kind: 'choice', text: 'حطيتي صوابعك على رقبتك وإنتِ ساكتة. هتحسّي باهتزاز؟',
       en: 'You put your fingers on your throat while you are quiet. Do you feel a vibration?',
       options: ['أيوه، دايماً', 'لأ، لأنك مش بتتكلمي', 'مفيش فرق'],
       optionsEn: ['Yes, always', 'No, because you are not speaking', 'It is the same'], answer: 1,
-      why: 'الاهتزاز بيبدأ لما نتكلم، ولما نسكت بيقف.', hint: 'جربي: اتكلمي وبعدين اسكتي.' },
+      why: 'الاهتزاز بيبدأ لما نتكلم، ولما نسكت بيقف.', hint: 'جرب: اتكلم وبعدين اسكت.' },
     { id: 'su7', kind: 'order', text: 'رتّبي: صوت الجرس بيوصل لودنك إزاي؟',
       en: 'Put the steps in order: how does the sound of a bell reach your ear?',
       items: ['الجرس بيهتز', 'الهوا اللي حواليه بيهتز', 'الاهتزاز بيتنقل في الهوا', 'الاهتزاز يوصل لودنك فتسمعي'],
       itemsEn: ['The bell vibrates', 'The air around it vibrates', 'The vibration travels through the air', 'The vibration reaches your ear, and you hear the sound'],
-      why: 'الجرس، بعدين الهوا، بعدين الانتقال، بعدين الودن.', hint: 'ابدئي بمصدر الصوت وخلصي بالودن.' },
+      why: 'الجرس، بعدين الهوا، بعدين الانتقال، بعدين الودن.', hint: 'ابدأ بمصدر الصوت وخلص بالودن.' },
     { id: 'su8', kind: 'choice', text: 'صاحبتك بتكلمك من بعيد وسمعتيها. الصوت وصلك إزاي؟',
       en: 'Your friend talks to you from far away and you hear her. How did the sound reach you?',
       options: ['مفيش حاجة بتنقل الصوت', 'الاهتزاز اتنقل في الهوا لحد ودنك', 'ودنك راحت لصاحبتك'],
@@ -141,7 +141,7 @@ window.SCIENCE = {
         { q: 'عندما تلمس حنجرتك دون أن تتكلم، تشعر باهتزازها.', en: 'When you touch your throat without speaking, you feel it vibrating.', a: 'خطأ', w: 'غلط: الحنجرة بتهتز لما بتتكلمي بس.' },
         { q: 'لا يصدر صوت إذا كان اهتزاز الجسم ضعيفاً.', en: 'No sound is produced if the vibration of an object is slight.', a: 'خطأ', w: 'غلط: الاهتزاز الضعيف برضه بيطلّع صوت، حتى لو مش باين.' }
       ] },
-      { id: 'sci_fill', title: 'أكملي', page: 'أسئلة كتاب المدرسة', items: [
+      { id: 'sci_fill', title: 'أكمل', page: 'أسئلة كتاب المدرسة', items: [
         { q: 'When an object vibrates, it produces a ___ and this movement is called ___.', say: 'اقرئي الجملة بالإنجليزي، واختاري اللي يكملها صح.', a: 'sound, vibration',
           choices: ['sound, vibration', 'light, heat', 'water, air'], w: 'الجسم لما بيهتز بيطلّع صوت (sound)، والحركة السريعة دي اسمها اهتزاز (vibration).' },
         { q: 'When the vibration stops, the ___.', say: 'اقرئي الجملة بالإنجليزي، واختاري اللي يكملها صح.', a: 'sound stops',
@@ -175,7 +175,7 @@ window.SCIENCE = {
           en: 'Arrange: how the sound of the lute is heard.', a: 'أوتار العود تهتز',
           choices: ['أوتار العود تهتز', 'الاهتزاز يوصل للودن', 'الهوا اللي حواليه يهتز'], choicesEn: ['The strings of the lute vibrate', 'The vibration reaches the ear', 'The air around it vibrates'], w: 'الترتيب: الوتر يهتز، بعدين الهوا اللي حواليه يهتز، بعدين الاهتزاز يمشي في الهوا، وأخيراً يوصل للودن فنسمع.' }
       ] },
-      { id: 'sci_choose', title: 'اختاري', page: 'أسئلة كتاب المعاصر', items: [
+      { id: 'sci_choose', title: 'اختار', page: 'أسئلة كتاب المعاصر', items: [
         { q: 'بعد ما تضربي المثلث، ضغطتي عليه جامد عشان توقّفي الاهتزاز. إيه اللي يحصل للصوت؟',
           en: 'After hitting a triangle you press it hard to stop the shaking. What happens to the sound?', a: 'لما توقّفي الاهتزاز، الصوت كمان بيقف على طول',
           choices: ['لما توقّفي الاهتزاز، الصوت كمان بيقف على طول', 'الصوت بيعلى', 'الصوت بيكمّل زي ما هو'], choicesEn: ['When you stop the vibration, the sound stops right away', 'The sound gets louder', 'The sound stays the same'], w: 'الصوت تابع للاهتزاز، فبمجرد ما الاهتزاز يقف الصوت بيقف.' },

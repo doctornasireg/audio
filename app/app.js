@@ -72,7 +72,7 @@ function norm(s) {
 /* ---------- صوت المعلم ----------
    الصوت بيمشي على مرحلتين: الأول ملف صوت جاهز (مضمون على أندرويد كروم)،
    ولو مفيش ملف للنص بنستخدم صوت المتصفح بعد ما نصلّحه. */
-const VER = '103';
+const VER = '104';
 const VOICE_MAP = (window.VOICE || {});
 // التطبيق قاعد في مكانه. باكات الصوت الكبيرة بس بتتحمّل من هوست تاني،
 // ولو الهوست مش موجود بنرجع لصوت الجهاز عادي.
@@ -448,15 +448,15 @@ function recognize(opts) {
 }
 
 const MIC_ERR = {
-  NotAllowedError: 'الميكروفون مقفول للتطبيق ده. افتحي إعدادات كروم، الموقع، الميكروفون، واختاري "السماح"، وبعدين جربي تاني.',
+  NotAllowedError: 'الميكروفون مقفول للتطبيق ده. افتح إعدادات كروم، الموقع، الميكروفون، واختار "السماح"، وبعدين جرب تاني.',
   SecurityError: 'الميكروفون محتاج إن التطبيق يفتح من لينك آمن (https).',
   NotFoundError: 'مفيش ميكروفون في الجهاز ده.',
   DevicesNotFoundError: 'مفيش ميكروفون في الجهاز ده.',
-  NotReadableError: 'الميكروفون مشغول بتطبيق تاني. اقفلي أي تطبيق تاني بيستخدم الميكروفون وجربي تاني.',
-  AbortError: 'حصلت مشكلة في الميكروفون. جربي تاني.',
-  unsupported: 'المتصفح ده مش بيدعم تحويل الكلام لنص. افتحي اللينك في كروم.',
+  NotReadableError: 'الميكروفون مشغول بتطبيق تاني. اقفل أي تطبيق تاني بيستخدم الميكروفون وجرب تاني.',
+  AbortError: 'حصلت مشكلة في الميكروفون. جرب تاني.',
+  unsupported: 'المتصفح ده مش بيدعم تحويل الكلام لنص. افتح اللينك في كروم.',
   network: 'تحويل الكلام محتاج إنترنت، والإنترنت مش واصل دلوقتي.',
-  lang: 'المتصفح ده مش بيعرف يتعرف على العربي. ممكن تجاوبي بالضغط أو نسجل صوتك.',
+  lang: 'المتصفح ده مش بيعرف يتعرف على العربي. ممكن تجاوب بالضغط أو نسجل صوتك.',
 };
 
 /* ---------- خريطة مصر المبسّطة (دبوس واحد) ---------- */
@@ -717,7 +717,7 @@ function wireMonitorBtn(btn, after) {
     if (ev && ev.stopPropagation) ev.stopPropagation();
     if (Date.now() - armed < 6000) { armed = 0; setMonitor(!monitorOn()); (after || (() => {}))(); return; }
     armed = Date.now();
-    btn.textContent = 'اضغطي تاني للتأكيد ✔';
+    btn.textContent = 'اضغط تاني للتأكيد ✔';
     setTimeout(() => { if (btn.isConnected) paint(); }, 6000);
   };
 }
@@ -746,7 +746,7 @@ function home() {
   endSession(true);
   h(`<div class="top"><h1>أهلاً بالطالب الشاطر </h1>
     <span class="toprow"><button class="btn alt small" id="mon"></button><button class="btn alt small" id="par">${IC.family(26)} للأهل</button></span></div>
-  <p>اختاري المادة اللي عايزة تتعلميها النهارده:</p>
+  <p>اختار المادة اللي عايز تتعلمها النهارده:</p>
   <div class="grid">${SUBJECTS.map(s => {
     const rd = s.lessons.filter(l => lessonReady(l)).length;
     return `<button class="tile ${rd ? '' : 'off'}" data-s="${s.id}"><div class="big">${s.icon}</div><h2>${s.name}</h2><span class="tag">${rd ? AR(rd) + ' درس جاهز' : 'قريباً'}</span></button>`;
@@ -762,7 +762,7 @@ function armable(btn, label, onConfirm) {
     if (ev && ev.stopPropagation) ev.stopPropagation();
     if (Date.now() - armed < 6000) { armed = 0; onConfirm(); return; }
     armed = Date.now();
-    btn.textContent = 'اضغطي تاني للتأكيد ✔';
+    btn.textContent = 'اضغط تاني للتأكيد ✔';
     setTimeout(() => { if (btn.isConnected) btn.textContent = label; }, 6000);
   };
 }
@@ -783,7 +783,7 @@ function wireLessonResets(rerender) {
         return;
       }
       resetArmed[id] = now;
-      b.textContent = 'اضغطي تاني للتأكيد ✔';
+      b.textContent = 'اضغط تاني للتأكيد ✔';
       setTimeout(() => { if (b.isConnected) b.textContent = 'إرجاع الدرس ده لـ«لم تبدأ»'; }, 6000);
     };
   });
@@ -795,7 +795,7 @@ function subject(id) {
   const card = (l) => {
     const st = lessonStatus(l.id);
     const rdy = lessonReady(l);
-    const tag = !rdy ? '<span class="tag">قريباً</span>' : st === 'done' ? '<span class="tag done">✔ خلّصتيه</span>' : st === 'part' ? '<span class="tag part">بدأتيه</span>' : '<span class="tag">جديد</span>';
+    const tag = !rdy ? '<span class="tag">قريباً</span>' : st === 'done' ? '<span class="tag done">✔ خلّصته</span>' : st === 'part' ? '<span class="tag part">بدأته</span>' : '<span class="tag">جديد</span>';
     const reset = rdy && st !== 'new'
       ? `<div class="resetmini"><p class="note">إرجاع الدرس ده لحالة «لم تبدأ» من الأول، وتعريفاته كمان. إجاباتك ونتايجك بتفضل محفوظة.</p><button class="btn alt small" data-r="${l.id}">إرجاع الدرس ده لـ«لم تبدأ»</button></div>`
       : '';
@@ -821,21 +821,21 @@ function intro(lessonId) {
     : beginSession(lessonId, true, null);
   h(`<div class="top"><h1><button id="vidtitle" style="background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;text-align:inherit">${esc(CUR.title)}${hasVideo ? ' ◀' : ''}</button></h1><button class="btn alt small" id="back">رجوع ↩</button></div>
   <div class="card">
-    <div class="teacher"><div class="face">${IC.teacher(84)}</div><div class="bubble">أهلاً بالطالب الشاطر! هشرحلك الدرس، وبين كل شوية هسألك، وساعات هجاوبك بصوتك انتي.</div></div>
-    <p>حطي التابلت قدامك، ولو بصيتي بعيد الشرح هيقف لحد ما ترجعي.</p>
+    <div class="teacher"><div class="face">${IC.teacher(84)}</div><div class="bubble">أهلاً بالطالب الشاطر! هشرحلك الدرس، وبين كل شوية هسألك، وساعات هجاوبك بصوتك انت.</div></div>
+    <p>حط التابلت قدامك، ولو بصيت بعيد الشرح هيقف لحد ما ترجع.</p>
     <p class="privacy">${IC.lock(22)} الكاميرا بتشتغل جوّه التابلت بس. مفيش صورة ولا فيديو بيتسجّل أو بيتبعت لحد.</p>
     <div class="row"><button class="btn" id="go">يلا نبدأ ◀</button></div>
   </div>
   <div class="grid">
     <button class="tile" data-o="video"><h3>شرح الدرس بالفيديو</h3><p>${vids.length ? AR(vids.length) + ' أجزاء فيديو ورا بعض' : 'الفيديو لسه مش جاهز'}</p></button>
     <button class="tile" data-o="session"><h3>شرح تفاعلي</h3><p>بطاقات وسؤال بين كل جزء</p></button>
-    <button class="tile" data-o="defs"><h3>التعريفات بصوتك</h3><p>${AR(DEFS.length)} تعريف تحفظيهم بالتسميع</p></button>
-    <button class="tile" data-o="sections"><h3>ابدئي من جزء معيّن</h3><p>تختار الجزء اللي عايزة تراجعه</p></button>
+    <button class="tile" data-o="defs"><h3>التعريفات بصوتك</h3><p>${AR(DEFS.length)} تعريف تحفظهم بالتسميع</p></button>
+    <button class="tile" data-o="sections"><h3>ابدأ من جزء معيّن</h3><p>تختار الجزء اللي عايز تراجعه</p></button>
     <button class="tile" data-o="quick"><h3>اختبار سريع</h3><p>${AR(8)} أسئلة عشوائية من الدرس</p></button>
     <button class="tile" data-o="exam"><h3>اختبار الفهم كله</h3><p>${AR(QLIST.length)} سؤال من الدرس</p></button>
     <button class="tile" data-o="book"><h3>أسئلة الكتاب</h3><p>${AR(BOOK.groups.length)} تدريب من كتاب المدرسة</p></button>
     <button class="tile" data-o="review"><h3>المراجعة</h3><p>أسئلة تراجع بيها، وكل جزء بصورة</p></button>
-    ${CUR.hasMap ? `<button class="tile" data-o="map"><h3>الخريطة الصماء</h3><p>اكتبي مدلول الأرقام على الخريطة</p></button>` : ''}
+    ${CUR.hasMap ? `<button class="tile" data-o="map"><h3>الخريطة الصماء</h3><p>اكتب مدلول الأرقام على الخريطة</p></button>` : ''}
   </div>`);
   document.getElementById('back').onclick = () => subject(CUR.subject);
   document.getElementById('go').onclick = start;
@@ -875,7 +875,7 @@ function sectionsPage(lessonId) {
   remember('sectionsPage', [lessonId]);
   endSession(true);
   h(`<div class="top"><h1>أجزاء الدرس</h1><button class="btn alt small" id="back">رجوع ↩</button></div>
-  <p>${videoSrcs(lessonId).length ? 'اضغطي على أي جزء، والفيديو بتاعه هيشتغل من مكانه.' : 'اضغطي على أي جزء، وهنشغله من مكانه بالظبط.'}</p>
+  <p>${videoSrcs(lessonId).length ? 'اضغط على أي جزء، والفيديو بتاعه هيشتغل من مكانه.' : 'اضغط على أي جزء، وهنشغله من مكانه بالظبط.'}</p>
   <div class="secs">${SECTIONS.map(s => `<button class="sectile" data-sec="${s.id}">
       <img src="${s.img}" alt=""><span>${esc(s.name)}</span></button>`).join('')}</div>`);
   document.getElementById('back').onclick = () => intro(lessonId);
@@ -912,7 +912,7 @@ function sectionsOverlay() {
 
 function afterSection(sec) {
   S.mode = 'idle';
-  showOverlay(IC.map(60), 'خلصنا: ' + esc(sec.name), 'أكملي من هنا', () => {
+  showOverlay(IC.map(60), 'خلصنا: ' + esc(sec.name), 'أكمل من هنا', () => {
     hideOverlay();
     S.i = Math.max(0, segIndexAt(sec.a) - 1);
     next();
@@ -951,7 +951,7 @@ async function beginSession(lessonId, wantCam, startAt) {
   Attention.onChange(onAttention);
   const notes = [];
   if (MON && S.rec.camera !== 'on') notes.push('الكاميرا مش شغّالة، فهسألك من وقت للتاني "لسه معايا؟" وتضغطي على الزرار.');
-  if (S.rec.mic !== 'on') notes.push('الميكروفون مش شغّال، فهتجاوبي بالضغط على الإجابة.');
+  if (S.rec.mic !== 'on') notes.push('الميكروفون مش شغّال، فهتجاوب بالضغط على الإجابة.');
   S.startNotes = notes;
   buildSessionUI();
   if (startAt != null) { S.i = Math.max(0, segIndexAt(startAt) - 1); }
@@ -1069,7 +1069,7 @@ function playCard(seg) {
     ${c.img ? `<img class="sectimg" src="${esc(c.img)}" alt="">` : ''}
     <h2>${esc(c.title || '')}</h2>
     <ul class="bullets">${(c.lines || []).map(l => `<li>${esc(l)}</li>`).join('')}</ul>
-    <div class="row"><button class="btn" id="cnx">كمّلي ◀</button><button class="btn alt small" id="cspk">${IC.spk(24)} اسمعيها تاني</button></div>
+    <div class="row"><button class="btn" id="cnx">كمّل ◀</button><button class="btn alt small" id="cspk">${IC.spk(24)} اسمعها تاني</button></div>
   </div>`);
   const say = () => speak((c.title || '') + '. ' + (c.lines || []).join(' '));
   say();
@@ -1092,7 +1092,7 @@ async function playExplain(seg, replay) {
   const nm = document.getElementById('segname'); if (nm) nm.textContent = seg.name;
   Attention.setCounting(S.rec.camera === 'on');
   S.play = playRange(seg.a, seg.b, {
-    onBlocked: () => showOverlay(IC.tap(), 'اضغطي هنا عشان نكمّل', 'يلا', () => { hideOverlay(); if (PLAY) PLAY.resume(); }),
+    onBlocked: () => showOverlay(IC.tap(), 'اضغط هنا عشان نكمّل', 'يلا', () => { hideOverlay(); if (PLAY) PLAY.resume(); }),
     onDone: () => {
       Attention.setCounting(false);
       if (S.monitor === false) return next();
@@ -1194,7 +1194,7 @@ function checkpoint(seg) {
 }
 
 function feedback(p, text) {
-  p.insertAdjacentHTML('beforeend', `<div class="fb">${teacherSays(esc(text))}<div class="row" style="margin-top:12px"><button class="btn" id="nx">كمّلي ◀</button></div></div>`);
+  p.insertAdjacentHTML('beforeend', `<div class="fb">${teacherSays(esc(text))}<div class="row" style="margin-top:12px"><button class="btn" id="nx">كمّل ◀</button></div></div>`);
   document.getElementById('nx').onclick = () => { stopSpeak(); next(); };
   document.getElementById('nx').scrollIntoView({ block: 'end', behavior: 'smooth' });
   speak(text);
@@ -1214,7 +1214,7 @@ function micCheckpoint(seg) {
       <div class="cprow">${stepBackHTML()}</div>
       <div class="qrow"><button class="icobtn" id="replay" aria-label="أعيدي السؤال">${IC.spk(34)}</button>
         ${qlineHTML({ en: def.sayEn, text: def.say })}</div>
-      ${isEnPrimary() ? '<p class="note enans">Answer in English · جاوبي بالإنجليزي</p>' : ''}
+      ${isEnPrimary() ? '<p class="note enans">Answer in English · جاوب بالإنجليزي</p>' : ''}
       <div id="area"></div>
     </div>`);
   wireStepBack();
@@ -1244,10 +1244,10 @@ function micCheckpoint(seg) {
   };
 
   const errBox = (errName) => {
-    const msg = MIC_ERR[errName] || 'حصلت مشكلة في الميكروفون. جربي تاني.';
+    const msg = MIC_ERR[errName] || 'حصلت مشكلة في الميكروفون. جرب تاني.';
     area.innerHTML = `<p class="err">${esc(msg)}</p>
       <div class="row" style="justify-content:center">
-        <button class="btn" id="again">${IC.mic(24)} جربي تاني</button>
+        <button class="btn" id="again">${IC.mic(24)} جرب تاني</button>
         <button class="btn alt" id="recme">${IC.spk(24)} سجّلي صوتك وأنا أسمعه</button>
         <button class="btn alt" id="bytap">أجاوب بالضغط</button>
       </div>`;
@@ -1271,14 +1271,14 @@ function micCheckpoint(seg) {
     if (r.err === 'audio-capture') return errBox('NotReadableError');
     if (r.err === 'unsupported') { S.rec.mic = 'off'; return errBox('unsupported'); }
     if (r.err === 'no-speech' || r.err === 'aborted' || !raw) {
-      if (tries < 2) { area.innerHTML = `<p class="micstate">مسمعتش حاجة… جربي تاني</p>`; return setTimeout(startListening, 600); }
+      if (tries < 2) { area.innerHTML = `<p class="micstate">مسمعتش حاجة… جرب تاني</p>`; return setTimeout(startListening, 600); }
       S.rec.speechErr = r.err || 'no-speech';
-      return recordFallback('مش عارف أسمع كلامك بالتحويل. خلّينا نسمع صوتك انتي.');
+      return recordFallback('مش عارف أسمع كلامك بالتحويل. خلّينا نسمع صوتك انت.');
     }
     const t = norm(raw);
     const res = t ? def.judge(t) : 'unclear';
-    if (res === 'unclear' && tries < 2) { area.innerHTML = `<p class="micstate">مش واضح… جربي تاني</p>`; return setTimeout(startListening, 600); }
-    if (res === 'unclear') { S.rec.speechErr = 'unclear'; return recordFallback('مش عارف أفهم الكلمة. خلّينا نسمع صوتك انتي.'); }
+    if (res === 'unclear' && tries < 2) { area.innerHTML = `<p class="micstate">مش واضح… جرب تاني</p>`; return setTimeout(startListening, 600); }
+    if (res === 'unclear') { S.rec.speechErr = 'unclear'; return recordFallback('مش عارف أفهم الكلمة. خلّينا نسمع صوتك انت.'); }
     if (res === 'open' && def.open) {
       record({ id: seg.id, type: 'mic', via: 'voice', prompt: def.say, answer: raw, correct: null, solved: true, right: def.options[def.right], open: true, sec: def.sec });
       return feedback(p, 'شكراً إنك جاوبتي بصوتك! ' + def.ok);
@@ -1294,9 +1294,9 @@ function micCheckpoint(seg) {
     if (!micSupported()) { S.rec.mic = 'off'; S.rec.speechErr = 'unsupported'; return errBox('unsupported'); }
     area.innerHTML = `<div class="microw"><button class="mic on" id="mic2" aria-label="بسمعك">${IC.mic(72)}</button></div>
       <div class="lvl anim" id="lvl"><i></i></div>
-      <p class="live" id="live">بسمعك… اتكلمي</p>
+      <p class="live" id="live">بسمعك… اتكلم</p>
       <div class="row" style="justify-content:center"><button class="btn small" id="stopme">خلصت ✔</button></div>`;
-    const rec = recognize({ lang: isEnPrimary() ? 'en-US' : 'ar-EG', ms: def.open ? 15000 : 9000, onInterim: (t) => { const l = document.getElementById('live'); if (l) l.textContent = t ? ('بسمعك: ' + t) : 'بسمعك… اتكلمي'; } });
+    const rec = recognize({ lang: isEnPrimary() ? 'en-US' : 'ar-EG', ms: def.open ? 15000 : 9000, onInterim: (t) => { const l = document.getElementById('live'); if (l) l.textContent = t ? ('بسمعك: ' + t) : 'بسمعك… اتكلم'; } });
     const st = document.getElementById('stopme'); if (st) st.onclick = () => rec.ctl.stop();
     rec.promise.then(handle);
   };
@@ -1304,7 +1304,7 @@ function micCheckpoint(seg) {
   // بديل يعمل دايمًا: نسجّل صوتها على الجهاز، نسمّعه لها، وهي تأكد اللي قالته
   const recordFallback = async (why) => {
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) {
-      return tapOptions(why || 'التسجيل مش متاح هنا، فجاوبي بالضغط.');
+      return tapOptions(why || 'التسجيل مش متاح هنا، فجاوب بالضغط.');
     }
     area.innerHTML = `${why ? `<p class="note">${why}</p>` : ''}
       <p class="micstate">بسجّل صوتك… اتكلمي</p>
@@ -1314,7 +1314,7 @@ function micCheckpoint(seg) {
     if (!open.ok) return errBox(open.err);
     MicEngine.attach(document.getElementById('lvl'));
     let mr, chunks = [];
-    try { mr = new MediaRecorder(MicEngine.stream); } catch (e) { MicEngine.release(); return tapOptions('التسجيل مش متاح هنا، فجاوبي بالضغط.'); }
+    try { mr = new MediaRecorder(MicEngine.stream); } catch (e) { MicEngine.release(); return tapOptions('التسجيل مش متاح هنا، فجاوب بالضغط.'); }
     mr.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
     const stopped = new Promise(res => { mr.onstop = () => res(); });
     mr.start();
@@ -1322,11 +1322,11 @@ function micCheckpoint(seg) {
     const sb = document.getElementById('stoprec');
     if (sb) sb.onclick = () => { clearTimeout(timer); try { mr.stop(); } catch (e) {} };
     await stopped; clearTimeout(timer); MicEngine.release();
-    if (!chunks.length) return tapOptions('مفيش صوت اتسجل. جاوبي بالضغط.');
+    if (!chunks.length) return tapOptions('مفيش صوت اتسجل. جاوب بالضغط.');
     const url = URL.createObjectURL(new Blob(chunks, { type: chunks[0].type || 'audio/webm' }));
     area.innerHTML = `${why ? `<p class="note">${why}</p>` : ''}
       <audio id="pb" controls autoplay src="${url}" style="width:100%"></audio>
-      <p class="micstate">دي إجابتك بصوتك. اختاري اللي قلته:</p>
+      <p class="micstate">دي إجابتك بصوتك. اختار اللي قلته:</p>
       <div class="opts">${def.options.map((o, k) => `<button class="opt" data-k="${k}">${esc(o)}</button>`).join('')}</div>`;
     const btns = [...area.querySelectorAll('.opt')];
     btns.forEach(b => b.onclick = () => {
@@ -1338,7 +1338,7 @@ function micCheckpoint(seg) {
   };
 
   if (S.rec.mic === 'on' && micSupported()) idle();
-  else tapOptions(S.rec.mic === 'on' ? '' : 'الميكروفون مش شغّال، فجاوبي بالضغط.');
+  else tapOptions(S.rec.mic === 'on' ? '' : 'الميكروفون مش شغّال، فجاوب بالضغط.');
 }
 
 /* ---------- أسئلة الفهم ---------- */
@@ -1353,7 +1353,7 @@ function quizCheckpoint(seg) {
   speak(qSay(q));
   runQuestion(q, document.getElementById('qa'), document.getElementById('fb'), (res) => {
     record({ id: q.id, type: 'quiz', prompt: q.text, answer: res.wrong.join(' / '), correct: res.correct, solved: res.solved, right: res.rightText, sec: QSEC[q.id] });
-    document.getElementById('fb').insertAdjacentHTML('beforeend', `<div class="row" style="margin-top:12px"><button class="btn" id="nx">كمّلي ◀</button></div>`);
+    document.getElementById('fb').insertAdjacentHTML('beforeend', `<div class="row" style="margin-top:12px"><button class="btn" id="nx">كمّل ◀</button></div>`);
     document.getElementById('nx').onclick = () => { stopSpeak(); next(); };
     document.getElementById('nx').scrollIntoView({ block: 'end', behavior: 'smooth' });
   });
@@ -1442,9 +1442,9 @@ function runQuestion(q, qa, fb, done) {
     const idx = q.items.map((_, k) => k).sort((a, b) => ((a * 7 + 3) % 5) - ((b * 7 + 3) % 5) || a - b); // ترتيب مخلوط ثابت
     let seq = [];
     const draw = () => {
-      qa.innerHTML = `<p>اضغطي على الخطوات بالترتيب:</p><div class="opts">${seq.map((k, n) => `<div class="opt right" style="border-style:dashed">${AR(n + 1)}. ${optHTML(q.items[k], (q.itemsEn || [])[k])}</div>`).join('')}</div>
+      qa.innerHTML = `<p>اضغط على الخطوات بالترتيب:</p><div class="opts">${seq.map((k, n) => `<div class="opt right" style="border-style:dashed">${AR(n + 1)}. ${optHTML(q.items[k], (q.itemsEn || [])[k])}</div>`).join('')}</div>
         <div class="opts" style="margin-top:14px">${idx.filter(k => !seq.includes(k)).map(k => `<button class="opt" data-k="${k}">${optHTML(q.items[k], (q.itemsEn || [])[k])}</button>`).join('')}</div>
-        <div class="row" style="margin-top:12px"><button class="btn alt small" id="clr">ابدئي من جديد</button></div>`;
+        <div class="row" style="margin-top:12px"><button class="btn alt small" id="clr">ابدأ من جديد</button></div>`;
       qa.querySelectorAll('button.opt').forEach(b => b.onclick = () => { if (!fresh()) return; seq.push(Number(b.dataset.k)); if (seq.length === q.items.length) check(); else draw(); });
       document.getElementById('clr').onclick = () => { seq = []; draw(); };
     };
@@ -1618,7 +1618,7 @@ function listenLong(ms, ctl, onText, onState) {
 
 const DEF_LESSON = 'social-3';
 function defStore() { const s = store(); if (!s.defs) s.defs = {}; return s.defs; }
-// بيرجّع تعريفات الدرس من الأول (مفيش ✔ راجعتيها)، ويسيب نسخة قديمة محفوظة
+// بيرجّع تعريفات الدرس من الأول (مفيش ✔ راجعتها)، ويسيب نسخة قديمة محفوظة
 // بيرجّع تعريف واحد بس من الأول (بيمسح علامة ✔ بتاعته)
 function clearDef(term) {
   const s = store();
@@ -1653,15 +1653,15 @@ function defsHome() {
   const ds = defStore();
   const done = DEFS.filter(d => ds[d.term]).length;
   defScreen(`
-  <div class="card">${teacherSays('هقولك على الكلمة، وإنتي تقولي التعريف بصوتك. ده مش امتحان: مفيش درجات ومفيش غلط، إحنا بنحفظ مع بعض.')}
-    <p class="note">راجعتي ${AR(done)} من ${AR(DEFS.length)} تعريف.</p>
+  <div class="card">${teacherSays('هقولك على الكلمة، وإنت تقول التعريف بصوتك. ده مش امتحان: مفيش درجات ومفيش غلط، إحنا بنحفظ مع بعض.')}
+    <p class="note">راجعت ${AR(done)} من ${AR(DEFS.length)} تعريف.</p>
     <div class="row" style="margin-top:12px"><button class="btn" id="start">يلا نبدأ ◀</button></div>
-    ${done ? `<p class="note" style="margin-top:14px">إرجاع تعريفات الدرس ده من الأول: العلامات ✔ وعدد اللي راجعتيها بيرجعوا صفر، وتبدأي التعريفات من أولها.</p>
+    ${done ? `<p class="note" style="margin-top:14px">إرجاع تعريفات الدرس ده من الأول: العلامات ✔ وعدد اللي راجعته بيرجع صفر، وتبدأ التعريفات من أولها.</p>
       <p><button class="btn alt small" id="cleardefs">إرجاع تعريفات الدرس ده من الأول</button></p>` : ''}
   </div>
   <div class="grid">${DEFS.map((d, k) => {
     const r = ds[d.term];
-    return `<div class="chipbox"><button class="tile defchip" data-k="${k}"><h3>${esc(d.term)}</h3><span class="tag ${r ? 'done' : ''}">${r ? '✔ راجعتيها' : 'لسه'}</span></button>
+    return `<div class="chipbox"><button class="tile defchip" data-k="${k}"><h3>${esc(d.term)}</h3><span class="tag ${r ? 'done' : ''}">${r ? '✔ راجعتها' : 'لسه'}</span></button>
       ${r ? `<button class="btn alt small chipreset" data-cd="${esc(d.term)}">إرجاع التعريف ده من الأول</button>` : ''}</div>`;
   }).join('')}</div>`, () => intro(CUR.id));
   const first = DEFS.findIndex(d => !ds[d.term]);
@@ -1672,7 +1672,7 @@ function defsHome() {
     cd.onclick = () => {
       if (Date.now() - armed < 6000) { clearDefs(); defsHome(); return; }
       armed = Date.now();
-      cd.textContent = 'اضغطي تاني للتأكيد ✔';
+      cd.textContent = 'اضغط تاني للتأكيد ✔';
       setTimeout(() => { const b2 = document.getElementById('cleardefs'); if (b2) b2.textContent = 'إرجاع تعريفات الدرس ده من الأول'; }, 6000);
     };
   }
@@ -1932,10 +1932,10 @@ function diffCard(saidTxt, refTxt, refEn) {
   return `<div class="diff ${d.pass ? 'good' : 'mid'}">
     <p class="verdict">${verdict}</p>
     <div class="ideas">${chips}</div>
-    <p class="line"><b>إنتي قلتِ:</b> ${saidTxt ? esc(saidTxt) : '—'}</p>
+    <p class="line"><b>إنت قلت:</b> ${saidTxt ? esc(saidTxt) : '—'}</p>
     ${miss.length ? `<p class="miss">ناقصك: ${miss.map(esc).join('، ')}</p>` : ''}
-    ${opp.length ? `<p class="opp">في حتة مقلوبة: ${opp.map(esc).join('، ')}. راجعيها في التعريف.</p>` : ''}
-    <p class="note">مش لازم تقوليها بنفس الكلمات. المهم المعنى يوصل.</p>
+    ${opp.length ? `<p class="opp">في حتة مقلوبة: ${opp.map(esc).join('، ')}. راجعها في التعريف.</p>` : ''}
+    <p class="note">مش لازم تقولها بنفس الكلمات. المهم المعنى يوصل.</p>
     <span class="say" data-say="${esc(spoken)}" hidden></span>
   </div>`;
 }
@@ -1956,7 +1956,7 @@ function defCard(k) {
       <div class="micwrap">
         <button class="mic" id="dm" aria-label="ميكروفون">${IC.mic(72)}</button>
         <div class="lvl" id="lvl"><i></i></div>
-        <p class="prompt" id="dp">اضغطي على الميكروفون، وقولي التعريف بصوتك</p>
+        <p class="prompt" id="dp">اضغط على الميكروفون، وقول التعريف بصوتك</p>
       </div>
       <div id="dres"></div>
       <div class="row" style="justify-content:center;margin-top:12px">
@@ -1980,14 +1980,14 @@ function defCard(k) {
   q('#said').onclick = () => { Meter.stop(); saveDef(d.term, { via: 'said', at: Date.now() }); defCompare(k, 'said', ''); };
   let tries = 0;
   const WHY = {
-    'not-allowed': 'الميكروفون مقفول للتطبيق. افتحي إعدادات كروم ← المواقع والصلاحيات ← الميكروفون ← سماح، وبعدين اضغطي المايك تاني.',
-    'service-not-allowed': 'الميكروفون مقفول للتطبيق. افتحي إعدادات كروم واسمحي بالميكروفون، وبعدين جربي تاني.',
+    'not-allowed': 'الميكروفون مقفول للتطبيق. افتح إعدادات كروم ← المواقع والصلاحيات ← الميكروفون ← سماح، وبعدين اضغط المايك تاني.',
+    'service-not-allowed': 'الميكروفون مقفول للتطبيق. افتح إعدادات كروم واسمح بالميكروفون، وبعدين جرب تاني.',
     'language-not-supported': 'تحويل الكلام بالعربي مش متاح على الجهاز ده.',
     'audio-capture': 'الميكروفون مشغول بتطبيق تاني، أو مش موجود.',
     'network': 'تحويل الكلام محتاج إنترنت وهو مش واصل.',
     'no-speech': 'المايك فتح، بس مسمعتش صوت خالص.',
     'aborted': 'التعرّف اتقطع في النص.',
-    'unsupported': 'المتصفح ده مش بيحوّل الكلام لنص. افتحي اللينك في كروم.',
+    'unsupported': 'المتصفح ده مش بيحوّل الكلام لنص. افتح اللينك في كروم.',
     'start': 'التعرّف ما بدأش.',
   };
   const showDiff = (raw, typed) => {
@@ -1995,7 +1995,7 @@ function defCard(k) {
     const live = q('#live'); if (live) live.remove();
     const box = q('#dres');
     if (!box) return defCompare(k, 'voice', raw);
-    box.innerHTML = diffCard(raw, d.def, d.defEn) + `<div class="row"><button class="btn" id="cont">كمّلي ◀</button><button class="btn alt small" id="retry">أعيديها</button></div>`;
+    box.innerHTML = diffCard(raw, d.def, d.defEn) + `<div class="row"><button class="btn" id="cont">كمّل ◀</button><button class="btn alt small" id="retry">أعيديها</button></div>`;
     try { const sp = box.querySelector('.say'); if (sp) speak(sp.getAttribute('data-say')); } catch (e) {}
     q('#cont').onclick = () => { Meter.stop(); defCompare(k, 'voice', raw); };
     q('#retry').onclick = () => { q('#dres').innerHTML = ''; q('#dm').click(); };
@@ -2009,10 +2009,10 @@ function defCard(k) {
       <h3>اللي وصلني من صوتك</h3>
       <p class="said">${raw ? esc(raw) : 'ولا كلمة'}</p>
       ${why ? `<p class="note">${esc(why)}</p>` : '<p class="note">المايك فتح، بس مفيش كلام اتكتب.</p>'}
-      <p class="note">مش مشكلة: اكتبي اللي كنتي هتقوليه، وأنا أقارنه بالتعريف.</p>
-      <textarea id="typein" rows="3" placeholder="اكتبي اللي كنتي هتقوليها…"></textarea>
+      <p class="note">مش مشكلة: اكتب اللي كنت هتقوله، وأنا أقارنه بالتعريف.</p>
+      <textarea id="typein" rows="3" placeholder="اكتب اللي كنت هتقولها…"></textarea>
       <div class="row"><button class="btn" id="typecmp">قارني كلامي</button>
-        <button class="btn alt small" id="retry2">جربي المايك تاني</button></div>
+        <button class="btn alt small" id="retry2">جرب المايك تاني</button></div>
     </div>`;
     const ti = q('#typein');
     q('#typecmp').onclick = () => {
@@ -2026,7 +2026,7 @@ function defCard(k) {
   };
   if (DEFMIC === 'off') {
     q('#said').style.display = 'inline-block';
-    q('#dp').textContent = 'الميكروفون مش متاح هنا، فاضغطي "قلتها" وتكمّلي.';
+    q('#dp').textContent = 'الميكروفون مش متاح هنا، فاضغط "قلتها" وتكمّل.';
   }
   q('#dm').onclick = async () => {
     const m = q('#dm'), dp = q('#dp');
@@ -2035,15 +2035,15 @@ function defCard(k) {
     dp.textContent = 'بسمعك… قولي ورايا';
     q('#done2').style.display = 'inline-block';
     const dres = q('#dres');
-    if (dres) dres.innerHTML = '<div class="card listen"><h3>اللي بسمعه منك</h3><p class="live" id="live">بسمعك… اتكلمي</p><p class="note" id="lhint">هكتب اللي بتقوليه هنا وهو بتتكلم.</p></div>';
+    if (dres) dres.innerHTML = '<div class="card listen"><h3>اللي بسمعه منك</h3><p class="live" id="live">بسمعك… اتكلم</p><p class="note" id="lhint">هكتب اللي بتقوله هنا وهو بيتكلم.</p></div>';
     const lvl = q('#lvl'); if (lvl) lvl.classList.add('anim');
     setTimeout(() => { const l = q('#live'); if (l) { try { l.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {} } }, 200);
     const ctl = {};
     window.__recLang = DEF_LANG;
     const pr = listenLong(45000, ctl, (txt) => {
-      const l = q('#live'); if (l) l.textContent = txt || 'بسمعك… اتكلمي';
+      const l = q('#live'); if (l) l.textContent = txt || 'بسمعك… اتكلم';
       const hn = q('#lhint');
-      if (hn) hn.textContent = txt ? 'لسه بسمعك… لو خلصتي اسكتي ثانية، أو اضغطي "خلصت".' : 'هكتب اللي بتقوليه هنا وهو بيتكلم.';
+      if (hn) hn.textContent = txt ? 'لسه بسمعك… لو خلصت اسكت ثانية، أو اضغط "خلصت".' : 'هكتب اللي بتقوليه هنا وهو بيتكلم.';
     }, (st) => { const hn = q('#lhint'); if (hn && st === 'again') hn.textContent = 'بسمعك تاني…'; });
     q('#done2').onclick = () => { try { ctl.stop(); } catch (e) {} };
     const r = await pr;
@@ -2062,20 +2062,20 @@ function defCard(k) {
 function defCompare(k, mode, said) {
   const d = DEFS[k];
   const mine = mode === 'voice'
-    ? `<div class="card mine"><h3>إنتي قلتِ</h3><p class="said">${esc(said)}</p></div>`
+    ? `<div class="card mine"><h3>إنت قلت</h3><p class="said">${esc(said)}</p></div>`
     : mode === 'said'
-      ? `<div class="card mine"><h3>إنتي قلتِ</h3><p class="said">قلتيها بصوتك ✔</p></div>`
-      : `<div class="card mine"><h3>إنتي قلتِ</h3><p class="said">لسه ما قولتيهاش</p></div>`;
+      ? `<div class="card mine"><h3>إنت قلت</h3><p class="said">قلتها بصوتك ✔</p></div>`
+      : `<div class="card mine"><h3>إنت قلت</h3><p class="said">لسه ما قلتهاش</p></div>`;
   defScreen(`
     <span class="tag">تعريف ${AR(k + 1)} من ${AR(DEFS.length)}</span>
     <div class="bar"><i style="width:${Math.round((k + 1) * 100 / DEFS.length)}%"></i></div>
     <h1 class="term">${esc(d.term)}</h1>
     <div class="defs2">${mine}
       <div class="card theirs"><h3>التعريف في الدرس</h3>${defHtml(d)}
-        <div class="row"><button class="btn alt small" id="hear2">${IC.spk(24)} اسمعي التعريف</button></div>
+        <div class="row"><button class="btn alt small" id="hear2">${IC.spk(24)} اسمع التعريف</button></div>
       </div>
     </div>
-    <p class="note">قارني كلامك بالتعريف بنفسك. مش لازم تكوني زي الدرس بالحرف، المهم تكوني فاهمة.</p>
+    <p class="note">قارن كلامك بالتعريف بنفسك. مش لازم تكون زي الدرس بالحرف، المهم تكون فاهم.</p>
     <div class="row"><button class="btn" id="nxt">تعريف تاني ◀</button><button class="btn alt" id="again">أعيديها بصوتك</button>
       <button class="btn alt small" id="cldef">إرجاع التعريف ده من الأول</button></div>`);
   document.getElementById('hear2').onclick = () => speak(defSay(d));
@@ -2088,13 +2088,13 @@ function defCompare(k, mode, said) {
 function defsDone() {
   Meter.stop(); stopSpeak();
   const ds = defStore();
-  const st = (r) => !r ? 'لسه ما جربتهاش' : r.via === 'voice' ? 'قالتها بكلامها' : r.via === 'said' ? 'قلتها بصوتها، من غير ما نسمعها' : 'شافت التعريف من غير ما تحاول';
+  const st = (r) => !r ? 'لسه ما جربه' : r.via === 'voice' ? 'قاله بكلامه' : r.via === 'said' ? 'قاله بصوته، من غير ما نسمعه' : 'شاف التعريف من غير ما يحاول';
   defScreen(`<div class="card" style="text-align:center">${IC.star(90)}<h1>برافو!</h1>
-    <p>راجعتي ${AR(DEFS.filter(d => ds[d.term]).length)} من ${AR(DEFS.length)} تعريف.</p></div>
+    <p>راجعت ${AR(DEFS.filter(d => ds[d.term]).length)} من ${AR(DEFS.length)} تعريف.</p></div>
   <div class="card"><h3>التعريفات</h3><table><tr><th>التعريف</th><th>اللي قلته</th><th>الحالة</th></tr>
     ${DEFS.map(d => { const r = ds[d.term]; return `<tr><td>${esc(d.term)}</td><td>${esc(r && r.via === 'voice' ? r.said : '—')}</td><td class="${r && r.via === 'voice' ? 'ok' : ''}">${st(r)}</td></tr>`; }).join('')}
   </table></div>
-  <div class="row"><button class="btn" id="h2">الصفحة الرئيسية</button><button class="btn alt" id="r2">راجعي من الأول</button></div>`);
+  <div class="row"><button class="btn" id="h2">الصفحة الرئيسية</button><button class="btn alt" id="r2">راجع من الأول</button></div>`);
   document.getElementById('h2').onclick = home;
   document.getElementById('r2').onclick = defsHome;
 }
@@ -2361,7 +2361,7 @@ function testsHome() {
   <div class="grid">
     <button class="tile" data-go="exam"><h3>اختبار الفهم كله</h3><p>${AR(QLIST.length)} سؤال من الدرس</p></button>
     <button class="tile" data-go="book"><h3>أسئلة الكتاب</h3><p>${AR(BOOK.groups.length)} تدريب من كتاب المدرسة</p></button>
-    ${CUR.hasMap ? `<button class="tile" data-go="map"><h3>الخريطة الصماء</h3><p>اكتبي مدلول الأرقام على الخريطة</p></button>
+    ${CUR.hasMap ? `<button class="tile" data-go="map"><h3>الخريطة الصماء</h3><p>اكتب مدلول الأرقام على الخريطة</p></button>
 ` : ''}    <button class="tile" data-go="review"><h3>المراجعة</h3><p>أسئلة مراجعة، وكل جزء بصورة</p></button>
   </div>`);
   document.getElementById('back').onclick = () => intro(CUR.id);
@@ -2379,7 +2379,7 @@ function bookHome() {
   remember('bookHome');
   endSession(true); stopSpeak();
   h(`<div class="top"><h1>أسئلة الكتاب</h1><button class="btn alt small" id="back">رجوع ↩</button></div>
-  <p>اختاري تدريب. كل تدريب بيخلص لوحده.</p>
+  <p>اختار تدريب. كل تدريب بيخلص لوحده.</p>
   <div class="grid">${BOOK.groups.map(g => `<button class="tile" data-g="${g.id}">
       <h3>${esc(g.title)}</h3><p>${esc(g.page)} · ${AR(g.items.length)} فقرة</p></button>`).join('')}</div>`);
   document.getElementById('back').onclick = testsHome;
@@ -2477,7 +2477,7 @@ function sciIntro(lessonId) {
   h(`<div class="top"><h1>العلوم: ${esc(sci.title || 'كيف يتولد الصوت')}</h1><button class="btn alt small" id="back">رجوع ↩</button></div>
   <div class="card">
     <div class="teacher"><div class="face">${IC.teacher(84)}</div><div class="bubble">أهلاً بالطالب الشاطر! الدرس ده عن الصوت. الفيديو بيشرح بالعربي، وكل جملة من الكتاب بتتقال بالإنجليزي وبعدها ترجمتها.</div></div>
-    <p>حطي التابلت قدامك، ولو بصيتي بعيد الفيديو هيقف لحد ما ترجعي.</p>
+    <p>حط التابلت قدامك، ولو بصيت بعيد الفيديو هيقف لحد ما ترجع.</p>
     <p class="privacy">${IC.lock(22)} الكاميرا بتشتغل جوّه التابلت بس. مفيش صورة ولا فيديو بيتسجّل أو بيتبعت لحد.</p>
     <div class="row"><button class="btn" id="go">يلا نشوف الفيديو ◀</button></div>
   </div>`);
@@ -2497,7 +2497,7 @@ function sciPlay() {
   h(`<div class="top"><h3>${esc(sci.title || 'العلوم')}</h3><button class="btn alt small" id="back">رجوع ↩</button></div>
   <div class="sciwrap">
     <video id="lv" playsinline controls preload="auto"></video>
-    <div class="attnov" id="attnov"><div class="attnbox"><h2>بص على الشاشة</h2><p>الفيديو واقف، وهيكمل لوحده أول ما ترجعي تبصي.</p></div></div>
+    <div class="attnov" id="attnov"><div class="attnbox"><h2>بص على الشاشة</h2><p>الفيديو واقف، وهيكمل لوحده أول ما ترجع تبص.</p></div></div>
   </div>
   <p class="note" id="pt">الجزء ١ من ${AR(parts.length)}</p>`);
   const v = document.getElementById('lv');
@@ -2538,7 +2538,7 @@ function partsPlay(title, parts, lessonId, backFn, startIdx, startAt) {
   h(`<div class="top"><h3>${esc(title)}</h3><button class="btn alt small" id="back">رجوع ↩</button></div>
   <div class="sciwrap">
     <video id="lv" playsinline controls preload="auto"></video>
-    <div class="attnov" id="attnov"><div class="attnbox"><h2>بص على الشاشة</h2><p>الفيديو واقف، وهيكمل لوحده أول ما ترجعي تبصي.</p></div></div>
+    <div class="attnov" id="attnov"><div class="attnbox"><h2>بص على الشاشة</h2><p>الفيديو واقف، وهيكمل لوحده أول ما ترجع تبص.</p></div></div>
   </div>
   <p class="note" id="pt">الجزء ١ من ${AR(parts.length)}</p>`);
   const v = document.getElementById('lv');
@@ -2716,10 +2716,10 @@ function reviewPage() {
   const rv = reviewPool();
   const hasQ = rv.pool.length > 0;
   h(`<div class="top"><h1>المراجعة</h1><button class="btn alt small" id="back">رجوع ↩</button></div>
-  ${hasQ ? `<div class="card">${teacherSays('المراجعة أسئلة: هسألك وإنتي تجاوبي، وأنا هصحح وأقولك ليه.')}
+  ${hasQ ? `<div class="card">${teacherSays('المراجعة أسئلة: هسألك وإنت تجاوب، وأنا هصحح وأقولك ليه.')}
     <p class="note">${rv.fromWrong ? AR(rv.fromWrong) + ' سؤال من اللي محتاجين مراجعة' : AR(rv.pool.length) + ' سؤال من الدرس'}</p>
     <div class="row" style="margin-top:12px"><button class="btn" id="rvgo">يلا نراجع ◀</button></div></div>` : ''}
-  <div class="card"><h3>كل جزء بصورة</h3><p class="note">اضغطي على أي صورة تشغّل الجزء بتاعها.</p>
+  <div class="card"><h3>كل جزء بصورة</h3><p class="note">اضغط على أي صورة تشغّل الجزء بتاعها.</p>
     <div class="secs">${SECTIONS.map(sec => `<button class="sectile" data-sec="${sec.id}"><img src="${sec.img}" alt=""><span>${esc(sec.name)}</span></button>`).join('')}</div>
   </div>`);
   document.getElementById('back').onclick = testsHome;
@@ -3016,14 +3016,14 @@ function parentView() {
   document.getElementById('lock').onclick = home;
   wireMonitorBtn(document.getElementById('montog'), parentView);
   let armed = 0; const rb = document.getElementById('reset');
-  rb.onclick = () => { if (Date.now() - armed < 4000) { memStore = { lessons: {} }; saveStore(); parentView(); } else { armed = Date.now(); rb.textContent = 'اضغطي تاني للتأكيد'; } };
+  rb.onclick = () => { if (Date.now() - armed < 4000) { memStore = { lessons: {} }; saveStore(); parentView(); } else { armed = Date.now(); rb.textContent = 'اضغط تاني للتأكيد'; } };
   wireLessonResets(() => parentView());
   renderSync();
   syncPull().then(rows => { const box = document.getElementById('cloudbox'); if (!box) return; if (!rows || !rows.length) { box.innerHTML = '<p class="note">لسه مفيش حاجة متزامنة من الأجهزة.</p>'; return; }
     box.innerHTML = '<table><tr><th>الدرس</th><th>الحالة</th><th>الوقت</th><th>الأسئلة</th></tr>' + rows.map(r => '<tr><td>' + esc(lessonName(r.lessonId)) + '</td><td>' + (r.status === 'done' ? 'خلصته' : r.status === 'part' ? 'بدأته' : 'لسه') + '</td><td>' + (r.minutes ? AR(r.minutes) + ' د' : '—') + '</td><td>' + (r.total ? AR(r.right) + ' من ' + AR(r.total) : '—') + '</td></tr>').join('') + '</table>'; });
 
   const expB = document.getElementById('expprog');
-  if (expB) expB.onclick = () => { exportProgress(); const m = document.getElementById('impmsg'); if (m) { m.style.display = 'block'; m.textContent = 'اتعمل ملف التقدّم ونزل على الجهاز. خديه معاك للرابط الجديد واستورده من هناك.'; } };
+  if (expB) expB.onclick = () => { exportProgress(); const m = document.getElementById('impmsg'); if (m) { m.style.display = 'block'; m.textContent = 'اتعمل ملف التقدّم ونزل على الجهاز. خده معاك للرابط الجديد واستورده من هناك.'; } };
   const impB = document.getElementById('impprog');
   const impF = document.getElementById('impfile');
   if (impB && impF) {
@@ -3087,9 +3087,9 @@ function showInstallBar(kind) {
   bar.className = 'instbar';
   bar.id = 'instbar';
   bar.innerHTML = kind === 'prompt'
-    ? `<div class="insttxt"><b>ثبّتي التطبيق على التابلت</b><span>هيبقى أيقونة زي أي تطبيق، وتفتحيه من غير متصفح.</span></div>
-       <button class="instgo" id="instgo">ثبّتي</button><button class="instx" id="instx" aria-label="إخفاء">✕</button>`
-    : `<div class="insttxt"><b>ثبّتي التطبيق على التابلت</b><span>من قائمة كروم (⋮) اختاري «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</span></div>
+    ? `<div class="insttxt"><b>ثبّت التطبيق على التابلت</b><span>هيبقى أيقونة زي أي تطبيق، وتفتحه من غير متصفح.</span></div>
+       <button class="instgo" id="instgo">ثبّت</button><button class="instx" id="instx" aria-label="إخفاء">✕</button>`
+    : `<div class="insttxt"><b>ثبّت التطبيق على التابلت</b><span>من قائمة كروم (⋮) اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</span></div>
        <button class="instx" id="instx" aria-label="إخفاء">✕</button>`;
   document.body.insertBefore(bar, document.body.firstChild);
   document.body.classList.add('hasbar');
