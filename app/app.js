@@ -2609,16 +2609,17 @@ function partsPlay(title, parts, lessonId, backFn, startIdx, startAt) {
   const st = store();
   st.lessons[lessonId] = Object.assign({}, st.lessons[lessonId] || {}, { status: 'part', date: Date.now() });
   saveStore();
-  h(`<div class="top"><h3>${esc(title)}</h3><button class="btn alt small" id="back">رجوع ↩</button></div>
-  <div class="sciwrap">
-    <video id="lv" playsinline controls preload="auto"></video>
+  h(`<div class="fsplay">
+    <video id="lv" playsinline preload="auto"></video>
     <div class="attnov" id="attnov"><div class="attnbox"><h2>بص على الشاشة</h2><p>الفيديو واقف، وهيكمل لوحده أول ما ترجع تبص.</p></div></div>
-  </div>
-  <p class="note" id="pt">الجزء ١ من ${AR(parts.length)}</p>`);
+    <button class="fsexit" id="back" aria-label="رجوع">✕</button>
+    <p class="fsnote" id="pt">الجزء ١ من ${AR(parts.length)}</p>
+  </div>`);
   const v = document.getElementById('lv');
   const pt = document.getElementById('pt');
   const ov = document.getElementById('attnov');
   let i = 0, pausedByAtt = false;
+  v.addEventListener('click', () => { if (v.paused) v.play().catch(() => {}); else v.pause(); });
   const setPart = (k) => {
     i = k; v.src = parts[i];
     pt.textContent = 'الجزء ' + AR(i + 1) + ' من ' + AR(parts.length);
