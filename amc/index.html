@@ -43,52 +43,52 @@ audio{width:100%;margin:8px 0 4px}
 <script src="data.js"></script>
 <script>
 const A=window.AMC;
-const PSY_NAME='الطب النفسي';
+const PSY_NAME='Psychiatry';
 let stack=[];
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function setBar(t){const b=document.getElementById('bar');if(t){b.classList.remove('hide');document.getElementById('title').textContent=t}else b.classList.add('hide')}
 function go(screen,arg,keep){if(!keep)stack.push([screen,arg]);render(screen,arg)}
 function goBack(){stack.pop();const p=stack[stack.length-1];if(p)render(p[0],p[1]);else render('home')}
 function render(screen,arg){const el=document.getElementById('app');window.scrollTo(0,0);
- if(screen==='home'){setBar(null);el.innerHTML='<div class="big">امتحان AMC</div>'+
-   '<div class="card" onclick="go(\'psy\')"><h3>'+PSY_NAME+'</h3><div class="sub">11 موضوعًا · 95 كارتًا · 41 سؤالًا</div></div>'+
-   '<div class="card" onclick="go(\'eth\')"><h3>الأخلاقيات</h3><div class="sub">30 كارتًا · شرح صوتي · ملخصات</div></div>'+
+ if(screen==='home'){setBar(null);el.innerHTML='<div class="big">AMC</div>'+
+   '<div class="card" onclick="go(\'psy\')"><h3>Psychiatry</h3><div class="sub">11 topics · 95 cards · 41 questions</div></div>'+
+   '<div class="card" onclick="go(\'eth\')"><h3>Ethics</h3><div class="sub">30 cards · 20 questions · voice notes · summaries</div></div>'+
    '<p class="small">كل الأصوات بصوت صادق الطجر. الأقسام اللي لسه مش مظبوطة مكتوب عليها «قريبًا».</p>';return}
- if(screen==='psy'){setBar(PSY_NAME);let h='<div class="big">الطب النفسي كله</div>'+
-   '<button class="btn gold" onclick="go(\'cards\',{title:\'كل الكروت\',list:A.all.cards})">كروت المراجعة — 95 كارتًا</button>'+
-   '<button class="btn gold" onclick="go(\'quiz\',{title:\'امتحان شامل\',list:A.all.questions})">الامتحان الشامل — 41 سؤالًا</button>'+
-   '<div class="big">المواضيع</div>';
+ if(screen==='psy'){setBar(PSY_NAME);let h='<div class="big">All Psychiatry</div>'+
+   '<button class="btn gold" onclick="go(\'cards\',{title:\'كل الكروت\',list:A.all.cards})">Review cards — 95</button>'+
+   '<button class="btn gold" onclick="go(\'quiz\',{title:\'امتحان شامل\',list:A.all.questions})">Mock exam — 41 questions</button>'+
+   '<div class="big">Topics</div>';
   A.topics.forEach((t,i)=>{h+='<button class="btn" onclick="go(\'topic\',\''+t.id+'\')">'+(i+1)+'. '+esc(t.title)+'</button>'});
-  h+='<div class="big">إضافات</div>'+
-   '<a class="btn" style="text-decoration:none" href="https://files.instinct.com/rdz1tvb54lsw-psychiatry-add-on-gaps-from-the" target="_blank" rel="noopener">ملخص الإضافات — الفراغات من بنك الأسئلة ↗</a>'+
-   '<a class="btn" style="text-decoration:none" href="https://files.instinct.com/5dszjux6zbw2-mood-and-psychosis-omars-family-step" target="_blank" rel="noopener">حالة عمر وأسرته — 7 مشاهد تفاعلية ↗</a>';
+  h+='<div class="big">Add-ons</div>'+
+   '<a class="btn" style="text-decoration:none" href="https://files.instinct.com/rdz1tvb54lsw-psychiatry-add-on-gaps-from-the" target="_blank" rel="noopener">Add-on summary — gaps from the question bank ↗</a>'+
+   '<a class="btn" style="text-decoration:none" href="https://files.instinct.com/5dszjux6zbw2-mood-and-psychosis-omars-family-step" target="_blank" rel="noopener">Omar and his family — 7 interactive scenes ↗</a>';
   el.innerHTML=h;return}
- if(screen==='eth'){setBar('الأخلاقيات');const e=A.ethics;
+ if(screen==='eth'){setBar('Ethics');const e=A.ethics;
   el.innerHTML='<div class="big">'+esc(e.title)+'</div>'+
-   (e.cards?'<button class="btn gold" onclick="go(\'cards\',{title:\'كروت الأخلاقيات\',list:A.ethics.cards})">كروت المراجعة — '+e.cards.length+' كارتًا</button>':'<div class="card soon"><h3>الكروت</h3><div class="sub">قريبًا</div></div>')+
-   (e.questions?'<button class="btn gold" onclick="go(\'quiz\',{title:\'أسئلة الأخلاقيات\',list:A.ethics.questions})">الأسئلة — '+e.questions.length+'</button>':'<div class="card soon"><h3>الأسئلة</h3><div class="sub">قريبًا</div></div>')+
-   '<button class="btn" onclick="go(\'audio\',{title:\'شرح الأخلاقيات\',list:A.ethics.audio})">الشرح الصوتي — '+e.audio.length+' أجزاء</button>'+
+   (e.cards?'<button class="btn gold" onclick="go(\'cards\',{title:\'كروت الأخلاقيات\',list:A.ethics.cards})">Review cards — '+e.cards.length</button>':'<div class="card soon"><h3>Cards</h3><div class="sub">Coming soon</div></div>')+
+   (e.questions?'<button class="btn gold" onclick="go(\'quiz\',{title:\'أسئلة الأخلاقيات\',list:A.ethics.questions})">Questions — '+e.questions.length+'</button>':'<div class="card soon"><h3>Questions</h3><div class="sub">Coming soon</div></div>')+
+   '<button class="btn" onclick="go(\'audio\',{title:\'شرح الأخلاقيات\',list:A.ethics.audio})">Voice notes — '+e.audio.length+' parts</button>'+
    e.pdfs.map(x=>'<a class="btn" style="text-decoration:none" href="'+x[1]+'" target="_blank" rel="noopener">'+x[0]+' ↗</a>').join('');return}
  if(screen==='topic'){const t=A.topics.find(x=>x.id===arg);setBar(t.title);
   el.innerHTML='<div class="big">'+esc(t.title)+'</div>'+
-   (t.cards?'<button class="btn gold" onclick="go(\'cards\',{title:\''+esc(t.title)+'\',list:A.topics.find(x=>x.id===\''+t.id+'\').cards})">كروت الدراسة — '+t.cards.length+'</button>':'<div class="card soon"><h3>كروت الدراسة</h3><div class="sub">قريبًا</div></div>')+
-   (t.questions?'<button class="btn gold" onclick="go(\'quiz\',{title:\''+esc(t.title)+'\',list:A.topics.find(x=>x.id===\''+t.id+'\').questions})">أسئلة الامتحان — '+t.questions.length+'</button>':'<div class="card soon"><h3>أسئلة الامتحان</h3><div class="sub">قريبًا</div></div>')+
-   (t.audio.length?'<button class="btn" onclick="go(\'audio\',{title:\''+esc(t.title)+'\',list:A.topics.find(x=>x.id===\''+t.id+'\').audio})">الشرح الصوتي — '+t.audio.length+' أجزاء</button>':'<div class="card soon"><h3>الشرح الصوتي</h3><div class="sub">قريبًا</div></div>')+
-   (t.pdf?'<a class="btn" style="text-decoration:none" href="'+t.pdf+'" target="_blank" rel="noopener">الملخص PDF ↗</a>':'<div class="card soon"><h3>الملخص PDF</h3><div class="sub">قريبًا</div></div>');return}
+   (t.cards?'<button class="btn gold" onclick="go(\'cards\',{title:\''+esc(t.title)+'\',list:A.topics.find(x=>x.id===\''+t.id+'\').cards})">Study cards — '+t.cards.length+'</button>':'<div class="card soon"><h3>Study cards</h3><div class="sub">Coming soon</div></div>')+
+   (t.questions?'<button class="btn gold" onclick="go(\'quiz\',{title:\''+esc(t.title)+'\',list:A.topics.find(x=>x.id===\''+t.id+'\').questions})">Exam questions — '+t.questions.length+'</button>':'<div class="card soon"><h3>Exam questions</h3><div class="sub">Coming soon</div></div>')+
+   (t.audio.length?'<button class="btn" onclick="go(\'audio\',{title:\''+esc(t.title)+'\',list:A.topics.find(x=>x.id===\''+t.id+'\').audio})">Voice notes — '+t.audio.length+' parts</button>':'<div class="card soon"><h3>Voice notes</h3><div class="sub">Coming soon</div></div>')+
+   (t.pdf?'<a class="btn" style="text-decoration:none" href="'+t.pdf+'" target="_blank" rel="noopener">Summary PDF ↗</a>':'<div class="card soon"><h3>Summary PDF</h3><div class="sub">Coming soon</div></div>');return}
  if(screen==='cards'){setBar(arg.title);let i=0,open=false;
-  function draw(){const c=arg.list[i];el.innerHTML='<div class="count">كارت '+(i+1)+' من '+arg.list.length+'</div>'+
+  function draw(){const c=arg.list[i];el.innerHTML='<div class="count">Card '+(i+1)+' of '+arg.list.length+'</div>'+
     '<div class="q">'+esc(c[0])+'</div>'+
-    (open?'<div class="ans">'+esc(c[1])+'</div>':'<button class="btn gold" onclick="window.__open()">اعرض الإجابة</button>')+
-    '<div class="row"><button onclick="window.__prev()">→ السابق</button><button onclick="window.__next()">التالي ←</button></div>';
+    (open?'<div class="ans">'+esc(c[1])+'</div>':'<button class="btn gold" onclick="window.__open()">Show answer</button>')+
+    '<div class="row"><button onclick="window.__prev()">→ Previous</button><button onclick="window.__next()">Next ←</button></div>';
     window.__open=()=>{open=true;draw()};window.__prev=()=>{if(i>0){i--;open=false;draw()}};window.__next=()=>{if(i<arg.list.length-1){i++;open=false;draw()}};}
   draw();return}
  if(screen==='quiz'){setBar(arg.title);let i=0,score=0,picked=-1;
   function draw(){const q=arg.list[i];let opts='';q.o.forEach((o,k)=>{let cls='opt';if(picked>=0){if(k===q.a)cls='opt ok';else if(k===picked)cls='opt bad'}
     opts+='<button class="'+cls+'" onclick="window.__pick('+k+')">'+esc(o)+'</button>'});
-   el.innerHTML='<div class="count">سؤال '+(i+1)+' من '+arg.list.length+' · النتيجة '+score+'</div>'+
+   el.innerHTML='<div class="count">Question '+(i+1)+' of '+arg.list.length+' · Score '+score+'</div>'+
     '<div class="q">'+esc(q.q)+'</div>'+opts+
     (picked>=0?'<div class="why">'+esc(q.why||'')+'</div>':'')+
-    '<div class="row"><button onclick="window.__prev()">→ السابق</button><button onclick="window.__next()">التالي ←</button></div>';
+    '<div class="row"><button onclick="window.__prev()">→ Previous</button><button onclick="window.__next()">Next ←</button></div>';
    window.__pick=(k)=>{if(picked>=0)return;picked=k;if(k===q.a)score++;draw()};
    window.__prev=()=>{if(i>0){i--;picked=-1;draw()}};window.__next=()=>{if(i<arg.list.length-1){i++;picked=-1;draw()}};}
   draw();return}
