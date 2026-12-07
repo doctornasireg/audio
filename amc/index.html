@@ -101,7 +101,7 @@ function render(screen,arg){const el=document.getElementById('app');window.scrol
    '<button class="btn" onclick="go(\'audio\',{title:\'Biostatistics voice notes\',list:A.bio.audio})">Voice notes — '+e.audio.length+' parts</button>'+
    e.pdfs.map(x=>'<a class="btn" style="text-decoration:none" href="'+x[1]+'" target="_blank" rel="noopener">'+x[0]+' ↗</a>').join('');return}
  if(screen==='audio'){setBar(arg.title);let h='<div class="big">'+esc(arg.title)+'</div>';
-  arg.list.forEach(a=>{h+='<div class="card" style="cursor:default"><h3>'+esc(a.t)+'</h3><div class="sub">'+Math.round(a.s/60)+' دقيقة</div><audio controls preload="none" src="audio/'+a.f+'"></audio></div>'});
+  arg.list.forEach(a=>{h+='<div class="card" style="cursor:default"><h3>'+esc(a.t)+'</h3><div class="sub">'+Math.round(a.s/60)+' دقيقة</div><audio controls preload="metadata" src="audio/'+a.f+'"></audio></div>'});
   el.innerHTML=h;return}
 }
 render('home');
