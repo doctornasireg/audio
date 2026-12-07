@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f2537">
+<title>AMC — المعلم الخصوصي</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--bg:#0f2537;--card:#17364d;--line:#2a5673;--gold:#ffd24a;--txt:#f2f7fb;--muted:#9db6c8;--ok:#2fbf71;--bad:#e05555}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:'Noto Sans Arabic','Segoe UI',Tahoma,sans-serif;font-size:20px;line-height:1.6}
+#bar{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:12px;background:#0b1c2a;border-bottom:2px solid var(--line);padding:10px 16px;min-height:64px}
+#bar.hide{display:none}
+#back{background:var(--gold);color:#10222f;border:0;border-radius:14px;padding:10px 20px;font-size:22px;font-weight:700;cursor:pointer}
+#title{font-size:24px;font-weight:700;flex:1}
+main{padding:18px 16px 60px;max-width:900px;margin:0 auto}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px 20px;margin:14px 0;cursor:pointer}
+.card h3{margin:0 0 6px;font-size:24px}
+.card .sub{color:var(--muted);font-size:18px}
+.card.soon{opacity:.55;cursor:default}
+.big{font-size:26px;font-weight:700;margin:10px 0 18px}
+.btn{display:block;width:100%;text-align:right;background:var(--card);color:var(--txt);border:2px solid var(--line);border-radius:18px;padding:18px 20px;font-size:22px;font-weight:700;margin:12px 0;cursor:pointer;font-family:inherit}
+.btn:active{background:#1f4460}
+.btn.gold{background:var(--gold);color:#10222f;border-color:var(--gold)}
+.q{font-size:26px;font-weight:700;margin:8px 0 16px}
+.opt{display:block;width:100%;text-align:right;background:#132c40;color:var(--txt);border:2px solid var(--line);border-radius:16px;padding:16px 18px;font-size:21px;margin:10px 0;cursor:pointer;font-family:inherit}
+.opt.ok{border-color:var(--ok);background:#123a2a}
+.opt.bad{border-color:var(--bad);background:#3a1616}
+.why{background:#0b1c2a;border-right:6px solid var(--gold);border-radius:12px;padding:14px 16px;margin:14px 0;font-size:20px}
+.row{display:flex;gap:12px;margin-top:14px}
+.row button{flex:1;background:var(--card);color:var(--txt);border:2px solid var(--line);border-radius:16px;padding:14px;font-size:20px;font-weight:700;font-family:inherit;cursor:pointer}
+.count{color:var(--muted);font-size:18px;margin:6px 0 2px}
+.ans{font-size:24px;margin-top:14px;padding-top:14px;border-top:2px dashed var(--line)}
+audio{width:100%;margin:8px 0 4px}
+.small{color:var(--muted);font-size:17px}
+</style>
+</head>
+<body>
+<div id="bar" class="hide"><button id="back" onclick="goBack()">رجوع ↩</button><div id="title"></div></div>
+<main id="app"></main>
+<script src="data.js"></script>
+<script>
+const A=window.AMC;
+const PSY_NAME='الطب النفسي';
+let stack=[];
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function setBar(t){const b=document.getElementById('bar');if(t){b.classList.remove('hide');document.getElementById('title').textContent=t}else b.classList.add('hide')}
+function go(screen,arg,keep){if(!keep)stack.push([screen,arg]);render(screen,arg)}
+function goBack(){stack.pop();const p=stack[stack.length-1];if(p)render(p[0],p[1]);else render('home')}
+function render(screen,arg){const el=document.getElementById('app');window.scrollTo(0,0);
+ if(screen==='home'){setBar(null);el.innerHTML='<div class="big">امتحان AMC</div>'+
+   '<div class="card" onclick="go(\'psy\')"><h3>'+PSY_NAME+'</h3><div class="sub">11 موضوعًا · 95 كارتًا · 41 سؤالًا</div></div>'+
+   '<div class="card" onclick="go(\'eth\')"><h3>الأخلاقيات</h3><div class="sub">30 كارتًا · شرح صوتي · ملخصات</div></div>'+
+   '<p class="small">كل الأصوات بصوت صادق الطجر. الأقسام اللي لسه مش مظبوطة مكتوب عليها «قريبًا».</p>';return}
+ if(screen==='psy'){setBar(PSY_NAME);let h='<div class="big">الطب النفسي كله</div>'+
+   '<button class="btn gold" onclick="go(\'cards\',{title:\'كل الكروت\',list:A.all.cards})">كروت المراجعة — 95 كارتًا</button>'+
+   '<button class="btn gold" onclick="go(\'quiz\',{title:\'امتحان شامل\',list:A.all.questions})">الامتحان الشامل — 41 سؤالًا</button>'+
+   '<div class="big">المواضيع</div>';
+  A.topics.forEach((t,i)=>{h+='<button class="btn" onclick="go(\'topic\',\''+t.id+'\')">'+(i+1)+'. '+esc(t.title)+'</button>'});
+  el.innerHTML=h;return}
+ if(screen==='eth'){setBar('الأخلاقيات');const e=A.ethics;
+  el.innerHTML='<div class="big">'+esc(e.title)+'</div>'+
+   (e.cards?'<button class="btn gold" onclick="go(\'cards\',{title:\'كروت الأخلاقيات\',list:A.ethics.cards})">كروت المراجعة — '+e.cards.length+' كارتًا</button>':'<div class="card soon"><h3>الكروت</h3><div class="sub">قريبًا</div></div>')+
+   (e.questions?'<button class="btn gold" onclick="go(\'quiz\',{title:\'أسئلة الأخلاقيات\',list:A.ethics.questions})">الأسئلة — '+e.questions.length+'</button>':'<div class="card soon"><h3>الأسئلة</h3><div class="sub">قريبًا</div></div>')+
+   '<button class="btn" onclick="go(\'audio\',{title:\'شرح الأخلاقيات\',list:A.ethics.audio})">الشرح الصوتي — '+e.audio.length+' أجزاء</button>'+
+   '<div class="card soon"><h3>الملخصات PDF</h3><div class="sub">قريبًا</div></div>';return}
+ if(screen==='topic'){const t=A.topics.find(x=>x.id===arg);setBar(t.title);
+  el.innerHTML='<div class="big">'+esc(t.title)+'</div>'+
+   (t.cards?'<button class="btn gold" onclick="go(\'cards\',{title:\''+esc(t.title)+'\',list:A.topics.find(x=>x.id===\''+t.id+'\').cards})">كروت الدراسة — '+t.cards.length+'</button>':'<div class="card soon"><h3>كروت الدراسة</h3><div class="sub">قريبًا</div></div>')+
+   (t.questions?'<button class="btn gold" onclick="go(\'quiz\',{title:\''+esc(t.title)+'\',list:A.topics.find(x=>x.id===\''+t.id+'\').questions})">أسئلة الامتحان — '+t.questions.length+'</button>':'<div class="card soon"><h3>أسئلة الامتحان</h3><div class="sub">قريبًا</div></div>')+
+   (t.audio.length?'<button class="btn" onclick="go(\'audio\',{title:\''+esc(t.title)+'\',list:A.topics.find(x=>x.id===\''+t.id+'\').audio})">الشرح الصوتي — '+t.audio.length+' أجزاء</button>':'<div class="card soon"><h3>الشرح الصوتي</h3><div class="sub">قريبًا</div></div>')+
+   '<div class="card soon"><h3>الملخص PDF</h3><div class="sub">قريبًا</div></div>';return}
+ if(screen==='cards'){setBar(arg.title);let i=0,open=false;
+  function draw(){const c=arg.list[i];el.innerHTML='<div class="count">كارت '+(i+1)+' من '+arg.list.length+'</div>'+
+    '<div class="q">'+esc(c[0])+'</div>'+
+    (open?'<div class="ans">'+esc(c[1])+'</div>':'<button class="btn gold" onclick="window.__open()">اعرض الإجابة</button>')+
+    '<div class="row"><button onclick="window.__prev()">→ السابق</button><button onclick="window.__next()">التالي ←</button></div>';
+    window.__open=()=>{open=true;draw()};window.__prev=()=>{if(i>0){i--;open=false;draw()}};window.__next=()=>{if(i<arg.list.length-1){i++;open=false;draw()}};}
+  draw();return}
+ if(screen==='quiz'){setBar(arg.title);let i=0,score=0,picked=-1;
+  function draw(){const q=arg.list[i];let opts='';q.o.forEach((o,k)=>{let cls='opt';if(picked>=0){if(k===q.a)cls='opt ok';else if(k===picked)cls='opt bad'}
+    opts+='<button class="'+cls+'" onclick="window.__pick('+k+')">'+esc(o)+'</button>'});
+   el.innerHTML='<div class="count">سؤال '+(i+1)+' من '+arg.list.length+' · النتيجة '+score+'</div>'+
+    '<div class="q">'+esc(q.q)+'</div>'+opts+
+    (picked>=0?'<div class="why">'+esc(q.why||'')+'</div>':'')+
+    '<div class="row"><button onclick="window.__prev()">→ السابق</button><button onclick="window.__next()">التالي ←</button></div>';
+   window.__pick=(k)=>{if(picked>=0)return;picked=k;if(k===q.a)score++;draw()};
+   window.__prev=()=>{if(i>0){i--;picked=-1;draw()}};window.__next=()=>{if(i<arg.list.length-1){i++;picked=-1;draw()}};}
+  draw();return}
+ if(screen==='audio'){setBar(arg.title);let h='<div class="big">'+esc(arg.title)+'</div>';
+  arg.list.forEach(a=>{h+='<div class="card" style="cursor:default"><h3>'+esc(a.t)+'</h3><div class="sub">'+Math.round(a.s/60)+' دقيقة</div><audio controls preload="none" src="audio/'+a.f+'"></audio></div>'});
+  el.innerHTML=h;return}
+}
+render('home');
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+</script>
+</body>
+</html>
