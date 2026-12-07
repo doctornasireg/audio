@@ -72,7 +72,7 @@ function norm(s) {
 /* ---------- صوت المعلم ----------
    الصوت بيمشي على مرحلتين: الأول ملف صوت جاهز (مضمون على أندرويد كروم)،
    ولو مفيش ملف للنص بنستخدم صوت المتصفح بعد ما نصلّحه. */
-const VER = '102';
+const VER = '103';
 const VOICE_MAP = (window.VOICE || {});
 // التطبيق قاعد في مكانه. باكات الصوت الكبيرة بس بتتحمّل من هوست تاني،
 // ولو الهوست مش موجود بنرجع لصوت الجهاز عادي.
@@ -571,6 +571,37 @@ let SEGMENTS = [
 /* ---------- مشغّل الفيديو: بيتعامل مع أكتر من ملف ---------- */
 let PARTS = (window.PARTS && window.PARTS.length) ? window.PARTS : [{ src: 'media/lesson3.mp4', start: 0, end: L3.timing.total }];
 function partFor(t) { for (let i = 0; i < PARTS.length; i++) if (t < PARTS[i].end - 0.001) return i; return PARTS.length - 1; }
+
+/* تحميل الجزء اللي بعده بدري، عشان لما الجزء يخلص يشتغل على طول من غير وقفة تحميل */
+let PFV = null;
+function prefetchPart(src) {
+  if (!src) return;
+  try {
+    if (!PFV || !PFV.isConnected) {
+      PFV = document.createElement('video');
+      PFV.preload = 'auto'; PFV.muted = true; PFV.playsInline = true;
+      PFV.setAttribute('aria-hidden', 'true');
+      PFV.style.cssText = 'position:fixed;left:-10px;top:-10px;width:2px;height:2px;opacity:0;pointer-events:none';
+      document.body.appendChild(PFV);
+    }
+    if (PFV.getAttribute('src') !== src) { PFV.setAttribute('src', src); PFV.load(); }
+  } catch (e) {}
+}
+
+/* أي جزء فيديو بيخص قسم معيّن: لو الدرس عنده أجزاء خاصة بيه نستعمل ترتيبها،
+   ولو مش عنده بنختار الجزء اللي فيه وقت القسم من PARTS ونبدأ من وقت القسم بالظبط. */
+function videoPartFor(lessonId, secId) {
+  const own = videoPartsOf(lessonId);
+  const vp = videoSrcs(lessonId);
+  const sec = (typeof SEC === 'object' && SEC) ? (SEC[secId] || {}) : {};
+  if (!vp.length) return { vp: vp, k: 0, at: null };
+  if (own.length) {
+    const idx = SECTIONS.findIndex(x => x.id === secId);
+    return { vp: vp, k: Math.max(0, Math.min(vp.length - 1, idx)), at: null };
+  }
+  return { vp: vp, k: partFor(sec.a || 0), at: (sec.a || 0) };
+}
+
 let PLAYTICK = null;
 let PLAY = null;
 function video() { return document.getElementById('lv'); }
@@ -586,6 +617,7 @@ function playRange(a, b, opts) {
   const load = () => {
     const p = PARTS[pi];
     if (v.getAttribute('src') !== p.src) { v.setAttribute('src', p.src); v.load(); }
+    prefetchPart(PARTS[pi + 1] && PARTS[pi + 1].src);
     const seek = Math.max(0, startAt - p.start);
     const go = () => {
       try { v.currentTime = seek; } catch (e) {}
@@ -843,17 +875,14 @@ function sectionsPage(lessonId) {
   remember('sectionsPage', [lessonId]);
   endSession(true);
   h(`<div class="top"><h1>أجزاء الدرس</h1><button class="btn alt small" id="back">رجوع ↩</button></div>
-  <p>${videoPartsOf(lessonId).length ? 'اضغطي على أي جزء، والفيديو بتاعه هيشتغل من مكانه.' : 'اضغطي على أي جزء، وهنشغله من مكانه بالظبط.'}</p>
+  <p>${videoSrcs(lessonId).length ? 'اضغطي على أي جزء، والفيديو بتاعه هيشتغل من مكانه.' : 'اضغطي على أي جزء، وهنشغله من مكانه بالظبط.'}</p>
   <div class="secs">${SECTIONS.map(s => `<button class="sectile" data-sec="${s.id}">
       <img src="${s.img}" alt=""><span>${esc(s.name)}</span></button>`).join('')}</div>`);
   document.getElementById('back').onclick = () => intro(lessonId);
-  const vp = videoPartsOf(lessonId);
   document.querySelectorAll('[data-sec]').forEach(b => b.onclick = () => {
-    if (vp.length) {
-      const k = Math.max(0, SECTIONS.findIndex(x => x.id === b.dataset.sec));
-      return partsPlay(CUR.title, vp, lessonId, () => sectionsPage(lessonId), k);
-    }
-    beginSession(lessonId, true, SEC[b.dataset.sec].a);
+    const pick = videoPartFor(lessonId, b.dataset.sec);
+    if (pick.vp.length) return partsPlay(CUR.title, pick.vp, lessonId, () => sectionsPage(lessonId), pick.k, pick.at);
+    beginSession(lessonId, true, (SEC[b.dataset.sec] || {}).a);
   });
 }
 
@@ -2500,7 +2529,7 @@ function sciPlay() {
 }
 
 /* ---------- مشغّل فيديو الدرس كامل (أجزاء ورا بعض) ---------- */
-function partsPlay(title, parts, lessonId, backFn, startIdx) {
+function partsPlay(title, parts, lessonId, backFn, startIdx, startAt) {
   if (!parts || !parts.length) return;
   endSession(true); stopSpeak();
   const st = store();
@@ -2516,8 +2545,14 @@ function partsPlay(title, parts, lessonId, backFn, startIdx) {
   const pt = document.getElementById('pt');
   const ov = document.getElementById('attnov');
   let i = 0, pausedByAtt = false;
-  const setPart = (k) => { i = k; v.src = parts[i]; pt.textContent = 'الجزء ' + AR(i + 1) + ' من ' + AR(parts.length); };
-  setPart(Math.max(0, Math.min(parts.length - 1, startIdx || 0)));
+  const setPart = (k) => {
+    i = k; v.src = parts[i];
+    pt.textContent = 'الجزء ' + AR(i + 1) + ' من ' + AR(parts.length);
+    prefetchPart(parts[i + 1]);
+  };
+  const first = Math.max(0, Math.min(parts.length - 1, startIdx || 0));
+  setPart(first);
+  const firstOff = (startAt != null && PARTS[first] && PARTS[first].start != null) ? Math.max(0, startAt - PARTS[first].start) : 0;
   v.addEventListener('ended', () => {
     if (i + 1 < parts.length) { setPart(i + 1); v.play().catch(() => {}); return; }
     const s2 = store();
@@ -2526,6 +2561,10 @@ function partsPlay(title, parts, lessonId, backFn, startIdx) {
     pt.textContent = 'خلصنا الفيديو ✔';
   });
   document.getElementById('back').onclick = () => { try { Attention.stop(); } catch (e) {} backFn(); };
+  if (firstOff > 0.1) {
+    const go = () => { try { v.currentTime = firstOff; } catch (e) {} v.play().catch(() => {}); };
+    if (v.readyState >= 1) go(); else v.addEventListener('loadedmetadata', go, { once: true });
+  } else v.play().catch(() => {});
   if (!monitorOn()) return;
   Attention.resetStats();
   Attention.start(document.getElementById('cam')).then((r) => {
@@ -2536,7 +2575,6 @@ function partsPlay(title, parts, lessonId, backFn, startIdx) {
       else if (e.attentive && pausedByAtt) { pausedByAtt = false; ov.style.display = 'none'; v.play().catch(() => {}); }
     });
   });
-  v.play().catch(() => {});
 }
 
 /* ---------- الخريطة الصماء ---------- */
@@ -2687,13 +2725,10 @@ function reviewPage() {
   document.getElementById('back').onclick = testsHome;
   const go = document.getElementById('rvgo');
   if (go) go.onclick = () => examAll(null, rv.pool, 'المراجعة');
-  const vpr = videoPartsOf(CUR.id);
   document.querySelectorAll('[data-sec]').forEach(b => b.onclick = () => {
-    if (vpr.length) {
-      const k = Math.max(0, SECTIONS.findIndex(x => x.id === b.dataset.sec));
-      return partsPlay(CUR.title, vpr, CUR.id, reviewPage, k);
-    }
-    beginSession(CUR.id, true, SEC[b.dataset.sec].a);
+    const pick = videoPartFor(CUR.id, b.dataset.sec);
+    if (pick.vp.length) return partsPlay(CUR.title, pick.vp, CUR.id, reviewPage, pick.k, pick.at);
+    beginSession(CUR.id, true, (SEC[b.dataset.sec] || {}).a);
   });
 }
 
