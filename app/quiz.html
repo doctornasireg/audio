@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>اختبار الدرس</title>
+<style>
+  :root{ --ink:#12303f; --bg:#f4f1e8; --card:#fffdf7; --good:#1f8a4c; --bad:#c0392b; --gold:#e0a800; }
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body{ margin:0; padding:0; background:var(--bg); color:var(--ink);
+    font-family:"Segoe UI","Tahoma","Arial",sans-serif; }
+  #wrap{ max-width:820px; margin:0 auto; padding:16px 16px 40px; }
+  header{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin:6px 0 14px; }
+  header h1{ font-size:22px; margin:0; font-weight:800; }
+  #count{ font-size:15px; color:#5a7280; font-weight:700; }
+  #bar{ height:10px; border-radius:6px; background:#e2ded2; overflow:hidden; margin-bottom:16px; }
+  #bar > i{ display:block; height:100%; width:0%; background:var(--gold); transition:width .25s; }
+  .card{ background:var(--card); border-radius:18px; padding:20px; box-shadow:0 4px 14px rgba(18,48,63,.10); }
+  .q{ font-size:24px; line-height:1.6; font-weight:800; margin:0 0 16px; }
+  .opt{ display:block; width:100%; text-align:right; font-family:inherit; font-size:21px; line-height:1.5;
+    padding:16px 18px; margin:0 0 12px; border-radius:14px; border:2px solid #d8d2c4;
+    background:#fff; color:var(--ink); cursor:pointer; }
+  .opt:active{ transform:scale(.995); }
+  .opt.right{ border-color:var(--good); background:#eaf7ee; }
+  .opt.wrong{ border-color:var(--bad); background:#fbecea; }
+  .opt:disabled{ cursor:default; opacity:1; }
+  .fb{ margin:6px 0 0; padding:14px 16px; border-radius:12px; font-size:19px; line-height:1.65; display:none; }
+  .fb.ok{ display:block; background:#eaf7ee; color:#14532d; border:1px solid #bfe3cb; }
+  .fb.no{ display:block; background:#fbecea; color:#7f1d1d; border:1px solid #f0c4be; }
+  .fb b{ font-weight:800; }
+  #next{ display:none; margin-top:16px; width:100%; font-family:inherit; font-size:22px; font-weight:800;
+    padding:16px; border:0; border-radius:14px; background:var(--ink); color:#fff; cursor:pointer; }
+  #end{ display:none; text-align:center; }
+  #end .score{ font-size:46px; font-weight:900; margin:10px 0 4px; }
+  #end p{ font-size:20px; line-height:1.6; margin:8px 0 20px; }
+  #again{ font-family:inherit; font-size:21px; font-weight:800; padding:15px 26px; border:0;
+    border-radius:14px; background:var(--gold); color:#3b2c00; cursor:pointer; }
+  #back{ display:inline-block; margin-top:22px; font-size:18px; color:#5a7280; text-decoration:none; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <header><h1 id="ttl">اختبار الدرس</h1><div id="count"></div></header>
+  <div id="bar"><i></i></div>
+  <div class="card" id="card">
+    <p class="q" id="q"></p>
+    <div id="opts"></div>
+    <div class="fb" id="fb"></div>
+    <button id="next">السؤال اللي بعده</button>
+  </div>
+  <div class="card" id="end">
+    <div class="score" id="score"></div>
+    <p id="msg"></p>
+    <button id="again">أعد المحاولة</button>
+  </div>
+</div>
+<script src="data/ar1.js"></script>
+<script>
+(function(){
+  var D = window.AR1 || {};
+  var QS = (D.quiz || []).slice();
+  var i = 0, right = 0, locked = false;
+  var qEl = document.getElementById('q'), optsEl = document.getElementById('opts'),
+      fbEl = document.getElementById('fb'), nextEl = document.getElementById('next'),
+      cardEl = document.getElementById('card'), endEl = document.getElementById('end'),
+      countEl = document.getElementById('count'), barEl = document.querySelector('#bar > i');
+  document.getElementById('ttl').textContent = D.short ? ('اختبار ' + D.short) : 'اختبار الدرس';
+  var back = document.createElement('a');
+  back.id = 'back'; back.href = './'; back.textContent = 'رجوع للدروس';
+  document.getElementById('wrap').appendChild(back);
+
+  function shuffle(a){ for(var k=a.length-1;k>0;k--){ var j=Math.floor(Math.random()*(k+1)); var t=a[k];a[k]=a[j];a[j]=t; } return a; }
+
+  function draw(){
+    locked = false;
+    var q = QS[i];
+    countEl.textContent = (i+1) + ' / ' + QS.length;
+    barEl.style.width = (i / QS.length * 100) + '%';
+    qEl.textContent = q.text;
+    fbEl.className = 'fb'; fbEl.innerHTML = '';
+    nextEl.style.display = 'none';
+    optsEl.innerHTML = '';
+    var idx = q.options.map(function(_, k){ return k; });
+    if (q.shuffle !== false) shuffle(idx);
+    idx.forEach(function(k){
+      var b = document.createElement('button');
+      b.className = 'opt'; b.type = 'button'; b.textContent = q.options[k];
+      b.dataset.k = k;
+      b.addEventListener('click', function(){ pick(k, b); });
+      optsEl.appendChild(b);
+    });
+  }
+
+  function pick(k, btn){
+    if (locked) return;
+    locked = true;
+    var q = QS[i], ok = (k === q.answer);
+    Array.prototype.forEach.call(optsEl.children, function(b){
+      b.disabled = true;
+      if (+b.dataset.k === q.answer) b.classList.add('right');
+      else if (b === btn) b.classList.add('wrong');
+    });
+    if (ok) right++;
+    fbEl.className = 'fb ' + (ok ? 'ok' : 'no');
+    fbEl.innerHTML = (ok ? '<b>صح، برافو عليك.</b> ' : '<b>مش صح.</b> الإجابة الصح: ' + q.options[q.answer] + '. ') + (q.why || '');
+    nextEl.style.display = 'block';
+    nextEl.textContent = (i === QS.length - 1) ? 'شوف النتيجة' : 'السؤال اللي بعده';
+    barEl.style.width = ((i + 1) / QS.length * 100) + '%';
+  }
+
+  function finish(){
+    cardEl.style.display = 'none';
+    endEl.style.display = 'block';
+    countEl.textContent = '';
+    document.getElementById('score').textContent = right + ' من ' + QS.length;
+    var m = right === QS.length ? 'ممتاز! جاوبت كل الأسئلة صح.' :
+            right >= Math.ceil(QS.length * 0.6) ? 'كويس جدًا، راجع اللي غلطت فيه وحاول تاني.' :
+            'راجع الدرس تاني وبعدين جرّب من جديد.';
+    document.getElementById('msg').textContent = m;
+  }
+
+  nextEl.addEventListener('click', function(){
+    if (i === QS.length - 1) { finish(); return; }
+    i++; draw();
+  });
+  document.getElementById('again').addEventListener('click', function(){
+    i = 0; right = 0; endEl.style.display = 'none'; cardEl.style.display = 'block'; draw();
+  });
+
+  if (!QS.length) { qEl.textContent = 'مفيش أسئلة في الدرس ده.'; }
+  else draw();
+})();
+</script>
+</body>
+</html>

@@ -53,6 +53,9 @@ const SUBJECTS = [
     { id: 'social-4', n: 4, unit: 'u3', title: 'ثروات مصر الطبيعية والبشرية', ready: true },
     { id: 'social-u3l5', n: 5, unit: 'u3', title: 'المعالم التاريخية في مصر' },
   ] },
+  { id: 'arabic', name: 'اللغة العربية', icon: IC.book(72), units: [{ id: 'u3', name: 'الوحدة الثالثة: القراءة' }], lessons: [
+    { id: 'arabic-u3l3', n: 3, unit: 'u3', title: 'أفعال صغيرة وتأثيرات كبيرة', ready: true },
+  ] },
   { id: 'science', name: 'العلوم', icon: IC.flask(72), lessons: [{ id: 'science-1', n: 1, title: 'كيف يتولد الصوت', ready: true }, { id: 'science-2', n: 2, title: null }] },
 ];
 
@@ -790,6 +793,7 @@ function lessonParts(id) {
   if (id === 'social-u2l5') { const u = window.U2L5 || {}; return [u.sections, u.segments, u.quiz, u.defs, u.book && u.book.groups]; }
   if (id === 'social-u3l1') { const u = window.U3L1 || {}; return [u.sections, u.segments, u.quiz, u.defs, u.book && u.book.groups]; }
   if (id === 'social-4') { const l4 = window.L4 || {}; return [l4.sections, l4.segments, l4.quiz, l4.defs, l4.book && l4.book.groups]; }
+  if (id === 'arabic-u3l3') { const a = window.AR1 || {}; return [a.sections, a.segments, a.quiz, a.defs, (a.book && a.book.groups) || ['-']]; }
   if (id === 'science-1') { const s = window.SCIENCE || {}; return [s.sections, s.segments, s.quiz, s.defs, s.book && s.book.groups]; }
   return [TERRAIN.sections, TERRAIN.segments, TERRAIN.quiz, TERRAIN.defs, TERRAIN.book && TERRAIN.book.groups];
 }
@@ -917,7 +921,7 @@ function videoSrcs(lessonId) {
 }
 
 // فيديو الدرس: أي درس فيه videoParts بيشتغل بيهم، والباقي زي ما كان
-const VIDEO_DATA = { 'social-4': () => window.L4, 'social-u1l1': () => window.U1L1, 'social-u1l2': () => window.U1L2, 'social-u1l3': () => window.U1L3 };
+const VIDEO_DATA = { 'social-4': () => window.L4, 'social-u1l1': () => window.U1L1, 'social-u1l2': () => window.U1L2, 'social-u1l3': () => window.U1L3, 'arabic-u3l3': () => window.AR1 };
 function videoPartsOf(lessonId) {
   const f = VIDEO_DATA[lessonId];
   const L = f ? f() : null;
@@ -2170,6 +2174,22 @@ let CARDS = null;
 function useLesson(id) {
   const sci = window.SCIENCE || {};
   const l4 = window.L4 || {};
+  const ar1 = window.AR1 || {};
+  if (id === 'arabic-u3l3' && ar1.quiz && ar1.quiz.length) {
+    Q = Object.fromEntries(ar1.quiz.map(q => [q.id, q]));
+    QLIST = ar1.quiz.slice();
+    DEFS = (ar1.defs || []).slice();
+    BOOK = ar1.book || { groups: [], maps: [] };
+    SECTIONS = ar1.sections.slice();
+    SEC = Object.fromEntries(SECTIONS.map(s => [s.id, s]));
+    QSEC = ar1.qsec || {};
+    SEGMENTS = ar1.segments.slice();
+    MIC = ar1.mic || {};
+    PARTS = [];
+    CARDS = ar1.cards || {};
+    CUR = { id: 'arabic-u3l3', subject: 'arabic', title: ar1.title, short: ar1.short, hasMap: false };
+    return;
+  }
   const u1 = window.U1L1 || {};
   if (id === 'social-u1l1' && u1.quiz && u1.quiz.length) {
     Q = Object.fromEntries(u1.quiz.map(q => [q.id, q]));
@@ -2944,6 +2964,7 @@ function parentSetup() {
 
 /* ---------- صفحة الأهل: بيانات بس، من غير إجابات ولا تعريفات ---------- */
 function sectionsOf(lid) {
+  if (lid === 'arabic-u3l3' && window.AR1) return window.AR1.sections || [];
   if (lid === 'social-u1l1' && window.U1L1) return window.U1L1.sections || [];
   if (lid === 'social-u1l2' && window.U1L2) return window.U1L2.sections || [];
   if (lid === 'social-u1l3' && window.U1L3) return window.U1L3.sections || [];
