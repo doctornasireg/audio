@@ -55,6 +55,7 @@ function render(screen,arg){const el=document.getElementById('app');window.scrol
    '<div class="card" onclick="go(\'psy\')"><h3>Psychiatry</h3><div class="sub">11 topics · 95 cards · 41 questions</div></div>'+
    '<div class="card" onclick="go(\'eth\')"><h3>Ethics</h3><div class="sub">30 cards · 20 questions · voice notes · summaries</div></div>'+
    '<div class="card" onclick="go(\'bio\')"><h3>Biostatistics</h3><div class="sub">46 cards · 31 questions · voice notes · summaries</div></div>'+
+   '<div class="card" onclick="go(\'oph\')"><h3>Ophthalmology</h3><div class="sub">43 cards · 33 questions · voice notes · summaries</div></div>'+
    '<p class="small" dir="ltr" style="text-align:left">Audio is in Egyptian Arabic. Any section still being prepared says “Coming soon”.</p>';return}
  if(screen==='psy'){setBar(PSY_NAME);let h='<div class="big">All Psychiatry</div>'+
    '<button class="btn gold" onclick="go(\'cards\',{title:\'All cards\',list:A.all.cards})">Review cards — 95</button>'+
@@ -99,6 +100,12 @@ function render(screen,arg){const el=document.getElementById('app');window.scrol
    (e.cards?'<button class="btn gold" onclick="go(\'cards\',{title:\'Biostatistics cards\',list:A.bio.cards})">Review cards — '+e.cards.length+'</button>':'<div class="card soon"><h3>Cards</h3><div class="sub">Coming soon</div></div>')+
    (e.questions?'<button class="btn gold" onclick="go(\'quiz\',{title:\'Biostatistics questions\',list:A.bio.questions})">Exam questions — '+e.questions.length+'</button>':'<div class="card soon"><h3>Questions</h3><div class="sub">Coming soon</div></div>')+
    '<button class="btn" onclick="go(\'audio\',{title:\'Biostatistics voice notes\',list:A.bio.audio})">Voice notes — '+e.audio.length+' parts</button>'+
+   e.pdfs.map(x=>'<a class="btn" style="text-decoration:none" href="'+x[1]+'" target="_blank" rel="noopener">'+x[0]+' ↗</a>').join('');return}
+ if(screen==='oph'){setBar('Ophthalmology');const e=A.oph;
+  el.innerHTML='<div class="big">Ophthalmology</div>'+
+   (e.cards?'<button class="btn gold" onclick="go(\'cards\',{title:\'Ophthalmology cards\',list:A.oph.cards})">Review cards — '+e.cards.length+'</button>':'<div class="card soon"><h3>Cards</h3><div class="sub">Coming soon</div></div>')+
+   (e.questions?'<button class="btn gold" onclick="go(\'quiz\',{title:\'Ophthalmology questions\',list:A.oph.questions})">Exam questions — '+e.questions.length+'</button>':'<div class="card soon"><h3>Questions</h3><div class="sub">Coming soon</div></div>')+
+   '<button class="btn" onclick="go(\'audio\',{title:\'Ophthalmology voice notes\',list:A.oph.audio})">Voice notes — '+e.audio.length+' parts</button>'+
    e.pdfs.map(x=>'<a class="btn" style="text-decoration:none" href="'+x[1]+'" target="_blank" rel="noopener">'+x[0]+' ↗</a>').join('');return}
  if(screen==='audio'){setBar(arg.title);let h='<div class="big">'+esc(arg.title)+'</div>';
   arg.list.forEach(a=>{h+='<div class="card" style="cursor:default"><h3>'+esc(a.t)+'</h3><div class="sub">'+Math.round(a.s/60)+' دقيقة</div><audio controls preload="metadata" src="audio/'+a.f+'"></audio></div>'});
