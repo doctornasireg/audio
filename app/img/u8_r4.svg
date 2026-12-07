@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" width="600" height="380" font-family="Tahoma, Arial, sans-serif">
+<rect width="600" height="380" fill="#fbf7ef" />
+<rect x="0" y="0" width="600" height="380" fill="#fff7e0" />
+<text x="300" y="40" text-anchor="middle" font-size="24" fill="#a97b12">الطاقة الشمسية</text>
+<circle cx="480" cy="110" r="46" fill="#ffd23a" />
+<path d="M480 40 v-22" stroke="#ffd23a" stroke-width="6" transform="rotate(0 480 110)" />
+<path d="M480 40 v-22" stroke="#ffd23a" stroke-width="6" transform="rotate(60 480 110)" />
+<path d="M480 40 v-22" stroke="#ffd23a" stroke-width="6" transform="rotate(120 480 110)" />
+<path d="M480 40 v-22" stroke="#ffd23a" stroke-width="6" transform="rotate(180 480 110)" />
+<path d="M480 40 v-22" stroke="#ffd23a" stroke-width="6" transform="rotate(240 480 110)" />
+<path d="M480 40 v-22" stroke="#ffd23a" stroke-width="6" transform="rotate(300 480 110)" />
+<rect x="110" y="120" width="280" height="90" fill="#1f4e79" stroke="#12304a" stroke-width="3" />
+<path d="M166 120 v90" stroke="#7fb3d5" stroke-width="2" />
+<path d="M222 120 v90" stroke="#7fb3d5" stroke-width="2" />
+<path d="M278 120 v90" stroke="#7fb3d5" stroke-width="2" />
+<path d="M334 120 v90" stroke="#7fb3d5" stroke-width="2" />
+<path d="M110 150 h280" stroke="#7fb3d5" stroke-width="2" />
+<path d="M110 180 h280" stroke="#7fb3d5" stroke-width="2" />
+<text x="250" y="240" text-anchor="middle" font-size="18" fill="#12304a">ألواح شمسية</text>
+<rect x="150" y="270" width="200" height="80" fill="#f2ead0" stroke="#a97142" stroke-width="3" /><path d="M150 270 l100 -45 l100 45z" fill="#c0603a" />
+<text x="250" y="320" text-anchor="middle" font-size="16" fill="#6b4a22">كهرباء للمنزل</text>
+</svg>

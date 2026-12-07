@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400" font-family="Tahoma, Arial, sans-serif">
+<rect width="600" height="400" fill="#fbf7ef" />
+<g stroke="#c9a227" stroke-width="3" fill="#fff">
+<rect x="25" y="40" width="260" height="150" rx="12" /><rect x="315" y="40" width="260" height="150" rx="12" />
+<rect x="25" y="210" width="260" height="150" rx="12" /><rect x="315" y="210" width="260" height="150" rx="12" />
+</g>
+<g><g fill="#9fb2bd" stroke="#5b6b75" stroke-width="2"><rect x="55" y="90" width="30" height="70" /><rect x="90" y="75" width="30" height="85" /><rect x="125" y="95" width="30" height="65" /></g>
+<path d="M50 160 h200" stroke="#5b6b75" stroke-width="4" />
+<text x="155" y="182" text-anchor="middle" font-size="17" fill="#5a4410">مدن جديدة</text></g>
+<g><rect x="350" y="80" width="120" height="70" rx="8" fill="#8fc7e8" stroke="#2b7fb8" stroke-width="3" />
+<rect x="380" y="70" width="60" height="14" rx="4" fill="#5b6b75" />
+<path d="M360 110 h100 M360 128 h100" stroke="#2b7fb8" stroke-width="3" />
+<text x="445" y="182" text-anchor="middle" font-size="17" fill="#5a4410">محطات مياه وصرف</text></g>
+<g><rect x="70" y="250" width="60" height="80" fill="#f3e2b0" stroke="#a97142" stroke-width="3" />
+<rect x="140" y="265" width="60" height="65" fill="#f3e2b0" stroke="#a97142" stroke-width="3" />
+<path d="M60 250 l40 -25 l40 25" fill="#c9a227" /><path d="M130 265 l40 -22 l40 22" fill="#c9a227" />
+<text x="155" y="350" text-anchor="middle" font-size="17" fill="#5a4410">إسكان بديل</text></g>
+<g><circle cx="445" cy="285" r="40" fill="#eef6ef" stroke="#5b8f3a" stroke-width="3" />
+<path d="M425 300 q20 -45 40 0" fill="#7fb069" /><path d="M445 300 v-35" stroke="#5b8f3a" stroke-width="3" />
+<text x="445" y="350" text-anchor="middle" font-size="17" fill="#3f6b25">حياة كريمة</text></g>
+</svg>

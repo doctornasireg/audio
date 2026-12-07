@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" font-family="Tahoma, 'Segoe UI', system-ui, sans-serif">
+<rect width="800" height="500" rx="28" fill="#fbf5e6" />
+<circle cx="270" cy="250" r="170" fill="#ffffff" stroke="#1f6f5c" stroke-width="10" />
+<circle cx="270" cy="250" r="140" fill="#eef7f3" stroke="#9dc7b8" stroke-width="4" />
+<g stroke="#1f6f5c" stroke-width="6">
+<line x1="270" y1="110" x2="270" y2="390" /><line x1="130" y1="250" x2="410" y2="250" />
+</g>
+<path d="M270,140 L290,250 L270,360 L250,250 Z" fill="#c0392b" />
+<path d="M270,140 L290,250 L270,250 Z" fill="#e05a4a" />
+<circle cx="270" cy="250" r="10" fill="#1f6f5c" />
+<text x="270" y="96" text-anchor="middle" font-size="30" font-weight="bold" fill="#1f6f5c">شمال</text>
+<text x="270" y="428" text-anchor="middle" font-size="30" font-weight="bold" fill="#1f6f5c">جنوب</text>
+<text x="470" y="262" text-anchor="middle" font-size="30" font-weight="bold" fill="#1f6f5c">شرق</text>
+<text x="72" y="262" text-anchor="middle" font-size="30" font-weight="bold" fill="#1f6f5c">غرب</text>
+<text x="270" y="470" text-anchor="middle" font-size="26" fill="#4b6b63">البوصلة: إبرة مغناطيسية تشير للشمال</text>
+<g transform="translate(610,250)">
+<rect x="-90" y="-160" width="180" height="320" rx="26" fill="#2b3a42" />
+<rect x="-78" y="-140" width="156" height="280" rx="16" fill="#dff0ea" />
+<circle cx="0" cy="0" r="66" fill="#ffffff" stroke="#1f6f5c" stroke-width="6" />
+<path d="M0,-46 L16,0 L0,46 L-16,0 Z" fill="#c0392b" />
+<text x="0" y="-72" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f6f5c">ش</text>
+<text x="0" y="92" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f6f5c">ج</text>
+<text x="86" y="8" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f6f5c">ق</text>
+<text x="-86" y="8" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f6f5c">غ</text>
+<circle cx="0" cy="128" r="14" fill="#9dc7b8" />
+</g>
+<text x="610" y="466" text-anchor="middle" font-size="24" fill="#4b6b63">البوصلة الرقمية في الهاتف</text>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" font-family="Tahoma, 'Segoe UI', system-ui, sans-serif">
+<defs>
+  <linearGradient id="sea2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd0ee" /><stop offset="1" stop-color="#cfeaf7" /></linearGradient>
+  <linearGradient id="land" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6ecc4" /><stop offset="1" stop-color="#e9d9a4" /></linearGradient>
+</defs>
+<rect width="800" height="500" rx="28" fill="url(#sea2)" />
+<!-- البحر المتوسط -->
+<rect x="16" y="30" width="768" height="86" fill="#5fb3e0" />
+<!-- البحر الأحمر -->
+<path d="M604 128 L648 196 L700 300 L760 440 L760 470 L706 470 L640 340 L586 214 L578 150 Z" fill="#5fb3e0" />
+<!-- خليج العقبة -->
+<!-- أرض مصر -->
+<path d="M170 124 L470 124 L470 150 L560 150 L560 232 L520 300 L500 372 L486 440 L206 440 L188 360 L176 250 Z" fill="url(#land)" stroke="#b98d4a" stroke-width="3" />
+<!-- سيناء -->
+<path d="M560 130 L640 138 L648 210 L586 226 L560 196 Z" fill="#f0dfa8" stroke="#b98d4a" stroke-width="3" />
+<path d="M652 132 L672 138 L700 214 L682 220 Z" fill="#4aa3d6" stroke="#3a8fc4" stroke-width="2" />
+<!-- نهر النيل -->
+<path d="M300 440 L306 380 L296 320 L308 262 L300 200 L296 156 L286 132" fill="none" stroke="#2f86c8" stroke-width="6" stroke-linecap="round" />
+<path d="M286 132 L250 122 M286 132 L292 116 M286 132 L320 120" fill="none" stroke="#2f86c8" stroke-width="5" stroke-linecap="round" />
+<!-- حدود دولية -->
+<path d="M170 124 L470 124 M170 124 L176 250 L188 360 L206 440 M470 124 L470 150 L560 150 M206 440 L486 440" fill="none" stroke="#c0392b" stroke-width="3" stroke-dasharray="10 7" />
+<g fill="#1f5a8f" font-size="16" font-weight="700">
+  <text x="300" y="76" text-anchor="middle">البحر المتوسط</text>
+  <text x="700" y="256" text-anchor="middle" transform="rotate(58 700 256)">البحر الأحمر</text>
+  <text x="700" y="126" text-anchor="middle" font-size="14">خليج العقبة</text>
+</g>
+<g fill="#5a4a2a" font-size="16" font-weight="700">
+  <text x="96" y="286" text-anchor="middle">ليبيا</text>
+  <text x="330" y="482" text-anchor="middle">السودان</text>
+  <text x="742" y="66" text-anchor="middle">فلسطين</text>
+  <text x="612" y="182" text-anchor="middle" font-size="15">سيناء</text>
+  <text x="392" y="290" font-size="15" fill="#b02a2a">مصر</text>
+  <text x="352" y="196" font-size="13" fill="#2f6aa0">نهر النيل</text>
+</g>
+<g font-size="12" font-weight="700">
+  <rect x="30" y="392" width="196" height="52" rx="10" fill="#ffffff" fill-opacity="0.9" stroke="#c9b98a" />
+  <line x1="42" y1="410" x2="80" y2="410" stroke="#c0392b" stroke-width="3" stroke-dasharray="8 5" />
+  <text x="90" y="415" fill="#5a4a2a">الحدود الدولية</text>
+  <text x="90" y="433" fill="#5a4a2a">مساحة مصر ≈ مليون كم²</text>
+</g>
+</svg>

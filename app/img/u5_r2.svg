@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" width="600" height="380" font-family="Tahoma, Arial, sans-serif">
+<rect width="600" height="380" fill="#f7f4ea" />
+<g>
+<rect x="25" y="50" width="255" height="250" rx="14" fill="#eef6ef" stroke="#5b8f3a" stroke-width="3" />
+<text x="152" y="88" text-anchor="middle" font-size="22" fill="#3f6b25">القرية</text>
+<g stroke="#5b8f3a" stroke-width="4" fill="none"><path d="M70 240 v-50 M70 200 l-16 -16 M70 200 l16 -16" /><path d="M120 245 v-50 M120 205 l-16 -16 M120 205 l16 -16" /></g>
+<rect x="160" y="180" width="80" height="60" fill="#d9c08a" stroke="#a97142" stroke-width="3" />
+<path d="M160 180 l40 -28 l40 28" fill="#a97142" />
+<text x="152" y="285" text-anchor="middle" font-size="16" fill="#3f6b25">زراعة وتربية حيوانات</text>
+</g>
+<g>
+<rect x="320" y="50" width="255" height="250" rx="14" fill="#eaf4fb" stroke="#2b7fb8" stroke-width="3" />
+<text x="447" y="88" text-anchor="middle" font-size="22" fill="#1d5b83">المدينة</text>
+<g fill="#9fb2bd" stroke="#5b6b75" stroke-width="2">
+<rect x="350" y="150" width="42" height="100" /><rect x="400" y="120" width="42" height="130" /><rect x="450" y="165" width="42" height="85" /><rect x="500" y="135" width="42" height="115" />
+</g>
+<text x="447" y="285" text-anchor="middle" font-size="16" fill="#1d5b83">خدمات وتجارة وصناعة وأحياء</text>
+</g>
+<path d="M290 175 l20 -10 v20 z" fill="#8a8a8a" /><path d="M310 205 l-20 -10 v20 z" fill="#8a8a8a" />
+</svg>

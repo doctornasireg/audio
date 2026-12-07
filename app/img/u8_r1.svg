@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" width="600" height="380" font-family="Tahoma, Arial, sans-serif">
+<rect width="600" height="380" fill="#fbf7ef" />
+<rect x="0" y="0" width="600" height="380" fill="#f6ecd8" />
+<path d="M0 300 q150 -40 300 0 q150 40 300 0 v80 h-600z" fill="#8ec6e6" />
+<text x="300" y="40" text-anchor="middle" font-size="24" fill="#7a4f28">مدينة أخيتاتون قديمًا</text>
+<rect x="60" y="90" width="80" height="50" fill="#e8d5a8" stroke="#a97142" stroke-width="2" />
+<rect x="150" y="90" width="80" height="50" fill="#e8d5a8" stroke="#a97142" stroke-width="2" />
+<rect x="60" y="160" width="80" height="50" fill="#e8d5a8" stroke="#a97142" stroke-width="2" />
+<rect x="150" y="160" width="80" height="50" fill="#e8d5a8" stroke="#a97142" stroke-width="2" />
+<rect x="430" y="90" width="80" height="50" fill="#e8d5a8" stroke="#a97142" stroke-width="2" />
+<rect x="430" y="160" width="80" height="50" fill="#e8d5a8" stroke="#a97142" stroke-width="2" />
+<rect x="255" y="80" width="90" height="140" fill="#dcc7a0" stroke="#8a5a2b" stroke-width="3" /><path d="M300 80 l-45 40 h90z" fill="#c0603a" />
+<text x="300" y="245" text-anchor="middle" font-size="16" fill="#6b4a22">معبد ومناطق دينية</text>
+<text x="300" y="270" text-anchor="middle" font-size="16" fill="#6b4a22">منازل ومراكز إدارة</text>
+<text x="300" y="360" text-anchor="middle" font-size="18" fill="#1d5b83">نهر النيل</text>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" font-family="Tahoma, 'Segoe UI', system-ui, sans-serif">
+<defs>
+  <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd0ee" /><stop offset="1" stop-color="#cfeaf7" /></linearGradient>
+</defs>
+<rect width="800" height="500" rx="28" fill="url(#sea)" />
+<g fill="#cfe3a5" stroke="#8c9a6a" stroke-width="2">
+  <path d="M70 120 L120 88 L190 92 L215 120 L200 150 L170 168 L150 200 L120 210 L100 190 L86 160 Z" />
+  <path d="M160 240 L205 232 L228 262 L215 300 L200 345 L178 390 L158 396 L148 356 L156 300 L150 262 Z" />
+  <path d="M352 108 L400 100 L420 118 L404 140 L372 146 L352 132 Z" />
+  <path d="M348 158 L410 150 L452 170 L462 210 L440 262 L420 300 L396 330 L372 320 L362 280 L348 232 Z" />
+  <path d="M424 96 L520 82 L610 96 L660 130 L648 170 L600 196 L548 190 L500 176 L452 160 L428 130 Z" />
+  <path d="M612 322 L668 316 L700 344 L692 378 L650 392 L618 372 Z" />
+</g>
+<path d="M40 444 L760 444 L760 478 L40 478 Z" fill="#e8eef2" stroke="#b9c9d2" stroke-width="2" />
+<g fill="#2f6aa0" font-size="15" font-weight="700">
+  <text x="668" y="248" text-anchor="middle">المحيط الهادي</text>
+  <text x="272" y="252" text-anchor="middle">المحيط الأطلنطي</text>
+  <text x="536" y="352" text-anchor="middle">المحيط الهندي</text>
+</g>
+<g fill="#3f5a2a" font-size="15" font-weight="700">
+  <text x="146" y="162" text-anchor="middle">أمريكا الشمالية</text>
+  <text x="190" y="326" text-anchor="middle">أمريكا الجنوبية</text>
+  <text x="386" y="126" text-anchor="middle">أوروبا</text>
+  <text x="398" y="250" text-anchor="middle">أفريقيا</text>
+  <text x="536" y="140" text-anchor="middle">آسيا</text>
+  <text x="654" y="360" text-anchor="middle">أستراليا</text>
+  <text x="400" y="466" text-anchor="middle" font-size="14">القارة القطبية الجنوبية</text>
+</g>
+<g>
+  <rect x="386" y="176" width="20" height="16" rx="3" fill="#d64545" stroke="#8f2222" stroke-width="2" />
+  <circle cx="396" cy="184" r="26" fill="none" stroke="#d64545" stroke-width="2" stroke-dasharray="5 4" />
+  <text x="424" y="204" font-size="15" font-weight="700" fill="#b02a2a">مصر</text>
+</g>
+<g fill="#1f5a8f" font-size="13" font-weight="700" opacity="0.9">
+  <text x="60" y="40">اليابس = قارات</text>
+  <text x="60" y="60">والماء = محيطات</text>
+  <text x="700" y="40" text-anchor="middle">المياه ٧١٪</text>
+  <text x="700" y="60" text-anchor="middle">واليابس ٢٩٪</text>
+</g>
+</svg>

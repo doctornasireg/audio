@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" width="600" height="380" font-family="Tahoma, Arial, sans-serif">
+<rect width="600" height="380" fill="#fbf7ef" />
+<g>
+<rect x="30" y="60" width="240" height="250" rx="14" fill="#eef6ef" stroke="#5b8f3a" stroke-width="3" />
+<text x="150" y="98" text-anchor="middle" font-size="21" fill="#3f6b25">آثار إيجابية</text>
+<circle cx="70" cy="140" r="12" fill="#7fb069" /><text x="92" y="147" font-size="18" fill="#3f6b25">تحسّن مستوى الحياة</text>
+<circle cx="70" cy="195" r="12" fill="#7fb069" /><text x="92" y="202" font-size="18" fill="#3f6b25">فرص عمل جديدة</text>
+<circle cx="70" cy="250" r="12" fill="#7fb069" /><text x="92" y="257" font-size="18" fill="#3f6b25">خدمات أفضل</text>
+</g>
+<g>
+<rect x="330" y="60" width="240" height="250" rx="14" fill="#fdeaea" stroke="#c0392b" stroke-width="3" />
+<text x="450" y="98" text-anchor="middle" font-size="21" fill="#8e2a1e">تحديات</text>
+<circle cx="370" cy="140" r="12" fill="#c0392b" /><text x="392" y="147" font-size="18" fill="#8e2a1e">ارتفاع تكاليف المعيشة</text>
+<circle cx="370" cy="195" r="12" fill="#c0392b" /><text x="392" y="202" font-size="18" fill="#8e2a1e">ارتفاع معدلات التلوث</text>
+<circle cx="370" cy="250" r="12" fill="#c0392b" /><text x="392" y="257" font-size="18" fill="#8e2a1e">ازدحام</text>
+</g>
+<path d="M285 185 l25 -12 v24 z" fill="#8a8a8a" />
+<text x="300" y="345" text-anchor="middle" font-size="18" fill="#5a4410">التوازن بين المزايا والتحديات = جودة الحياة</text>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" font-family="Tahoma, 'Segoe UI', system-ui, sans-serif">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe3f5" /><stop offset="1" stop-color="#eaf6fc" /></linearGradient></defs>
+<rect width="800" height="500" rx="28" fill="url(#sky)" />
+<circle cx="640" cy="120" r="52" fill="#f6c445" />
+<g stroke="#f6c445" stroke-width="8" stroke-linecap="round">
+<line x1="640" y1="40" x2="640" y2="62" /><line x1="640" y1="178" x2="640" y2="200" />
+<line x1="560" y1="120" x2="582" y2="120" /><line x1="698" y1="120" x2="720" y2="120" />
+<line x1="584" y1="64" x2="600" y2="80" /><line x1="680" y1="160" x2="696" y2="176" />
+<line x1="696" y1="64" x2="680" y2="80" /><line x1="600" y1="160" x2="584" y2="176" />
+</g>
+<text x="640" y="240" text-anchor="middle" font-size="26" fill="#8a6d1f">الشمس في النهار</text>
+<g fill="#ffffff" stroke="#9fc6da" stroke-width="3">
+<circle cx="150" cy="90" r="10" /><circle cx="230" cy="150" r="7" /><circle cx="330" cy="80" r="9" /><circle cx="430" cy="140" r="6" /><circle cx="520" cy="60" r="8" /><circle cx="90" cy="200" r="6" />
+</g>
+<g transform="translate(300,300)">
+<path d="M0,-70 L18,-14 L74,-14 L28,20 L46,76 L0,40 L-46,76 L-28,20 L-74,-14 L-18,-14 Z" fill="#ffd75e" stroke="#e0a800" stroke-width="4" />
+<line x1="0" y1="-70" x2="0" y2="-150" stroke="#1f6f5c" stroke-width="10" stroke-linecap="round" />
+<path d="M0,-190 L-26,-150 L26,-150 Z" fill="#1f6f5c" />
+<text x="0" y="-205" text-anchor="middle" font-size="34" font-weight="bold" fill="#1f6f5c">الشمال</text>
+</g>
+<text x="400" y="440" text-anchor="middle" font-size="30" font-weight="bold" fill="#1f6f5c">النجم القطبي الشمالي بيشير دائمًا للشمال</text>
+<text x="400" y="478" text-anchor="middle" font-size="24" fill="#4b6b63">بالليل بنحدد الاتجاهات بالنجوم</text>
+</svg>

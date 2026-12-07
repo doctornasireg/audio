@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" width="600" height="380" font-family="Tahoma, Arial, sans-serif">
+<rect width="600" height="380" fill="#f7f4ea" />
+<g>
+<circle cx="160" cy="170" r="95" fill="#d9b96a" stroke="#8a6a22" stroke-width="5" />
+<circle cx="160" cy="170" r="74" fill="#f3e6c0" stroke="#8a6a22" stroke-width="3" />
+<path d="M160 96 v148 M86 170 h148 M108 118 l104 104 M212 118 l-104 104" stroke="#8a6a22" stroke-width="2" />
+<circle cx="160" cy="170" r="16" fill="#8a6a22" />
+<text x="160" y="300" text-anchor="middle" font-size="22" fill="#5a4410">الإسطرلاب</text>
+<text x="160" y="330" text-anchor="middle" font-size="17" fill="#6b5a2a">الاتجاهات من النجوم</text>
+</g>
+<g>
+<rect x="330" y="60" width="60" height="34" rx="6" fill="#dfe6ea" stroke="#5b6b75" stroke-width="3" />
+<rect x="345" y="94" width="30" height="26" fill="#c8d2d8" stroke="#5b6b75" stroke-width="3" />
+<path d="M330 130 l-60 40 h190 l-60 -40" fill="#9fb2bd" stroke="#5b6b75" stroke-width="3" />
+<path d="M400 150 q-40 -30 -80 0" stroke="#1f6fb2" stroke-width="4" fill="none" stroke-dasharray="7 6" />
+<text x="430" y="300" text-anchor="middle" font-size="22" fill="#1d5b83">أقمار صناعية</text>
+<text x="430" y="330" text-anchor="middle" font-size="17" fill="#3a5a70">نظام GPS</text>
+</g>
+<path d="M265 190 l30 -10 v20 z" fill="#8a8a8a" />
+</svg>

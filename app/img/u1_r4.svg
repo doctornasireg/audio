@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" font-family="Tahoma, 'Segoe UI', system-ui, sans-serif">
+<rect width="800" height="500" rx="28" fill="#eef7f3" />
+<circle cx="400" cy="250" r="92" fill="#cfe9d8" stroke="#1f6f5c" stroke-width="6" />
+<text x="400" y="258" text-anchor="middle" font-size="30" font-weight="bold" fill="#1f6f5c">الحديقة</text>
+<g font-size="24" fill="#2b3a42" text-anchor="middle">
+<g><rect x="330" y="60" width="140" height="56" rx="10" fill="#ffffff" stroke="#1f6f5c" stroke-width="4" /><text x="400" y="96">المنزل</text></g>
+<g><rect x="560" y="120" width="150" height="56" rx="10" fill="#ffffff" stroke="#1f6f5c" stroke-width="4" /><text x="635" y="156">المسجد</text></g>
+<g><rect x="560" y="330" width="150" height="56" rx="10" fill="#ffffff" stroke="#1f6f5c" stroke-width="4" /><text x="635" y="366">المستشفى</text></g>
+<g><rect x="320" y="386" width="160" height="56" rx="10" fill="#ffffff" stroke="#1f6f5c" stroke-width="4" /><text x="400" y="422">السوق</text></g>
+<g><rect x="90" y="330" width="150" height="56" rx="10" fill="#ffffff" stroke="#1f6f5c" stroke-width="4" /><text x="165" y="366">محطة الحافلات</text></g>
+<g><rect x="90" y="120" width="150" height="56" rx="10" fill="#ffffff" stroke="#1f6f5c" stroke-width="4" /><text x="165" y="156">المدرسة</text></g>
+</g>
+<g stroke="#c0392b" stroke-width="6" stroke-linecap="round" fill="none">
+<path d="M470,150 L520,190" /><path d="M470,350 L520,310" /><path d="M420,384 L405,346" /><path d="M300,150 L330,186" />
+</g>
+<g fill="#c0392b">
+<path d="M520,190 L505,186 L512,176 Z" /><path d="M520,310 L512,322 L505,312 Z" /><path d="M405,346 L397,358 L413,358 Z" /><path d="M330,186 L318,180 L328,170 Z" />
+</g>
+<g transform="translate(700,250)">
+<circle r="46" fill="#ffffff" stroke="#1f6f5c" stroke-width="5" />
+<path d="M0,-30 L12,0 L0,30 L-12,0 Z" fill="#1f6f5c" />
+<text x="0" y="-58" text-anchor="middle" font-size="22" font-weight="bold" fill="#1f6f5c">ش</text>
+</g>
+<text x="400" y="484" text-anchor="middle" font-size="24" fill="#4b6b63">المسجد شمال شرق الحديقة · المستشفى جنوب شرقها</text>
+</svg>

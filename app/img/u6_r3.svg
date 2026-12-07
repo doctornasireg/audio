@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" width="600" height="380" font-family="Tahoma, Arial, sans-serif">
+<rect width="600" height="380" fill="#f4f9fd" />
+<g>
+<rect x="25" y="60" width="550" height="120" rx="12" fill="#e8eef2" stroke="#5b6b75" stroke-width="3" />
+<path d="M25 130 h550" stroke="#5b6b75" stroke-width="4" stroke-dasharray="16 12" />
+<path d="M120 60 q120 -40 240 0" fill="none" stroke="#9fb2bd" stroke-width="8" />
+<rect x="150" y="95" width="120" height="20" rx="6" fill="#2b7fb8" />
+<circle cx="175" cy="122" r="9" fill="#333" /><circle cx="245" cy="122" r="9" fill="#333" />
+<rect x="380" y="95" width="110" height="20" rx="6" fill="#5b8f3a" />
+<circle cx="400" cy="122" r="9" fill="#333" /><circle cx="470" cy="122" r="9" fill="#333" />
+<text x="300" y="205" text-anchor="middle" font-size="18" fill="#1d5b83">كباري ومحاور لتخفيف الازدحام</text>
+</g>
+<g>
+<rect x="60" y="230" width="200" height="90" rx="14" fill="#dfe6ea" stroke="#5b6b75" stroke-width="3" />
+<rect x="75" y="250" width="60" height="35" rx="6" fill="#8fc7e8" /><rect x="145" y="250" width="40" height="35" rx="6" fill="#8fc7e8" />
+<circle cx="105" cy="320" r="10" fill="#333" /><circle cx="200" cy="320" r="10" fill="#333" />
+<text x="160" y="352" text-anchor="middle" font-size="16" fill="#3a5a70">مترو وقطار كهربائي</text>
+</g>
+<g>
+<circle cx="400" cy="285" r="24" fill="none" stroke="#c0392b" stroke-width="5" />
+<circle cx="470" cy="285" r="24" fill="none" stroke="#c0392b" stroke-width="5" />
+<path d="M400 285 l35 -30 l35 30 M400 285 h70 M420 255 l-8 -18 M452 255 l8 -18" stroke="#c0392b" stroke-width="4" fill="none" />
+<text x="435" y="352" text-anchor="middle" font-size="16" fill="#8e2a1e">الدراجة: بلا تلوث</text>
+</g>
+</svg>

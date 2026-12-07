@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" width="600" height="380" font-family="Tahoma, Arial, sans-serif">
+<rect width="600" height="380" fill="#fbf7ef" />
+<rect x="0" y="320" width="600" height="60" fill="#e4efd8" />
+<rect x="0" y="332" width="600" height="14" fill="#9aa5ab" />
+<rect x="40" y="120" width="230" height="180" rx="6" fill="#d6dcf5" stroke="#3f4fa8" stroke-width="3" />
+<rect x="52.0" y="138" width="60.66666666666667" height="22" fill="#fff" stroke="#3f4fa8" stroke-width="2" />
+<rect x="120.66666666666667" y="138" width="60.66666666666667" height="22" fill="#fff" stroke="#3f4fa8" stroke-width="2" />
+<rect x="189.33333333333334" y="138" width="60.66666666666667" height="22" fill="#fff" stroke="#3f4fa8" stroke-width="2" />
+<rect x="141.0" y="260" width="28" height="40" fill="#3f4fa8" />
+<circle cx="155" cy="95" r="16" fill="#e8c34a" stroke="#3f4fa8" stroke-width="3" /><text x="155.0" y="326" text-anchor="middle" font-size="18" fill="#444">جهاز الشرطة</text>
+<rect x="330" y="120" width="230" height="180" rx="6" fill="#f7d0c0" stroke="#c0392b" stroke-width="3" />
+<rect x="342.0" y="138" width="60.66666666666667" height="22" fill="#fff" stroke="#c0392b" stroke-width="2" />
+<rect x="410.6666666666667" y="138" width="60.66666666666667" height="22" fill="#fff" stroke="#c0392b" stroke-width="2" />
+<rect x="479.33333333333337" y="138" width="60.66666666666667" height="22" fill="#fff" stroke="#c0392b" stroke-width="2" />
+<rect x="431.0" y="260" width="28" height="40" fill="#c0392b" />
+<path d="M445 72q-14 18 0 30q14-12 0-30z" fill="#f08a1c" stroke="#c0392b" stroke-width="2" /><text x="445.0" y="326" text-anchor="middle" font-size="18" fill="#444">الحماية المدنية</text>
+<text x="300" y="50" text-anchor="middle" font-size="24" fill="#3f4fa8">أماكن خدمية أمنية</text>
+</svg>

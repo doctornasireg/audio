@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="600" height="360" font-family="Tahoma, Arial, sans-serif">
+<rect width="600" height="360" fill="#fbf7ef" />
+<g>
+<rect x="30" y="60" width="250" height="220" rx="12" fill="#fff" stroke="#c9a227" stroke-width="3" />
+<rect x="60" y="150" width="190" height="90" fill="#e8dcc0" stroke="#a97142" stroke-width="3" />
+<path d="M60 150 q95 -70 190 0" fill="#7fb069" stroke="#5b8f3a" stroke-width="3" />
+<circle cx="155" cy="112" r="16" fill="#d9c08a" stroke="#a97142" stroke-width="3" />
+<rect x="150" y="128" width="10" height="22" fill="#a97142" />
+<g fill="#c9a227"><circle cx="90" cy="205" r="8" /><circle cx="120" cy="205" r="8" /><circle cx="190" cy="205" r="8" /><circle cx="220" cy="205" r="8" /></g>
+<text x="155" y="310" text-anchor="middle" font-size="20" fill="#5a4410">جامع عمرو بن العاص</text>
+</g>
+<g>
+<rect x="320" y="60" width="250" height="220" rx="12" fill="#fff" stroke="#c9a227" stroke-width="3" />
+<rect x="345" y="150" width="200" height="90" fill="#e6d3a3" stroke="#a97142" stroke-width="3" />
+<path d="M345 150 l25 -40 l25 40 z" fill="#a97142" /><path d="M445 150 l25 -40 l25 40 z" fill="#a97142" />
+<circle cx="420" cy="200" r="26" fill="#8fc7e8" stroke="#2b7fb8" stroke-width="3" />
+<rect x="380" y="110" width="12" height="40" fill="#a97142" /><rect x="450" y="110" width="12" height="40" fill="#a97142" />
+<text x="445" y="310" text-anchor="middle" font-size="20" fill="#5a4410">الكنيسة المعلقة</text>
+</g>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" width="600" height="380" font-family="Tahoma, Arial, sans-serif">
+<rect width="600" height="380" fill="#fbf7ef" />
+<rect x="0" y="0" width="600" height="380" fill="#fdf3f3" />
+<text x="300" y="40" text-anchor="middle" font-size="24" fill="#8a3a1a">قيمنا ودورنا</text>
+<rect x="60" y="90" width="115" height="50" rx="10" fill="#fff" stroke="#c0603a" stroke-width="2" /><text x="117" y="122" text-anchor="middle" font-size="15" fill="#8a3a1a">التدين</text>
+<rect x="190" y="90" width="115" height="50" rx="10" fill="#fff" stroke="#c0603a" stroke-width="2" /><text x="247" y="122" text-anchor="middle" font-size="15" fill="#8a3a1a">الانتماء للوطن</text>
+<rect x="320" y="90" width="115" height="50" rx="10" fill="#fff" stroke="#c0603a" stroke-width="2" /><text x="377" y="122" text-anchor="middle" font-size="15" fill="#8a3a1a">الترابط الأسري</text>
+<rect x="450" y="90" width="115" height="50" rx="10" fill="#fff" stroke="#c0603a" stroke-width="2" /><text x="507" y="122" text-anchor="middle" font-size="15" fill="#8a3a1a">الكرم</text>
+<rect x="60" y="160" width="115" height="50" rx="10" fill="#fff" stroke="#c0603a" stroke-width="2" /><text x="117" y="192" text-anchor="middle" font-size="15" fill="#8a3a1a">التعاون</text>
+<rect x="190" y="160" width="115" height="50" rx="10" fill="#fff" stroke="#c0603a" stroke-width="2" /><text x="247" y="192" text-anchor="middle" font-size="15" fill="#8a3a1a">الاحترام</text>
+<rect x="320" y="160" width="115" height="50" rx="10" fill="#fff" stroke="#c0603a" stroke-width="2" /><text x="377" y="192" text-anchor="middle" font-size="15" fill="#8a3a1a">التسامح</text>
+<rect x="60" y="250" width="470" height="90" rx="10" fill="#eaf7ea" stroke="#2f7a3a" stroke-width="2" /><text x="295" y="285" text-anchor="middle" font-size="18" fill="#2f7a3a">التكنولوجيا · احترام القوانين · الاجتهاد</text>
+<text x="295" y="315" text-anchor="middle" font-size="16" fill="#2f7a3a">دورنا لبناء مدينة المستقبل</text>
+</svg>

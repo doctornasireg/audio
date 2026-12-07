@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" width="600" height="420" font-family="Tahoma, Arial, sans-serif">
+<rect width="600" height="420" fill="#fbf7ef" />
+<g stroke="#c9a227" stroke-width="3" fill="#fff">
+<rect x="30" y="40" width="255" height="160" rx="12" />
+<rect x="315" y="40" width="255" height="160" rx="12" />
+<rect x="30" y="220" width="255" height="160" rx="12" />
+<rect x="315" y="220" width="255" height="160" rx="12" />
+</g>
+<g>
+<circle cx="157" cy="110" r="46" fill="none" stroke="#c0392b" stroke-width="3" />
+<path d="M157 60 l12 44 l-12 -10 l-12 10 z" fill="#c0392b" />
+<path d="M157 160 l12 -44 l-12 10 l-12 -10 z" fill="#7f8c8d" />
+<path d="M107 110 l44 12 l-10 -12 l10 -12 z" fill="#7f8c8d" />
+<path d="M207 110 l-44 12 l10 -12 l-10 -12 z" fill="#7f8c8d" />
+<text x="157" y="185" text-anchor="middle" font-size="20" fill="#5a4410">وردة البوصلة</text>
+</g>
+<g>
+<rect x="345" y="70" width="200" height="14" fill="#1f6fb2" />
+<rect x="345" y="98" width="100" height="14" fill="#1f6fb2" />
+<rect x="345" y="126" width="50" height="14" fill="#1f6fb2" />
+<text x="442" y="185" text-anchor="middle" font-size="20" fill="#5a4410">مقياس الرسم</text>
+</g>
+<g>
+<rect x="60" y="255" width="34" height="24" fill="#1f6fb2" />
+<text x="104" y="275" font-size="19" fill="#333">مسطحات مائية</text>
+<rect x="60" y="292" width="34" height="24" fill="#7fb069" />
+<text x="104" y="312" font-size="19" fill="#333">سهول</text>
+<rect x="60" y="329" width="34" height="24" fill="#a97142" />
+<text x="104" y="349" font-size="19" fill="#333">جبال وهضاب</text>
+<text x="157" y="240" text-anchor="middle" font-size="20" fill="#5a4410">مفتاح الخريطة</text>
+</g>
+<g>
+<rect x="345" y="250" width="195" height="34" rx="6" fill="#f3e2b0" stroke="#c9a227" stroke-width="2" />
+<text x="442" y="274" text-anchor="middle" font-size="19" fill="#5a4410">عنوان الخريطة</text>
+<text x="442" y="345" text-anchor="middle" font-size="20" fill="#5a4410">عنوان الخريطة</text>
+</g>
+</svg>

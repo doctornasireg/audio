@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" width="600" height="380" font-family="Tahoma, Arial, sans-serif">
+<rect width="600" height="380" fill="#fbf7ef" />
+<g>
+<rect x="30" y="60" width="240" height="250" rx="10" fill="#fff" stroke="#c9a227" stroke-width="4" />
+<rect x="30" y="150" width="120" height="4" fill="#c9a227" />
+<rect x="150" y="60" width="4" height="90" fill="#c9a227" />
+<rect x="150" y="200" width="4" height="110" fill="#c9a227" />
+<circle cx="60" cy="110" r="16" fill="#e8dcc0" stroke="#c9a227" stroke-width="2" />
+<text x="150" y="345" text-anchor="middle" font-size="24" fill="#5a4410">مخطط</text>
+</g>
+<g>
+<rect x="330" y="60" width="240" height="250" rx="10" fill="#eaf4fb" stroke="#2b7fb8" stroke-width="4" />
+<path d="M350 250 q40 -60 90 -30 q50 30 100 -10 v80 h-190 z" fill="#cfe6b8" stroke="#5b8f3a" stroke-width="3" />
+<path d="M360 130 l40 30 l-40 30 z" fill="#b5772b" opacity="0.85" />
+<circle cx="470" cy="110" r="26" fill="none" stroke="#c0392b" stroke-width="3" />
+<path d="M470 88 l10 22 l-10 -6 l-10 6 z" fill="#c0392b" />
+<text x="450" y="345" text-anchor="middle" font-size="24" fill="#1d5b83">خريطة</text>
+</g>
+<path d="M290 185 l30 -12 v24 z" fill="#8a8a8a" />
+</svg>

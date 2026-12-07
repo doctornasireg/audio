@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" width="600" height="380" font-family="Tahoma, Arial, sans-serif">
+<rect width="600" height="380" fill="#fbf7ef" />
+<g>
+<rect x="25" y="50" width="255" height="250" rx="14" fill="#f7efdc" stroke="#a97142" stroke-width="3" />
+<text x="152" y="85" text-anchor="middle" font-size="21" fill="#7a4f28">قديمًا</text>
+<rect x="60" y="180" width="70" height="60" fill="#d9c08a" stroke="#a97142" stroke-width="3" />
+<rect x="145" y="195" width="55" height="45" fill="#d9c08a" stroke="#a97142" stroke-width="3" />
+<rect x="215" y="185" width="45" height="55" fill="#d9c08a" stroke="#a97142" stroke-width="3" />
+<path d="M60 250 q60 -8 200 0" stroke="#8a6a22" stroke-width="6" fill="none" stroke-dasharray="4 6" />
+<rect x="90" y="270" width="60" height="20" rx="5" fill="#c0603a" />
+<circle cx="102" cy="292" r="7" fill="#5b6b75" /><circle cx="138" cy="292" r="7" fill="#5b6b75" />
+<text x="152" y="330" text-anchor="middle" font-size="15" fill="#7a4f28">منازل بسيطة · طرق ضيقة</text>
+</g>
+<g>
+<rect x="320" y="50" width="255" height="250" rx="14" fill="#eaf4fb" stroke="#2b7fb8" stroke-width="3" />
+<text x="447" y="85" text-anchor="middle" font-size="21" fill="#1d5b83">حديثًا</text>
+<g fill="#9fb2bd" stroke="#5b6b75" stroke-width="2">
+<rect x="350" y="150" width="40" height="95" /><rect x="396" y="120" width="40" height="125" /><rect x="442" y="160" width="40" height="85" /><rect x="488" y="135" width="40" height="110" />
+</g>
+<rect x="340" y="250" width="215" height="22" fill="#5b6b75" />
+<path d="M352 261 h190" stroke="#f4f9fd" stroke-width="3" stroke-dasharray="12 10" />
+<rect x="360" y="275" width="70" height="16" rx="5" fill="#2b7fb8" /><circle cx="375" cy="293" r="6" fill="#333" /><circle cx="415" cy="293" r="6" fill="#333" />
+<text x="447" y="330" text-anchor="middle" font-size="15" fill="#1d5b83">أحياء جديدة · طرق ممهدة</text>
+</g>
+</svg>

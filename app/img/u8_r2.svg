@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" width="600" height="380" font-family="Tahoma, Arial, sans-serif">
+<rect width="600" height="380" fill="#fbf7ef" />
+<rect x="0" y="0" width="600" height="380" fill="#eaf4fb" />
+<text x="300" y="40" text-anchor="middle" font-size="24" fill="#1d5b83">تخطيط المدينة في الحاضر</text>
+<rect x="60" y="70" width="90" height="50" rx="4" fill="#cfe3f2" stroke="#2b7fb8" stroke-width="2" />
+<rect x="60" y="140" width="90" height="50" rx="4" fill="#cfe3f2" stroke="#2b7fb8" stroke-width="2" />
+<rect x="60" y="210" width="90" height="50" rx="4" fill="#cfe3f2" stroke="#2b7fb8" stroke-width="2" />
+<rect x="180" y="70" width="90" height="50" rx="4" fill="#cfe3f2" stroke="#2b7fb8" stroke-width="2" />
+<rect x="180" y="140" width="90" height="50" rx="4" fill="#cfe3f2" stroke="#2b7fb8" stroke-width="2" />
+<rect x="180" y="210" width="90" height="50" rx="4" fill="#cfe3f2" stroke="#2b7fb8" stroke-width="2" />
+<rect x="300" y="70" width="90" height="50" rx="4" fill="#cfe3f2" stroke="#2b7fb8" stroke-width="2" />
+<rect x="300" y="140" width="90" height="50" rx="4" fill="#cfe3f2" stroke="#2b7fb8" stroke-width="2" />
+<rect x="300" y="210" width="90" height="50" rx="4" fill="#cfe3f2" stroke="#2b7fb8" stroke-width="2" />
+<rect x="420" y="70" width="90" height="50" rx="4" fill="#cfe3f2" stroke="#2b7fb8" stroke-width="2" />
+<rect x="420" y="140" width="90" height="50" rx="4" fill="#cfe3f2" stroke="#2b7fb8" stroke-width="2" />
+<rect x="420" y="210" width="90" height="50" rx="4" fill="#cfe3f2" stroke="#2b7fb8" stroke-width="2" />
+<rect x="40" y="290" width="520" height="16" fill="#9aa5ab" /><rect x="40" y="330" width="520" height="16" fill="#9aa5ab" />
+<text x="300" y="325" text-anchor="middle" font-size="16" fill="#555">طرق ومرافق منظمة</text>
+</svg>

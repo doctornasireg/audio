@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="600" height="360" font-family="Tahoma, Arial, sans-serif">
+<rect width="600" height="360" fill="#fbf7ef" />
+<path d="M0 250 q120 -40 260 -10 q140 30 340 -20 v140 H0 z" fill="#cfe6b8" />
+<path d="M0 210 q150 -30 300 0 q150 30 300 -10 v40 q-150 40 -300 10 q-150 -30 -300 0 z" fill="#8fc7e8" />
+<g fill="#d9c08a" stroke="#a97142" stroke-width="2">
+<rect x="60" y="140" width="46" height="40" /><rect x="118" y="150" width="38" height="34" /><rect x="168" y="132" width="50" height="46" />
+</g>
+<g stroke="#5b8f3a" stroke-width="4" fill="none">
+<path d="M250 210 v-40 M250 180 l-14 -14 M250 180 l14 -14" />
+<path d="M300 215 v-40 M300 185 l-14 -14 M300 185 l14 -14" />
+<path d="M350 212 v-40 M350 182 l-14 -14 M350 182 l14 -14" />
+</g>
+<g fill="#7b4fa0"><rect x="420" y="120" width="26" height="60" /><rect x="456" y="140" width="26" height="40" /><rect x="492" y="110" width="26" height="70" /></g>
+<text x="300" y="320" text-anchor="middle" font-size="20" fill="#3f6b25">مياه عذبة وتربة خصبة ← زراعة ← مساكن ← قرى ومدن</text>
+</svg>

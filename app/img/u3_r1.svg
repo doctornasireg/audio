@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" width="600" height="380" font-family="Tahoma, Arial, sans-serif">
+<rect width="600" height="380" fill="#fbf7ef" />
+<g stroke="#c9a227" stroke-width="3" fill="#fff">
+<rect x="20" y="70" width="170" height="220" rx="12" />
+<rect x="215" y="70" width="170" height="220" rx="12" />
+<rect x="410" y="70" width="170" height="220" rx="12" />
+</g>
+<g>
+<path d="M55 210 q30 -50 55 -10 q25 40 55 -20 v60 h-110 z" fill="#e6d3a3" stroke="#b08d3c" stroke-width="2" />
+<path d="M45 120 q40 -15 60 5 q-20 20 -60 5 z" fill="#cfe6b8" />
+<circle cx="105" cy="160" r="7" fill="#c0392b" />
+<text x="105" y="278" text-anchor="middle" font-size="18" fill="#5a4410">بردية وخرائط قديمة</text>
+</g>
+<g>
+<circle cx="300" cy="150" r="58" fill="#eaf4fb" stroke="#2b7fb8" stroke-width="3" />
+<path d="M270 120 q40 -20 70 10 q-10 40 -50 45 q-35 -5 -20 -55 z" fill="#cfe6b8" />
+<path d="M255 190 q40 -10 80 0" stroke="#a97142" stroke-width="4" fill="none" />
+<text x="300" y="278" text-anchor="middle" font-size="18" fill="#5a4410">خريطة الإدريسي</text>
+</g>
+<g>
+<rect x="440" y="105" width="110" height="150" rx="10" fill="#1f2b38" />
+<rect x="448" y="115" width="94" height="120" rx="4" fill="#2b7fb8" />
+<path d="M470 200 l20 -40 l18 26 l16 -18 v42 z" fill="#7fb069" />
+<circle cx="505" cy="150" r="9" fill="#c0392b" />
+<text x="495" y="278" text-anchor="middle" font-size="18" fill="#5a4410">خريطة رقمية</text>
+</g>
+<path d="M195 180 l15 -8 v16 z" fill="#8a8a8a" />
+<path d="M390 180 l15 -8 v16 z" fill="#8a8a8a" />
+</svg>

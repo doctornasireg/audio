@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" width="600" height="380" font-family="Tahoma, Arial, sans-serif">
+<rect width="600" height="380" fill="#fbf7ef" />
+<rect x="0" y="320" width="600" height="60" fill="#e4efd8" />
+<rect x="0" y="332" width="600" height="14" fill="#9aa5ab" />
+<rect x="40" y="140" width="230" height="160" rx="6" fill="#f7d9c9" stroke="#c0603a" stroke-width="3" />
+<rect x="52.0" y="158" width="60.66666666666667" height="22" fill="#fff" stroke="#c0603a" stroke-width="2" />
+<rect x="120.66666666666667" y="158" width="60.66666666666667" height="22" fill="#fff" stroke="#c0603a" stroke-width="2" />
+<rect x="189.33333333333334" y="158" width="60.66666666666667" height="22" fill="#fff" stroke="#c0603a" stroke-width="2" />
+<rect x="141.0" y="260" width="28" height="40" fill="#c0603a" />
+<text x="155.0" y="326" text-anchor="middle" font-size="18" fill="#444">السوق</text>
+<path d="M50 140h210l-10-30h-190z" fill="#e0733a" stroke="#c0603a" stroke-width="3" />
+<rect x="330" y="140" width="110" height="160" rx="6" fill="#e5e5d0" stroke="#8a8a4a" stroke-width="3" />
+<rect x="342.0" y="158" width="20.666666666666668" height="22" fill="#fff" stroke="#8a8a4a" stroke-width="2" />
+<rect x="370.6666666666667" y="158" width="20.666666666666668" height="22" fill="#fff" stroke="#8a8a4a" stroke-width="2" />
+<rect x="399.3333333333333" y="158" width="20.666666666666668" height="22" fill="#fff" stroke="#8a8a4a" stroke-width="2" />
+<rect x="371.0" y="260" width="28" height="40" fill="#8a8a4a" />
+<text x="385.0" y="326" text-anchor="middle" font-size="18" fill="#444">البريد</text>
+<rect x="460" y="140" width="110" height="160" rx="6" fill="#dff0e0" stroke="#3a8a4a" stroke-width="3" />
+<rect x="472.0" y="158" width="20.666666666666668" height="22" fill="#fff" stroke="#3a8a4a" stroke-width="2" />
+<rect x="500.6666666666667" y="158" width="20.666666666666668" height="22" fill="#fff" stroke="#3a8a4a" stroke-width="2" />
+<rect x="529.3333333333334" y="158" width="20.666666666666668" height="22" fill="#fff" stroke="#3a8a4a" stroke-width="2" />
+<rect x="501.0" y="260" width="28" height="40" fill="#3a8a4a" />
+<text x="515.0" y="326" text-anchor="middle" font-size="18" fill="#444">البنك</text>
+<text x="300" y="60" text-anchor="middle" font-size="24" fill="#7a4f28">أماكن تجارية وأخرى</text>
+</svg>

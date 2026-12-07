@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" width="600" height="380" font-family="Tahoma, Arial, sans-serif">
+<rect width="600" height="380" fill="#fbf7ef" />
+<g>
+<rect x="25" y="60" width="170" height="250" rx="14" fill="#fdeaea" stroke="#c0392b" stroke-width="3" />
+<circle cx="110" cy="120" r="30" fill="#c0392b" /><path d="M98 120 l9 11 l17 -22" stroke="#fff" stroke-width="5" fill="none" />
+<text x="110" y="190" text-anchor="middle" font-size="22" fill="#8e2a1e">حقائق</text>
+<text x="110" y="225" text-anchor="middle" font-size="15" fill="#8e2a1e">معلومات صحيحة</text>
+<text x="110" y="250" text-anchor="middle" font-size="15" fill="#8e2a1e">تم التأكد منها</text>
+<text x="110" y="275" text-anchor="middle" font-size="15" fill="#8e2a1e">ويمكن إثباتها</text>
+</g>
+<g>
+<rect x="215" y="60" width="170" height="250" rx="14" fill="#eef6ef" stroke="#5b8f3a" stroke-width="3" />
+<circle cx="300" cy="120" r="30" fill="#5b8f3a" /><path d="M288 118 q12 -14 24 0" stroke="#fff" stroke-width="4" fill="none" /><circle cx="300" cy="128" r="4" fill="#fff" />
+<text x="300" y="190" text-anchor="middle" font-size="22" fill="#3f6b25">آراء</text>
+<text x="300" y="225" text-anchor="middle" font-size="15" fill="#3f6b25">وجهات نظر شخصية</text>
+<text x="300" y="250" text-anchor="middle" font-size="15" fill="#3f6b25">قد تكون صحيحة</text>
+<text x="300" y="275" text-anchor="middle" font-size="15" fill="#3f6b25">أو غير صحيحة</text>
+</g>
+<g>
+<rect x="405" y="60" width="170" height="250" rx="14" fill="#f3eaf8" stroke="#7b4fa0" stroke-width="3" />
+<circle cx="490" cy="120" r="30" fill="#7b4fa0" /><text x="490" y="132" text-anchor="middle" font-size="30" fill="#fff">؟</text>
+<text x="490" y="190" text-anchor="middle" font-size="22" fill="#5a2f7a">شائعات</text>
+<text x="490" y="225" text-anchor="middle" font-size="15" fill="#5a2f7a">أخبار غير صحيحة</text>
+<text x="490" y="250" text-anchor="middle" font-size="15" fill="#5a2f7a">يتناقلها الناس</text>
+<text x="490" y="275" text-anchor="middle" font-size="15" fill="#5a2f7a">دون معرفة مصدرها</text>
+</g>
+</svg>

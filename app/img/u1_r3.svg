@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" font-family="Tahoma, 'Segoe UI', system-ui, sans-serif">
+<rect width="800" height="500" rx="28" fill="#fbf5e6" />
+<text x="400" y="52" text-anchor="middle" font-size="30" font-weight="bold" fill="#1f6f5c">مخطط منزل من فوق</text>
+<rect x="90" y="80" width="620" height="340" rx="14" fill="#ffffff" stroke="#1f6f5c" stroke-width="8" />
+<g stroke="#1f6f5c" stroke-width="5">
+<line x1="330" y1="80" x2="330" y2="420" />
+<line x1="540" y1="80" x2="540" y2="420" />
+<line x1="330" y1="250" x2="540" y2="250" />
+<line x1="540" y1="250" x2="710" y2="250" />
+</g>
+<g font-size="24" fill="#2b3a42" text-anchor="middle">
+<text x="210" y="250">غرفة نوم</text>
+<text x="435" y="180">استقبال</text>
+<text x="435" y="345">مطبخ</text>
+<text x="625" y="175">حمام</text>
+<text x="625" y="345">شرفة</text>
+</g>
+<g fill="#cfe6f2" stroke="#7fb3c9" stroke-width="3">
+<rect x="120" y="330" width="150" height="70" rx="8" /><text x="195" y="375" text-anchor="middle" font-size="22" fill="#2b3a42">سرير</text>
+</g>
+<g fill="#f6c445" stroke="#e0a800" stroke-width="3">
+<rect x="360" y="200" width="150" height="34" rx="6" />
+<rect x="360" y="380" width="90" height="30" rx="6" />
+</g>
+<g fill="#9dc7b8"><rect x="560" y="300" width="70" height="60" rx="6" /></g>
+<rect x="600" y="392" width="90" height="28" rx="6" fill="#ffffff" stroke="#1f6f5c" stroke-width="5" />
+<text x="400" y="462" text-anchor="middle" font-size="26" fill="#4b6b63">المخطط بيرسم المكان كأننا بنشوفه من فوق</text>
+</svg>

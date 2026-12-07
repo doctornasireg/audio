@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" width="600" height="380" font-family="Tahoma, Arial, sans-serif">
+<rect width="600" height="380" fill="#fbf7ef" />
+<g fill="#fff" stroke="#c9a227" stroke-width="3">
+<rect x="30" y="40" width="150" height="90" rx="10" /><rect x="30" y="150" width="150" height="90" rx="10" /><rect x="30" y="260" width="150" height="90" rx="10" />
+</g>
+<text x="105" y="80" text-anchor="middle" font-size="18" fill="#5a4410">مصدر أولي</text>
+<text x="105" y="105" text-anchor="middle" font-size="14" fill="#6b5a2a">بردية ونقوش</text>
+<text x="105" y="190" text-anchor="middle" font-size="18" fill="#5a4410">مصدر ثانوي</text>
+<text x="105" y="215" text-anchor="middle" font-size="14" fill="#6b5a2a">مقال وموسوعة</text>
+<text x="105" y="300" text-anchor="middle" font-size="18" fill="#5a4410">مصدر تالت</text>
+<text x="105" y="325" text-anchor="middle" font-size="14" fill="#6b5a2a">كتاب مؤرخ</text>
+<g>
+<rect x="230" y="90" width="330" height="240" rx="16" fill="#eef6ef" stroke="#5b8f3a" stroke-width="3" />
+<text x="395" y="140" text-anchor="middle" font-size="20" fill="#3f6b25">معلومات شاملة ودقيقة</text>
+<text x="395" y="190" text-anchor="middle" font-size="20" fill="#3f6b25">مقارنة والتأكد من الصحة</text>
+<text x="395" y="240" text-anchor="middle" font-size="20" fill="#3f6b25">تجنّب التحيز لمصدر واحد</text>
+<circle cx="395" cy="285" r="22" fill="#7fb069" /><path d="M385 285 l8 10 l16 -20" stroke="#fff" stroke-width="4" fill="none" />
+</g>
+<path d="M185 85 l40 -10 v20 z" fill="#8a8a8a" /><path d="M185 195 h40 v-8 l14 8 l-14 8 z" fill="#8a8a8a" /><path d="M185 305 l40 10 v-20 z" fill="#8a8a8a" />
+</svg>

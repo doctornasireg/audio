@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" width="600" height="380" font-family="Tahoma, Arial, sans-serif">
+<rect width="600" height="380" fill="#fbf7ef" />
+<g>
+<circle cx="150" cy="110" r="46" fill="#f0d7b6" stroke="#a97142" stroke-width="3" />
+<path d="M104 110 q46 -60 92 0 q-46 -22 -92 0 z" fill="#2f6f8f" />
+<rect x="108" y="150" width="84" height="120" rx="16" fill="#7b4fa0" />
+<circle cx="150" cy="270" r="26" fill="none" stroke="#c9a227" stroke-width="4" />
+<path d="M150 250 v40 M130 270 h40" stroke="#c9a227" stroke-width="3" />
+<text x="150" y="330" text-anchor="middle" font-size="21" fill="#5a4410">مريم الإسطرلابي</text>
+</g>
+<g>
+<rect x="270" y="70" width="300" height="110" rx="12" fill="#fff" stroke="#c9a227" stroke-width="3" />
+<text x="420" y="105" text-anchor="middle" font-size="19" fill="#5a4410">القرن الرابع الهجري</text>
+<text x="420" y="140" text-anchor="middle" font-size="19" fill="#5a4410">العاشر الميلادي</text>
+<text x="420" y="168" text-anchor="middle" font-size="17" fill="#6b5a2a">علم الفلك</text>
+<rect x="270" y="200" width="300" height="110" rx="12" fill="#eaf4fb" stroke="#2b7fb8" stroke-width="3" />
+<text x="420" y="232" text-anchor="middle" font-size="17" fill="#1d5b83">اتجاه القبلة</text>
+<text x="420" y="262" text-anchor="middle" font-size="17" fill="#1d5b83">أوقات الصلاة</text>
+<text x="420" y="292" text-anchor="middle" font-size="17" fill="#1d5b83">بداية الشهور القمرية</text>
+</g>
+</svg>
