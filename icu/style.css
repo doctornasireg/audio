@@ -106,3 +106,6 @@ audio{width:100%;margin:6px 0 2px}
 .scard h3{margin:0;font-size:1.02rem;line-height:1.3;font-weight:700}
 .scard .sub{display:block;margin-top:3px;font-size:.84rem;color:var(--muted)}
 .scard .chev{color:var(--muted);font-size:1.1rem}
+
+/* Star: this topic carries material merged in from the old book. */
+.star{color:#c9a227;font-size:.95rem;margin-inline-start:6px;vertical-align:baseline}

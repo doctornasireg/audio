@@ -16,6 +16,24 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
     });
   }
+  // A part is starred when it carries material merged in from the old book.
+  // rec.merged = { voice: [old book pages], defs: [...], recall: [...], mcqs: [...], case: [...] }
+  function mergedPages(rec, part) {
+    var m = rec && rec.merged;
+    var pages = m && m[part];
+    return pages && pages.length ? pages : null;
+  }
+  function mergedParts(rec) {
+    var m = rec && rec.merged;
+    if (!m) return [];
+    return ['voice', 'recall', 'defs', 'mcqs', 'case'].filter(function (k) { return m[k] && m[k].length; });
+  }
+  function starEl(pages) {
+    var s = el('span', 'star', '\u2605');
+    s.title = pages && pages.length ? 'Merged with the old book, page ' + pages.join(', ') : 'Merged with the old book';
+    return s;
+  }
+
   function findChapter(num) {
     for (var i = 0; i < S.length; i++) {
       for (var j = 0; j < S[i].chapters.length; j++) {
@@ -76,7 +94,9 @@
     var pick = el('div', 'pick');
     s.chapters.forEach(function (c) {
       var rec = C[c.num] || {};
-      pick.appendChild(pickCard(c.num, c.title, rec.voice ? 'Voice explanation ready' : 'Not built yet', '#/c/' + c.num));
+      var card = pickCard(c.num, c.title, rec.voice ? 'Voice explanation ready' : 'Not built yet', '#/c/' + c.num);
+      if (mergedParts(rec).length) card.querySelector('h3').appendChild(starEl(null));
+      pick.appendChild(card);
     });
     app.appendChild(pick);
   }
@@ -212,12 +232,14 @@
     return c;
   }
 
-  function menuBtn(label, sub, href) {
+  function menuBtn(label, sub, href, pages) {
     var b = el('button', 'scard');
     b.type = 'button';
     var body = el('div', 'body');
-    body.appendChild(el('h3', null, esc(label)));
-    if (sub) body.appendChild(el('span', 'sub', sub));
+    var h = el('h3', null, esc(label));
+    if (pages) h.appendChild(starEl(pages));
+    body.appendChild(h);
+    if (sub) body.appendChild(el('span', 'sub', sub + (pages ? ' \u00B7 old book p. ' + pages.join(', ') : '')));
     b.appendChild(body);
     b.appendChild(el('span', 'chev', '\u203A'));
     b.addEventListener('click', function () { location.hash = href; });
@@ -263,7 +285,7 @@
     var pick = el('div', 'pick');
     var list = parts(rec);
     list.forEach(function (p) {
-      pick.appendChild(menuBtn(PART_TITLES[p[0]], p[1], '#/c/' + num + '/' + p[0]));
+      pick.appendChild(menuBtn(PART_TITLES[p[0]], p[1], '#/c/' + num + '/' + p[0], mergedPages(rec, p[0])));
     });
     if (!list.length) pick.appendChild(el('p', 'note', 'Nothing is built for this chapter yet.'));
     app.appendChild(pick);
