@@ -1475,7 +1475,7 @@ function runQuestion(q, qa, fb, done) {
     if (answered) return; answered = true;
     const why = qReason(q);
     fb.innerHTML = `<div>${teacherSays((ok ? 'برافو! ' : 'مفيش مشكلة، خلّينا نفهمها سوا. ') + esc(why))}</div>`;
-    speak((ok ? 'برافو! ' : 'مفيش مشكلة. ') + why);
+    speak(isEnPrimary() ? ((ok ? 'Well done! ' : 'No problem. ') + (q.whyEn || why)) : ((ok ? 'برافو! ' : 'مفيش مشكلة. ') + why));
     fb.scrollIntoView({ block: 'center', behavior: 'smooth' });
     done({ correct: ok && attempts === 0, solved: ok, answer: answerText, rightText, wrong });
   };
