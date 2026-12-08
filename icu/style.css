@@ -150,3 +150,19 @@ ul.sl li { margin:4px 0; line-height:1.45; }
 .fm-leaves { margin: 9px 0 0 6px; padding-left: 9px; border-left: 2px solid var(--c); }
 .fm-leaf { position: relative; background: #fff; border: 1px solid var(--c); border-left: 4px solid var(--c); border-radius: 8px; padding: 6px 8px; font-size: 0.78rem; line-height: 1.32; margin: 6px 0; }
 .fm-leaf:before { content: ''; position: absolute; left: -15px; top: 50%; width: 9px; height: 2px; background: var(--c); opacity: 0.7; }
+
+/* Voice player with seeking and line highlighting */
+.seek { position: relative; height: 30px; background: #e8eff3; border-radius: 9px; cursor: pointer; touch-action: none; overflow: hidden; }
+.seek .track { position: absolute; inset: 0; }
+.seek .fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: #b9d4e0; }
+.seek .segs { position: absolute; inset: 0; display: flex; gap: 2px; padding: 2px; }
+.seek .seg { flex: 1 1 0; background: rgba(29,111,139,0.13); border-radius: 4px; }
+.seek .seg.done { background: rgba(29,111,139,0.30); }
+.seek .seg.on { background: #1d6f8b; }
+.times { display: flex; justify-content: space-between; font-size: 0.8rem; color: #4a5c66; margin-top: 6px; font-variant-numeric: tabular-nums; }
+.ctrls { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 10px; }
+.cbtn { border: 1px solid #c8dbe4; background: #fff; color: #123b4f; border-radius: 999px; padding: 10px 16px; font-size: 0.92rem; font-weight: 600; min-width: 64px; }
+.cbtn.play { background: #123b4f; color: #fff; border-color: #123b4f; min-width: 74px; }
+.linenote { text-align: center; font-size: 0.8rem; color: #4a5c66; margin: 8px 0 0; min-height: 1em; }
+
+.vcap { text-align: center; font-size: 0.82rem; color: #4a5c66; margin: 6px 0 0; }

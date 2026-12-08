@@ -103,19 +103,138 @@
     app.appendChild(pick);
   }
 
-  function playerEl(rec) {
-    var a = document.createElement('audio');
-    a.controls = true;
-    a.preload = 'metadata';
-    a.src = rec.voice;
-    a.style.width = '100%';
-    return a;
+  function fmtTime(t) {
+    if (!isFinite(t) || t < 0) t = 0;
+    var m = Math.floor(t / 60), sec = Math.floor(t % 60);
+    return m + ':' + (sec < 10 ? '0' : '') + sec;
   }
 
-  function voiceCard(rec) {
+  function voiceCard(rec, num) {
     var c = el('div', 'card');
-    c.appendChild(playerEl(rec));
-    c.appendChild(el('p', null, rec.dur ? 'Recorded voice explanation, ' + rec.dur + '.' : 'Recorded voice explanation.'));
+    var a = document.createElement('audio');
+    a.preload = 'metadata';
+    a.src = rec.voice;
+    a.style.display = 'none';
+    c.appendChild(a);
+
+    var seek = el('div', 'seek');
+    var track = el('div', 'track');
+    var fill = el('div', 'fill');
+    track.appendChild(fill);
+    seek.appendChild(track);
+    var segWrap = el('div', 'segs');
+    seek.appendChild(segWrap);
+    c.appendChild(seek);
+
+    var times = el('div', 'times');
+    var cur = el('span', 'cur', '0:00');
+    var tot = el('span', 'tot', '0:00');
+    times.appendChild(cur);
+    times.appendChild(tot);
+    c.appendChild(times);
+
+    var row = el('div', 'ctrls');
+    var back = el('button', 'cbtn', '\u21BA 15');
+    var play = el('button', 'cbtn play', '\u25B6');
+    var fwd = el('button', 'cbtn', '15 \u21BB');
+    back.type = 'button'; play.type = 'button'; fwd.type = 'button';
+    back.setAttribute('aria-label', 'Back fifteen seconds');
+    fwd.setAttribute('aria-label', 'Forward fifteen seconds');
+    row.appendChild(back);
+    row.appendChild(play);
+    row.appendChild(fwd);
+    c.appendChild(row);
+
+    var lineNote = el('p', 'linenote', '');
+    c.appendChild(lineNote);
+    if (rec.dur) c.appendChild(el('p', 'vcap', 'Recorded voice explanation, ' + rec.dur + '.'));
+
+    var lines = null, segEls = [];
+
+    function duration() {
+      if (isFinite(a.duration) && a.duration > 0) return a.duration;
+      var last = lines && lines.length ? lines[lines.length - 1].end : 0;
+      return last || 0;
+    }
+    function seekTo(t) {
+      var d = duration();
+      if (t < 0) t = 0;
+      if (d && t > d) t = d;
+      try { a.currentTime = t; } catch (e) {}
+      paint();
+    }
+    function lineAt(t) {
+      if (!lines) return -1;
+      for (var i = 0; i < lines.length; i++) {
+        if (t >= lines[i].start && t < lines[i].end) return i;
+      }
+      return t >= (lines.length ? lines[lines.length - 1].end : 0) ? lines.length - 1 : -1;
+    }
+    function paint() {
+      var d = duration(), t = a.currentTime || 0;
+      var pct = d ? Math.min(100, (t / d) * 100) : 0;
+      fill.style.width = pct + '%';
+      cur.textContent = fmtTime(t);
+      tot.textContent = fmtTime(d);
+      var i = lineAt(t);
+      for (var k = 0; k < segEls.length; k++) {
+        segEls[k].className = 'seg' + (k < i ? ' done' : '') + (k === i ? ' on' : '');
+      }
+      if (lines) lineNote.textContent = i >= 0 ? 'Line ' + (i + 1) + ' of ' + lines.length : '';
+      play.textContent = a.paused ? '\u25B6' : '\u275A\u275A';
+    }
+
+    play.addEventListener('click', function () {
+      if (a.paused) { a.play().catch(function () {}); } else { a.pause(); }
+    });
+    back.addEventListener('click', function () { seekTo((a.currentTime || 0) - 15); });
+    fwd.addEventListener('click', function () { seekTo((a.currentTime || 0) + 15); });
+
+    var dragging = false;
+    function fromPointer(e) {
+      var r = seek.getBoundingClientRect();
+      var x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+      var ratio = r.width ? Math.min(1, Math.max(0, x / r.width)) : 0;
+      return ratio * duration();
+    }
+    seek.addEventListener('pointerdown', function (e) {
+      dragging = true;
+      seek.setPointerCapture && seek.setPointerCapture(e.pointerId);
+      seekTo(fromPointer(e));
+    });
+    seek.addEventListener('pointermove', function (e) { if (dragging) seekTo(fromPointer(e)); });
+    seek.addEventListener('pointerup', function () { dragging = false; });
+    seek.addEventListener('pointercancel', function () { dragging = false; });
+
+    a.addEventListener('loadedmetadata', paint);
+    a.addEventListener('timeupdate', paint);
+    a.addEventListener('play', paint);
+    a.addEventListener('pause', paint);
+    a.addEventListener('ended', paint);
+
+    if (num) {
+      fetch('data/timing/ch' + num + '.json', { cache: 'no-cache' }).then(function (r) {
+        return r.ok ? r.json() : null;
+      }).then(function (data) {
+        if (!data || !data.lines || !data.lines.length) return;
+        lines = data.lines;
+        segWrap.innerHTML = '';
+        segEls = [];
+        var total = data.total || lines[lines.length - 1].end || 1;
+        lines.forEach(function (ln, idx) {
+          var seg = el('div', 'seg');
+          seg.style.flexGrow = String(Math.max(1, (ln.end - ln.start) / total * 1000));
+          seg.title = 'Line ' + (idx + 1);
+          seg.addEventListener('click', function (e) {
+            e.stopPropagation();
+            seekTo(ln.start + 0.01);
+          });
+          segWrap.appendChild(seg);
+          segEls.push(seg);
+        });
+        paint();
+      }).catch(function () {});
+    }
     return c;
   }
 
@@ -482,7 +601,7 @@
     app.appendChild(head);
 
     if (part === 'summary') { summaryCards(num).forEach(function (x) { app.appendChild(x); }); return; }
-    if (part === 'voice') app.appendChild(voiceCard(rec));
+    if (part === 'voice') app.appendChild(voiceCard(rec, num));
     else if (part === 'defs') app.appendChild(defsCard(rec));
     else if (part === 'recall') app.appendChild(recallCard(rec));
     else if (part === 'mcqs') app.appendChild(mcqsCard(rec));
