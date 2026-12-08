@@ -732,7 +732,7 @@ function goBack() {
 }
 function wireBackBar() {
   if (BNAV.length < 2) return;
-  if ($app.querySelector('#back') || $app.querySelector('#gback')) return;
+  if ($app.querySelector('#back, #gback, #dq, #pstep')) return;
   const bar = document.createElement('div');
   bar.className = 'backbar';
   const b = document.createElement('button');
