@@ -2012,7 +2012,7 @@ function diffCard(saidTxt, refTxt, refEn) {
     <p class="line"><b>إنت قلت:</b> ${saidTxt ? esc(saidTxt) : '—'}</p>
     ${miss.length ? `<p class="miss">ناقصك: ${miss.map(esc).join('، ')}</p>` : ''}
     ${opp.length ? `<p class="opp">في حتة مقلوبة: ${opp.map(esc).join('، ')}. راجعها في التعريف.</p>` : ''}
-    <p class="note">مش لازم تقولها بنفس الكلمات. المهم المعنى يوصل.</p>
+    <p class="note">قربت. راجعها بنفس كلمات الكتاب.</p>
     <span class="say" data-say="${esc(spoken)}" hidden></span>
   </div>`;
 }
@@ -2152,7 +2152,7 @@ function defCompare(k, mode, said) {
         <div class="row"><button class="btn alt small" id="hear2">${IC.spk(24)} اسمع التعريف</button></div>
       </div>
     </div>
-    <p class="note">قارن كلامك بالتعريف بنفسك. مش لازم تكون زي الدرس بالحرف، المهم تكون فاهم.</p>
+    <p class="note">قارن كلامك بتعريف الكتاب كلمة بكلمة.</p>
     <div class="row"><button class="btn" id="nxt">تعريف تاني ◀</button><button class="btn alt" id="again">أعيديها بصوتك</button>
       <button class="btn alt small" id="cldef">إرجاع التعريف ده من الأول</button></div>`);
   document.getElementById('hear2').onclick = () => speak(defSay(d));
