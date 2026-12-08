@@ -84,3 +84,13 @@ audio{width:100%;margin:6px 0 2px}
 .opt.ok{border-color:var(--ok);background:#eef7f1;font-weight:600}
 .opt.no{border-color:#c8453b;background:#fdeeed}
 .why{margin-top:6px;font-size:.88rem;line-height:1.6;color:var(--muted);background:#f4f7f8;border-radius:10px;padding:10px 12px}
+
+.thead{font-size:.82rem;color:var(--muted);margin:6px 0 8px}
+.transcript ol{list-style:none;padding:0;margin:0;font-size:.9rem;line-height:1.65}
+.tline{padding:6px 8px;border-radius:8px;margin:0 0 2px;cursor:pointer;color:#3a4a54}
+.tline.cur{background:#eaf2f7;color:var(--ink);font-weight:600}
+.cstem{background:#f4f7f8;border-radius:12px;padding:12px 14px;margin:0 0 14px}
+.cstem p{margin:0 0 8px;font-size:.92rem;line-height:1.65;color:#2b3a44}
+.cstem p:last-child{margin-bottom:0}
+.step{border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
+.step:first-of-type{border-top:0}

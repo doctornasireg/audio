@@ -108,24 +108,102 @@
     c.appendChild(a);
 
     var lines = rec.lines && window[rec.lines];
-    if (lines && lines.length) {
+    var timing = rec.timing && window[rec.timing];
+    if (!lines || !lines.length) return c;
+
+    if (!timing) {
       var det = document.createElement('details');
       det.className = 'transcript';
       var sum = document.createElement('summary');
       sum.textContent = 'Transcript, ' + lines.length + ' lines';
       det.appendChild(sum);
-      var ol = document.createElement('ol');
-      lines.forEach(function (t) {
-        var li = document.createElement('li');
-        li.textContent = t;
-        ol.appendChild(li);
-      });
-      det.appendChild(ol);
+      var ol0 = document.createElement('ol');
+      lines.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; ol0.appendChild(li); });
+      det.appendChild(ol0);
       c.appendChild(det);
+      return c;
     }
+
+    var wrap = el('div', 'transcript');
+    wrap.appendChild(el('div', 'thead', 'Transcript, ' + lines.length + ' lines. Tap a line to jump to it.'));
+    var ol = document.createElement('ol');
+    var items = [];
+    lines.forEach(function (t, i) {
+      var li = document.createElement('li');
+      li.textContent = t;
+      li.className = 'tline';
+      li.addEventListener('click', function () {
+        if (timing.lines[i]) { a.currentTime = timing.lines[i].s; a.play(); }
+      });
+      items.push(li);
+      ol.appendChild(li);
+    });
+    wrap.appendChild(ol);
+    c.appendChild(wrap);
+
+    var cur = -1;
+    a.addEventListener('timeupdate', function () {
+      var t = a.currentTime, k = -1;
+      for (var i = 0; i < timing.lines.length; i++) {
+        if (t >= timing.lines[i].s && t < timing.lines[i].e) { k = i; break; }
+      }
+      if (k === cur) return;
+      if (cur > -1 && items[cur]) items[cur].classList.remove('cur');
+      cur = k;
+      if (cur > -1 && items[cur]) {
+        items[cur].classList.add('cur');
+        var r = items[cur].getBoundingClientRect();
+        if (r.top < 0 || r.bottom > window.innerHeight) {
+          items[cur].scrollIntoView({ block: 'center', behavior: 'smooth' });
+        }
+      }
+    });
     return c;
   }
 
+  function caseCard(rec) {
+    var c = el('div', 'card');
+    c.appendChild(el('h2', null, 'Patient-decision case'));
+    var cs = rec.case && window[rec.case];
+    if (!cs) { c.appendChild(el('p', null, 'Not built yet.')); return c; }
+    var stem = el('div', 'cstem');
+    cs.stem.forEach(function (p) { stem.appendChild(el('p', null, esc(p))); });
+    c.appendChild(stem);
+    var blocks = [];
+    cs.steps.forEach(function (st, i) {
+      var b = el('div', 'step');
+      b.appendChild(el('div', 'rq', esc(st.q)));
+      var note = el('div', 'why', '');
+      note.style.display = 'none';
+      st.o.forEach(function (opt) {
+        var o = el('button', 'opt', esc(opt.t));
+        o.type = 'button';
+        o.addEventListener('click', function () {
+          if (b.getAttribute('data-done')) return;
+          if (opt.ok) {
+            b.setAttribute('data-done', '1');
+            o.classList.add('ok');
+            note.textContent = opt.why;
+            note.style.display = 'block';
+            var kids = b.querySelectorAll('.opt');
+            for (var n = 0; n < kids.length; n++) kids[n].disabled = true;
+            if (blocks[i + 1]) { blocks[i + 1].style.display = 'block'; blocks[i + 1].scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+          } else {
+            o.classList.add('no');
+            o.disabled = true;
+            note.textContent = opt.why;
+            note.style.display = 'block';
+          }
+        });
+        b.appendChild(o);
+      });
+      b.appendChild(note);
+      if (i > 0) b.style.display = 'none';
+      blocks.push(b);
+      c.appendChild(b);
+    });
+    return c;
+  }
 
   function defsCard(rec) {
     var c = el('div', 'card');
@@ -220,6 +298,7 @@
     app.appendChild(defsCard(rec));
     app.appendChild(recallCard(rec));
     app.appendChild(mcqsCard(rec));
+    app.appendChild(caseCard(rec));
     app.appendChild(el('p', 'foot', 'ICU for Study'));
   }
 
