@@ -1,5 +1,6 @@
 /* ICU for Study, 3rd edition spine, read from the book's own table of contents (front matter pages 6 to 9).
-   16 sections, 63 chapters, chapter numbers and start pages exactly as the book prints them.
+   16 sections, 63 chapters, chapter numbers and start pages exactly as the book prints them,
+   plus section 17, added by his ruling: the six topics this edition does not print, kept as they are and starred as old only.
    This is the spine the app is being rebuilt on. Nothing live reads it yet: it is switched on with SPINE_V3_ON.
    id is permanent: content, audio and stars hang off it, never off the chapter number. */
 window.SPINE_V3 = {
@@ -98,6 +99,14 @@ window.SPINE_V3 = {
   ] },
   { n: 16, title: "Critical care ultrasound", page: 547, chapters: [
     { num: 63, id: "ultrasound", title: "Critical care ultrasound", page: 548 },
+  ] },
+  { n: 17, title: "Topics not in the 3rd edition", page: null, chapters: [
+    { num: 64, id: "cpr", title: "Cardiopulmonary resuscitation", page: null, oldOnly: true },
+    { num: 65, id: "stress-ulcer-prophylaxis", title: "Stress ulcer prophylaxis", page: null, oldOnly: true },
+    { num: 66, id: "intra-abdominal-hypertension", title: "Intra-abdominal hypertension", page: null, oldOnly: true },
+    { num: 67, id: "obstetric-critical-care", title: "Obstetric critical care", page: null, oldOnly: true },
+    { num: 68, id: "pediatric-critical-care", title: "Pediatric critical care", page: null, oldOnly: true },
+    { num: 69, id: "pharmacotherapy", title: "Pharmacotherapy", page: null, oldOnly: true },
   ] },
   ]
 };

@@ -90,8 +90,8 @@ window.SECTIONS = [
    video: { src, poster, minutes, title }   recall: [question, ...]
    definitions: [{ term, text }]            mcqs: [{ q, options:[...], answer:index, why }] */
 window.CONTENT = {
-  /* Chapter 3: the recorded voice explanation (7:21) is in media/ch03.mp3. Chapter 4: 3:15, media/ch04.mp3.
+  /* Chapter 3: the recorded voice explanation (7:35) is in media/ch03.mp3. Chapter 4: 3:21, media/ch04.mp3.
      No transcripts anywhere: the chapter page is a menu of Voice, Recall questions, Definitions, MCQs, Patient case. */
-  3: { status: "built", voice: "media/ch03.mp3", dur: "7:21", defs: "CH3_DEFS", recall: "CH3_RECALL", mcqs: "CH3_MCQS", case: "CH3_CASE" },
-  4: { status: "built", voice: "media/ch04.mp3", dur: "3:15", defs: "CH4_DEFS", recall: "CH4_RECALL", mcqs: "CH4_MCQS", case: "CH4_CASE" }
+  3: { status: "built", voice: "media/ch03.mp3", dur: "7:35", defs: "CH3_DEFS", recall: "CH3_RECALL", mcqs: "CH3_MCQS", case: "CH3_CASE" },
+  4: { status: "built", voice: "media/ch04.mp3", dur: "3:21", defs: "CH4_DEFS", recall: "CH4_RECALL", mcqs: "CH4_MCQS", case: "CH4_CASE" }
 };
