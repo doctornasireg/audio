@@ -2537,7 +2537,7 @@ function bookGroup(g, startK) {
       fb.innerHTML = `<div class="fb">${teacherSays(esc(item.w || item.a))}<div class="row" style="margin-top:12px"><button class="btn" id="nx">${k + 1 >= g.items.length ? 'خلصنا' : 'التالي ◀'}</button></div></div>`;
       document.getElementById('nx').onclick = () => { k++; draw(); };
       document.getElementById('nx').scrollIntoView({ block: 'end', behavior: 'smooth' });
-      speak(item.w || item.a);
+      speak(item.w || item.sayA || item.a);
     });
   };
   draw();
