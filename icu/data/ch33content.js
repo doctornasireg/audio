@@ -47,7 +47,17 @@ window.CH33_RECALL = [
   { q: "How is febrile neutropenia defined and treated initially?",
     a: "A post-chemotherapy or post-allogeneic bone marrow transplant patient with fever of 38.3 C or more for an hour or sustained over 38 C, and neutropenia with an absolute neutrophil count below 500 to below 1000 cells/L. Initial therapy is cefepime 2 g IV every 8 hours, or an anti-pseudomonal carbapenem such as meropenem 1 to 2 g, imipenem 500 mg or doripenem 500 mg every 8 hours. Vancomycin 15 to 20 mg/kg is added for enhanced gram-positive cover, and if there is hemodynamic instability, tobramycin with vancomycin and an echinocandin is considered." },
   { q: "What are the regimens for infective endocarditis on a native valve and on a prosthetic valve?",
-    a: "Native valve: vancomycin 15 to 20 mg/kg IV every 8 to 12 hours plus ceftriaxone 2 g every 24 hours or gentamicin 1 mg/kg every 8 hours. The alternative is daptomycin 6 mg/kg IV every 24 hours, or every 48 hours if creatinine clearance is under 30 ml/min, in place of vancomycin. Prosthetic valve: vancomycin with gentamicin 1 mg/kg every 8 hours and rifampin 300 mg every 8 hours. The presentation may be subtle, such as unexplained heart failure, and fever may not be prominent." }
+    a: "Native valve: vancomycin 15 to 20 mg/kg IV every 8 to 12 hours plus ceftriaxone 2 g every 24 hours or gentamicin 1 mg/kg every 8 hours. The alternative is daptomycin 6 mg/kg IV every 24 hours, or every 48 hours if creatinine clearance is under 30 ml/min, in place of vancomycin. Prosthetic valve: vancomycin with gentamicin 1 mg/kg every 8 hours and rifampin 300 mg every 8 hours. The presentation may be subtle, such as unexplained heart failure, and fever may not be prominent." },
+  { q: "What defines an immunocompromised host in the meningitis management table, and which alternative regimens does it list?",
+    a: "Immunocompromised means HIV infection or AIDS, receiving immunosuppressive therapy, or after transplantation. The preferred regimen is vancomycin with ceftriaxone and ampicillin. The alternatives in the table are chloramphenicol with vancomycin for the immunocompetent under 50, chloramphenicol with vancomycin and trimethoprim-sulfamethoxazole over 50, vancomycin with trimethoprim-sulfamethoxazole and ciprofloxacin in the immunocompromised, and vancomycin with ciprofloxacin after neurosurgery, penetrating head trauma or an infected shunt." },
+  { q: "Which empirical regimen does the necrotizing fasciitis page give, with doses?",
+    a: "Vancomycin plus piperacillin-tazobactam 3.375 g every 6 hours, or cefepime 1 g every 8 hours, plus clindamycin 600 to 900 mg every 8 hours. In penicillin allergy: vancomycin plus ciprofloxacin 400 mg every 8 hours plus clindamycin 600 to 900 mg every 8 hours. Antibiotics are only an adjunct to prompt debridement." },
+  { q: "Which intraventricular antibiotic doses are listed for shunt infection?",
+    a: "Amikacin 30 mg every 24 hours, gentamicin 5 mg every 24 hours, tobramycin 5 mg every 24 hours, vancomycin 20 mg every 24 hours, and colistin 10 mg every 24 hours." },
+  { q: "How do the Duke criteria define definite and possible infective endocarditis?",
+    a: "Definite endocarditis is 2 major criteria, or 1 major with 3 minor, or 5 minor criteria. Possible endocarditis is 1 major with 1 minor, or 3 minor criteria. The major microbiological criteria are two separate positive blood cultures for a typical organism such as viridans streptococci, S. bovis, HACEK, S. aureus or Enterococcus, persistent bacteremia, or a positive Coxiella burnetii culture or serology. The major imaging and clinical criteria are an echocardiographic vegetation, abscess or new dehiscence of a prosthetic valve, and a new regurgitant murmur, where worsening of an old murmur is not sufficient." },
+  { q: "When is rifampin added in prosthetic valve endocarditis?",
+    a: "Vancomycin with gentamicin 1 mg/kg every 8 hours is given in both native and prosthetic valve infection, and in the prosthetic valve rifampin 300 mg orally every 8 hours is added after the blood cultures have cleared." }
 ];
 
 window.CH33_MCQS = [
@@ -86,7 +96,19 @@ window.CH33_MCQS = [
     why: "Moderate severity, which includes more than 2 cm of cellulitis and a deep tissue abscess, is treated with ertapenem 1 g every 24 hours, or ciprofloxacin 400 mg IV every 12 hours plus clindamycin or metronidazole." },
   { q: "Which patient with febrile neutropenia needs enhanced gram-positive cover?",
     o: ["Every patient with a fever", "Only patients with a positive blood culture", "Suspected central line infection, severe mucositis, skin and soft tissue infection, pneumonia, or hemodynamic instability", "Only patients with a rash"], a: 2,
-    why: "Vancomycin is added for enhanced gram-positive cover when a central line associated blood stream infection is suspected, or there is severe mucositis, skin and soft tissue infection, pneumonia, or hemodynamic instability." }
+    why: "Vancomycin is added for enhanced gram-positive cover when a central line associated blood stream infection is suspected, or there is severe mucositis, skin and soft tissue infection, pneumonia, or hemodynamic instability." },
+  { q: "Which intraventricular vancomycin dose is listed for a shunt infection?",
+    o: ["5 mg every 24 hours", "10 mg every 24 hours", "20 mg every 24 hours", "50 mg every 24 hours"], a: 2,
+    why: "The listed intraventricular doses are amikacin 30 mg, gentamicin 5 mg, tobramycin 5 mg, vancomycin 20 mg and colistin 10 mg, each every 24 hours." },
+  { q: "How many minor criteria alone make definite endocarditis on the Duke criteria?",
+    o: ["Three", "Four", "Five", "Two with one major"], a: 2,
+    why: "Definite endocarditis is 2 major criteria, or 1 major with 3 minor, or 5 minor criteria. Possible endocarditis is 1 major with 1 minor, or 3 minor criteria." },
+  { q: "A patient has a prosthetic valve and grows enterococcus. When is rifampin started?",
+    o: ["With the first dose of vancomycin", "After the blood cultures have cleared", "Only after surgery", "Never, rifampin is not used here"], a: 1,
+    why: "Prosthetic valve infection is treated with vancomycin and gentamicin, and rifampin 300 mg orally every 8 hours is added after the blood cultures have cleared." },
+  { q: "Which patient counts as immunocompromised in the meningitis table?",
+    o: ["Any patient over 50 years", "A patient with diabetes", "A patient with HIV or AIDS, on immunosuppressive therapy, or after transplantation", "Any patient in intensive care"], a: 2,
+    why: "Immunocompromised is defined there as HIV infection or AIDS, receiving immunosuppressive therapy, or after transplantation." }
 ];
 
 window.CH33_CASE = {

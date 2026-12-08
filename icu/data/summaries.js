@@ -870,6 +870,18 @@ window.SUMMARIES = {
           "Prosthetic valve: vancomycin with gentamicin and rifampin",
           "Prosthetic presentation can be subtle, fever may not be prominent"
         ]
+      },
+      {
+        "t": "Endocarditis, the Duke criteria",
+        "l": [
+          "Definite: 2 major, or 1 major with 3 minor, or 5 minor",
+          "Possible: 1 major with 1 minor, or 3 minor",
+          "Major microbiology: two separate positive cultures for a typical organism",
+          "Persistent bacteremia, or positive Coxiella serology",
+          "Echocardiographic vegetation, abscess, new prosthetic dehiscence",
+          "New regurgitant murmur, a worse old murmur is not enough",
+          "Prosthetic valve: rifampin after the cultures clear"
+        ]
       }
     ]
   },
@@ -1190,6 +1202,88 @@ window.SUMMARIES = {
             "Rifampin 300 mg every 8 hours",
             "Fever may not be prominent",
             "Unexplained heart failure may be the presentation"
+          ]
+        }
+      ]
+    },
+    {
+      "h": "Endocarditis: the Duke criteria",
+      "groups": [
+        {
+          "t": "Definite",
+          "chips": [
+            "2 major criteria",
+            "Or 1 major with 3 minor",
+            "Or 5 minor criteria"
+          ]
+        },
+        {
+          "t": "Possible",
+          "chips": [
+            "1 major with 1 minor",
+            "Or 3 minor criteria"
+          ]
+        },
+        {
+          "t": "Major criteria",
+          "chips": [
+            "Two separate positive cultures for a typical organism: viridans streptococci, S. bovis, HACEK, S. aureus, Enterococcus",
+            "Persistent bacteremia",
+            "Positive Coxiella burnetii culture or serology",
+            "Vegetation on echo",
+            "Abscess or new prosthetic dehiscence",
+            "New regurgitant murmur, worsening of an old one is not sufficient"
+          ]
+        },
+        {
+          "t": "Minor criteria",
+          "chips": [
+            "Predisposing condition: previous endocarditis, prosthetic valve, ventricular septal defect, coarctation, calcified valve, mitral prolapse with regurgitation",
+            "Fever 38 C or more",
+            "Embolic events: arterial or pulmonary emboli, conjunctival hemorrhage, retinal hemorrhage, splenic hemorrhage, intracranial hemorrhage, mycotic aneurysm",
+            "Immunologic: Osler nodes, glomerulonephritis, positive rheumatoid factor",
+            "Positive cultures that do not meet the major criteria, or serology of active infection"
+          ]
+        }
+      ],
+      "callouts": [
+        {
+          "t": "Not a minor criterion",
+          "d": "A single positive culture for coagulase-negative staphylococci does not count, even as a minor criterion."
+        }
+      ]
+    },
+    {
+      "h": "The photographed regimens and the intraventricular doses",
+      "groups": [
+        {
+          "t": "Necrotizing fasciitis, empiric",
+          "chips": [
+            "Vancomycin plus piperacillin-tazobactam 3.375 g every 6 hours",
+            "Or cefepime 1 g every 8 hours",
+            "Plus clindamycin 600 to 900 mg every 8 hours",
+            "Penicillin allergy: vancomycin plus ciprofloxacin 400 mg plus clindamycin",
+            "Antibiotics only as an adjunct to debridement"
+          ]
+        },
+        {
+          "t": "Meningitis, by host",
+          "chips": [
+            "Immunocompromised: HIV or AIDS, immunosuppressive therapy, after transplantation",
+            "Vancomycin with ceftriaxone and ampicillin",
+            "Alternative: chloramphenicol with vancomycin",
+            "Over 50 alternative: chloramphenicol, vancomycin, TMP-SMX",
+            "Shunt or post-neurosurgery: vancomycin with ciprofloxacin"
+          ]
+        },
+        {
+          "t": "Intraventricular doses",
+          "chips": [
+            "Amikacin 30 mg every 24 hours",
+            "Gentamicin 5 mg every 24 hours",
+            "Tobramycin 5 mg every 24 hours",
+            "Vancomycin 20 mg every 24 hours",
+            "Colistin 10 mg every 24 hours"
           ]
         }
       ]
