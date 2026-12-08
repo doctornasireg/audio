@@ -345,6 +345,333 @@ window.SUMMARIES = {
         { n: '100 mg', l: 'micafungin and anidulafungin' }
       ] }
   ]
+},
+  31: {
+  "style": "flow",
+  "map": {
+    "c": "Fungal infection in critically ill patients",
+    "b": [
+      {
+        "t": "The organisms",
+        "l": [
+          "Candida and Aspergillus are the commonest in the critically ill",
+          "Less common: Zygomycetes, Histoplasma, Cryptococcus, Blastomyces, Coccidioides",
+          "Candidiasis is the leading fungal infection in the ICU",
+          "C. albicans first, then C. parapsilosis, C. glabrata, C. tropicalis"
+        ]
+      },
+      {
+        "t": "Risk factors",
+        "l": [
+          "Immunocompromise: HIV, hematological malignancy, stem cell transplant, neutropenia, chemotherapy, immunosuppressants, liver disease, diabetes, renal failure and dialysis, burns, malnutrition",
+          "Respiratory compromise: cystic fibrosis, bronchiectasis, COPD, intubation and mechanical ventilation",
+          "Invasive procedures: central venous catheters, parenteral nutrition, urinary catheter, peritoneal dialysis catheter, implanted devices"
+        ]
+      },
+      {
+        "t": "Diagnosis",
+        "l": [
+          "Microscopy and culture of blood, body fluid and tissue",
+          "Beta-D glucan: below 60 negative, above 80 positive, 60 to 80 borderline",
+          "Mannan antigen with anti-mannan antibody",
+          "Galactomannan, specific for invasive aspergillosis",
+          "Molecular: FilmArray from a positive blood culture, the 12 candida panel, multiplex PCR"
+        ]
+      },
+      {
+        "t": "Two scores for invasive candidiasis",
+        "l": [
+          "Colonization is a pre-requisite for invasion",
+          "Colonization index: sites colonized divided by sites cultured, threshold 0.5, positive predictive value 66%, negative predictive value 100%",
+          "Candida score: multifocal colonization 1, surgery 1, total parenteral nutrition 1, sepsis 2",
+          "Threshold 2.5, positive predictive value 16%, negative predictive value 98%"
+        ]
+      },
+      {
+        "t": "Four prescribing strategies",
+        "l": [
+          "Prophylaxis: to prevent infection in at-risk hosts",
+          "Empirical: for signs and symptoms in an at-risk ICU host",
+          "Pre-emptive: for positive non-culture tests or radiology",
+          "Targeted: for microbiological evidence of proven infection"
+        ]
+      },
+      {
+        "t": "When therapy starts",
+        "l": [
+          "Empirical: abdominal sepsis, or high risk by prediction scores",
+          "Biomarkers modify the empirical decision",
+          "Targeted: a positive blood culture",
+          "Prophylaxis is not recommended in immunocompetent critically ill patients"
+        ]
+      },
+      {
+        "t": "A positive candida blood culture",
+        "l": [
+          "Remove all existing central venous catheters",
+          "Blood cultures every other day until the candidemia clears",
+          "Continue the antifungal 2 weeks after the first negative culture",
+          "De-escalate to fluconazole if stable and the report is pending",
+          "Eye examination before discharge, echocardiography if it persists",
+          "Echinocandins are not used: poor CNS and vitreal penetration",
+          "Amphotericin B 1 mg/kg, or AmBisome 5 mg/kg"
+        ]
+      },
+      {
+        "t": "Pulmonary aspergillosis",
+        "l": [
+          "Invasive: the severe form, mainly immunocompromised, neutropenia and stem cell transplant the main risks",
+          "It still occurs without neutropenia in burns, chronic renal disease, liver failure and diabetes",
+          "Symptoms look like pneumonia unresponsive to antibiotics, and it can reach the brain",
+          "Aspergilloma: a fungus ball in the sinuses or an old cavity, hemoptysis the commonest symptom",
+          "Allergic bronchopulmonary: asthma or cystic fibrosis",
+          "Voriconazole is the primary regimen, an echinocandin is never monotherapy"
+        ]
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "h": "What this chapter is about",
+      "p": [
+        "Fungal infection in the critically ill is mostly Candida and Aspergillus, and candidiasis is the leading fungal infection in intensive care units. The chapter walks the risk factors, the diagnostic techniques, the two scores that decide who gets treated, the four prescribing strategies, the steps after a positive candida blood culture, and pulmonary aspergillosis with its three syndromes.",
+        "Candida colonization comes first: it is a pre-requisite for invasion, and a breach in the skin, gut or mucosa together with a suppressed immune response lets the organism in."
+      ]
+    },
+    {
+      "h": "Risk factors, in three groups",
+      "groups": [
+        {
+          "t": "Immunocompromise",
+          "chips": [
+            "HIV",
+            "Hematological malignancy",
+            "Stem cell transplant",
+            "Neutropenia",
+            "Chemotherapy",
+            "Immunosuppressants",
+            "Solid organ transplant",
+            "Long-term steroids",
+            "Liver disease",
+            "Diabetes",
+            "Renal failure and hemodialysis",
+            "Burns",
+            "Malnutrition"
+          ]
+        },
+        {
+          "t": "Respiratory compromise",
+          "chips": [
+            "Cystic fibrosis",
+            "Bronchiectasis",
+            "COPD",
+            "Tracheal intubation and ventilation"
+          ]
+        },
+        {
+          "t": "Invasive procedures",
+          "chips": [
+            "Central venous catheters",
+            "Parenteral nutrition",
+            "Urinary catheterization",
+            "Peritoneal dialysis catheters",
+            "Implanted prosthetics and devices"
+          ]
+        }
+      ]
+    },
+    {
+      "h": "How it is diagnosed",
+      "groups": [
+        {
+          "t": "Microscopy and culture",
+          "chips": [
+            "Blood",
+            "Body fluid",
+            "Tissue"
+          ]
+        },
+        {
+          "t": "Biomarkers",
+          "chips": [
+            "Beta-D glucan",
+            "Mannan antigen",
+            "Anti-mannan antibody",
+            "Galactomannan"
+          ]
+        },
+        {
+          "t": "Molecular",
+          "chips": [
+            "FilmArray from a positive blood culture",
+            "12 candida panel",
+            "Multiplex PCR from blood or BAL"
+          ]
+        }
+      ],
+      "callouts": [
+        {
+          "t": "Beta-D glucan",
+          "d": "Below 60 pg/ml negative, above 80 pg/ml positive, 60 to 80 borderline. False positives: renal replacement therapy, blood transfusions or blood products, beta-lactam antibiotics, albumin."
+        },
+        {
+          "t": "Galactomannan",
+          "d": "Specific for invasive aspergillosis. Cut-off 0.5 in serum, 0.5 to 1 in BAL, 0.5 to 2 in CSF. False positives: beta-lactam antibiotics, aspiration pneumonia, Plasmalyte."
+        }
+      ]
+    },
+    {
+      "h": "The two scores that decide who is treated",
+      "stats": [
+        {
+          "n": "0.5",
+          "l": "colonization index threshold"
+        },
+        {
+          "n": "66%",
+          "l": "its positive predictive value"
+        },
+        {
+          "n": "100%",
+          "l": "its negative predictive value"
+        },
+        {
+          "n": "2.5",
+          "l": "Candida score threshold"
+        }
+      ],
+      "groups": [
+        {
+          "t": "Colonization index",
+          "chips": [
+            "Non-blood sites colonized divided by sites cultured",
+            "Threshold 0.5",
+            "Positive predictive value 66%",
+            "Negative predictive value 100%"
+          ]
+        },
+        {
+          "t": "Candida score",
+          "chips": [
+            "Multifocal colonization 1",
+            "Surgery 1",
+            "Total parenteral nutrition 1",
+            "Sepsis 2",
+            "Threshold 2.5",
+            "Positive predictive value 16%",
+            "Negative predictive value 98%"
+          ]
+        }
+      ]
+    },
+    {
+      "h": "Four prescribing strategies",
+      "groups": [
+        {
+          "t": "Prophylaxis",
+          "chips": [
+            "To prevent fungal infection in at-risk hosts",
+            "Not recommended in immunocompetent critically ill patients"
+          ]
+        },
+        {
+          "t": "Empirical",
+          "chips": [
+            "For signs and symptoms in an at-risk ICU host",
+            "Indicated in abdominal sepsis",
+            "Or without abdominal sepsis when prediction scores put the patient at high risk"
+          ]
+        },
+        {
+          "t": "Pre-emptive",
+          "chips": [
+            "For positive non-culture tests",
+            "Or for radiology"
+          ]
+        },
+        {
+          "t": "Targeted",
+          "chips": [
+            "For microbiological evidence of proven infection",
+            "Documented candidiasis with a positive blood culture"
+          ]
+        }
+      ],
+      "callouts": [
+        {
+          "t": "Biomarkers",
+          "d": "Beta-D glucan and the other biomarkers are used to modify the empirical antifungal treatment, not to start it on their own."
+        }
+      ]
+    },
+    {
+      "h": "A positive candida blood culture, step by step",
+      "flow": [
+        "Remove all existing central venous catheters",
+        "Take blood cultures every other day until the candidemia is cleared",
+        "Continue the antifungal for 2 weeks after the first negative blood culture",
+        "If the patient is stable and the susceptibility report is pending, de-escalate to fluconazole",
+        "Examine the eye before discharge, preferably once the candidemia is controlled",
+        "Consider echocardiography if the candidemia persists on appropriate therapy"
+      ],
+      "callouts": [
+        {
+          "t": "Echinocandins are not recommended",
+          "d": "Because of poor CNS and vitreal penetration. Amphotericin B 1 mg/kg IV once daily, or AmBisome (liposomal amphotericin) 5 mg/kg IV once daily, is the preferred therapy."
+        },
+        {
+          "t": "Localised infection",
+          "d": "Endophthalmitis, CNS candidiasis, osteomyelitis, endocarditis, septic arthritis and pyelonephritis each carry their own regimen, and surgical intervention is part of several of them."
+        }
+      ]
+    },
+    {
+      "h": "Pulmonary aspergillosis, three syndromes",
+      "groups": [
+        {
+          "t": "Invasive (IPA)",
+          "chips": [
+            "The severe form",
+            "Mainly immunocompromised",
+            "Neutropenia and stem cell transplant the main risks",
+            "Occurs without neutropenia in burns, chronic renal disease, liver failure, diabetes",
+            "Looks like pneumonia unresponsive to antibiotics",
+            "Can reach the brain: seizures, infarction, hemorrhage, meningitis"
+          ]
+        },
+        {
+          "t": "Aspergilloma",
+          "chips": [
+            "A ball of noninvasive Aspergillus",
+            "Sinuses, maxillary the commonest",
+            "Or a pre-existing cavity, usually the apex",
+            "Bullous emphysema, TB, sarcoidosis",
+            "Hemoptysis the commonest symptom"
+          ]
+        },
+        {
+          "t": "Allergic bronchopulmonary",
+          "chips": [
+            "Noninvasive",
+            "Exaggerated immune response",
+            "Preexisting asthma or cystic fibrosis"
+          ]
+        }
+      ],
+      "flow": [
+        "Primary: voriconazole 6 mg/kg every 12 hours on day 1, then 4 mg/kg every 12 hours",
+        "Alternative: isavuconazole 200 mg every 8 hours for 6 doses, then 200 mg daily",
+        "Alternative: posaconazole as delayed-release tablets, suspension or intravenous",
+        "Alternative: liposomal amphotericin B, 5 to 10 mg/kg in CNS infection",
+        "Resistant cases: an echinocandin added to voriconazole, never as monotherapy"
+      ],
+      "callouts": [
+        {
+          "t": "CT chest",
+          "d": "A nodule, the halo sign and the air crescent sign, but none of them is specific and they can appear in other lesions such as disseminated malignancy."
+        }
+      ]
+    }
+  ]
 }
-
 };
