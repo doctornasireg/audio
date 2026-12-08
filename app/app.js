@@ -599,6 +599,8 @@ function videoPartFor(lessonId, secId) {
   const sec = (typeof SEC === 'object' && SEC) ? (SEC[secId] || {}) : {};
   if (!vp.length) return { vp: vp, k: 0, at: null };
   if (own.length) {
+    // درس بملف فيديو واحد: الجزء بيفتح من وقته هو جوه الفيديو
+    if (own.length === 1) return { vp: vp, k: 0, at: (typeof sec.a === 'number' ? sec.a : null) };
     const idx = SECTIONS.findIndex(x => x.id === secId);
     return { vp: vp, k: Math.max(0, Math.min(vp.length - 1, idx)), at: null };
   }
@@ -940,12 +942,15 @@ function sectionsPage(lessonId) {
   h(`<div class="top"><h1>أجزاء الدرس</h1><button class="btn alt small" id="back">رجوع ↩</button></div>
   <p>${videoSrcs(lessonId).length ? 'اضغط على أي جزء، والفيديو بتاعه هيشتغل من مكانه.' : 'اضغط على أي جزء، وهنشغله من مكانه بالظبط.'}</p>
   <div class="secs">${SECTIONS.map(s => `<button class="sectile" data-sec="${s.id}">
-      <img src="${s.img}" alt=""><span>${esc(s.name)}</span></button>`).join('')}</div>`);
+      ${s.img ? `<img src="${s.img}" alt="">` : '<span class="noimg" aria-hidden="true">◼</span>'}<span>${esc(s.name)}</span></button>`).join('')}</div>`);
   document.getElementById('back').onclick = () => intro(lessonId);
   document.querySelectorAll('[data-sec]').forEach(b => b.onclick = () => {
+    const sec = SEC[b.dataset.sec] || {};
+    // جزء مش موجود في الفيديو (زي التدريبات) بيفتح مكانه في التطبيق
+    if (sec.app === 'tests') return testsHome();
     const pick = videoPartFor(lessonId, b.dataset.sec);
     if (pick.vp.length) return partsPlay(CUR.title, pick.vp, lessonId, () => sectionsPage(lessonId), pick.k, pick.at);
-    beginSession(lessonId, true, (SEC[b.dataset.sec] || {}).a);
+    beginSession(lessonId, true, sec.a);
   });
 }
 
@@ -2585,12 +2590,13 @@ function sciPlay() {
     <video id="lv" playsinline controls preload="auto"></video>
     <div class="attnov" id="attnov"><div class="attnbox"><h2>بص على الشاشة</h2><p>الفيديو واقف، وهيكمل لوحده أول ما ترجع تبص.</p></div></div>
   </div>
-  <p class="note" id="pt">الجزء ١ من ${AR(parts.length)}</p>`);
+  ${parts.length > 1 ? `<p class="note" id="pt">الجزء ١ من ${AR(parts.length)}</p>` : ''}`);
   const v = document.getElementById('lv');
   const pt = document.getElementById('pt');
   const ov = document.getElementById('attnov');
   let i = 0, pausedByAtt = false;
-  const setPart = (k) => { i = k; v.src = parts[i]; pt.textContent = 'الجزء ' + AR(i + 1) + ' من ' + AR(parts.length); };
+  const setPt = (txt) => { if (pt) pt.textContent = txt; };
+  const setPart = (k) => { i = k; v.src = parts[i]; setPt('الجزء ' + AR(i + 1) + ' من ' + AR(parts.length)); };
   setPart(0);
   v.addEventListener('ended', () => {
     if (i + 1 < parts.length) { setPart(i + 1); v.play().catch(() => {}); return; }
@@ -2632,7 +2638,7 @@ function partsPlay(title, parts, lessonId, backFn, startIdx, startAt) {
       <span class="fstime" id="tt">0:00 / 0:00</span>
       <select class="fsspd" id="spd" aria-label="سرعة العرض"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
     </div>
-    <p class="fsnote" id="pt">الجزء ١ من ${AR(parts.length)}</p>
+    ${parts.length > 1 ? `<p class="fsnote" id="pt">الجزء ١ من ${AR(parts.length)}</p>` : ''}
   </div>`);
   const v = document.getElementById('lv');
   const pt = document.getElementById('pt');
@@ -2668,20 +2674,24 @@ function partsPlay(title, parts, lessonId, backFn, startIdx, startAt) {
   v.addEventListener('play', () => { pp.textContent = '❚❚'; showCtl(); });
   v.addEventListener('pause', () => { pp.textContent = '▶'; wrap.classList.remove('hide'); clearTimeout(hideT); });
   v.addEventListener('click', () => { if (v.paused) v.play().catch(() => {}); else v.pause(); showCtl(); });
+  const setPt = (txt) => { if (pt) pt.textContent = txt; };
   const setPart = (k) => {
     i = k; v.src = parts[i];
-    pt.textContent = 'الجزء ' + AR(i + 1) + ' من ' + AR(parts.length);
+    setPt('الجزء ' + AR(i + 1) + ' من ' + AR(parts.length));
     prefetchPart(parts[i + 1]);
   };
   const first = Math.max(0, Math.min(parts.length - 1, startIdx || 0));
   setPart(first);
-  const firstOff = (startAt != null && PARTS[first] && PARTS[first].start != null) ? Math.max(0, startAt - PARTS[first].start) : 0;
+  // الدرس اللي عنده ملف واحد بس: الوقت اللي جاي من الجزء هو مكانه في نفس الملف
+  const firstOff = (startAt == null) ? 0
+    : (PARTS[first] && PARTS[first].start != null) ? Math.max(0, startAt - PARTS[first].start)
+    : Math.max(0, startAt);
   v.addEventListener('ended', () => {
     if (i + 1 < parts.length) { setPart(i + 1); v.play().catch(() => {}); return; }
     const s2 = store();
     s2.lessons[lessonId] = Object.assign({}, s2.lessons[lessonId] || {}, { status: 'done', date: Date.now() });
     saveStore();
-    pt.textContent = 'خلصنا الفيديو ✔';
+    setPt('خلصنا الفيديو ✔');
   });
   document.getElementById('back').onclick = () => { try { Attention.stop(); } catch (e) {} unlockLand(); backFn(); };
   if (firstOff > 0.1) {
@@ -2849,9 +2859,11 @@ function reviewPage() {
   const go = document.getElementById('rvgo');
   if (go) go.onclick = () => examAll(null, rv.pool, 'المراجعة');
   document.querySelectorAll('[data-sec]').forEach(b => b.onclick = () => {
+    const sec = SEC[b.dataset.sec] || {};
+    if (sec.app === 'tests') return testsHome();
     const pick = videoPartFor(CUR.id, b.dataset.sec);
     if (pick.vp.length) return partsPlay(CUR.title, pick.vp, CUR.id, reviewPage, pick.k, pick.at);
-    beginSession(CUR.id, true, (SEC[b.dataset.sec] || {}).a);
+    beginSession(CUR.id, true, sec.a);
   });
 }
 
