@@ -164,7 +164,7 @@ window.BOOK_CH25 = {
   },
   "no": {
    "question": "Previous hospitalization AND receipt of IV antibiotic in the last 90 days?",
-   "yes": "Split by ward or ICU and by severe or non-severe. Severe on the ward and non-severe: combined or monotherapy, ceftriaxone (consider ertapenem if high risk of ESBL) plus macrolide OR respiratory quinolones as monotherapy. ICU severe: combined therapy only, ceftriaxone (consider ertapenem if high risk of ESBL) plus macrolide or respiratory quinolones as combined therapy. ICU non-severe: combined or monotherapy as on the ward.",
+   "yes": "Split by severity, not by ward first: the figure prints 'Severe disease' with the ICU icon and 'Non-severe disease' with the ward/patient icon, in that order, under both the Yes and the No answer. Under Yes the investigation step (gram stain, nasal swab, sputum culture, blood culture, consider molecular PCR) leads to two therapy boxes printed side by side, 'Combined or monotherapy' and 'Combined therapy only', both ceftriaxone (consider ertapenem if high risk of ESBL) plus macrolide OR respiratory quinolones. The figure does not print a one-to-one arrow from each severity box to each therapy box.",
    "no": "Ceftriaxone plus macrolide OR respiratory quinolones, monotherapy"
   },
   "antiviral": "Oseltamivir or zanamivir should be added if the patient tested positive for influenza, irrespective of disease severity or duration of illness"
