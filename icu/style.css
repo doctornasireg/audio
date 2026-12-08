@@ -109,3 +109,10 @@ audio{width:100%;margin:6px 0 2px}
 
 /* Star: this topic carries additional material, with its page reference. */
 .star{color:#c9a227;font-size:.95rem;margin-inline-start:6px;vertical-align:baseline}
+
+/* Chapter summary: mind map then condensed summary */
+.mmap { background:#fff; border-radius:14px; overflow:hidden; }
+.mmap svg { max-width:100%; }
+.card h3 { margin:16px 0 6px; font-size:1.02rem; color:#123b4f; }
+ul.sl { margin:6px 0 0 18px; padding:0; }
+ul.sl li { margin:4px 0; line-height:1.45; }

@@ -232,6 +232,112 @@
     return c;
   }
 
+
+  // ---- Chapter summary: a mind map of the chapter, then a condensed summary ----
+  var MAP_COLORS = ['#1d6f8b', '#8a5a2b', '#2f6b4f', '#7a3d63', '#41558a', '#8a6d1f', '#6b3b2f'];
+
+  function wrapText(txt, max) {
+    var w = String(txt).split(/\s+/), out = [], cur = '';
+    for (var i = 0; i < w.length; i++) {
+      var t = cur ? cur + ' ' + w[i] : w[i];
+      if (t.length > max && cur) { out.push(cur); cur = w[i]; } else cur = t;
+    }
+    if (cur) out.push(cur);
+    return out;
+  }
+
+  function svgLines(lines, x, y, lh, size, weight, fill, anchor) {
+    var out = '<text x="' + x + '" y="' + y + '" font-size="' + size + '" font-weight="' + weight +
+      '" fill="' + fill + '" text-anchor="' + (anchor || 'start') +
+      '" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">';
+    lines.forEach(function (l, i) {
+      out += '<tspan x="' + x + '" dy="' + (i === 0 ? 0 : lh) + '">' + esc(l) + '</tspan>';
+    });
+    return out + '</text>';
+  }
+
+  function branchLines(br) { return wrapText(br.t, 30); }
+  function leafLines(br) {
+    var out = [];
+    (br.l || []).forEach(function (l) { out.push(wrapText(l, 42)); });
+    return out;
+  }
+  function branchHeight(br) {
+    var pl = branchLines(br).length * 30 + 22;
+    var lh = 0;
+    leafLines(br).forEach(function (ls) { lh += ls.length * 25 + 9; });
+    return pl + 12 + lh;
+  }
+
+  function mindMap(map) {
+    var W = 1000, pad = 18, gap = 26, colW = (W - pad * 2 - gap) / 2;
+    var xs = [pad, pad + colW + gap];
+    var headLines = wrapText(map.c, 34);
+    var headH = headLines.length * 42 + 34;
+    var headBottom = 8 + headH;
+
+    // First pass: place every branch and measure the drawing.
+    var rows = [], y = headBottom + 44, b = map.b || [];
+    for (var r = 0; r < b.length; r += 2) {
+      var row = b.slice(r, r + 2), placed = [], rowH = 0;
+      for (var k = 0; k < row.length; k++) {
+        var br = row[k], pl = branchLines(br), ll = leafLines(br);
+        var pillH = pl.length * 30 + 22, leafH = 0;
+        ll.forEach(function (ls) { leafH += ls.length * 25 + 9; });
+        placed.push({ br: br, bx: xs[k], y: y, color: MAP_COLORS[(r + k) % MAP_COLORS.length], pl: pl, pillH: pillH, ll: ll, leafH: leafH });
+        rowH = Math.max(rowH, pillH + 12 + leafH);
+      }
+      rows.push(placed);
+      y += rowH + 28;
+    }
+    var H = y + 6, spineBottom = y - 28 + 6;
+
+    var out = [];
+    out.push('<rect x="' + pad + '" y="8" width="' + (W - pad * 2) + '" height="' + headH + '" rx="22" fill="#123b4f"/>');
+    out.push(svgLines(headLines, W / 2, 8 + (headH - headLines.length * 42) / 2 + 29, 42, 33, '700', '#ffffff', 'middle'));
+    // one spine down the middle, with a short branch into each side
+    out.push('<path d="M' + (W / 2) + ' ' + headBottom + ' L' + (W / 2) + ' ' + spineBottom + '" stroke="#123b4f" stroke-width="3" opacity="0.35" fill="none"/>');
+    rows.forEach(function (row) {
+      row.forEach(function (p) {
+        var midY = p.y + p.pillH / 2;
+        var endX = p.bx < W / 2 ? p.bx + colW : p.bx;
+        out.push('<path d="M' + (W / 2) + ' ' + midY + ' L' + endX + ' ' + midY + '" stroke="' + p.color + '" stroke-width="3" opacity="0.55" fill="none"/>');
+        out.push('<rect x="' + p.bx + '" y="' + p.y + '" width="' + colW + '" height="' + p.pillH + '" rx="12" fill="' + p.color + '"/>');
+        out.push(svgLines(p.pl, p.bx + colW / 2, p.y + (p.pillH - p.pl.length * 30) / 2 + 23, 30, 23, '700', '#ffffff', 'middle'));
+        var ly = p.y + p.pillH + 12;
+        p.ll.forEach(function (ls) {
+          out.push('<circle cx="' + (p.bx + 14) + '" cy="' + (ly + 12) + '" r="4" fill="' + p.color + '" opacity="0.85"/>');
+          out.push(svgLines(ls, p.bx + 30, ly + 19, 25, 19, '400', '#22303a', 'start'));
+          ly += ls.length * 25 + 9;
+        });
+      });
+    });
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" preserveAspectRatio="xMidYMin meet" style="height:auto;display:block" role="img" aria-label="Mind map of the chapter">' + out.join('') + '</svg>';
+  }
+
+  function summaryCards(num) {
+    var sum = (window.SUMMARIES || {})[num];
+    var mapCard = el('div', 'card');
+    mapCard.appendChild(el('h2', null, 'Mind map'));
+    if (!sum) { mapCard.appendChild(el('p', null, 'Not built yet.')); return [mapCard]; }
+    var box = el('div', 'mmap');
+    box.innerHTML = mindMap(sum.map);
+    mapCard.appendChild(box);
+
+    var textCard = el('div', 'card');
+    textCard.appendChild(el('h2', null, 'Condensed summary'));
+    (sum.blocks || []).forEach(function (bl) {
+      textCard.appendChild(el('h3', null, esc(bl.h)));
+      if (bl.p) bl.p.forEach(function (t) { textCard.appendChild(el('p', null, esc(t))); });
+      if (bl.li) {
+        var ul = el('ul', 'sl');
+        bl.li.forEach(function (t) { ul.appendChild(el('li', null, esc(t))); });
+        textCard.appendChild(ul);
+      }
+    });
+    return [mapCard, textCard];
+  }
+
   function menuBtn(label, sub, href, pages) {
     var b = el('button', 'scard');
     b.type = 'button';
@@ -247,6 +353,7 @@
   }
 
   var PART_TITLES = {
+    summary: 'Summary',
     voice: 'Voice explanation',
     defs: 'Definitions',
     recall: 'Recall questions',
@@ -254,8 +361,9 @@
     case: 'Patient-decision case'
   };
 
-  function parts(rec) {
+  function parts(rec, num) {
     var out = [];
+    if (window.SUMMARIES && window.SUMMARIES[num]) out.push(['summary', 'Mind map and condensed summary']);
     if (rec.voice) out.push(['voice', rec.dur ? 'Recorded voice, ' + rec.dur : 'Recorded voice']);
     if (rec.recall && window[rec.recall]) out.push(['recall', window[rec.recall].length + ' questions']);
     if (rec.defs && window[rec.defs]) out.push(['defs', window[rec.defs].length + ' terms']);
@@ -283,7 +391,7 @@
 
     var rec = C[num] || {};
     var pick = el('div', 'pick');
-    var list = parts(rec);
+    var list = parts(rec, num);
     list.forEach(function (p) {
       pick.appendChild(menuBtn(PART_TITLES[p[0]], p[1], '#/c/' + num + '/' + p[0], mergedPages(rec, p[0])));
     });
@@ -306,6 +414,7 @@
     head.appendChild(el('h1', null, PART_TITLES[part]));
     app.appendChild(head);
 
+    if (part === 'summary') { summaryCards(num).forEach(function (x) { app.appendChild(x); }); return; }
     if (part === 'voice') app.appendChild(voiceCard(rec));
     else if (part === 'defs') app.appendChild(defsCard(rec));
     else if (part === 'recall') app.appendChild(recallCard(rec));
