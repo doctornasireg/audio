@@ -143,6 +143,27 @@
     row.appendChild(back);
     row.appendChild(play);
     row.appendChild(fwd);
+
+    var SPEDS = [1, 1.25, 1.5, 1.75, 2];
+    function curSpeed() {
+      var v = 1;
+      try { v = parseFloat(localStorage.getItem('icu-speed') || '1'); } catch (e) {}
+      return SPEDS.indexOf(v) >= 0 ? v : 1;
+    }
+    function speedText(v) { return String(v) + 'x'; }
+    var spd = el('button', 'cbtn spd', speedText(curSpeed()));
+    spd.type = 'button';
+    spd.setAttribute('aria-label', 'Playback speed');
+    spd.addEventListener('click', function () {
+      var i = SPEDS.indexOf(curSpeed());
+      var n = SPEDS[(i + 1) % SPEDS.length];
+      try { localStorage.setItem('icu-speed', String(n)); } catch (e) {}
+      spd.textContent = speedText(n);
+      try { a.playbackRate = n; } catch (e) {}
+    });
+    row.appendChild(spd);
+    try { a.playbackRate = curSpeed(); } catch (e) {}
+    a.addEventListener('loadedmetadata', function () { try { a.playbackRate = curSpeed(); } catch (e) {} });
     c.appendChild(row);
 
 

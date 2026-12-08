@@ -160,9 +160,10 @@ ul.sl li { margin:4px 0; line-height:1.45; }
 .seek .seg.done { background: rgba(29,111,139,0.30); }
 .seek .seg.on { background: #1d6f8b; }
 .times { display: flex; justify-content: space-between; font-size: 0.8rem; color: #4a5c66; margin-top: 6px; font-variant-numeric: tabular-nums; }
-.ctrls { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 10px; }
+.ctrls { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 10px; position: relative; }
 .cbtn { border: 1px solid #c8dbe4; background: #fff; color: #123b4f; border-radius: 999px; padding: 10px 16px; font-size: 0.92rem; font-weight: 600; min-width: 64px; }
 .cbtn.play { background: #123b4f; color: #fff; border-color: #123b4f; min-width: 74px; }
+.cbtn.spd { position: absolute; right: 0; top: 50%; transform: translateY(-50%); min-width: 0; padding: 7px 11px; font-size: 0.78rem; font-weight: 700; color: #4a5c66; background: #f2f7f9; border-color: #dbe7ee; font-variant-numeric: tabular-nums; }
 .linenote { text-align: center; font-size: 0.8rem; color: #4a5c66; margin: 8px 0 0; min-height: 1em; }
 
 .vcap { text-align: center; font-size: 0.82rem; color: #4a5c66; margin: 6px 0 0; }
