@@ -67,52 +67,59 @@ window.CH4_MCQS = [
 window.CH4_CASE = {
   title: "The patient-decision case",
   stem: [
-    "A 71-year-old man had a stroke 5 days ago. He has a nasogastric tube and is fed in a semi-recumbent position. Today the nurse witnessed him coughing and choking during a feed.",
-    "Temperature 37.4 C, respiratory rate 22 per minute, blood pressure 132/78 mmHg, SpO2 94% on room air. He is awake and not in shock, and he is not intubated.",
+    "A 71-year-old man had a stroke 5 days ago. He has a nasogastric tube and is fed in a semi-recumbent position. Today the nurse witnessed him coughing and choking during a feed while he was lying flat on his back.",
+    "Temperature 37.4 C, respiratory rate 22 per minute, blood pressure 132/78 mmHg, SpO2 94% on room air. He is awake, not in shock, and not intubated.",
     "Chest X-ray on the same day: no infiltrate. He has poor dental hygiene and several badly maintained teeth."
   ],
   steps: [
     { q: "Step 1. What has happened, and what is the working diagnosis?",
       o: [
-        { t: "A witnessed macroaspiration, so aspiration pneumonia is the working diagnosis", ok: true, why: "Correct. Witnessed macroaspiration is one of the two diagnostic findings in the chapter." },
-        { t: "Hospital acquired pneumonia, because he is in hospital", why: "Wrong. The chapter places aspiration pneumonia on a continuum with community and hospital acquired pneumonia, and this event is an aspiration, not a new hospital acquired infection." },
-        { t: "Nothing, a normal X-ray excludes it", why: "Wrong. The chapter states the chest X-ray may be negative early in the course of the disease." },
-        { t: "Chemical pneumonitis only, so no follow-up is needed", why: "Wrong. Figure 4 begins with aspiration events including both aspiration pneumonia and chemical pneumonitis, and both need assessment." }
+        {"t": "Aspiration pneumonia: oropharyngeal contents reached the lower airways, causing a chemical pneumonitis, lung injury and then bacterial infection", "ok": true, "why": "Correct. That is the mechanism the chapter gives for aspiration pneumonia."},
+        {"t": "Community acquired pneumonia acquired in the street", "why": "Wrong. The event is a witnessed aspiration, which is the mechanism the chapter describes for aspiration pneumonia."},
+        {"t": "Ventilator-associated pneumonia", "why": "Wrong. He is not intubated, and VAP needs more than 48 to 72 hours of ventilation."},
+        {"t": "Pulmonary embolism", "why": "Wrong. There is a witnessed choking episode during a feed, which points to aspiration, not to a clot."}
       ]},
-    { q: "Step 2. Which segment would you expect to be affected if he had aspirated while lying flat?",
+    { q: "Step 2. If an infiltrate appears, which segment would you expect, given that he was lying flat?",
       o: [
-        { t: "Superior lower lobe or posterior upper lobe", ok: true, why: "Correct. That is the gravity dependent segment in the supine position." },
-        { t: "Basal segments of the lower lobe", why: "Wrong. Those are the segments affected in the upright position." },
-        { t: "Right middle lobe only", why: "Wrong. The chapter describes gravity dependent segments, not the middle lobe specifically." },
-        { t: "Apical segment of the upper lobe", why: "Wrong. That is not a gravity dependent segment in either position." }
+        {"t": "The basal segments of the lower lobe", "why": "Wrong. Those are affected when the aspiration happens in the upright position."},
+        {"t": "The superior lower lobe or the posterior upper lobe", "ok": true, "why": "Correct. If the aspiration happens in the supine position, the affected segments are the superior lower-lobe or posterior upper-lobe segments."},
+        {"t": "The apical segment of the upper lobe", "why": "Wrong. That is not a gravity-dependent segment and it is not what the chapter lists."},
+        {"t": "Any segment equally", "why": "Wrong. The chapter ties the segment to the position at the time of the event."}
       ]},
-    { q: "Step 3. He has a clear X-ray, is not in shock and is not intubated. What does Figure 4 advise?",
+    { q: "Step 3. What are the two diagnostic findings of aspiration pneumonia?",
       o: [
-        { t: "Withhold antibiotics and observe, then reassess at 48 to 72 hours", ok: true, why: "Correct. A clear X-ray with mild to moderate illness goes to observation, with reassessment at 48 to 72 hours." },
-        { t: "Start ampicillin-sulbactam now", why: "Wrong. That belongs to the abnormal X-ray branch of the algorithm." },
-        { t: "Start vancomycin and cefepime", why: "Wrong. Those are for MDR risk in the hospital acquired branch, and he has neither the risk nor the abnormal X-ray." },
-        { t: "Do nothing at all and stop following him", why: "Wrong. Observation still means reassessment at 48 to 72 hours, and if he deteriorates the branch changes." }
+        {"t": "Fever and a raised white cell count", "why": "Wrong. Those are supportive but not the two diagnostic findings."},
+        {"t": "A positive blood culture and a pleural effusion", "why": "Wrong. Neither is part of the diagnostic pair in this chapter."},
+        {"t": "A witnessed macroaspiration, and a chest infiltrate in a gravity-dependent segment", "ok": true, "why": "Correct. Those are the two findings the chapter prints."},
+        {"t": "A witnessed aspiration and a normal chest X-ray", "why": "Wrong. A normal X-ray does not confirm the infiltrate. The second finding is a gravity-dependent infiltrate."}
       ]},
-    { q: "Step 4. Two days later he is febrile with a new infiltrate in the right lower lobe. Where was this acquired, and what does Figure 4 do first?",
+    { q: "Step 4. The chest X-ray today shows no infiltrate. What does that mean?",
       o: [
-        { t: "Hospital acquired, so go down the hospital or long term care branch, then abnormal X-ray", ok: true, why: "Correct. He aspirated in hospital, and Figure 4 splits first on site of acquisition, then on the X-ray." },
-        { t: "Community acquired, because he aspirated at home originally", why: "Wrong. The event happened in hospital, so the hospital branch applies." },
-        { t: "Skip the branch and use Table 3 from chapter 3", why: "Wrong. Chapter 4 has its own algorithm for aspiration, and Table 3 is for community acquired pneumonia." },
-        { t: "Repeat the X-ray and wait another week", why: "Wrong. He is now febrile with a new infiltrate, so treatment decisions start now." }
+        {"t": "Aspiration pneumonia is excluded", "why": "Wrong. The chapter states the X-ray may be negative early in the disease."},
+        {"t": "It must be something other than aspiration", "why": "Wrong. The witnessed event stands, and the film can be negative at the start."},
+        {"t": "He needs an immediate CT chest to exclude pneumonia", "why": "Wrong. A CT is not the first step here, and it would not change the early-film caveat."},
+        {"t": "Nothing reassuring: the chest X-ray may be negative early in the course of the disease", "ok": true, "why": "Correct. The chapter says the chest X-ray may be negative early, so a clear film today does not rule the process out."}
       ]},
-    { q: "Step 5. In the hospital branch with an abnormal X-ray and no MDR risk, which choice fits the algorithm?",
+    { q: "Step 5. Which investigations does the chapter list?",
       o: [
-        { t: "Ampicillin-sulbactam, amoxicillin-clavulanate, cefepime, levofloxacin, piperacillin-tazobactam, meropenem or imipenem", ok: true, why: "Correct. That is the no MDR risk list in the hospital branch of Figure 4." },
-        { t: "Ertapenem 1 g every 24 hours plus azithromycin", why: "Wrong. That is the chapter 3 no risk regimen for community acquired pneumonia, not the aspiration algorithm." },
-        { t: "Vancomycin alone", why: "Wrong. Vancomycin covers MRSA, and there is no MDR risk here." },
-        { t: "Clindamycin alone, because he has bad teeth", why: "Wrong. Clindamycin is for poor oral or dental hygiene with necrotizing pneumonia or lung abscess, and neither is present yet." }
+        {"t": "Chest X-ray, CBC, arterial blood gases, sputum gram stain and culture, and bronchoscopy for a large volume particulate aspirate", "ok": true, "why": "Correct. That is the list the chapter prints."},
+        {"t": "Sputum culture only", "why": "Wrong. The chapter lists the chest X-ray, CBC, arterial blood gases, sputum gram stain and culture, and bronchoscopy in a large volume particulate aspirate."},
+        {"t": "Bronchoscopy in every patient", "why": "Wrong. Bronchoscopy is for a large volume particulate aspirate, not for everyone."},
+        {"t": "No investigations until he is febrile", "why": "Wrong. The investigations are listed for the diagnosis, and the film can be negative early."}
       ]},
-    { q: "Step 6. What else in his care does the chapter say should change?",
+    { old: true, q: "Step 6. He is not in shock and not intubated, and the X-ray is clear. What does the older edition advise about antibiotics now?",
       o: [
-        { t: "Oral care with brushing and removal of poorly maintained teeth, and keep feeding semi-recumbent", ok: true, why: "Correct. Both are in the prevention list, and the chapter notes the role of nasogastric tubes is uncertain and postpyloric feeding is not superior." },
-        { t: "Switch him to postpyloric feeding because it is clearly better", why: "Wrong. The chapter states postpyloric feeding is not superior to gastric feeding." },
-        { t: "Remove the nasogastric tube because it prevents aspiration", why: "Wrong. The chapter says the role of nasogastric tubes in preventing aspiration is uncertain, not that removal prevents it." },
-        { t: "Stop oral care until the infection settles", why: "Wrong. Oral care with brushing and removal of poorly maintained teeth is part of prevention." }
+        {"t": "Start meropenem now", "why": "Wrong. That is not what the older edition's algorithm does for a clear film in a mild to moderate illness."},
+        {"t": "Withhold antibiotics and reassess in 48 to 72 hours", "ok": true, "why": "Correct. The older edition gives antibiotics for a history of aspiration with an abnormal chest X-ray, or with a normal X-ray but severe illness such as shock or intubation. He has neither, and Figure 4 withholds antibiotics and reassesses at 48 to 72 hours."},
+        {"t": "Start clindamycin now", "why": "Wrong. Clindamycin is for poor oral hygiene with necrotizing pneumonia or lung abscess, which he does not have yet."},
+        {"t": "Start antibiotics and repeat the X-ray in a month", "why": "Wrong. The reassessment window in the older edition is 48 to 72 hours."}
+      ]},
+    { old: true, q: "Step 7. Two days later he is febrile with a new right basal infiltrate. He is still in hospital. What decides the antibiotic now?",
+      o: [
+        {"t": "Clindamycin in every patient", "why": "Wrong. Clindamycin is for poor oral or dental hygiene with necrotizing pneumonia or lung abscess. His dental hygiene is poor, so it is a possibility only if that picture develops."},
+        {"t": "Nothing, because the first X-ray was clear", "why": "Wrong. The film can be negative early, and he now has a new infiltrate with fever."},
+        {"t": "The site of acquisition, community or hospital, and cover for multidrug resistant organisms when the risk is present", "ok": true, "why": "Correct. The older edition ties the choice to the site of acquisition and to MDR cover when the risk is there. He acquired it in hospital, so the hospital branch applies."},
+        {"t": "Only the fever height matters", "why": "Wrong. The choice is driven by the site of acquisition and the MDR risk, not by the temperature alone."}
       ]}
   ]
 };
