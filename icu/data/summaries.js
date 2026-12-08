@@ -1664,4 +1664,51 @@ window.SUMMARIES = {
       ] }
   ]
 }
+,
+  9: {
+  "style": "flow",
+  "map": {
+    "c": "Anaphylactic shock",
+    "b": [
+      { "t": "Diagnosis, criterion 1", "l": ["Acute onset, minutes to hours", "Skin, mucosa or both", "Plus respiratory compromise", "Or reduced pressure with end-organ signs"] },
+      { "t": "Diagnosis, criterion 2", "l": ["Two or more features", "Rapidly after a likely allergen", "Skin-mucosal, respiratory", "Reduced pressure, gut symptoms"] },
+      { "t": "Diagnosis, criterion 3", "l": ["Reduced pressure after a known allergen", "Children: low pressure for age, or 30% drop", "Adults: under 90 mmHg, or 30% drop"] },
+      { "t": "First moves", "l": ["Recognise the reaction", "Airway, breathing, circulation, disability, exposure", "Call for help", "Lie flat, raise the legs", "Adrenaline"] },
+      { "t": "When skills allow", "l": ["Establish the airway", "High flow oxygen", "IV fluid challenge", "Chlorphenamine", "Hydrocortisone"] },
+      { "t": "Monitoring", "l": ["Pulse oximetry", "ECG", "Blood pressure"] }
+    ]
+  },
+  "blocks": [
+    { "h": "The three criteria",
+      "groups": [
+        { "t": "Criterion 1", "chips": ["Acute onset, minutes to several hours", "Skin, mucosal tissue, or both", "Plus respiratory compromise", "Or reduced pressure with end-organ dysfunction"] },
+        { "t": "Criterion 2", "chips": ["Two or more features", "Rapidly after a likely allergen", "Skin-mucosal, respiratory, reduced pressure, gut symptoms"] },
+        { "t": "Criterion 3", "chips": ["Reduced pressure after a known allergen", "Infants and children: low for age, or over 30% drop", "Adults: under 90 mmHg, or over 30% drop from baseline"] }
+      ] },
+    { "h": "What counts inside each feature",
+      "groups": [
+        { "t": "Skin and mucosa", "chips": ["Generalized urticaria", "Itching or flushing", "Swollen lips, tongue, uvula"] },
+        { "t": "Respiratory compromise", "chips": ["Dyspnea", "Wheeze or bronchospasm", "Stridor", "Reduced PEF", "Hypoxemia"] },
+        { "t": "Reduced pressure", "chips": ["Hypotonia", "Collapse", "Syncope", "Incontinence"] },
+        { "t": "Gut, in criterion 2 only", "chips": ["Crampy abdominal pain", "Vomiting"] }
+      ] },
+    { "h": "The algorithm, step by step",
+      "flow": ["Anaphylactic reaction: airway, breathing, circulation, disability, exposure", "Diagnosis: acute onset, life-threatening airway or breathing or circulation problems, usually skin changes", "Call for help, lie the patient flat, raise the legs", "Adrenaline", "When skills and equipment are available: establish the airway, high flow oxygen, IV fluid challenge, chlorphenamine, hydrocortisone", "Monitor pulse oximetry, ECG and blood pressure"] },
+    { "h": "Adrenaline",
+      "stats": [ { "n": "500", "l": "micrograms IM, adult and over 12 years" }, { "n": "300", "l": "micrograms IM, 6 to 12 years" }, { "n": "150", "l": "micrograms IM, under 6 years" } ],
+      "callouts": [ { "t": "Repeat and route", "d": "1:1000 adrenaline, repeated after 5 minutes if no better. Intravenous adrenaline only by experienced specialists, titrated at 50 micrograms in adults and 1 microgram/kg in children." } ] },
+    { "h": "Fluid, chlorphenamine, hydrocortisone",
+      "groups": [
+        { "t": "IV fluid challenge", "chips": ["Adult 500 to 1000 mL", "Child crystalloid 20 mL/kg", "Stop IV colloid if it might be the cause"] },
+        { "t": "Chlorphenamine", "chips": ["Adult and over 12 years 10 mg", "6 to 12 years 5 mg", "6 months to 6 years 2.5 mg", "Under 6 months 250 micrograms/kg"] },
+        { "t": "Hydrocortisone", "chips": ["Adult and over 12 years 200 mg", "6 to 12 years 100 mg", "6 months to 6 years 50 mg", "Under 6 months 25 mg"] }
+      ] },
+    { "h": "Life-threatening problems to look for",
+      "groups": [
+        { "t": "Airway", "chips": ["Swelling", "Hoarseness", "Stridor"] },
+        { "t": "Breathing", "chips": ["Rapid breathing", "Wheeze", "Fatigue", "Cyanosis", "SpO2 under 92%", "Confusion"] },
+        { "t": "Circulation", "chips": ["Pale, clammy", "Low blood pressure", "Faintness", "Drowsy or coma"] }
+      ] }
+  ]
+}
 };
