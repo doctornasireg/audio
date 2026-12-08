@@ -142,17 +142,17 @@ window.SCIENCE = {
         { q: 'لا يصدر صوت إذا كان اهتزاز الجسم ضعيفاً.', say: 'مفيش صوت بيطلع لو اهتزاز الجسم كان ضعيف.', en: 'No sound is produced if the vibration of an object is slight.', a: 'خطأ', w: 'غلط: الاهتزاز الضعيف برضه بيطلّع صوت، حتى لو مش باين.' }
       ] },
       { id: 'sci_fill', title: 'أكمل', page: 'أسئلة', items: [
-        { q: 'When an object vibrates, it produces a ___ and this movement is called ___.', say: 'اقرأ الجملة بالإنجليزي، واختاري اللي يكملها صح.', a: 'sound, vibration',
+        { q: 'When an object vibrates, it produces a ___ and this movement is called ___.', say: 'اقري الجملة بالإنجليزي، واختاري اللي يكملها صح.', a: 'sound, vibration',
           choices: ['sound, vibration', 'light, heat', 'water, air'], w: 'الجسم لما بيهتز بيطلّع صوت (sound)، والحركة السريعة دي اسمها اهتزاز (vibration).' },
-        { q: 'When the vibration stops, the ___.', say: 'اقرأ الجملة بالإنجليزي، واختاري اللي يكملها صح.', a: 'sound stops',
+        { q: 'When the vibration stops, the ___.', say: 'اقري الجملة بالإنجليزي، واختاري اللي يكملها صح.', a: 'sound stops',
           choices: ['sound stops', 'sound gets louder', 'sound stays the same'], w: 'الصوت بيتعمل من الاهتزاز. فلما الاهتزاز يقف، الصوت بيقف.' },
-        { q: 'We hear the sound when ___ travels through the surrounding medium to reach the ear.', say: 'اقرأ الجملة بالإنجليزي، واختاري اللي يكملها صح.', a: 'the vibration',
+        { q: 'We hear the sound when ___ travels through the surrounding medium to reach the ear.', say: 'اقري الجملة بالإنجليزي، واختاري اللي يكملها صح.', a: 'the vibration',
           choices: ['the vibration', 'the light', 'the water'], w: 'اللي بيمشي في الهوا لحد ودنك هو الاهتزاز نفسه، مش الجسم.' },
-        { q: 'When a thing makes a sound, it shakes finely. This movement is called ___.', say: 'اقرأ الجملة بالإنجليزي، واختاري اللي يكملها صح.', a: 'vibration',
+        { q: 'When a thing makes a sound, it shakes finely. This movement is called ___.', say: 'اقري الجملة بالإنجليزي، واختاري اللي يكملها صح.', a: 'vibration',
           choices: ['vibration', 'transmission', 'flick'], w: 'الكلمة اللي بتوصف الحركة السريعة رايح جاي هي vibration.' }
       ] },
       { id: 'sci_reason', title: 'اشرح السبب', page: 'أسئلة', items: [
-        { q: 'الصوت اللي بتعمله المسطرة وهي بتهتز بيقف لما تمسكيها بإيدك. اشرح السبب.',
+        { q: 'الصوت اللي بتعمله المسطرة وهي بتهتز بيقف لما تمسكيها بإيدك. اشرح السبب.', say: 'الصوت اللي بتعمله المسطرة وهي بتهتز بيقف لما تمسكيها بإيدك. قولي السبب.',
           en: 'Give a reason: the sound made by a vibrating ruler stops when you hold it with your hand.', a: 'إيدك وقّفت اهتزاز المسطرة، والاهتزاز لما يقف الصوت يقف.',
           choices: ['إيدك وقّفت اهتزاز المسطرة، والاهتزاز لما يقف الصوت يقف.', 'المسطرة خلص منها الصوت.', 'إيدك سخّنت المسطرة.'], choicesEn: ['Your hand stops the ruler from vibrating, and when the vibration stops the sound stops.', 'The ruler has run out of sound.', 'Your hand heated the ruler.'], w: 'دايماً جاوب بالسبب: إيدك منعت المسطرة إنها تهتز، ومن غير اهتزاز مفيش صوت.' }
       ] },
