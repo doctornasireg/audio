@@ -1,0 +1,97 @@
+/* ACU for Study — chapter structure, taken from the book's own contents.
+   54 chapters in 13 sections. Every written word here is English.
+   Each chapter page carries four parts: video, recall questions, definitions, MCQs.
+   parts.* are null / empty until that chapter's material is built. */
+window.SECTIONS = [
+  { n: 1, title: "Infections", chapters: [
+    { num: 1, title: "Admission and discharge protocol" },
+    { num: 2, title: "Nosocomial infection" },
+    { num: 3, title: "Community Acquired Pneumonia" },
+    { num: 4, title: "Aspiration pneumonia" },
+    { num: 5, title: "Hospital acquired and ventilator associated pneumonia" },
+    { num: 6, title: "Catheter Related Blood Stream Infection" },
+    { num: 7, title: "Abdominal infection" },
+    { num: 8, title: "MDR-GNB" },
+    { num: 9, title: "Invasive Candidiasis" },
+    { num: 10, title: "Specific Types of Infections" }
+  ]},
+  { n: 2, title: "Shock and fluids", chapters: [
+    { num: 11, title: "Fluid responsiveness" },
+    { num: 12, title: "Sepsis Management Protocol" },
+    { num: 13, title: "Shock" },
+    { num: 14, title: "Resuscitation in traumatic haemorrhagic shock" },
+    { num: 15, title: "Cardiogenic shock" },
+    { num: 16, title: "Anaphylactic shock" },
+    { num: 33, title: "Fluid therapy and electrolyte replacement protocol" }
+  ]},
+  { n: 3, title: "Respiratory", chapters: [
+    { num: 17, title: "Respiratory critical care" }
+  ]},
+  { n: 4, title: "GI, liver and nutrition", chapters: [
+    { num: 18, title: "Stress Ulcer Prophylaxis" },
+    { num: 19, title: "Acute kidney injury" },
+    { num: 20, title: "Acute and acute on chronic liver decompensation" },
+    { num: 21, title: "Gastro-intestinal hemorrhage" },
+    { num: 22, title: "Perioperative management of patient with diabetes" },
+    { num: 23, title: "Acute pancreatitis" },
+    { num: 24, title: "Intra-abdominal hypertension" },
+    { num: 25, title: "Nutrition protocol" }
+  ]},
+  { n: 5, title: "VTE", chapters: [
+    { num: 26, title: "Prophylaxis of VTE" },
+    { num: 27, title: "Treatment of DVT" },
+    { num: 28, title: "Acute pulmonary embolism" }
+  ]},
+  { n: 6, title: "Haematology and electrolytes", chapters: [
+    { num: 29, title: "Acid-base disturbance" },
+    { num: 30, title: "Anemia" },
+    { num: 31, title: "Thrombocytopenia" },
+    { num: 32, title: "DIC protocol" },
+    { num: 34, title: "Hyponatremia" }
+  ]},
+  { n: 7, title: "Burns and trauma", chapters: [
+    { num: 35, title: "Critical Care of Burn Patient" },
+    { num: 36, title: "Traumatic brain injury" },
+    { num: 37, title: "Acute spinal cord injury" }
+  ]},
+  { n: 8, title: "Neuro", chapters: [
+    { num: 38, title: "Acute ischemic stroke" },
+    { num: 39, title: "Transient ischemic attack" },
+    { num: 40, title: "Intracerebral hemorrhage" },
+    { num: 41, title: "Paroxysmal Sympathetic Activity" },
+    { num: 42, title: "Status epilepticus" },
+    { num: 43, title: "Diabetes insipidus" }
+  ]},
+  { n: 9, title: "Cardiac and resuscitation", chapters: [
+    { num: 44, title: "Cardiopulmonary resuscitation" },
+    { num: 45, title: "Post-ROSC" },
+    { num: 46, title: "Dysrhythmias" },
+    { num: 47, title: "Atrial fibrillation" },
+    { num: 48, title: "Acute Myocardial Injury and Acute Myocardial Ischemia" }
+  ]},
+  { n: 10, title: "Pain, agitation and delirium", chapters: [
+    { num: 49, title: "Pain, agitation and delirium" }
+  ]},
+  { n: 11, title: "Special populations", chapters: [
+    { num: 50, title: "Obstetrics critical care" },
+    { num: 51, title: "Pediatric critical care" }
+  ]},
+  { n: 12, title: "Ultrasound", chapters: [
+    { num: 52, title: "Critical Care Ultrasound" },
+    { num: 53, title: "Point of care ultrasound protocols (POCUS)" }
+  ]},
+  { n: 13, title: "Pharmacotherapy", chapters: [
+    { num: 54, title: "Pharmacotherapy" }
+  ]}
+];
+
+/* Chapter content. Keys are chapter numbers. A chapter that is not listed here
+   exists in the list above and opens to its four empty parts.
+   video: { src, poster, minutes, title }   recall: [question, ...]
+   definitions: [{ term, text }]            mcqs: [{ q, options:[...], answer:index, why }] */
+window.CONTENT = {
+  /* 3 and 4 are the first chapters being built, from the antibiotic therapy pages:
+     Table 1 severe CAP, Table 3 CAP treatment, Figure 4 aspiration pneumonia antibiotic algorithm. */
+  3: { status: "in_progress", parts: ["video", "recall", "definitions", "mcqs"] },
+  4: { status: "in_progress", parts: ["video", "recall", "definitions", "mcqs"] }
+};
