@@ -26,12 +26,12 @@ window.CH4_RECALL = [
   { q: "Which segments are affected when the aspiration happens upright?", a: "The basal segments of the lower lobe." },
   { q: "Can the chest X-ray be normal at the start?", a: "Yes. The chest X-ray may be negative early in the course of the disease." },
   { q: "Which investigations are listed?", a: "Chest X-ray, CBC, arterial blood gases, sputum gram stain and sputum culture, and bronchoscopy in a large volume particulate aspirate." },
-  { old: true, q: "Older edition: when are antibiotics given in aspiration pneumonia?", a: "With a history of aspiration and an abnormal chest X-ray, or with a history of aspiration and a normal chest X-ray but severe illness such as shock or intubation." },
-  { old: true, q: "Older edition: what dictates the choice of antibiotic?", a: "The site of acquisition, community or hospital, and cover for multidrug resistant organisms when the risk is present." },
-  { old: true, q: "Older edition: when is clindamycin recommended?", a: "In a patient with poor oral or dental hygiene who develops necrotizing pneumonia or lung abscess." },
-  { old: true, q: "Older edition: what is the prevention before elective surgery with general anaesthesia?", a: "No food for 8 hours and no clear liquids for 2 hours. Antibiotics for 24 hours are for the patient in coma after emergency intubation." },
-  { old: true, q: "Older edition: what is the prevention in a patient after stroke?", a: "Swallowing assessment, ACE inhibitors for blood pressure control, and feeding in a semi recumbent position." },
-  { old: true, q: "Older edition: what does the chapter say about feeding tubes?", a: "The role of the nasogastric tube is uncertain, and postpyloric feeding is not better than gastric feeding." }
+  { old: true, q: "When are antibiotics given in aspiration pneumonia?", a: "With a history of aspiration and an abnormal chest X-ray, or with a history of aspiration and a normal chest X-ray but severe illness such as shock or intubation." },
+  { old: true, q: "What dictates the choice of antibiotic?", a: "The site of acquisition, community or hospital, and cover for multidrug resistant organisms when the risk is present." },
+  { old: true, q: "When is clindamycin recommended?", a: "In a patient with poor oral or dental hygiene who develops necrotizing pneumonia or lung abscess." },
+  { old: true, q: "What is the prevention before elective surgery with general anaesthesia?", a: "No food for 8 hours and no clear liquids for 2 hours. Antibiotics for 24 hours are for the patient in coma after emergency intubation." },
+  { old: true, q: "What is the prevention in a patient after stroke?", a: "Swallowing assessment, ACE inhibitors for blood pressure control, and feeding in a semi recumbent position." },
+  { old: true, q: "What does the chapter say about feeding tubes?", a: "The role of the nasogastric tube is uncertain, and postpyloric feeding is not better than gastric feeding." }
 ];
 
 window.CH4_MCQS = [
