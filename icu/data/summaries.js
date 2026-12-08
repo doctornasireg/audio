@@ -1902,5 +1902,52 @@ window.SUMMARIES = {
         { "t": "Glucose and nutrition", "chips": ["Glucose kept below 180 mg/dL", "Checked every 1 to 2 hours, then every 4", "Enteral feeding within 24 hours if stable", "No total parenteral nutrition in the first 7 days", "No omega 3 or selenium"] }
       ] }
   ]
+},
+  1: {
+  "style": "flow",
+  "map": {
+    "c": "Admission and discharge",
+    "b": [
+      { "t": "Trauma: injuries", "l": ["Multisystem trauma", "Head injury, GCS below 8", "Flail chest, threatened airway", "Pelvic fracture, blunt cardiac trauma", "Burn 20% or facial", "Solid organ injury grade III or IV"] },
+      { "t": "Trauma: problems", "l": ["Respiratory failure on ventilation", "Ongoing shock", "Massive blood or fluid", "Base deficit above 5", "Hypothermia, seizures", "Pregnancy"] },
+      { "t": "Other routes in", "l": ["Perioperative support or monitoring", "Preoperative optimization", "Intermediate care: head injury GCS above 9", "Resolving sepsis, gas exchange"] },
+      { "t": "Organ dysfunction", "l": ["Brain, cardiac, respiratory", "Gastro-intestinal, endocrine", "Sepsis or septic shock", "Trauma and postoperative columns"] },
+      { "t": "Step 1 and 2", "l": ["Airway, breathing, circulation", "History and examination", "Laboratory and radiology", "APACHE or SOFA", "Confirm the diagnosis"] },
+      { "t": "Step 3: the plan", "l": ["General: FASTHUG BID", "Specific: reason and goal", "Revise daily", "Speak with the family", "Plan the discharge"] },
+      { "t": "Discharge", "l": ["No ward-impossible support", "Low deterioration risk 24 hours", "Oxygen below 50%", "Stable, rhythm controlled", "Cause under control"] }
+    ]
+  },
+  "blocks": [
+    { "h": "The two trauma lists",
+      "groups": [
+        { "t": "Injuries", "chips": ["Multisystem trauma", "Severe traumatic brain injury, GCS below 8", "Cervical spine cord injury", "Severe pulmonary contusion, flail chest", "Facial or neck trauma with threatened airway", "Repaired major vascular injuries", "Pelvic fracture with retroperitoneal hematoma", "Blunt cardiac trauma with hypotension or dysrhythmia", "Severe burn 20% total body surface area, facial burns", "Isolated solid organ injury grade III or IV"] },
+        { "t": "Problems", "chips": ["Respiratory failure requiring mechanical ventilation", "Ongoing shock or hemodynamic instability", "Massive blood or fluid resuscitation", "Base deficit above 5", "Hypothermia", "Seizures", "Pregnancy"] }
+      ] },
+    { "h": "Perioperative and intermediate care",
+      "groups": [
+        { "t": "Perioperative", "chips": ["Need hemodynamic or ventilatory support", "Comorbidities needing close monitoring", "Preoperative optimization of instability", "Or major fluid and electrolyte disturbance"] },
+        { "t": "Intermediate care", "chips": ["Head injury with GCS above 9, frequent neurologic checks", "Stable cervical spinal cord injury after major surgery", "Early sepsis resolving, no shock or organ failure", "Compromised gas exchange needing frequent observation"] }
+      ],
+      "callouts": [ { "t": "The line between the two units", "d": "A traumatic brain injury with a Glasgow Coma Scale below 8 is an intensive care criterion; above 9 with frequent neurologic monitoring it is intermediate care." } ] },
+    { "h": "Admission criteria by organ system",
+      "groups": [
+        { "t": "Brain", "chips": ["Acute stroke with altered mental status", "Intracranial hemorrhage with potential for herniation", "Acute subarachnoid hemorrhage", "Meningitis, status epilepticus", "Severe traumatic brain injury"] },
+        { "t": "Cardiac", "chips": ["Acute myocardial infarction", "Cardiogenic shock", "Congestive heart failure", "Hypertensive emergencies", "Cardiac arrest, tamponade", "Complex arrhythmia, heart block"] },
+        { "t": "Respiratory", "chips": ["Acute respiratory failure needing ventilatory support", "Pulmonary embolism", "Massive hemoptysis"] },
+        { "t": "Gastro-intestinal", "chips": ["Life-threatening bleeding", "Fulminant hepatic failure", "Chronic liver failure with grade III or IV encephalopathy", "Severe pancreatitis"] },
+        { "t": "Endocrine", "chips": ["Diabetic ketoacidosis", "Thyroid storm or myxedema coma", "Severe hypercalcemia with altered mentation", "Sodium disorder with seizures", "Potassium disorder with dysrhythmia or weakness", "Hypophosphatemia with muscle weakness"] },
+        { "t": "Sepsis", "chips": ["Sepsis or septic shock needing hemodynamic or ventilatory support"] }
+      ] },
+    { "h": "Step 1 and step 2: stabilize, then review",
+      "flow": ["Step 1, stabilization: airway, breathing, circulation", "Intubated: check tube position, set the initial ventilatory setting", "Not intubated: check for obstruction, check the indication for intubation", "Breathing: auscultation, oxygen saturation, blood gases", "Circulation: blood pressure, capillary refill time, secure vascular access", "Step 2, systematic organ review: history and clinical examination, laboratory, radiological", "Confirm the admitting diagnosis", "Risk stratification by APACHE or SOFA", "Review the other systems affected"] },
+    { "h": "Step 3: the plan of care",
+      "stats": [ { "n": "30", "l": "degrees of head elevation or more" }, { "n": "10", "l": "general plan items, FASTHUG BID" }, { "n": "5", "l": "specific plan items" } ],
+      "groups": [
+        { "t": "General: FASTHUG BID", "chips": ["Feeding and fluid", "Analgesia", "Sedation minimized", "Thromboprophylaxis", "Head elevation 30 degrees or more", "Ulcer prophylaxis", "Glycemic control", "Bowel care", "Indwelling catheter: can the line or Foley go", "De-escalate the antibiotic"] },
+        { "t": "Specific", "chips": ["Define the reason for admission", "Define the goal of care", "Revise the plan daily", "Communicate with the family", "Plan when to discharge"] }
+      ] },
+    { "h": "The seven discharge criteria",
+      "flow": ["No support or intervention the ward cannot provide, in the next 24 hours", "Low likelihood of deterioration in the next 24 hours, or 48 hours or more for long-stay and low reserve patients", "Supplemental inspired oxygen below 50%", "Hemodynamically stable, fluid losses manageable in the ward", "Cardiac dysrhythmias controlled", "The admission etiological factor under control or no longer significant", "Treatment withdrawn, needing only basic nursing care and comfort drugs"] }
+  ]
 }
 };
