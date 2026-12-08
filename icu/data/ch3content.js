@@ -83,13 +83,13 @@ window.CH3_MCQS = [
   { q: "A PES score of what value indicates a high risk of a multidrug resistant organism?",
     o: ["2 or more", "8 or more", "5 or more", "Any score above 0"], a: 2,
     why: "The chapter prints that a PES score of 5 or more indicates high risk of MDR." },
-  { q: "Old book: which regimen matches Table 3 for a CAP patient in ICU with no risk?",
+  { q: "which regimen matches Table 3 for a CAP patient in ICU with no risk?",
     o: ["Meropenem 1 g every 8 hours alone", "Vancomycin plus cefepime", "Cefepime 2 g every 8 hours plus linezolid", "Ertapenem 1 g every 24 hours plus azithromycin 500 mg every 24 hours"], a: 3,
     why: "The no risk row is ertapenem 1 g/24 h plus one of the macrolides or quinolones listed." },
-  { q: "Old book: what is the correct vancomycin dosing when it is added for MRSA risk?",
+  { q: "what is the correct vancomycin dosing when it is added for MRSA risk?",
     o: ["Loading 25 to 30 mg/kg, then 15 mg/kg per dose every 8 to 12 hours", "15 mg/kg every 12 hours from the first dose", "1 g every 24 hours", "Loading 6 mg/kg every 12 hours for 3 doses"], a: 0,
     why: "Table 3 gives vancomycin IV as a loading dose of 25 to 30 mg/kg followed by 15 mg/kg per dose every 8 to 12 hours." },
-  { q: "Old book: which finding is a risk factor for Pseudomonas rather than for MRSA?",
+  { q: "which finding is a risk factor for Pseudomonas rather than for MRSA?",
     o: ["Empyema", "Underlying structural lung disease such as COPD or cystic fibrosis", "Gross hemoptysis", "Skin lesion"], a: 1,
     why: "Structural lung disease is on the Pseudomonas list. Empyema, gross hemoptysis and skin lesion are on the MRSA list." }
 ];
