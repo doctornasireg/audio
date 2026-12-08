@@ -4,7 +4,8 @@
    are the part of the 2nd edition that still works and is kept as the starred addition: Table 2 risk
    factors (old p16) and Table 3 regimens and doses (old p16), against Figure 3 (old p17).
    The aspiration items that used to sit in this chapter now live in chapter 4, where the topic belongs.
-   MCQs and the case are still the 2nd edition set and are the next rebuild. */
+   MCQs are rebuilt on Figure 23-2 and the scores, with the last three kept from the 2nd edition (Table 2 and Table 3).
+   The patient case is still the 2nd edition set and is the next rebuild. */
 
 window.CH3_DEFS = [
   { term: "Community acquired pneumonia", page: "p226",
@@ -24,9 +25,7 @@ window.CH3_DEFS = [
   { term: "High risk of MDR", page: "p228",
     text: "Patients at high risk of MDR can be either: patient with history of colonization and/or infection with MRSA or PsA within the past year, or high risk of MDR either assessed by local protocol or pseudomonas, enterobacteriaceae, staph (PES score)." },
   { term: "PES score", page: "p228",
-    text: "PES score \u2265 5 indicates high risk of MDR." },
-  { term: "Aspiration pneumonia", page: "p20", oldBook: true,
-    text: "Aspiration pneumonia should not be considered as distinct entity but as part of a continuum that also includes community- and hospital-acquired pneumonias." }
+    text: "PES score \u2265 5 indicates high risk of MDR." }
 ];
 
 window.CH3_RECALL = [
@@ -51,37 +50,46 @@ window.CH3_RECALL = [
 ];
 
 window.CH3_MCQS = [
-  { q: "A patient with CAP is on vasopressors for septic shock. How many minor criteria are needed to call this severe?",
-    o: ["None, one major criterion is enough", "One", "Two", "Three"], a: 0,
-    why: "One major criterion alone makes CAP severe. Vasopressor-dependent septic shock is a major criterion." },
-  { q: "Which of the following is a major criterion of severe CAP?",
-    o: ["Respiratory rate 30 per minute", "Urea 20 mg/dl", "Respiratory failure requiring mechanical ventilation", "Confusion"], a: 2,
-    why: "Major criteria are septic shock with need for vasopressors and respiratory failure requiring mechanical ventilation." },
-  { q: "Which of the following is a minor criterion of severe CAP?",
-    o: ["Septic shock with need for vasopressors", "Respiratory failure requiring mechanical ventilation", "PaO2/FiO2 250 or less", "Need for ICU admission"], a: 2,
-    why: "PaO2/FiO2 250 or less is a minor criterion. The first two are major criteria." },
-  { q: "Leukopenia counts as a minor criterion when the white cell count is below which value, and under what condition?",
-    o: ["4,000 cells/µl, due to infection alone and not chemotherapy", "4,000 cells/µl, whatever the cause", "1,000 cells/µl, due to chemotherapy", "10,000 cells/µl, with a left shift"], a: 0,
-    why: "Table 1 sets leukopenia at a white cell count below 4,000 cells/µl, and the footnote requires it to be due to infection alone, not chemotherapy." },
-  { q: "Which urea level is a minor criterion of severe CAP?",
-    o: ["Blood urea nitrogen 10 mg/dl or more", "Blood urea nitrogen 20 mg/dl or more", "Blood urea nitrogen 40 mg/dl or more", "Serum creatinine 2 mg/dl or more"], a: 1,
-    why: "Table 1 lists urea, blood urea nitrogen level 20 mg/dl or more." },
-  { q: "Which regimen matches Table 3 for a CAP patient admitted to ICU with no risk?",
-    o: ["Ertapenem 1 g every 24 hours plus azithromycin 500 mg every 24 hours", "Meropenem 1 g every 8 hours alone", "Vancomycin plus cefepime", "Cefepime 2 g every 8 hours plus linezolid"], a: 0,
+  { q: "A patient with CAP had a respiratory culture last year that grew MRSA only. Which regimen does Figure 23-2 give?",
+    o: ["Ceftriaxone plus macrolide or respiratory quinolones, plus vancomycin, linezolid or teicoplanin", "Cefepime or piperacillin-tazobactam or carbapenem, plus macrolide or respiratory quinolones", "Ceftriaxone plus macrolide or respiratory quinolones, monotherapy", "Oseltamivir alone"], a: 0,
+    why: "The MRSA only box is ceftriaxone with a macrolide or respiratory quinolones, plus one of vancomycin, linezolid or teicoplanin." },
+  { q: "The same question, but the culture grew Pseudomonas aeruginosa only. Which regimen does the figure give?",
+    o: ["Ceftriaxone plus macrolide or respiratory quinolones", "Cefepime or piperacillin-tazobactam or carbapenem, plus macrolide or respiratory quinolones", "Vancomycin plus linezolid", "Ertapenem alone"], a: 1,
+    why: "The Pseudomonas only box is cefepime, piperacillin-tazobactam or a carbapenem, plus a macrolide or respiratory quinolones." },
+  { q: "The culture grew both MRSA and Pseudomonas aeruginosa. What does the figure give?",
+    o: ["Ceftriaxone plus a macrolide only", "Two anti-MRSA drugs with no anti-Pseudomonas cover", "The Pseudomonas backbone plus vancomycin, linezolid or teicoplanin", "Nothing until a new culture is taken"], a: 2,
+    why: "The both box keeps the Pseudomonas backbone, cefepime or piperacillin-tazobactam or a carbapenem with a macrolide or respiratory quinolones, and adds vancomycin, linezolid or teicoplanin." },
+  { q: "No positive respiratory culture, no previous hospitalization, no IV antibiotics in the last 90 days. What does the figure give?",
+    o: ["Cefepime plus vancomycin", "Piperacillin-tazobactam plus linezolid", "Ertapenem plus a carbapenem", "Ceftriaxone plus macrolide or respiratory quinolones, monotherapy"], a: 3,
+    why: "When both answers are no, the figure gives ceftriaxone with a macrolide or respiratory quinolones as monotherapy." },
+  { q: "The patient was hospitalized and had IV antibiotics within the last 90 days. How does Figure 23-2 split him?",
+    o: ["Severe disease, which carries the ICU icon, and non-severe disease, which carries the ward icon", "Ward first, and ICU only if the culture is positive", "It does not split him, it gives one regimen", "By age above and below 65 years"], a: 0,
+    why: "Under the yes answer the figure prints severe disease with the ICU icon and non-severe disease with the ward icon, then an investigation step and the therapy boxes." },
+  { q: "A patient with CAP has a positive influenza test. When is oseltamivir or zanamivir added?",
+    o: ["Only in severe CAP", "Irrespective of disease severity or duration of illness", "Only if symptoms started less than 48 hours ago", "Only if the chest X-ray shows a cavity"], a: 1,
+    why: "The figure adds oseltamivir or zanamivir when the patient tested positive for influenza, irrespective of disease severity or duration of illness." },
+  { q: "A patient scores 2 points on CURB-65. Where does the chapter say he can be treated?",
+    o: ["As an inpatient", "In the ICU", "As an outpatient", "Only after a repeat score in 24 hours"], a: 2,
+    why: "0 to 2 points can be treated as outpatient, and 3 to 5 points should be treated as inpatient." },
+  { q: "Which statement about the pneumonia severity index is printed in the chapter?",
+    o: ["Categories I to III can be treated as outpatient, and IV and V as inpatient", "All five categories are treated as inpatient", "The PSI replaces the ATS criteria for ICU admission", "Categories I and II can be treated as outpatient, and III to V as inpatient"], a: 3,
+    why: "PSI is categorized into 5 levels from I to V. Categories I and II can be treated as outpatient, and III to V should be treated as inpatient." },
+  { q: "Which rule defines severe CAP by the ATS criteria?",
+    o: ["One major criterion, or 3 or more minor criteria", "Two major criteria and two minor criteria", "Any patient admitted to hospital", "A CURB-65 score of 3 or more"], a: 0,
+    why: "Severe CAP is defined as any patient with one or more major criteria OR 3 or more minor criteria." },
+  { q: "Which of these is a major ATS criterion of severe CAP?",
+    o: ["Respiratory rate 30 or more per minute", "Respiratory failure requiring mechanical ventilation", "Multilobar infiltrate", "PaO2/FiO2 below 250"], a: 1,
+    why: "The two major criteria are septic shock with need for vasopressors and respiratory failure requiring mechanical ventilation. The others are minor criteria." },
+  { q: "A PES score of what value indicates a high risk of a multidrug resistant organism?",
+    o: ["2 or more", "8 or more", "5 or more", "Any score above 0"], a: 2,
+    why: "The chapter prints that a PES score of 5 or more indicates high risk of MDR." },
+  { q: "Old book: which regimen matches Table 3 for a CAP patient in ICU with no risk?",
+    o: ["Meropenem 1 g every 8 hours alone", "Vancomycin plus cefepime", "Cefepime 2 g every 8 hours plus linezolid", "Ertapenem 1 g every 24 hours plus azithromycin 500 mg every 24 hours"], a: 3,
     why: "The no risk row is ertapenem 1 g/24 h plus one of the macrolides or quinolones listed." },
-  { q: "Which finding is a risk factor for Pseudomonas rather than for MRSA?",
-    o: ["Empyema", "Gross hemoptysis", "Underlying structural lung disease such as COPD or cystic fibrosis", "Skin lesion"], a: 2,
-    why: "Structural lung disease is on the Pseudomonas list. Empyema, gross hemoptysis and skin lesion are on the MRSA list." },
-  { q: "What is the correct vancomycin dosing when it is added for MRSA risk?",
-    o: ["15 mg/kg every 12 hours from the first dose", "Loading 25 to 30 mg/kg, then 15 mg/kg per dose every 8 to 12 hours", "1 g every 24 hours", "Loading 6 mg/kg every 12 hours for 3 doses"], a: 1,
+  { q: "Old book: what is the correct vancomycin dosing when it is added for MRSA risk?",
+    o: ["Loading 25 to 30 mg/kg, then 15 mg/kg per dose every 8 to 12 hours", "15 mg/kg every 12 hours from the first dose", "1 g every 24 hours", "Loading 6 mg/kg every 12 hours for 3 doses"], a: 0,
     why: "Table 3 gives vancomycin IV as a loading dose of 25 to 30 mg/kg followed by 15 mg/kg per dose every 8 to 12 hours." },
-  { q: "A witnessed aspiration happens while the patient is supine. Which segments are affected?",
-    o: ["Basal segments of the lower lobe", "Superior lower lobe or posterior upper lobe", "Right middle lobe only", "Anterior upper lobe"], a: 1,
-    why: "In the supine position the infiltrate appears in the superior lower lobe or the posterior upper lobe." },
-  { q: "A patient with a history of aspiration has a clear chest X-ray and is not shocked and not intubated. What does Figure 4 advise?",
-    o: ["Start ampicillin-sulbactam immediately", "Withhold antibiotics and observe, then reassess", "Start vancomycin and cefepime", "Proceed to bronchoscopy before any decision"], a: 1,
-    why: "For community acquired aspiration with a clear X-ray and mild to moderate illness, antibiotics are withheld and the patient is observed and reassessed." },
-  { q: "Which statement about prevention of aspiration pneumonia is correct?",
-    o: ["No food for at least 8 hours and no clear liquids for at least 2 hours before elective surgery with general anesthesia", "Postpyloric feeding is clearly superior to gastric feeding", "Nasogastric tubes reliably prevent aspiration pneumonia", "Oral care makes no difference"], a: 0,
-    why: "The chapter states no food for at least 8 hours and no clear liquids for at least 2 hours. Postpyloric feeding is not superior, the role of nasogastric tubes is uncertain, and oral care is recommended." }
+  { q: "Old book: which finding is a risk factor for Pseudomonas rather than for MRSA?",
+    o: ["Empyema", "Underlying structural lung disease such as COPD or cystic fibrosis", "Gross hemoptysis", "Skin lesion"], a: 1,
+    why: "Structural lung disease is on the Pseudomonas list. Empyema, gross hemoptysis and skin lesion are on the MRSA list." }
 ];

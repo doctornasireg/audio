@@ -126,7 +126,7 @@ window.BOOK_CH25 = {
    "History of colonization and/or infection with MRSA or PsA within the past year",
    "High risk assessed by local protocol or for Pseudomonas"
   ],
-  "pes": "Table 25-4, PES score: age under 40 = 0, 40 to 65 = 1, over 65 = 2, male = 4, previous antibiotic use = 2, chronic respiratory disorder = 2, chronic renal disorder = 2, emergency department = ?, consciousness impairment or aspiration evidence, fever or shiver"
+   "pes": "Table 25-4, PES score, page 229, read by eye: age under 40 = 0, age 40 to 65 = 1, age over 65 = 2, male = 1, previous antibiotic use = 2, chronic respiratory disorder = 2, chronic renal disorder = 2; under the heading At Emergency department: consciousness impairment or aspiration evidence = 2, fever or shiver = -1. A PES score of 5 or more indicates high risk of MDR (page 228).",
  },
  "management": {
   "split": "Inpatient CAP and outpatient CAP",
