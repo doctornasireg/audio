@@ -37,29 +37,27 @@
     return top;
   }
 
+  function pickCard(num, title, sub, href) {
+    var b = el('button', 'scard');
+    b.type = 'button';
+    b.appendChild(el('span', 'n', String(num)));
+    var body = el('div', 'body');
+    body.appendChild(el('h3', null, esc(title)));
+    body.appendChild(el('span', 'sub', sub));
+    b.appendChild(body);
+    b.appendChild(el('span', 'chev', '\u203A'));
+    b.addEventListener('click', function () { location.hash = href; });
+    return b;
+  }
+
   function home() {
     app.innerHTML = '';
-    app.appendChild(header(total + ' chapters in ' + S.length + ' sections'));
-    var intro = el('div', 'card');
-    intro.appendChild(el('h2', null, 'Critical care, chapter by chapter'));
-    intro.appendChild(el('p', null, 'Every chapter opens to its voice explanation, recall questions, definitions, and MCQs.'));
-    app.appendChild(intro);
-
-    var list = el('div', 'list');
+    app.appendChild(header(S.length + ' sections \u00B7 ' + total + ' chapters'));
+    var pick = el('div', 'pick');
     S.forEach(function (s) {
-      var b = el('button', 'row');
-      b.type = 'button';
-      b.appendChild(el('div', 'num', String(s.n)));
-      var body = el('div', 'body');
-      body.appendChild(el('strong', null, esc(s.title)));
-      body.appendChild(el('span', null, s.chapters.length + (s.chapters.length === 1 ? ' chapter' : ' chapters')));
-      b.appendChild(body);
-      b.appendChild(el('div', 'go', '\u203A'));
-      b.addEventListener('click', function () { location.hash = '#/s/' + s.n; });
-      list.appendChild(b);
+      pick.appendChild(pickCard(s.n, s.title, s.chapters.length + (s.chapters.length === 1 ? ' chapter' : ' chapters'), '#/s/' + s.n));
     });
-    app.appendChild(list);
-    app.appendChild(el('p', 'foot', 'ICU for Study'));
+    app.appendChild(pick);
   }
 
   function section(n) {
@@ -75,22 +73,12 @@
     head.appendChild(el('h1', null, esc(s.title)));
     app.appendChild(head);
 
-    var list = el('div', 'list');
+    var pick = el('div', 'pick');
     s.chapters.forEach(function (c) {
-      var b = el('button', 'row');
-      b.type = 'button';
-      b.appendChild(el('div', 'num', String(c.num)));
-      var body = el('div', 'body');
-      body.appendChild(el('strong', null, esc(c.title)));
       var rec = C[c.num] || {};
-      var state = rec.voice ? 'Voice explanation ready' : 'Not built yet';
-      body.appendChild(el('span', null, 'Chapter ' + c.num + ' \u00B7 ' + state));
-      b.appendChild(body);
-      b.appendChild(el('div', 'go', '\u203A'));
-      b.addEventListener('click', function () { location.hash = '#/c/' + c.num; });
-      list.appendChild(b);
+      pick.appendChild(pickCard(c.num, c.title, rec.voice ? 'Voice explanation ready' : 'Not built yet', '#/c/' + c.num));
     });
-    app.appendChild(list);
+    app.appendChild(pick);
   }
 
   function voiceCard(num, rec) {
