@@ -920,7 +920,13 @@ function videoSrcs(lessonId) {
 }
 
 // فيديو الدرس: أي درس فيه videoParts بيشتغل بيهم، والباقي زي ما كان
-const VIDEO_DATA = { 'social-4': () => window.L4, 'social-u1l1': () => window.U1L1, 'social-u1l2': () => window.U1L2, 'social-u1l3': () => window.U1L3, 'arabic-u3l3': () => window.AR1 };
+const VIDEO_DATA = {
+  'social-4': () => window.L4,
+  'social-u1l1': () => window.U1L1, 'social-u1l2': () => window.U1L2, 'social-u1l3': () => window.U1L3, 'social-u1l4': () => window.U1L4,
+  'social-u2l1': () => window.U2L1, 'social-u2l2': () => window.U2L2, 'social-u2l3': () => window.U2L3, 'social-u2l4': () => window.U2L4, 'social-u2l5': () => window.U2L5,
+  'social-u3l1': () => window.U3L1, 'social-u3l2': () => window.U3L2,
+  'arabic-u3l3': () => window.AR1, 'science-1': () => window.SCIENCE
+};
 function videoPartsOf(lessonId) {
   const f = VIDEO_DATA[lessonId];
   const L = f ? f() : null;
@@ -938,6 +944,8 @@ function sectionsPage(lessonId) {
   document.getElementById('back').onclick = () => intro(lessonId);
   document.querySelectorAll('[data-sec]').forEach(b => b.onclick = () => {
     const pick = videoPartFor(lessonId, b.dataset.sec);
+    const tbl = (window.SECTIMES || {})[lessonId];
+    if (pick.vp.length && tbl) return playSectionAt(lessonId, b.dataset.sec, pick.vp, tbl);
     if (pick.vp.length) return partsPlay(CUR.title, pick.vp, lessonId, () => sectionsPage(lessonId), pick.k, pick.at);
     beginSession(lessonId, true, (SEC[b.dataset.sec] || {}).a);
   });
@@ -2572,8 +2580,23 @@ function sciPlay() {
     <video id="lv" playsinline controls preload="auto"></video>
     <div class="attnov" id="attnov"><div class="attnbox"><h2>بص على الشاشة</h2><p>الفيديو واقف، وهيكمل لوحده أول ما ترجع تبص.</p></div></div>
   </div>
+  <div class="spdrow" id="spdrow"><span>السرعة:</span>${[0.75, 1, 1.25, 1.5, 2].map(x => `<button class="btn alt small spd" data-spd="${x}">${spdLabel(x)}</button>`).join('')}<button class="btn alt small" id="fsbtn">ملء الشاشة ⛶</button></div>
   <p class="note" id="pt">الجزء ١ من ${AR(parts.length)}</p>`);
   const v = document.getElementById('lv');
+  const spdSaved = Number(localStorage.getItem('teacher.speed') || 1) || 1;
+  const applySpd = (x) => { try { v.playbackRate = x; v.defaultPlaybackRate = x; } catch (e) {} localStorage.setItem('teacher.speed', String(x)); document.querySelectorAll('.spd').forEach(b => b.classList.toggle('on', Number(b.dataset.spd) === x)); };
+  document.querySelectorAll('.spd').forEach(b => b.onclick = () => applySpd(Number(b.dataset.spd)));
+  v.addEventListener('loadedmetadata', () => applySpd(Number(localStorage.getItem('teacher.speed') || spdSaved)));
+  applySpd(spdSaved);
+  const goLandscape = async () => {
+    try {
+      const w = document.querySelector('.sciwrap');
+      if (!document.fullscreenElement && w && w.requestFullscreen) await w.requestFullscreen();
+      if (screen.orientation && screen.orientation.lock) await screen.orientation.lock('landscape');
+    } catch (e) {}
+  };
+  document.getElementById('fsbtn').onclick = goLandscape;
+  v.addEventListener('play', () => { if (!document.fullscreenElement && window.innerHeight > window.innerWidth) goLandscape(); }, { once: true });
   const pt = document.getElementById('pt');
   const ov = document.getElementById('attnov');
   let i = 0, pausedByAtt = false;
@@ -2602,6 +2625,32 @@ function sciPlay() {
 }
 
 /* ---------- مشغّل فيديو الدرس كامل (أجزاء ورا بعض) ---------- */
+let NEXTOFF = null;
+// سرعة التشغيل بأرقام عربية: ٠٫٧٥× و ١٫٥× وهكذا
+function spdLabel(x) {
+  if (x === 1) return 'عادي';
+  return String(x).replace('.', '٫').replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[+d]) + '×';
+}
+// فتح قسم على ثانيته بالظبط: الثواني من أول الدرس، وبنحدد الجزء من مدة الأجزاء الحقيقية
+async function playSectionAt(lessonId, secId, vp, tbl) {
+  const t = tbl[secId];
+  let idx = 0, off = 0;
+  if (typeof t === 'number') {
+    let rest = t;
+    for (let k = 0; k < vp.length - 1; k++) {
+      const d = await new Promise(res => {
+        const tv = document.createElement('video'); tv.preload = 'metadata';
+        tv.onloadedmetadata = () => res(tv.duration || 0); tv.onerror = () => res(0); tv.src = vp[k];
+      });
+      if (!d || rest < d - 0.05) break;
+      rest -= d; idx = k + 1;
+    }
+    off = rest;
+  }
+  NEXTOFF = off;
+  partsPlay(CUR.title, vp, lessonId, () => sectionsPage(lessonId), idx, null);
+  NEXTOFF = null;
+}
 function partsPlay(title, parts, lessonId, backFn, startIdx, startAt) {
   if (!parts || !parts.length) return;
   endSession(true); stopSpeak();
@@ -2613,8 +2662,23 @@ function partsPlay(title, parts, lessonId, backFn, startIdx, startAt) {
     <video id="lv" playsinline controls preload="auto"></video>
     <div class="attnov" id="attnov"><div class="attnbox"><h2>بص على الشاشة</h2><p>الفيديو واقف، وهيكمل لوحده أول ما ترجع تبص.</p></div></div>
   </div>
+  <div class="spdrow" id="spdrow"><span>السرعة:</span>${[0.75, 1, 1.25, 1.5, 2].map(x => `<button class="btn alt small spd" data-spd="${x}">${spdLabel(x)}</button>`).join('')}<button class="btn alt small" id="fsbtn">ملء الشاشة ⛶</button></div>
   <p class="note" id="pt">الجزء ١ من ${AR(parts.length)}</p>`);
   const v = document.getElementById('lv');
+  const spdSaved = Number(localStorage.getItem('teacher.speed') || 1) || 1;
+  const applySpd = (x) => { try { v.playbackRate = x; v.defaultPlaybackRate = x; } catch (e) {} localStorage.setItem('teacher.speed', String(x)); document.querySelectorAll('.spd').forEach(b => b.classList.toggle('on', Number(b.dataset.spd) === x)); };
+  document.querySelectorAll('.spd').forEach(b => b.onclick = () => applySpd(Number(b.dataset.spd)));
+  v.addEventListener('loadedmetadata', () => applySpd(Number(localStorage.getItem('teacher.speed') || spdSaved)));
+  applySpd(spdSaved);
+  const goLandscape = async () => {
+    try {
+      const w = document.querySelector('.sciwrap');
+      if (!document.fullscreenElement && w && w.requestFullscreen) await w.requestFullscreen();
+      if (screen.orientation && screen.orientation.lock) await screen.orientation.lock('landscape');
+    } catch (e) {}
+  };
+  document.getElementById('fsbtn').onclick = goLandscape;
+  v.addEventListener('play', () => { if (!document.fullscreenElement && window.innerHeight > window.innerWidth) goLandscape(); }, { once: true });
   const pt = document.getElementById('pt');
   const ov = document.getElementById('attnov');
   let i = 0, pausedByAtt = false;
@@ -2625,7 +2689,7 @@ function partsPlay(title, parts, lessonId, backFn, startIdx, startAt) {
   };
   const first = Math.max(0, Math.min(parts.length - 1, startIdx || 0));
   setPart(first);
-  const firstOff = (startAt != null && PARTS[first] && PARTS[first].start != null) ? Math.max(0, startAt - PARTS[first].start) : 0;
+  const firstOff = (typeof NEXTOFF === 'number') ? NEXTOFF : (startAt != null && PARTS[first] && PARTS[first].start != null) ? Math.max(0, startAt - PARTS[first].start) : 0;
   v.addEventListener('ended', () => {
     if (i + 1 < parts.length) { setPart(i + 1); v.play().catch(() => {}); return; }
     const s2 = store();
