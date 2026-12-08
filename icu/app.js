@@ -81,71 +81,19 @@
     app.appendChild(pick);
   }
 
-  function voiceCard(num, rec) {
-    var c = el('div', 'card');
-    c.appendChild(el('h2', null, 'Voice explanation'));
-    if (!rec.voice) {
-      c.appendChild(el('p', null, 'The voice explanation is not recorded yet.'));
-      return c;
-    }
+  function playerEl(rec) {
     var a = document.createElement('audio');
     a.controls = true;
     a.preload = 'metadata';
     a.src = rec.voice;
     a.style.width = '100%';
-    c.appendChild(a);
+    return a;
+  }
 
-    var lines = rec.lines && window[rec.lines];
-    var timing = rec.timing && window[rec.timing];
-    if (!lines || !lines.length) return c;
-
-    if (!timing) {
-      var det = document.createElement('details');
-      det.className = 'transcript';
-      var sum = document.createElement('summary');
-      sum.textContent = 'Transcript, ' + lines.length + ' lines';
-      det.appendChild(sum);
-      var ol0 = document.createElement('ol');
-      lines.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; ol0.appendChild(li); });
-      det.appendChild(ol0);
-      c.appendChild(det);
-      return c;
-    }
-
-    var wrap = el('div', 'transcript');
-    wrap.appendChild(el('div', 'thead', 'Transcript, ' + lines.length + ' lines. Tap a line to jump to it.'));
-    var ol = document.createElement('ol');
-    var items = [];
-    lines.forEach(function (t, i) {
-      var li = document.createElement('li');
-      li.textContent = t;
-      li.className = 'tline';
-      li.addEventListener('click', function () {
-        if (timing.lines[i]) { a.currentTime = timing.lines[i].s; a.play(); }
-      });
-      items.push(li);
-      ol.appendChild(li);
-    });
-    wrap.appendChild(ol);
-    c.appendChild(wrap);
-
-    var cur = -1;
-    a.addEventListener('timeupdate', function () {
-      var t = a.currentTime, k = -1;
-      for (var i = 0; i < timing.lines.length; i++) {
-        if (t >= timing.lines[i].s && t < timing.lines[i].e) { k = i; break; }
-      }
-      if (k === cur) return;
-      if (cur > -1 && items[cur]) items[cur].classList.remove('cur');
-      cur = k;
-      if (cur > -1 && items[cur]) {
-        items[cur].classList.add('cur');
-        var r = items[cur].getBoundingClientRect();
-        if (r.top < 0 || r.bottom > window.innerHeight) {
-          items[cur].scrollIntoView({ block: 'center', behavior: 'smooth' });
-        }
-      }
-    });
+  function voiceCard(rec) {
+    var c = el('div', 'card');
+    c.appendChild(playerEl(rec));
+    c.appendChild(el('p', null, rec.dur ? 'Recorded voice explanation, ' + rec.dur + '.' : 'Recorded voice explanation.'));
     return c;
   }
 
@@ -264,6 +212,36 @@
     return c;
   }
 
+  function menuBtn(label, sub, href) {
+    var b = el('button', 'scard');
+    b.type = 'button';
+    var body = el('div', 'body');
+    body.appendChild(el('h3', null, esc(label)));
+    if (sub) body.appendChild(el('span', 'sub', sub));
+    b.appendChild(body);
+    b.appendChild(el('span', 'chev', '\u203A'));
+    b.addEventListener('click', function () { location.hash = href; });
+    return b;
+  }
+
+  var PART_TITLES = {
+    voice: 'Voice explanation',
+    defs: 'Definitions',
+    recall: 'Recall questions',
+    mcqs: 'MCQs',
+    case: 'Patient-decision case'
+  };
+
+  function parts(rec) {
+    var out = [];
+    if (rec.voice) out.push(['voice', rec.dur ? 'Recorded voice, ' + rec.dur : 'Recorded voice']);
+    if (rec.recall && window[rec.recall]) out.push(['recall', window[rec.recall].length + ' questions']);
+    if (rec.defs && window[rec.defs]) out.push(['defs', window[rec.defs].length + ' terms']);
+    if (rec.mcqs && window[rec.mcqs]) out.push(['mcqs', window[rec.mcqs].length + ' questions']);
+    if (rec.case && window[rec.case]) out.push(['case', 'Step by step']);
+    return out;
+  }
+
   function chapter(num) {
     var f = findChapter(num);
     if (!f) { location.hash = '#/'; return; }
@@ -282,18 +260,42 @@
     app.appendChild(t);
 
     var rec = C[num] || {};
-    app.appendChild(voiceCard(num, rec));
-    app.appendChild(defsCard(rec));
-    app.appendChild(recallCard(rec));
-    app.appendChild(mcqsCard(rec));
-    app.appendChild(caseCard(rec));
-    app.appendChild(el('p', 'foot', 'ICU for Study'));
+    var pick = el('div', 'pick');
+    var list = parts(rec);
+    list.forEach(function (p) {
+      pick.appendChild(menuBtn(PART_TITLES[p[0]], p[1], '#/c/' + num + '/' + p[0]));
+    });
+    if (!list.length) pick.appendChild(el('p', 'note', 'Nothing is built for this chapter yet.'));
+    app.appendChild(pick);
+  }
+
+  function partScreen(num, part) {
+    var f = findChapter(num);
+    if (!f) { location.hash = '#/'; return; }
+    if (!PART_TITLES[part]) { location.hash = '#/c/' + num; return; }
+    var rec = C[num] || {};
+    app.innerHTML = '';
+    var head = el('div', 'head');
+    var back = el('button', 'back', 'Back');
+    back.type = 'button';
+    back.addEventListener('click', function () { location.hash = '#/c/' + num; });
+    head.appendChild(back);
+    head.appendChild(el('h1', null, PART_TITLES[part]));
+    app.appendChild(head);
+
+    if (part === 'voice') app.appendChild(voiceCard(rec));
+    else if (part === 'defs') app.appendChild(defsCard(rec));
+    else if (part === 'recall') app.appendChild(recallCard(rec));
+    else if (part === 'mcqs') app.appendChild(mcqsCard(rec));
+    else app.appendChild(caseCard(rec));
   }
 
   function route() {
     var h = location.hash || '#/';
     var m = h.match(/^#\/s\/(\d+)$/);
     if (m) return section(Number(m[1]));
+    m = h.match(/^#\/c\/(\d+)\/([a-z]+)$/);
+    if (m) return partScreen(Number(m[1]), m[2]);
     m = h.match(/^#\/c\/(\d+)$/);
     if (m) return chapter(Number(m[1]));
     home();
