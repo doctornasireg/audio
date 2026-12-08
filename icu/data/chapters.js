@@ -1,6 +1,6 @@
 /* ACU for Study — chapter structure, taken from the book's own contents.
    54 chapters in 13 sections. Every written word here is English.
-   Each chapter page carries four parts: video, recall questions, definitions, MCQs.
+   Each chapter page carries the voice explanation, recall questions, definitions and MCQs.
    parts.* are null / empty until that chapter's material is built. */
 window.SECTIONS = [
   { n: 1, title: "Infections", chapters: [
@@ -90,8 +90,8 @@ window.SECTIONS = [
    video: { src, poster, minutes, title }   recall: [question, ...]
    definitions: [{ term, text }]            mcqs: [{ q, options:[...], answer:index, why }] */
 window.CONTENT = {
-  /* 3 and 4 are the first chapters being built, from the antibiotic therapy pages:
-     Table 1 severe CAP, Table 3 CAP treatment, Figure 4 aspiration pneumonia antibiotic algorithm. */
-  3: { status: "in_progress", parts: ["video", "recall", "definitions", "mcqs"] },
-  4: { status: "in_progress", parts: ["video", "recall", "definitions", "mcqs"] }
+  /* Chapter 3: the recorded voice explanation (7:01, 61 lines) is in media/ch03.mp3,
+     its transcript is data/ch3lines.js. Recall questions, definitions and MCQs are not built yet. */
+  3: { status: "voice_ready", voice: "media/ch03.mp3", lines: "CH3_LINES" },
+  4: { status: "in_progress" }
 };

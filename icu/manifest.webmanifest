@@ -1,6 +1,6 @@
 {
-  "name": "ACU for Study",
-  "short_name": "ACU Study",
+  "name": "ICU for Study",
+  "short_name": "ICU Study",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

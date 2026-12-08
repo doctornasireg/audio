@@ -62,3 +62,9 @@ body{min-height:100vh}
 
 .foot{margin-top:22px;font-size:.78rem;color:var(--muted);text-align:center;line-height:1.6}
 .pill{display:inline-block;font-size:.75rem;padding:4px 10px;border-radius:999px;background:var(--sand);color:#3a2a05;font-weight:600}
+
+audio{width:100%;margin:6px 0 2px}
+.transcript{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.transcript summary{cursor:pointer;font-weight:600;font-size:.92rem;color:var(--ink-2)}
+.transcript ol{margin:10px 0 0;padding-inline-start:22px;font-size:.88rem;line-height:1.7;color:#2b3a44}
+.transcript li{margin:0 0 6px}

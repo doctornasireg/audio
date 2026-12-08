@@ -28,9 +28,9 @@
   function header(sub) {
     var top = el('div', 'top');
     var brand = el('div', 'brand');
-    brand.appendChild(el('div', 'mark', 'ACU'));
+    brand.appendChild(el('div', 'mark', 'ICU'));
     var box = el('div');
-    box.appendChild(el('h1', null, 'ACU for Study'));
+    box.appendChild(el('h1', null, 'ICU for Study'));
     box.appendChild(el('p', 'sub', sub));
     brand.appendChild(box);
     top.appendChild(brand);
@@ -42,7 +42,7 @@
     app.appendChild(header(total + ' chapters in ' + S.length + ' sections'));
     var intro = el('div', 'card');
     intro.appendChild(el('h2', null, 'Critical care, chapter by chapter'));
-    intro.appendChild(el('p', null, 'Every chapter opens to four parts: the chapter video, recall questions, definitions, and MCQs.'));
+    intro.appendChild(el('p', null, 'Every chapter opens to its voice explanation, recall questions, definitions, and MCQs.'));
     app.appendChild(intro);
 
     var list = el('div', 'list');
@@ -59,7 +59,7 @@
       list.appendChild(b);
     });
     app.appendChild(list);
-    app.appendChild(el('p', 'foot', 'ACU for Study'));
+    app.appendChild(el('p', 'foot', 'ICU for Study'));
   }
 
   function section(n) {
@@ -82,7 +82,8 @@
       b.appendChild(el('div', 'num', String(c.num)));
       var body = el('div', 'body');
       body.appendChild(el('strong', null, esc(c.title)));
-      var state = C[c.num] && C[c.num].status === 'in_progress' ? 'Being built' : 'Not built yet';
+      var rec = C[c.num] || {};
+      var state = rec.voice ? 'Voice explanation ready' : 'Not built yet';
       body.appendChild(el('span', null, 'Chapter ' + c.num + ' \u00B7 ' + state));
       b.appendChild(body);
       b.appendChild(el('div', 'go', '\u203A'));
@@ -92,12 +93,38 @@
     app.appendChild(list);
   }
 
-  var PARTS = [
-    { key: 'video', title: 'Chapter video', empty: 'The chapter video is not built yet.' },
-    { key: 'recall', title: 'Recall questions', empty: 'The recall questions are not built yet.' },
-    { key: 'definitions', title: 'Definitions', empty: 'The definitions are not built yet.' },
-    { key: 'mcqs', title: 'MCQs', empty: 'The MCQs are not built yet.' }
-  ];
+  function voiceCard(num, rec) {
+    var c = el('div', 'card');
+    c.appendChild(el('h2', null, 'Voice explanation'));
+    if (!rec.voice) {
+      c.appendChild(el('p', null, 'The voice explanation is not recorded yet.'));
+      return c;
+    }
+    var a = document.createElement('audio');
+    a.controls = true;
+    a.preload = 'metadata';
+    a.src = rec.voice;
+    a.style.width = '100%';
+    c.appendChild(a);
+
+    var lines = rec.lines && window[rec.lines];
+    if (lines && lines.length) {
+      var det = document.createElement('details');
+      det.className = 'transcript';
+      var sum = document.createElement('summary');
+      sum.textContent = 'Transcript, ' + lines.length + ' lines';
+      det.appendChild(sum);
+      var ol = document.createElement('ol');
+      lines.forEach(function (t) {
+        var li = document.createElement('li');
+        li.textContent = t;
+        ol.appendChild(li);
+      });
+      det.appendChild(ol);
+      c.appendChild(det);
+    }
+    return c;
+  }
 
   function chapter(num) {
     var f = findChapter(num);
@@ -116,13 +143,16 @@
     t.appendChild(el('p', null, esc(f.section.title) + ' \u00B7 Chapter ' + num));
     app.appendChild(t);
 
-    PARTS.forEach(function (p) {
+    var rec = C[num] || {};
+    app.appendChild(voiceCard(num, rec));
+
+    ['Recall questions', 'Definitions', 'MCQs'].forEach(function (title) {
       var c = el('div', 'card');
-      c.appendChild(el('h2', null, p.title));
-      c.appendChild(el('p', null, p.empty));
+      c.appendChild(el('h2', null, title));
+      c.appendChild(el('p', null, 'Not built yet.'));
       app.appendChild(c);
     });
-    app.appendChild(el('p', 'foot', 'ACU for Study'));
+    app.appendChild(el('p', 'foot', 'ICU for Study'));
   }
 
   function route() {
