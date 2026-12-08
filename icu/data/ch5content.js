@@ -15,7 +15,7 @@ window.CH5_DEFS = [
   { term: "De-escalation", page: "p237",
     text: "De-escalation refers to changing an empiric broad-spectrum antibiotic regimen to a narrower antibiotic regimen" },
   { term: "Ventilator associated tracheobronchitis (VAT)", page: "p237",
-    text: "VAT is defined as fever with no other recognizable cause, with new or increased sputum production, Positive endotracheal culture (>10\u2075 CFU/ml) yielding a new bacteria, and NO radiographic evidence of nosocomial pneumonia" }
+    text: "VAT is defined as fever with no other recognizable cause, with new or increased sputum production, Positive endotracheal culture (>10\u2076 CFU/ml) yielding a new bacteria, and NO radiographic evidence of nosocomial pneumonia" }
 ];
 
 window.CH5_RECALL = [
@@ -38,5 +38,5 @@ window.CH5_RECALL = [
   { q: "How is MRSA treated, and when is combination therapy used against Pseudomonas?", a: "MRSA is treated with vancomycin or linezolid. For HAP or VAP caused by Pseudomonas, combination therapy with two antibiotics is recommended only if the patient has septic shock or a high probability of death." },
   { q: "When can inhaled antibiotics be used?", a: "Both inhaled and systemic antibiotics, rather than systemic antibiotics alone, can be used when the gram-negative bacilli are susceptible only to aminoglycosides or polymyxins such as colistin or polymyxin B." },
   { q: "How long is the course of therapy?", a: "7 to 10 days for a patient with low risk of MDR, and 10 to 14 days for a patient with high risk of MDR." },
-  { q: "What is ventilator associated tracheobronchitis, and how is it treated?", a: "VAT is fever with no other recognizable cause, with new or increased sputum production, a positive endotracheal culture above 10\u2075 CFU/ml yielding a new bacteria, and no radiographic evidence of nosocomial pneumonia. It is an intermediate process between colonization and pneumonia, and initiation of antibiotics is controversial, but a short course may decrease the incidence of VAP." }
+  { q: "What is ventilator associated tracheobronchitis, and how is it treated?", a: "VAT is fever with no other recognizable cause, with new or increased sputum production, a positive endotracheal culture above 10\u2076 CFU/ml yielding a new bacteria, and no radiographic evidence of nosocomial pneumonia. It is an intermediate process between colonization and pneumonia, and initiation of antibiotics is controversial, but a short course may decrease the incidence of VAP." }
 ];
