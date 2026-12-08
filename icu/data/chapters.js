@@ -90,8 +90,9 @@ window.SECTIONS = [
    video: { src, poster, minutes, title }   recall: [question, ...]
    definitions: [{ term, text }]            mcqs: [{ q, options:[...], answer:index, why }] */
 window.CONTENT = {
-  /* Chapter 3: the recorded voice explanation (7:01, 61 lines) is in media/ch03.mp3,
-     its transcript is data/ch3lines.js. Recall questions, definitions and MCQs are not built yet. */
+  /* Chapter 3: the recorded voice explanation (7:22, 56 lines) is in media/ch03.mp3,
+     its transcript is data/ch3lines.js. Chapter 4: 3:18, 30 lines, media/ch04.mp3,
+     transcript data/ch4lines.js. */
   3: { status: "built", voice: "media/ch03.mp3", lines: "CH3_LINES", timing: "CH3_TIMING", defs: "CH3_DEFS", recall: "CH3_RECALL", mcqs: "CH3_MCQS", case: "CH3_CASE" },
-  4: { status: "built", defs: "CH4_DEFS", recall: "CH4_RECALL", mcqs: "CH4_MCQS", case: "CH4_CASE" }
+  4: { status: "built", voice: "media/ch04.mp3", lines: "CH4_LINES", timing: "CH4_TIMING", defs: "CH4_DEFS", recall: "CH4_RECALL", mcqs: "CH4_MCQS", case: "CH4_CASE" }
 };
