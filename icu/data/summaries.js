@@ -1551,4 +1551,64 @@ window.SUMMARIES = {
     }
   ]
 }
+,
+  34: {
+  "style": "flow",
+  "map": {
+    "c": "Diabetes in the critically ill",
+    "b": [
+      { "t": "The insulins", "l": ["Ultra-short: lispro and aspart within 15 minutes, 3 to 5 hours", "Glulisine 0.25 to 0.5 hours, 4 hours", "Short: regular about 1 hour, 5 to 8 hours", "Intermediate: NPH 1 to 2 hours, 14 hours or more, cloudy", "Long: detemir 3 to 4 hours, glargine flat for 24 hours, degludec 42 hours", "Premixed combinations are cloudy"] },
+      { "t": "The infusion", "l": ["1 mL rapid-acting insulin, 100 IU, in 99 mL of 0.9% saline", "That gives 1 IU per mL", "Regular is the commonest, aspart, glulisine and lispro also used", "Target under 180 mg/dl, 10 mmol/l", "Three scales: reduced, standard, increased"] },
+      { "t": "The three scales", "l": ["Reduced: diet, oral agents, or under 24 daily IU", "Standard: most diabetic patients", "Increased: above 100 daily IU", "Under 144: 0 on all three", "217 to 288: 2, 4 and 6 ml/h", "Above 432: 6, 8 and 10 ml/h"] },
+      { "t": "Who switches", "l": ["Yes: type 1, type 2 on home insulin, type 2 with mean rate 0.5 units/hour or more", "No: type 2 under 0.5 units/hour", "No: stress hyperglycemia", "No: newly found diabetes under 1 unit/hour"] },
+      { "t": "When to switch", "l": ["Glucose under 180 for 6 to 8 hours consecutively", "Stable infusion rate", "Hemodynamically stable, no vasopressor, not intubated", "Stable nutrition or eating"] },
+      { "t": "The three components", "l": ["Basal: needed even without food, for gluconeogenesis", "Nutritional: for meals, dextrose, tube feeds, total parenteral nutrition", "Correctional: target under 150 pre-meal, under 200 at bedtime or 2 am", "Basal: glargine, NPH, detemir or the infusion", "Nutritional and correctional: rapid or short acting"] },
+      { "t": "The arithmetic", "l": ["Total daily dose from the mean rate times 24", "Use 80% of it for safety", "Eating over 50%: half as basal, 50 to 60% before meals", "Tube feeds over 50%: 60 to 70% every 6 hours", "Eating under 50%: 100% of the dose as glargine", "First basal 1 to 2 hours before the infusion stops"] },
+      { "t": "Day by day", "l": ["Fasting under 140: no change", "141 to 160: add 2 to 3 units", "160 to 180: add 4 to 5 units", "180 to 200: add 6 to 7 units", "Above 200: add 8 units", "Nutritional dose judged by the next pre-meal glucose"] }
+    ]
+  },
+  "blocks": [
+    { "h": "The insulins, by speed",
+      "groups": [
+        { "t": "Ultra-short", "chips": ["Lispro: within 15 minutes, peak about 1 hour, 3 to 5 hours", "Aspart: within 15 minutes, peak 1 to 3 hours, 3 to 5 hours", "Glulisine: 0.25 to 0.5 hours, peak 0.5 to 1 hour, 4 hours", "All clear"] },
+        { "t": "Short", "chips": ["Regular: about 1 hour, peak 2 to 4 hours, 5 to 8 hours", "Clear"] },
+        { "t": "Intermediate", "chips": ["NPH: 1 to 2 hours, peak 4 to 10 hours, 14 hours or more", "Cloudy"] },
+        { "t": "Long", "chips": ["Detemir: 3 to 4 hours, peak 6 to 8 hours, up to 20 to 24 hours", "Glargine: 1.5 hours, flat, 24 hours", "Degludec: 1 hour, peak 9 hours, 42 hours", "All clear"] }
+      ] },
+    { "h": "The infusion and its target",
+      "stats": [ { "n": "1 IU/mL", "l": "concentration of the infusion" }, { "n": "180", "l": "mg/dl glucose target" }, { "n": "10", "l": "mmol/l, the same target" } ],
+      "flow": ["Add 1 mL of rapid-acting insulin, 100 IU, to 99 mL of 0.9% saline", "Regular insulin is the commonest choice, aspart, glulisine and lispro also work", "Choose the scale: reduced, standard or increased", "Read the glucose band and set the ml per hour", "Titrate as the glucose moves"] },
+    { "h": "The three scales, in ml per hour",
+      "groups": [
+        { "t": "Under 144 mg/dl", "chips": ["Reduced 0", "Standard 0", "Increased 0"] },
+        { "t": "145 to 216 mg/dl", "chips": ["Reduced 1", "Standard 2", "Increased 4"] },
+        { "t": "217 to 288 mg/dl", "chips": ["Reduced 2", "Standard 4", "Increased 6"] },
+        { "t": "289 to 360 mg/dl", "chips": ["Reduced 3", "Standard 5", "Increased 7"] },
+        { "t": "361 to 432 mg/dl", "chips": ["Reduced 4", "Standard 6", "Increased 8"] },
+        { "t": "Above 432 mg/dl", "chips": ["Reduced 6", "Standard 8", "Increased 10"] }
+      ],
+      "callouts": [ { "t": "Which column", "d": "Reduced for diet, oral agents, or insulin under 24 daily IU. Standard for most diabetic patients. Increased for insulin above 100 daily IU." } ] },
+    { "h": "Who switches, and when",
+      "groups": [
+        { "t": "Switch to scheduled subcutaneous insulin", "chips": ["Type 1 diabetes", "Type 2 on a home insulin regimen", "Type 2 with a mean intravenous rate of 0.5 units per hour or more"] },
+        { "t": "Do not switch", "chips": ["Type 2 under 0.5 units per hour", "Stress hyperglycemia", "Newly found diabetes under 1 unit per hour"] },
+        { "t": "Timing criteria", "chips": ["Glucose under 180 mg/dl for 6 to 8 hours", "Stable infusion rate", "No vasopressor", "Not intubated", "Stable nutrition or eating"] }
+      ] },
+    { "h": "Basal, nutritional, correctional",
+      "groups": [
+        { "t": "Basal", "chips": ["Needed even when not eating", "Controls gluconeogenesis", "Glargine once daily", "NPH at bedtime or twice daily", "Detemir once or every 12 hours"] },
+        { "t": "Nutritional", "chips": ["Covers food, dextrose in fluid, tube feeds, total parenteral nutrition", "Rapid acting: aspart, lispro, glulisine", "Or short acting regular"] },
+        { "t": "Correctional", "chips": ["Brings a high glucose to target", "Under 150 mg/dl pre-meal", "Under 200 mg/dl at bedtime or 2 am", "Four times daily scale, three pre-meals and bedtime", "Dose set by total insulin dose or BMI"] }
+      ] },
+    { "h": "The transition arithmetic",
+      "flow": ["Take the mean infusion rate and multiply by 24 for the total daily dose", "Use 80% of that dose for safety", "Eating more than 50% or tube feeds more than 50% of goal: half of the 80% is the daily basal", "Eating: 50 to 60% of the total daily dose before meals", "Tube feeds: 60 to 70% of the total daily dose every 6 hours", "Eating under 50%, minimal, or clear fluids: 100% of the dose as glargine", "Give the first basal 1 to 2 hours before the infusion stops", "Morning transition: a one-time morning NPH, or a third of the daily glargine or detemir, bridges to bedtime"],
+      "callouts": [ { "t": "Worked example", "d": "2 units per hour is 48 units a day, 80% is about 38 units, and about 19 units of that is the daily glargine." } ] },
+    { "h": "Day by day adjustment",
+      "groups": [
+        { "t": "Basal, by fasting glucose", "chips": ["Under 140: no change", "141 to 160: add 2 to 3 units", "160 to 180: add 4 to 5 units", "180 to 200: add 6 to 7 units", "Above 200: add 8 units"] },
+        { "t": "Nutritional, by the next pre-meal", "chips": ["Pre-lunch judges breakfast", "Bedtime judges dinner", "Yesterday's breakfast total becomes tomorrow's breakfast dose", "High before breakfast and at goal before lunch: no change", "Low after breakfast or before lunch: reduce the breakfast dose"] },
+        { "t": "Perioperative", "chips": ["Long acting once daily: 80% of the dose on the morning of surgery", "Twice daily regimens: 80% of the morning dose", "Three-dose regimens: 50% of the morning dose, lunch-time dose omitted", "GLP-1 and SGLT-2: morning dose omitted on the day of surgery", "DPP-4 inhibitors: no adjustment either day"] }
+      ] }
+  ]
+}
 };

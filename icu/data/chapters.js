@@ -111,4 +111,5 @@ window.CONTENT = {
   32: { status: "built", defs: "CH32_DEFS", recall: "CH32_RECALL", mcqs: "CH32_MCQS", case: "CH32_CASE" },
   33: { status: "built", voice: "media/ch09.mp3", dur: "12:27", defs: "CH33_DEFS", recall: "CH33_RECALL", mcqs: "CH33_MCQS", case: "CH33_CASE",
        merged: { recall: [60, 61, 62, 63], mcqs: [61, 62, 63] } },
+  34: { status: "built", defs: "CH34_DEFS", recall: "CH34_RECALL", mcqs: "CH34_MCQS", case: "CH34_CASE" },
 };
