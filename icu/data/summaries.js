@@ -1611,4 +1611,57 @@ window.SUMMARIES = {
       ] }
   ]
 }
+,
+  3: {
+  "style": "flow",
+  "map": {
+    "c": "Shock: causes and management",
+    "b": [
+      { "t": "What shock is", "l": ["Acute circulatory failure", "Oxygen not used by the cells", "Four types: hypovolemic, cardiogenic, obstructive, distributive", "Distributive is the most frequent"] },
+      { "t": "Hypovolemic", "l": ["Loss of intravascular volume, usually acute", "Hemorrhagic: no soft tissue injury", "Traumatic hemorrhagic: soft tissue injury plus immune activators", "Narrower sense: vomiting, diarrhea, diabetes insipidus", "Traumatic hypovolemic: burns"] },
+      { "t": "Distributive", "l": ["Relative hypovolemia by redistribution", "Septic: SOFA up by 2 points", "Septic shock: vasopressors, MAP above 65, lactate above 2", "Anaphylactic: histamine vasodilation, fluid to the extracellular space", "Neurogenic: sympathetic and parasympathetic imbalance"] },
+      { "t": "Cardiogenic", "l": ["Pumping capacity critically reduced", "Systolic or diastolic dysfunction", "SBP under 90, or MAP 30 below baseline", "Cardiac index under 1.8 L/min/m2"] },
+      { "t": "Obstructive", "l": ["Obstruction of the great vessels or the heart itself", "Pulmonary embolism", "Tension pneumothorax", "Cardiac tamponade"] },
+      { "t": "Ultrasound by type", "l": ["Cardiac, lung, abdominal FAST, vascular", "Obstructive: dilated RV, paradoxical septum, loss of sliding, effusion", "Cardiogenic: hypodynamic LV, plethoric IVC, 3 or more B-lines", "Hypovolemic: hyperdynamic LV, collapsed IVC, FAST focus", "Distributive: hyperdynamic LV, variable IVC, Shred sign"] },
+      { "t": "Management", "l": ["Point of care ultrasound first", "Overt blood or fluid loss: resuscitate", "No overt loss: fluid responsiveness", "Noradrenaline to MAP 65 or more", "Lactate and capillary refill", "Adequate: wean the vasopressor", "Inadequate: MAP 70 to 75, then inotropes", "Then treat the cause"] },
+      { "t": "Why fluid responsiveness matters", "l": ["50% of ICU patients are non-responders", "Fluid overload raises mortality", "The lung decides how much fluid", "Ultrasound assesses cardiac function and lung water"] }
+    ]
+  },
+  "blocks": [
+    { "h": "The four types and their definitions",
+      "groups": [
+        { "t": "Circulatory shock", "chips": ["Acute, life-threatening, generalized", "Circulatory failure", "Inadequate oxygen utilization by the cells"] },
+        { "t": "Hypovolemic", "chips": ["Inadequate organ perfusion", "Loss of intravascular volume", "Usually acute"] },
+        { "t": "Distributive", "chips": ["Relative hypovolemia", "Pathological redistribution", "Most frequent form of shock"] },
+        { "t": "Cardiogenic", "chips": ["Disorder of cardiac function", "Critical reduction of pumping capacity", "Systolic or diastolic dysfunction", "Reduced ejection fraction or impaired filling"] },
+        { "t": "Obstructive", "chips": ["Obstruction of the great vessels", "Or of the heart itself"] }
+      ] },
+    { "h": "Hypovolemic shock, four ways",
+      "flow": ["Hemorrhagic: acute hemorrhage without major soft tissue injury, such as gastro-intestinal or obstetric bleeding", "Traumatic hemorrhagic: hemorrhage with soft tissue injury plus release of immune system activators, such as polytrauma with diffuse bleeding", "Hypovolemic in the narrower sense: plasma volume lost without hemorrhage, such as persistent vomiting, diarrhea or diabetes insipidus", "Traumatic hypovolemic: plasma volume lost without hemorrhage from soft tissue injury and immune mediators, such as burns"] },
+    { "h": "Distributive shock, three ways",
+      "groups": [
+        { "t": "Septic", "chips": ["Sepsis: dysregulated response to infection", "Life-threatening organ dysfunction", "SOFA up by 2 points or more", "Septic shock: vasopressors to keep MAP above 65", "Lactate above 2 mmol/L"] },
+        { "t": "Anaphylactic", "chips": ["Massive histamine-mediated vasodilation", "Maldistribution of fluid", "Shift from intravascular to extracellular space"] },
+        { "t": "Neurogenic", "chips": ["Sympathetic and parasympathetic imbalance", "Profound vasodilation", "Relative hypovolemia", "Blood volume unchanged, at least initially"] }
+      ] },
+    { "h": "Cardiogenic shock, the two numbers",
+      "stats": [ { "n": "90", "l": "mmHg, systolic pressure below this" }, { "n": "30", "l": "mmHg below the baseline mean pressure" }, { "n": "1.8", "l": "L/min/m2, cardiac index below this" } ],
+      "callouts": [ { "t": "Without support", "d": "The cardiac index of 1.8 L/min/m2 is measured without pharmacologic or mechanical support." } ] },
+    { "h": "Ultrasound: what each type shows",
+      "groups": [
+        { "t": "Obstructive", "chips": ["Pulmonary embolism: dilated RV, paradoxical septal movement, DVT on vascular ultrasound", "Tension pneumothorax: dilated RV with paradoxical septum, loss of lung sliding", "Tamponade: pericardial effusion with signs of tamponade"] },
+        { "t": "Cardiogenic", "chips": ["Hypodynamic left ventricle", "Plethoric IVC", "Bilateral 3 or more B-lines per intercostal space"] },
+        { "t": "Hypovolemic", "chips": ["Hyperdynamic left ventricle", "Collapsed IVC", "FAST for a hemorrhagic focus"] },
+        { "t": "Distributive", "chips": ["Hyperdynamic left ventricle", "May be hypodynamic with elevated cardiac output", "IVC size variable", "Shred sign and dynamic air bronchogram for pneumonia"] }
+      ] },
+    { "h": "The management pathway",
+      "flow": ["Point of care ultrasound to differentiate the cause", "Overt fluid or blood loss, such as gastro-intestinal bleeding: blood and fluid resuscitation", "No overt loss: assess fluid responsiveness", "Titrate noradrenaline to MAP 65 mmHg or more", "Assess tissue perfusion with lactate and capillary refill time", "Adequate: start weaning the vasopressor", "Inadequate: consider a higher MAP of 70 to 75 mmHg", "Still inadequate at the higher pressure: inotropic support if contractility is poor", "Then treat the cause"],
+      "callouts": [ { "t": "BIG LAWS", "d": "For the source of sepsis: bladder, IV line, lung and VAP, abdomen, wound swabs, bones as the last resort, then source control and antibiotics." } ] },
+    { "h": "Fluid responsiveness in the shock picture",
+      "groups": [
+        { "t": "The problem", "chips": ["Fluid responsiveness: cardiac output rises with fluid", "50% of ICU patients are non-responders", "Fluid overload is associated with increased mortality"] },
+        { "t": "What decides", "chips": ["Status of the lung", "Point of care ultrasound of cardiac function", "Extravascular lung water", "Ultrasound guides fluid therapy"] }
+      ] }
+  ]
+}
 };
