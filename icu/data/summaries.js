@@ -2193,5 +2193,315 @@ window.SUMMARIES = {
       ]
     }
   ]
+},
+  6: {
+  "style": "flow",
+  "map": {
+    "c": "Acute pulmonary embolism protocol",
+    "b": [
+      {
+        "t": "Where it sits",
+        "l": [
+          "Third most frequent acute cardiovascular syndrome",
+          "Behind myocardial infarction and stroke",
+          "Management is diagnosis, risk stratification, treatment"
+        ]
+      },
+      {
+        "t": "Clinical classification",
+        "l": [
+          "Stratified by the clinical status at presentation",
+          "High risk: hemodynamic instability",
+          "Not-high risk: hemodynamically stable"
+        ]
+      },
+      {
+        "t": "Hemodynamic instability",
+        "l": [
+          "Cardiac arrest, needing cardiopulmonary resuscitation",
+          "Obstructive shock: systolic below 90 mm Hg or vasopressors, plus end-organ hypoperfusion",
+          "Persistent hypotension: below 90 mm Hg or a drop of 40 mm Hg, longer than 15 minutes"
+        ]
+      },
+      {
+        "t": "Diagnosis when stable",
+        "l": [
+          "Clinical probability score plus D-dimer",
+          "Ruled out with BOTH a low score and a low D-dimer",
+          "Wells 4 or less, revised Geneva 10 or less, simplified Geneva 4 or less",
+          "Age adjusted cutoff above 50 years: age times 10 mg/L",
+          "CT pulmonary angiography or ventilation perfusion scan above cutoff",
+          "Proximal DVT on compression ultrasound confirms it"
+        ]
+      },
+      {
+        "t": "Diagnosis when unstable",
+        "l": [
+          "Bedside echocardiography or emergency CT angiography",
+          "Normal right ventricular function excludes it as the cause of shock",
+          "RV dysfunction: RV/LV ratio above 1.0, McConnell sign, flat septum",
+          "Distended inferior vena cava, mobile right heart thrombus",
+          "TAPSE below 16 mm, tricuspid annulus velocity below 9.5 cm/s"
+        ]
+      },
+      {
+        "t": "Risk stratification",
+        "l": [
+          "sPESI, right ventricular function, cardiac biomarkers",
+          "Intermediate high: sPESI 1 or more AND dysfunction AND positive biomarkers",
+          "Intermediate low: sPESI 1 or more AND either dysfunction OR positive biomarkers",
+          "Low: sPESI 0 AND normal function AND normal biomarkers"
+        ]
+      },
+      {
+        "t": "Anticoagulation",
+        "l": [
+          "Low molecular weight heparin or fondaparinux, weight adjusted, no monitoring",
+          "At least 3 months",
+          "Parenteral for the first 5 to 10 days",
+          "Unfractionated heparin for reperfusion, clearance below 30 mL/min, severe obesity",
+          "Direct oral anticoagulant preferred to a vitamin K antagonist",
+          "Vitamin K antagonist overlapped until INR 2.5, range 2.0 to 3.0"
+        ]
+      },
+      {
+        "t": "Thrombolysis and the filter",
+        "l": [
+          "Absolute contraindications include prior intracranial hemorrhage, stroke within 3 months, suspected aortic dissection",
+          "Relative: age above 75, anticoagulation, pregnancy, major surgery within 3 weeks",
+          "Filter with contraindications to anticoagulation or active bleeding",
+          "Filter with recurrence despite therapeutic anticoagulation"
+        ]
+      },
+      {
+        "t": "Shock from pulmonary embolism",
+        "l": [
+          "Norepinephrine, vasopressin, epinephrine",
+          "RV perfusion is systolic minus pulmonary artery systolic pressure",
+          "Systemic perfusion is mean arterial minus central venous pressure",
+          "CVP below 10 mm Hg: 250 to 500 cc bolus",
+          "CVP above 12 mm Hg with congestion: diuretics or ultrafiltration",
+          "Plateau 27 cm H2O or less, driving pressure 18 cm H2O or less",
+          "Dobutamine, milrinone or levosimendan for dysfunction with hypoperfusion",
+          "Extracorporeal support in refractory shock"
+        ]
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "h": "What this chapter is about",
+      "p": [
+        "Pulmonary embolism is the third most frequent acute cardiovascular syndrome behind myocardial infarction and stroke. The chapter moves from the clinical classification and the definition of hemodynamic instability, through the diagnostic route in the stable patient and the unstable patient, to risk stratification and then treatment.",
+        "The two halves of the diagnostic chapter are separated by one question: is the patient hemodynamically stable? The stable patient is worked up with a clinical probability score and a D-dimer; the unstable patient goes straight to bedside echocardiography or emergency CT angiography."
+      ]
+    },
+    {
+      "h": "Hemodynamic instability, in three columns",
+      "flow": [
+        "Cardiac arrest: the need for cardiopulmonary resuscitation",
+        "Obstructive shock: systolic below 90 mm Hg, or vasopressors to reach 90 mm Hg or more despite adequate filling",
+        "Plus end-organ hypoperfusion: altered mental status, cold clammy skin, oliguria or anuria, increased lactate",
+        "Persistent hypotension: systolic below 90 mm Hg, or a systolic drop of 40 mm Hg or more",
+        "Lasting longer than 15 minutes, and not caused by new-onset arrhythmia, hypovolemia or sepsis"
+      ],
+      "stats": [
+        {
+          "n": "90 mm Hg",
+          "l": "the systolic that defines obstructive shock and persistent hypotension"
+        },
+        {
+          "n": "40 mm Hg",
+          "l": "the systolic drop that counts"
+        },
+        {
+          "n": "15 minutes",
+          "l": "the duration persistent hypotension must last"
+        }
+      ]
+    },
+    {
+      "h": "The stable patient",
+      "groups": [
+        {
+          "t": "Low probability scores",
+          "chips": [
+            "Wells 4 or less",
+            "Revised Geneva 10 or less",
+            "Simplified Geneva 4 or less"
+          ]
+        },
+        {
+          "t": "D-dimer",
+          "chips": [
+            "Highly sensitive test",
+            "Below manufacturer cutoff is negative",
+            "Below age adjusted cutoff is negative",
+            "Above 50 years: age times 10 mg/L"
+          ]
+        },
+        {
+          "t": "Imaging",
+          "chips": [
+            "CT pulmonary angiography",
+            "Ventilation perfusion scan",
+            "Non-diagnostic scan plus negative proximal compression ultrasound excludes it in low probability"
+          ]
+        }
+      ],
+      "callouts": [
+        {
+          "t": "The rule out",
+          "d": "Pulmonary embolism can be ruled out if the patient has BOTH a low clinical probability score AND a low cutoff level of D-dimer."
+        },
+        {
+          "t": "Compression ultrasound",
+          "d": "A proximal deep vein thrombosis with clinical suspicion confirms the diagnosis; a distal one calls for further testing."
+        }
+      ]
+    },
+    {
+      "h": "The unstable patient",
+      "flow": [
+        "Bedside echocardiography, or emergency CT angiography depending on availability",
+        "Right ventricular dysfunction sends the patient on to CT angiography if it is immediately available and feasible",
+        "A positive CT angiography confirms high risk pulmonary embolism",
+        "Normal right ventricular function excludes pulmonary embolism as the cause of shock"
+      ],
+      "groups": [
+        {
+          "t": "Signs of right ventricular dysfunction",
+          "chips": [
+            "Dilated RV, basal RV/LV ratio above 1.0",
+            "McConnell sign",
+            "Flattened interventricular septum",
+            "Distended inferior vena cava, diminished inspiratory collapse",
+            "Right heart mobile thrombus",
+            "TAPSE below 16 mm",
+            "Tricuspid annulus velocity below 9.5 cm/s"
+          ]
+        }
+      ]
+    },
+    {
+      "h": "Risk stratification and where each patient goes",
+      "flow": [
+        "In patients without shock: a validated score, preferably sPESI, plus right ventricular function and cardiac biomarkers",
+        "High risk: instability, intensive care, intravenous heparin with primary reperfusion",
+        "Intermediate high risk: sPESI 1 or more AND dysfunction AND positive biomarkers, intensive care, full anticoagulation, reperfusion if unstable or worsening",
+        "Intermediate low risk: sPESI 1 or more AND either dysfunction OR positive biomarkers, hospital, full anticoagulation, no reperfusion",
+        "Low risk: sPESI 0 AND normal function AND normal biomarkers, home if no intravenous medication, enough support and no imminent bleeding risk"
+      ],
+      "stats": [
+        {
+          "n": "6 items",
+          "l": "sPESI: age above 80, cancer, heart rate above 110, chronic cardiopulmonary disease, systolic below 100, saturation below 90"
+        },
+        {
+          "n": "1 point",
+          "l": "each sPESI item"
+        }
+      ]
+    },
+    {
+      "h": "Anticoagulation and the filter",
+      "groups": [
+        {
+          "t": "Anticoagulation",
+          "chips": [
+            "LMWH or fondaparinux, weight adjusted",
+            "No monitoring unless severe renal dysfunction",
+            "At least 3 months",
+            "Parenteral over the first 5 to 10 days",
+            "UFH when reperfusion is considered",
+            "UFH if clearance below 30 mL/min or severe obesity",
+            "DOAC preferred over VKA",
+            "INR 2.5, range 2.0 to 3.0"
+          ]
+        },
+        {
+          "t": "Inferior vena cava filter",
+          "chips": [
+            "Contraindication to anticoagulation",
+            "Active bleeding complication",
+            "Recurrence despite therapeutic anticoagulation",
+            "Very poor cardiopulmonary reserve",
+            "Not routine with anticoagulation and fibrinolysis"
+          ]
+        }
+      ],
+      "callouts": [
+        {
+          "t": "When the filter goes in",
+          "d": "Anticoagulation should be resumed once contraindications to anticoagulation or active bleeding resolve."
+        }
+      ]
+    },
+    {
+      "h": "Thrombolysis, absolute and relative contraindications",
+      "groups": [
+        {
+          "t": "Absolute",
+          "chips": [
+            "Any prior intracranial hemorrhage",
+            "Structural intracranial cerebrovascular disease",
+            "Malignant intracranial neoplasm",
+            "Ischemic stroke within 3 months",
+            "Suspected aortic dissection",
+            "Bleeding or bleeding diathesis",
+            "Recent spinal or brain surgery, significant head trauma"
+          ]
+        },
+        {
+          "t": "Relative",
+          "chips": [
+            "Age above 75 years",
+            "Current anticoagulation",
+            "Pregnancy",
+            "Noncompressible vascular punctures",
+            "Prolonged resuscitation over 10 minutes",
+            "Recent internal bleeding, 2 to 4 weeks",
+            "Severe uncontrolled hypertension",
+            "Remote ischemic stroke over 3 months",
+            "Major surgery within 3 weeks"
+          ]
+        }
+      ],
+      "callouts": [
+        {
+          "t": "When lysis is contraindicated",
+          "d": "Surgical embolectomy or catheter directed thrombolysis are recommended."
+        }
+      ]
+    },
+    {
+      "h": "Shock induced by pulmonary embolism",
+      "flow": [
+        "Vasopressors restore right ventricular myocardial perfusion and systemic perfusion pressure",
+        "Right ventricular perfusion is systolic blood pressure minus pulmonary artery systolic pressure",
+        "Systemic perfusion pressure is mean arterial pressure minus central venous pressure",
+        "Preload: CVP below 10 mm Hg, a 250 to 500 cc bolus",
+        "CVP above 12 mm Hg with congestion, diuretics and or ultrafiltration",
+        "Right ventricular afterload: plateau 27 cm H2O or less, driving pressure 18 cm H2O or less, optimized PEEP",
+        "Non-ventilated patient: avoid mechanical ventilation, use high flow nasal oxygen",
+        "Contractility: dobutamine, milrinone or levosimendan for systolic dysfunction with persistent hypoperfusion",
+        "Extracorporeal support for refractory shock"
+      ],
+      "stats": [
+        {
+          "n": "Norepinephrine",
+          "l": "first of the three vasopressors, with vasopressin and epinephrine"
+        },
+        {
+          "n": "27 cm H2O",
+          "l": "plateau pressure ceiling"
+        },
+        {
+          "n": "18 cm H2O",
+          "l": "driving pressure ceiling"
+        }
+      ]
+    }
+  ]
 }
 };
