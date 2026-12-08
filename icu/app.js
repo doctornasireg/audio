@@ -288,6 +288,7 @@
       pick.appendChild(menuBtn(PART_TITLES[p[0]], p[1], '#/c/' + num + '/' + p[0], mergedPages(rec, p[0])));
     });
     if (!list.length) pick.appendChild(el('p', 'note', 'Nothing is built for this chapter yet.'));
+    else if (!rec.voice) pick.appendChild(el('p', 'note', 'The recorded voice explanation for this chapter is coming.'));
     app.appendChild(pick);
   }
 
