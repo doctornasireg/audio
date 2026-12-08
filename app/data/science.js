@@ -1,5 +1,5 @@
 // درس العلوم الأول: كيف يتولد الصوت (How is sound produced?)
-// الفيديو محفوظ على لينك تاني مخصوص عشان حجم التطبيق يفضل صغير.
+// الفيديو محفوظ جوه مجلد media بتاع التطبيق نفسه، مش على لينك بره.
 window.SCIENCE = {
   lesson: 'science-1',
   subject: 'science',
@@ -7,16 +7,16 @@ window.SCIENCE = {
   title: 'العلوم · كيف يتولد الصوت',
   en: 'How is sound produced?',
   parts: [
-    'https://chef-vdyho4bs4x.brewpage.app/p0.mp4',
-    'https://chef-vdyho4bs4x.brewpage.app/p1.mp4',
-    'https://chef-vdyho4bs4x.brewpage.app/p2.mp4',
-    'https://chef-vdyho4bs4x.brewpage.app/p3.mp4'
+    'media/science_p0.mp4',
+    'media/science_p1.mp4',
+    'media/science_p2.mp4',
+    'media/science_p3.mp4'
   ],
   total: 540
 };
 (function () {
   var S = window.SCIENCE;
-  var U = 'https://chef-vdyho4bs4x.brewpage.app/';
+  var U = 'media/science_';
   // نفس محرّك الدرس: الفيديو متقسّم ٤ أجزاء، وكل جزء ١٣٥ ثانية
   S.partsMeta = [
     { src: U + 'p0.mp4', start: 0, end: 135 },
