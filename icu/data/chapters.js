@@ -102,6 +102,6 @@ window.CONTENT = {
   26: { status: "built", voice: "media/ch05.mp3", dur: "5:48", defs: "CH5_DEFS", recall: "CH5_RECALL", mcqs: "CH5_MCQS", case: "CH5_CASE" },
   28: { status: "built", voice: "media/ch06.mp3", dur: "7:28", defs: "CH6_DEFS", recall: "CH6_RECALL", mcqs: "CH6_MCQS", case: "CH6_CASE" },
   29: { status: "built", voice: "media/ch07.mp3", dur: "3:56", defs: "CH7_DEFS", recall: "CH7_RECALL", mcqs: "CH7_MCQS", case: "CH7_CASE",
-       merged: { recall: [39, 41], mcqs: [39, 40, 41] } },
+       merged: { recall: [39, 41], mcqs: [39, 40, 41], case: [39, 40] } },
   30: { status: "built", defs: "CH8_DEFS", recall: "CH8_RECALL", mcqs: "CH8_MCQS" },
 };

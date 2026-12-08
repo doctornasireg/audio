@@ -90,6 +90,7 @@ window.SUMMARIES = {
 },
 
 29: {
+  style: 'flow',
   map: { c: 'Abdominal infection', b: [
     { t: 'What it covers', l: ['Infection of the intraperitoneal organs', 'A wide spectrum: clinical condition, anatomic derangement, organisms, risk factors, management'] },
     { t: 'Two ways to classify it', l: ['By place: community-acquired or healthcare associated', 'Clinically: uncomplicated or complicated', 'Uncomplicated stays inside one organ and does not reach the peritoneum', 'Complicated reaches the peritoneum, localised or diffuse'] },

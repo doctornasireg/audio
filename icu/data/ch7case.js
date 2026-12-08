@@ -50,6 +50,20 @@ window.CH7_CASE = {
         {"t": "High, because his APACHE II score is above 15", "why": "Wrong. APACHE II above 15 is a mortality risk, not an MDR risk."},
         {"t": "High, because he has chronic liver disease", "why": "Wrong. Liver disease is a mortality risk, not an MDR risk."},
         {"t": "MDR risk cannot be assessed in intra-abdominal infection", "why": "Wrong. Figure 29-1 lists the MDR risks for exactly this situation."}
+      ] },
+    { q: "Step 7. In theatre he becomes hypotensive and needs noradrenaline, and his lactate is rising. Which empirical regimen does the chapter give now?",
+      o: [
+        {"t": "Meropenem or imipenem-cilastatin, plus or minus vancomycin, teicoplanin or linezolid", "ok": true, "why": "Correct. This is the high risk arm: meropenem or imipenem-cilastatin, with vancomycin, teicoplanin or linezolid added or left out according to the risk. Piperacillin-tazobactam is listed in this arm but is generally not recommended in severe cases because of the high failure rate."},
+        {"t": "Ertapenem alone", "why": "Wrong. Ertapenem belongs to the low to moderate risk group, and he is now in septic shock."},
+        {"t": "Ceftriaxone plus metronidazole", "why": "Wrong. Third generation cephalosporins are not used in community-acquired intra-abdominal infection, because ESBLs are common in the population."},
+        {"t": "Piperacillin-tazobactam alone", "why": "Wrong. It is listed, but generally not recommended in severe cases because of the high failure rate."}
+      ] },
+    { q: "Step 8. Two days later the peritoneal culture grows an ESBL-producing E. coli. What do you do?",
+      o: [
+        {"t": "Continue the carbapenem and keep the third generation cephalosporins out", "ok": true, "why": "Correct. The ESBL prevalence is exactly why third generation cephalosporins are not used here, and the carbapenem is the agent that covers the organism."},
+        {"t": "Step down to ceftriaxone now that the organism is known", "why": "Wrong. An ESBL-producing organism is the reason the chapter keeps third generation cephalosporins out."},
+        {"t": "Add colistin", "why": "Wrong. Colistin belongs to the multidrug resistant gram negative pathway, and this organism is covered by the carbapenem he is already on."},
+        {"t": "Stop the antibiotic now that the source was controlled in theatre", "why": "Wrong. Source control is one step of management, and the empirical coverage continues against the organism that has been identified."}
       ] }
   ]
 };
