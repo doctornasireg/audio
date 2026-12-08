@@ -5,25 +5,33 @@
    states it as a fact rather than defining a term. */
 
 window.CH4_DEFS = [
-  { term: "Aspiration pneumonia", page: "p20",
-    text: "Aspiration pneumonia should not be considered as distinct entity but as part of a continuum that also includes community- and hospital-acquired pneumonias." },
-  { term: "How common it is", page: "p20", note: "The chapter states this as a fact, not as a definition.",
-    text: "It constitutes 5-15% of cases of community acquired pneumonia." }
+  { term: "Aspiration pneumonia", page: "p240",
+    text: "Aspiration pneumonia results from inhalation of oropharyngeal contents into the lower airways that leads to a chemical pneumonitis, lung injury, and resultant bacterial infection" },
+  { term: "Typical pneumonia from microaspiration", page: "p240",
+    text: "Typical pneumonia can also occur from microaspiration of oronasopharyngeal contents, and can present with similar microbiology and clinical course as aspiration pneumonia" },
+  { term: "Aspiration pneumonia is not a separate entity", page: "p240",
+    text: "Aspiration pneumonia should not be considered as distinct entity but as part of a continuum that also includes community- and hospital-acquired pneumonias" },
+  { term: "How common it is", page: "p240", note: "The chapter states this as a fact, not as a definition.",
+    text: "It constitutes 5-15% of cases of community acquired pneumonia" }
 ];
 
 window.CH4_RECALL = [
-  { q: "Why is aspiration pneumonia not a separate disease?", a: "The chapter says it should not be considered as a distinct entity but as part of a continuum that also includes community- and hospital-acquired pneumonias." },
-  { q: "How much of community acquired pneumonia does aspiration account for?", a: "5 to 15 percent of cases." },
-  { q: "What are the two diagnostic findings of aspiration pneumonia?", a: "Witnessed macroaspiration, and a chest infiltrate in a gravity dependent lung segment." },
-  { q: "Which segments are affected when the aspiration happens supine?", a: "The superior lower lobe or the posterior upper lobe." },
+  { q: "What is aspiration pneumonia, and what does it lead to?", a: "It results from inhalation of oropharyngeal contents into the lower airways, which leads to a chemical pneumonitis, lung injury, and resultant bacterial infection." },
+  { q: "How does typical pneumonia relate to aspiration?", a: "Typical pneumonia can also occur from microaspiration of oronasopharyngeal contents, and can present with similar microbiology and clinical course as aspiration pneumonia." },
+  { q: "Why is aspiration pneumonia not a separate disease?", a: "It should not be considered as a distinct entity but as part of a continuum that also includes community- and hospital-acquired pneumonias." },
+  { q: "How much of community acquired pneumonia does aspiration account for?", a: "5-15% of cases." },
+  { q: "Name the six risk factors for aspiration pneumonia.", a: "Swallowing dysfunction such as stroke, dementia, epilepsy, multiple sclerosis, Parkinson's disease or motor neurone disease; impaired conscious level; general anesthetic or oropharyngeal procedures; gastrointestinal disease such as upper GI surgery or hiatal hernia, and conditions that affect gastric emptying such as obesity or pregnancy; older age, frailty and sarcopenia; and poor cough, from upper airway problems such as pharyngeal pouches and vocal cord palsies, or neuromuscular disease." },
+  { q: "What are the two diagnostic findings of aspiration pneumonia?", a: "A witnessed macroaspiration, and a chest infiltrate in a gravity-dependent lung segment." },
+  { q: "Which segments are affected when the aspiration happens supine?", a: "The superior lower-lobe or posterior upper-lobe segments." },
   { q: "Which segments are affected when the aspiration happens upright?", a: "The basal segments of the lower lobe." },
   { q: "Can the chest X-ray be normal at the start?", a: "Yes. The chest X-ray may be negative early in the course of the disease." },
-  { q: "When are antibiotics given in aspiration pneumonia?", a: "With a history of aspiration and an abnormal chest X-ray, or with a history of aspiration and a normal chest X-ray in the presence of severe illness such as shock and/or intubation." },
-  { q: "What dictates the choice of antibiotic?", a: "The site of acquisition, community or hospital. MDR is covered if there is a risk factor." },
-  { q: "When is clindamycin recommended?", a: "In a patient with poor oral or dental hygiene who develops necrotizing pneumonia or lung abscess." },
-  { q: "What is the prevention before elective surgery with general anaesthesia?", a: "No food for at least 8 hours and no clear liquids for at least 2 hours." },
-  { q: "What is the prevention in a patient after stroke?", a: "Swallowing evaluation, preference for ACE inhibitors for blood pressure control, oral care with brushing and removal of poorly maintained teeth, and feeding in a semi-recumbent position." },
-  { q: "What does the chapter say about feeding tubes?", a: "The role of nasogastric tubes in preventing aspiration pneumonia is uncertain, and postpyloric feeding is not superior to gastric feeding." }
+  { q: "Which investigations are listed?", a: "Chest X-ray, CBC, arterial blood gases, sputum gram stain and sputum culture, and bronchoscopy in a large volume particulate aspirate." },
+  { old: true, q: "Older edition: when are antibiotics given in aspiration pneumonia?", a: "With a history of aspiration and an abnormal chest X-ray, or with a history of aspiration and a normal chest X-ray but severe illness such as shock or intubation." },
+  { old: true, q: "Older edition: what dictates the choice of antibiotic?", a: "The site of acquisition, community or hospital, and cover for multidrug resistant organisms when the risk is present." },
+  { old: true, q: "Older edition: when is clindamycin recommended?", a: "In a patient with poor oral or dental hygiene who develops necrotizing pneumonia or lung abscess." },
+  { old: true, q: "Older edition: what is the prevention before elective surgery with general anaesthesia?", a: "No food for 8 hours and no clear liquids for 2 hours. Antibiotics for 24 hours are for the patient in coma after emergency intubation." },
+  { old: true, q: "Older edition: what is the prevention in a patient after stroke?", a: "Swallowing assessment, ACE inhibitors for blood pressure control, and feeding in a semi recumbent position." },
+  { old: true, q: "Older edition: what does the chapter say about feeding tubes?", a: "The role of the nasogastric tube is uncertain, and postpyloric feeding is not better than gastric feeding." }
 ];
 
 window.CH4_MCQS = [
@@ -39,19 +47,19 @@ window.CH4_MCQS = [
   { q: "The chest X-ray is normal 6 hours after a witnessed aspiration in a patient who is not shocked and not intubated. What does the chapter say?",
     o: ["A normal X-ray excludes aspiration pneumonia at any stage", "The X-ray may be negative early in the course of the disease", "A normal X-ray means antibiotics are always needed", "A normal X-ray means the event was not an aspiration"], a: 1,
     why: "The chapter states the chest X-ray may be negative early in the course of the disease." },
-  { q: "When does the chapter advise giving antibiotics in aspiration pneumonia?",
+  { old: true, q: "When does the chapter advise giving antibiotics in aspiration pneumonia?",
     o: ["After every witnessed aspiration", "Only when the patient is intubated", "With a history of aspiration and an abnormal X-ray, or a normal X-ray with severe illness", "Only when the culture is positive"], a: 2,
     why: "Antibiotics are given with a history of aspiration and an abnormal chest X-ray, or with a normal X-ray in the presence of severe illness such as shock and/or intubation." },
-  { q: "What decides which antibiotic is used?",
+  { old: true, q: "What decides which antibiotic is used?",
     o: ["The patient's temperature", "The site of acquisition, community or hospital", "The patient's age", "The number of lobes involved"], a: 1,
     why: "The chapter says the choice is dictated by the site of acquisition, community or hospital, and MDR is covered if there is a risk factor." },
-  { q: "Which patient should receive clindamycin according to the chapter?",
+  { old: true, q: "Which patient should receive clindamycin according to the chapter?",
     o: ["Every patient with aspiration", "A patient with poor oral or dental hygiene who develops necrotizing pneumonia or lung abscess", "A patient with a normal chest X-ray", "A patient who is not intubated"], a: 1,
     why: "Clindamycin is recommended in a patient with poor oral or dental hygiene and the development of necrotizing pneumonia or lung abscess." },
-  { q: "Which statement about prevention is correct?",
+  { old: true, q: "Which statement about prevention is correct?",
     o: ["Postpyloric feeding is superior to gastric feeding", "The role of nasogastric tubes in preventing aspiration pneumonia is uncertain", "Oral care does not matter", "No fasting is needed before elective surgery"], a: 1,
     why: "The chapter says the role of nasogastric tubes is uncertain and postpyloric feeding is not superior to gastric feeding. Oral care and fasting are both advised." },
-  { q: "In Figure 4, a community acquired aspiration with a clear chest X-ray and a patient who is intubated: what is the branch?",
+  { old: true, q: "In Figure 4, a community acquired aspiration with a clear chest X-ray and a patient who is intubated: what is the branch?",
     o: ["Withhold antibiotics and observe", "Treat as severe illness and give antibiotics", "Discharge home", "Repeat the X-ray in one week"], a: 1,
     why: "A clear X-ray with severe illness, meaning shock and/or intubation, is treated with antibiotics; withholding applies only to mild to moderate illness." }
 ];
