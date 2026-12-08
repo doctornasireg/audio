@@ -1949,5 +1949,249 @@ window.SUMMARIES = {
     { "h": "The seven discharge criteria",
       "flow": ["No support or intervention the ward cannot provide, in the next 24 hours", "Low likelihood of deterioration in the next 24 hours, or 48 hours or more for long-stay and low reserve patients", "Supplemental inspired oxygen below 50%", "Hemodynamically stable, fluid losses manageable in the ward", "Cardiac dysrhythmias controlled", "The admission etiological factor under control or no longer significant", "Treatment withdrawn, needing only basic nursing care and comfort drugs"] }
   ]
+},
+  2: {
+  "style": "flow",
+  "map": {
+    "c": "Hemodynamic determinants of tissue oxygenation",
+    "b": [
+      {
+        "t": "Oxygen delivery",
+        "l": [
+          "DO2 equals cardiac output multiplied by arterial oxygen content",
+          "Cardiac output is stroke volume times heart rate",
+          "Stroke volume is the blood pumped each beat, 60 to 80 mL",
+          "CaO2 is SaO2 times hemoglobin times 1.38",
+          "1.38 is the millilitres of oxygen bound to one gram of hemoglobin"
+        ]
+      },
+      {
+        "t": "The numbers",
+        "l": [
+          "CaO2 20 mL/dL",
+          "DO2 1000 mL/min",
+          "CvO2 15 mL/dL",
+          "VO2 250 mL/min",
+          "Oxygen extraction 25% to 30%"
+        ]
+      },
+      {
+        "t": "SvO2",
+        "l": [
+          "Hemoglobin saturation in the pulmonary artery",
+          "The balance between oxygen delivery and oxygen consumption",
+          "Normal 70%",
+          "As DO2 falls, extraction rises and SvO2 falls while VO2 holds",
+          "Low: low cardiac output, low hemoglobin, high VO2",
+          "High: high DO2 or low VO2"
+        ]
+      },
+      {
+        "t": "ScvO2",
+        "l": [
+          "Hemoglobin saturation from a central venous line",
+          "A surrogate for SvO2",
+          "Generally 2% to 7% lower than SvO2"
+        ]
+      },
+      {
+        "t": "Table 2-2",
+        "l": [
+          "Above 80% low extraction, low cell metabolism",
+          "65% to 80% normal oxygen delivery",
+          "30% to 50% critical oxygen delivery",
+          "Below 25% cell death"
+        ]
+      },
+      {
+        "t": "The CO2 gap",
+        "l": [
+          "Venous minus arterial partial pressure of CO2",
+          "Normal below 6 mm Hg",
+          "A marker of the adequacy of venous return and cardiac output",
+          "Cannot detect hypoxia and anaerobic metabolism",
+          "Did not change with anemia and hypoxemia"
+        ]
+      },
+      {
+        "t": "Lactate",
+        "l": [
+          "Critical oxygen delivery turns metabolism anaerobic, and lactate follows",
+          "Lactate is the marker of anaerobic metabolism",
+          "Aerobic: excessive beta-adrenergic stimulation in septic shock, convulsion, agitation",
+          "Aerobic: decreased clearance in liver disease"
+        ]
+      },
+      {
+        "t": "Driving pressures",
+        "l": [
+          "CVP reflects preload and right ventricular function",
+          "Pulse pressure 40 mm Hg or more, adequate stroke volume",
+          "Pulse pressure below 25% of systolic, low stroke volume",
+          "Diastolic below 50 mm Hg, vasodilatation",
+          "Perfusion pressure is MAP minus CVP or intra-abdominal pressure"
+        ]
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "h": "What this chapter is about",
+      "p": [
+        "Tissue oxygenation is a balance with two sides: oxygen delivery on one side and oxygen consumption on the other. Everything in the chapter is the arithmetic of those two sides, and then the bedside markers that tell you which side has moved.",
+        "The markers are the mixed venous oxygen saturation, the central venous oxygen saturation, the CO2 gap and lactate. The chapter closes with the driving pressures of the circulation and the perfusion pressure each organ needs."
+      ]
+    },
+    {
+      "h": "Oxygen delivery, step by step",
+      "flow": [
+        "Oxygen delivery equals cardiac output multiplied by arterial oxygen content",
+        "Cardiac output equals stroke volume multiplied by heart rate",
+        "Stroke volume is the volume of blood the heart pumps each beat, 60 to 80 mL",
+        "Arterial oxygen content equals SaO2 multiplied by hemoglobin multiplied by 1.38",
+        "1.38 is the millilitres of oxygen bound to one gram of hemoglobin",
+        "SaO2 is the arterial hemoglobin saturation"
+      ],
+      "stats": [
+        {
+          "n": "1000 mL/min",
+          "l": "normal oxygen delivery"
+        },
+        {
+          "n": "20 mL/dL",
+          "l": "normal arterial oxygen content"
+        },
+        {
+          "n": "60 to 80 mL",
+          "l": "normal stroke volume"
+        }
+      ]
+    },
+    {
+      "h": "Consumption and extraction",
+      "flow": [
+        "Venous oxygen content equals SvO2 multiplied by hemoglobin multiplied by 1.38",
+        "Oxygen consumption equals cardiac output multiplied by the difference between arterial and venous content",
+        "Which is cardiac output times hemoglobin times 1.38 times the difference between SaO2 and SvO2",
+        "Oxygen extraction is SaO2 minus SvO2"
+      ],
+      "stats": [
+        {
+          "n": "15 mL/dL",
+          "l": "normal venous oxygen content"
+        },
+        {
+          "n": "250 mL/min",
+          "l": "normal oxygen consumption"
+        },
+        {
+          "n": "25% to 30%",
+          "l": "normal oxygen extraction"
+        }
+      ]
+    },
+    {
+      "h": "The two venous saturations",
+      "groups": [
+        {
+          "t": "SvO2, from the pulmonary artery",
+          "chips": [
+            "Normal 70%",
+            "Balance of delivery and consumption",
+            "Low: low cardiac output, low hemoglobin, high VO2",
+            "High: high DO2 or low VO2"
+          ]
+        },
+        {
+          "t": "ScvO2, from a central line",
+          "chips": [
+            "Surrogate for SvO2",
+            "2% to 7% lower",
+            "Internal jugular or subclavian catheter"
+          ]
+        }
+      ],
+      "callouts": [
+        {
+          "t": "Why SvO2 falls",
+          "d": "As oxygen delivery falls, the body extracts more oxygen, so consumption stays constant while the mixed venous saturation drops."
+        },
+        {
+          "t": "Written as an equation",
+          "d": "SvO2 equals SaO2 minus VO2 divided by cardiac output times 1.38 times hemoglobin."
+        }
+      ]
+    },
+    {
+      "h": "Reading the mixed venous saturation",
+      "flow": [
+        "Above 80%: low oxygen extraction, low cell metabolism",
+        "65% to 80%: normal oxygen delivery",
+        "30% to 50%: critical oxygen delivery",
+        "Below 25%: cell death"
+      ]
+    },
+    {
+      "h": "The CO2 gap and lactate",
+      "groups": [
+        {
+          "t": "The CO2 gap",
+          "chips": [
+            "Venous minus arterial CO2",
+            "Normal below 6 mm Hg",
+            "Marks venous return and cardiac output",
+            "Cannot detect hypoxia",
+            "Unchanged by anemia and hypoxemia"
+          ]
+        },
+        {
+          "t": "Lactate",
+          "chips": [
+            "Anaerobic when critical delivery is met",
+            "Marker of anaerobic metabolism",
+            "Beta-adrenergic drive in septic shock",
+            "Convulsion and agitation",
+            "Decreased clearance in liver disease"
+          ]
+        }
+      ],
+      "callouts": [
+        {
+          "t": "A high lactate with normal markers",
+          "d": "A high lactate with a normal SvO2 and a normal CO2 gap points to an aerobic cause of hyperlactatemia."
+        }
+      ]
+    },
+    {
+      "h": "Driving pressures and organ perfusion",
+      "flow": [
+        "CVP reflects cardiac preload and the function of the right ventricle",
+        "Pulse pressure is systolic minus diastolic",
+        "Diastolic pressure is a marker of arterial tone",
+        "Perfusion pressure is mean arterial pressure minus CVP or intra-abdominal pressure",
+        "The perfusion pressure is the main determinant of organ perfusion"
+      ],
+      "stats": [
+        {
+          "n": "40 mm Hg or more",
+          "l": "pulse pressure that indicates an adequate stroke volume"
+        },
+        {
+          "n": "Below 25% of systolic",
+          "l": "pulse pressure that indicates a low stroke volume"
+        },
+        {
+          "n": "Below 50 mm Hg",
+          "l": "diastolic pressure that indicates vasodilatation"
+        }
+      ],
+      "callouts": [
+        {
+          "t": "Per organ",
+          "d": "Brain: MAP minus CVP or ICP. Heart: diastolic arterial pressure minus CVP. Kidney and liver: MAP minus CVP or intra-abdominal pressure, whichever pressure is higher."
+        }
+      ]
+    }
+  ]
 }
 };

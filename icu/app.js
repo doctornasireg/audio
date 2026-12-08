@@ -95,7 +95,7 @@
     s.chapters.forEach(function (c) {
       var rec = C[c.num] || {};
       var hasWritten = !!(rec.defs || rec.recall || rec.mcqs || rec.case || (window.SUMMARIES && window.SUMMARIES[c.num]));
-      var sub = rec.voice ? 'Voice explanation ready' : (hasWritten ? 'Written side ready, voice coming' : 'Not built yet');
+      var sub = rec.voice ? 'Voice explanation ready' : (hasWritten ? 'Written side ready' : 'Not built yet');
       var card = pickCard(c.num, c.title, sub, '#/c/' + c.num);
       if (mergedParts(rec).length) card.querySelector('h3').appendChild(starEl(null));
       pick.appendChild(card);
@@ -601,7 +601,6 @@
       pick.appendChild(menuBtn(PART_TITLES[p[0]], p[1], '#/c/' + num + '/' + p[0], mergedPages(rec, p[0])));
     });
     if (!list.length) pick.appendChild(el('p', 'note', 'Nothing is built for this chapter yet.'));
-    else if (!rec.voice) pick.appendChild(el('p', 'note', 'The recorded voice explanation for this chapter is coming.'));
     app.appendChild(pick);
   }
 
