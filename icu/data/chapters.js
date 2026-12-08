@@ -132,4 +132,6 @@ window.CONTENT = {
        merged: { recall: [63, 64, 65, 66, 67, 68, 69, 70, 71, 73], mcqs: [63, 64, 65, 66, 67, 68, 69, 70, 71, 73] } },
   10: { status: "built", defs: "CH10S_DEFS", recall: "CH10S_RECALL", mcqs: "CH10S_MCQS", case: "CH10S_CASE",
         merged: { recall: [90, 91, 92, 93, 94, 95, 96, 97, 98], mcqs: [90, 91, 92, 93, 94, 95, 96, 97, 98] } },
+  11: { status: "built", defs: "CH11S_DEFS", recall: "CH11S_RECALL", mcqs: "CH11S_MCQS", case: "CH11S_CASE",
+        merged: { recall: [100, 101, 102, 103, 104, 105, 106, 107], mcqs: [100, 101, 102, 103, 104, 105, 106, 107] } },
 };

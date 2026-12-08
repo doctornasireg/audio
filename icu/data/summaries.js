@@ -2835,5 +2835,309 @@ window.SUMMARIES = {
    ]
   }
  ]
+},
+
+11: {
+ "style": "flow",
+ "map": {
+  "c": "Acute respiratory failure management",
+  "b": [
+   {
+    "t": "Two questions first",
+    "l": [
+     "Does he need immediate intubation? Yes: intubate",
+     "No: is he at risk of type II hypercapnic failure?"
+    ]
+   },
+   {
+    "t": "At risk of type II",
+    "l": [
+     "Target SpO2 90 to 92%",
+     "88% or more on room air: monitor",
+     "Below 88%: low FiO2, Venturi 28% or nasal 1 to 2 L, gases after 30 minutes",
+     "pH 7.3 or more: continue oxygen",
+     "pH below 7.30 with PaCO2 above 45: start NIV"
+    ]
+   },
+   {
+    "t": "Not at risk of type II",
+    "l": [
+     "Target SpO2 92 to 96%",
+     "92% or more on room air: monitor",
+     "Below 92%: nasal cannulae or simple face mask, gases after 30 minutes",
+     "Still below 92% on 10 litres or more: HFNO or NIV",
+     "Any deterioration: intubate"
+    ]
+   },
+   {
+    "t": "When to intubate",
+    "l": [
+     "Cardiac or respiratory arrest",
+     "Fatigue, impending arrest",
+     "Acute respiratory acidosis",
+     "Refractory hypoxemia",
+     "Cannot protect the airway",
+     "Shock with excessive work",
+     "Cannot clear secretions",
+     "New neuromuscular disease"
+    ]
+   },
+   {
+    "t": "Who is at risk of CO2 retention",
+    "l": [
+     "Moderate to severe COPD",
+     "Severe chest wall or spine disease",
+     "Severe obesity",
+     "Cystic fibrosis",
+     "Bronchiectasis"
+    ]
+   },
+   {
+    "t": "Oxygen: help, no help, harm",
+    "l": [
+     "Benefit from 100%: pneumothorax, carbon monoxide, sickle cell",
+     "No benefit: metabolic and renal disorder, severe anemia, minor embolism",
+     "Harm: non-hypoxemic patient, coronary syndrome, stroke, bleomycin, the fetus"
+    ]
+   },
+   {
+    "t": "Choosing the modality",
+    "l": [
+     "Acute hypoxemic: HFNO over conventional oxygen and over NIV",
+     "Postoperative low risk: conventional or HFNO",
+     "Postoperative high risk: NIV or HFNO",
+     "Post extubation low risk: HFNO over conventional",
+     "Post extubation high risk: NIV or HFNO",
+     "Hypercapnic: a trial of NIV before HFNO"
+    ]
+   },
+   {
+    "t": "HFNO and the ROX index",
+    "l": [
+     "SpO2 below 94% on 10 litres or more: HFNO",
+     "Start at 60 L/min, FiO2 for SpO2 90 to 97%",
+     "ROX at 2, 6 and 12 hours",
+     "4.88 or more: success",
+     "Below 2.85, 3.47, 3.85: intubate",
+     "Borderline: more support, recheck after 30 minutes"
+    ]
+   },
+   {
+    "t": "Weaning and NIV",
+    "l": [
+     "HFNO: FiO2 down first, then 5 L/min every 2 hours",
+     "Below 30 L/min and FiO2 0.3: Venturi mask",
+     "NIV for COPD exacerbation, cardiogenic edema, postoperative, chest trauma",
+     "PS 7 to 10 with PEEP 5 to 8 for acidosis",
+     "CPAP or PEEP 5 to 8 for hypoxemia"
+    ]
+   }
+  ]
+ },
+ "blocks": [
+  {
+   "h": "One ladder, from oxygen to the tube",
+   "p": [
+    "This chapter is a single ladder. The patient either needs immediate intubation or he does not; if he does not, the question is whether he retains carbon dioxide, and that single answer sets the target saturation, the first device, the blood gas timing and the moment non-invasive ventilation starts. Everything after that is high flow nasal oxygen, its ROX index, its weaning, and non-invasive ventilation with its indications and its limits."
+   ]
+  },
+  {
+   "h": "Figure 11-1, the two pathways",
+   "flow": [
+    "Does the patient need immediate intubation? Yes: intubate",
+    "No: is he at risk of type II hypercapnic respiratory failure?",
+    "At risk: target SpO2 90 to 92%. Below 88% on room air, start low FiO2 such as Venturi 28% or nasal 1 to 2 litres per minute and take blood gases after 30 minutes",
+    "pH 7.3 or more: continue oxygen therapy. pH below 7.30 with PaCO2 above 45 mm Hg: start non-invasive ventilation",
+    "Not at risk: target SpO2 92 to 96%. Below 92% on room air, start nasal cannulae or a simple face mask and take blood gases after 30 minutes",
+    "Still below 92% on a face mask at 10 litres or more, or respiratory distress: high flow nasal cannula or non-invasive ventilation",
+    "In either pathway, any sign of deterioration means intubate"
+   ],
+   "stats": [
+    {
+     "n": "90 to 92%",
+     "l": "the target when type II failure is a risk"
+    },
+    {
+     "n": "92 to 96%",
+     "l": "the target when it is not"
+    },
+    {
+     "n": "30 minutes",
+     "l": "when the blood gas is repeated"
+    }
+   ]
+  },
+  {
+   "h": "The eight indications for intubation, and the five patients who retain CO2",
+   "groups": [
+    {
+     "t": "Intubate",
+     "chips": [
+      "Cardiac or respiratory arrest",
+      "Tachypnea or bradypnea with fatigue or impending arrest",
+      "Acute respiratory acidosis",
+      "Refractory hypoxemia",
+      "Cannot protect the airway with depressed consciousness",
+      "Shock with excessive respiratory work",
+      "Cannot clear secretions with impaired gas exchange",
+      "Newly diagnosed neuromuscular disease"
+     ]
+    },
+    {
+     "t": "At risk of hypercapnic failure",
+     "chips": [
+      "Moderate to severe COPD",
+      "Severe chest wall or spine disease, kyphoscoliosis",
+      "Severe obesity",
+      "Cystic fibrosis",
+      "Bronchiectasis"
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Table 11-1, oxygen in the critically ill",
+   "groups": [
+    {
+     "t": "May benefit from SpO2 100%",
+     "chips": [
+      "Pneumothorax",
+      "Carbon monoxide poisoning",
+      "Sickle cell disease"
+     ]
+    },
+    {
+     "t": "May not get benefit",
+     "chips": [
+      "Metabolic and renal disorder: tachypnea may be acidosis",
+      "Severe anemia: most do not need oxygen",
+      "Minor pulmonary embolism: not hypoxemic"
+     ]
+    },
+    {
+     "t": "May be harmed",
+     "chips": [
+      "Non-hypoxemic patient",
+      "Acute coronary syndrome",
+      "Acute stroke",
+      "Bleomycin poisoning",
+      "The fetus when the mother is not hypoxemic"
+     ]
+    }
+   ],
+   "callouts": [
+    {
+     "t": "Oxygen is a drug with a ceiling",
+     "d": "A saturation of 100% is a target in three situations only. In the non-hypoxemic patient it can do harm, and in a CO2 retainer the target is 90 to 92%, not higher."
+    }
+   ]
+  },
+  {
+   "h": "Table 11-2, which device for which patient",
+   "flow": [
+    "Acute hypoxemic respiratory failure: high flow nasal oxygen over conventional oxygen therapy, and over non-invasive ventilation",
+    "Postoperative patient at low risk: conventional oxygen therapy or high flow nasal oxygen",
+    "Postoperative patient at high risk: non-invasive ventilation or high flow nasal oxygen",
+    "Post extubation in a non-surgical patient at low risk: high flow nasal oxygen over conventional oxygen",
+    "Post extubation in a non-surgical patient at high risk: non-invasive ventilation or high flow nasal oxygen",
+    "Acute hypercapnic respiratory failure: a trial of non-invasive ventilation before high flow nasal oxygen"
+   ]
+  },
+  {
+   "h": "High flow nasal oxygen, the ROX index and the weaning ladder",
+   "flow": [
+    "SpO2 below 94% on a face mask at 10 litres or more, or respiratory distress, and no criteria for intubation: start high flow",
+    "Start at 60 litres per minute, adjust FiO2 to keep SpO2 90 to 97%, then read the ROX index at 2, 6 and 12 hours",
+    "ROX index is SpO2 divided by FiO2, divided by the respiratory rate",
+    "4.88 or more at 2, 6 and 12 hours: success, less likely to be intubated",
+    "Below 2.85 at 2 hours, 3.47 at 6 hours, 3.85 at 12 hours: failure, intubate",
+    "Between those bands: increase support, flow and or FiO2, and recheck the change in ROX after 30 minutes; 0.5 or more continues, below 0.5 considers intubation",
+    "Weaning: decrease FiO2 first to keep SpO2 90 to 97%; below 40% decrease the flow by 5 litres per minute every 2 hours",
+    "Flow below 30 litres per minute with FiO2 0.3 or less: stop high flow and switch to a Venturi mask at 10 litres"
+   ],
+   "stats": [
+    {
+     "n": "60 L/min",
+     "l": "where high flow starts"
+    },
+    {
+     "n": "40 to 60 L/min",
+     "l": "the flow while adjusting"
+    },
+    {
+     "n": "4.88",
+     "l": "the ROX index that means success"
+    },
+    {
+     "n": "5 L/min every 2 h",
+     "l": "the weaning step"
+    }
+   ]
+  },
+  {
+   "h": "Non-invasive ventilation, Table 11-3 and its settings",
+   "groups": [
+    {
+     "t": "Indicated",
+     "chips": [
+      "COPD exacerbation: pH below 7.35, PaCO2 above 45 mm Hg",
+      "Cardiogenic pulmonary edema",
+      "Acute failure in the immunocompromised",
+      "Acute failure postoperatively",
+      "Acute failure after chest trauma",
+      "Prevent post-extubation failure in a high-risk patient"
+     ]
+    },
+    {
+     "t": "Not recommended",
+     "chips": [
+      "COPD with hypercapnia who is not acidotic",
+      "Acute failure due to asthma",
+      "De novo acute failure, for example pneumonia",
+      "Preventing post-extubation failure in a non-high-risk patient",
+      "Treating failure that develops post extubation"
+     ]
+    },
+    {
+     "t": "Contraindicated",
+     "chips": [
+      "Apnea",
+      "Unable to cooperate",
+      "Acute stroke",
+      "Need for airway protection: coma, seizure, vomiting",
+      "Acute circulatory failure",
+      "Copious secretions",
+      "Recent facial, esophageal or gastric surgery"
+     ]
+    }
+   ],
+   "flow": [
+    "Respiratory acidosis: pressure support 7 to 10 cm H2O with PEEP 5 to 8 cm H2O",
+    "Hypoxemia: CPAP or PEEP 5 to 8 cm H2O",
+    "Optimal is the lowest pressure and lowest FiO2 that give SaO2 90% or PaO2 60 mm Hg without deterioration",
+    "Face mask: PS 7 to 10 with PEEP 5 to 8, or CPAP with PEEP 5 to 8; helmet: PS 10 to 12 with PEEP 10 to 12, or CPAP with PEEP 10 to 12",
+    "Failure predicts itself: SpO2/FiO2 below 120, PaO2/FiO2 below 150 to 200, exhaled tidal volume 9.5 mL per kg or more, HACOR 5 or more, all after 1 hour or worsening",
+    "Failed or contraindicated: intubate"
+   ],
+   "stats": [
+    {
+     "n": "7 to 10",
+     "l": "pressure support in acidosis, cm H2O"
+    },
+    {
+     "n": "5 to 8",
+     "l": "PEEP, cm H2O"
+    },
+    {
+     "n": "HACOR 5",
+     "l": "the score after 1 hour that predicts failure"
+    },
+    {
+     "n": "9.5 mL/kg",
+     "l": "the exhaled tidal volume that predicts failure"
+    }
+   ]
+  }
+ ]
 }
 };
