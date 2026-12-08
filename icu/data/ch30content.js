@@ -1,0 +1,92 @@
+/* Chapter 8 - Fungal classification and antifungal therapy, book chapter 30, pages 253 to 255.
+   Everything here is printed in the book; nothing is merged from an older edition, so nothing in this
+   chapter carries a star. Definitions are the book's own sentences, word for word, with the page they
+   come from. The doses, the dose adjustments and the side effects come from Figure 30-2, read from the
+   printed page. */
+
+window.CH8_DEFS = [
+  { term: "Fungal classification", page: "p253",
+    text: "The fungi are classified into yeast, molds, and dimorphic" },
+  { term: "Yeasts", page: "p253",
+    text: "Yeasts include candida and cryptococcus" },
+  { term: "Molds", page: "p253",
+    text: "Molds include zygomycosis (mucor), Aspergillus and fusarium" },
+  { term: "Dimorphic fungi", page: "p253",
+    text: "Dimorphic fungi include histoplasma, blasmocytes, and coccidioides" },
+  { term: "Echinocandins", page: "p255",
+    text: "Echinocandins act on cell wall inhibition: Caspofungin, Andulafungin, Micafungin, Rezafungin" },
+  { term: "Azoles", page: "p255",
+    text: "Azoles act on ergosterols synthesis inhibition and inhibit cell membrane: Fluconazole, Voriconazole, Posaconazole, Isavuconazole" },
+  { term: "Polynes", page: "p255",
+    text: "Polynes act on cell membrane inhibition: Amphotericin B, Liposomal amphotericin B" },
+  { term: "Flucytosine", page: "p255",
+    text: "Flucytosine acts on nucleic acid synthesis inhibition" }
+];
+
+window.CH8_RECALL = [
+  { q: "How are the fungi classified?", a: "Into yeast, molds and dimorphic fungi." },
+  { q: "What do the yeasts include?", a: "Candida and cryptococcus." },
+  { q: "What do the molds include?", a: "Zygomycosis, which is mucor, Aspergillus and fusarium." },
+  { q: "What do the dimorphic fungi include?", a: "Histoplasma, blasmocytes and coccidioides." },
+  { q: "Which four classes of antifungal drugs does the chapter describe, and where does each act?", a: "Echinocandins act on cell wall inhibition, azoles inhibit ergosterol synthesis and act on the cell membrane, polyenes act on cell membrane inhibition, and flucytosine acts on nucleic acid synthesis inhibition." },
+  { q: "Which drugs are echinocandins?", a: "Caspofungin, andulafungin, micafungin and rezafungin." },
+  { q: "Which drugs are azoles?", a: "Fluconazole, voriconazole, posaconazole and isavuconazole." },
+  { q: "Which drugs are polyenes?", a: "Amphotericin B and liposomal amphotericin B." },
+  { q: "What is the dose of fluconazole, and what adjustments does it need?", a: "A loading dose of 12 mg/kg on day 1, then 6 mg/kg per day. The dose is adjusted in renal impairment and in obesity, not in liver impairment. The precaution is many drug-drug interactions." },
+  { q: "What is the dose of voriconazole, and what is the precaution?", a: "A loading dose of 6 mg/kg every 12 hours on day 1, then 4 mg/kg every 12 hours. The dose is adjusted in liver impairment, not in renal impairment or obesity, and therapeutic drug monitoring is highly recommended." },
+  { q: "What is the dose of posaconazole, and what is the precaution about how it is given?", a: "A loading dose of 300 mg every 12 hours on day 1, then 300 mg every 24 hours. The dose is adjusted in liver impairment and in obesity, and the oral formulation should be given with a full fat meal." },
+  { q: "What is the dose of isavuconazole, and which adjustment is specific to it?", a: "200 mg every 8 hours on days 1 and 2, then 200 mg every 24 hours. The dose is adjusted in liver impairment, with a 50% dose reduction in child C cirrhosis." },
+  { q: "What is the dose of caspofungin, and what is special about its penetration?", a: "70 mg on day 1, then 50 mg every 24 hours, or 70 mg every 24 hours if the patient weighs more than 80 kg. It has no CNS or urine penetration." },
+  { q: "What are the doses of micafungin and andulafungin?", a: "Micafungin needs no loading dose and is given as 100 mg every 24 hours. Andulafungin is 200 mg on day 1, then 100 mg every 24 hours. Both have no CNS or urine penetration and both need dose adjustment in obesity." },
+  { q: "How is amphotericin B dosed, and how is its renal toxicity handled?", a: "0.3 mg/kg on day 1, then 1 mg/kg. It needs no dose adjustment, and hydration with saline before the infusion is used to reduce renal toxicity." },
+  { q: "How is liposomal amphotericin dosed, and what reaction follows the infusion?", a: "No loading dose, 3 to 5 mg/kg. Forty per cent developed a reaction after the infusion, with dyspnea, hypoxia and flushing." },
+  { q: "How is flucytosine dosed, and what is the rule about using it?", a: "No loading dose, 50 to 100 mg/kg orally, with dose adjustment in renal impairment. It is never used alone and should be used in combination." },
+  { q: "Which antifungals need a dose adjustment in renal impairment?", a: "Fluconazole and flucytosine. The other agents in the table need no renal adjustment." },
+  { q: "Which antifungals prolong the QT interval?", a: "Fluconazole, voriconazole and posaconazole. Isavuconazole and the echinocandins do not." },
+  { q: "Which antifungals cause visual disturbance?", a: "Voriconazole and flucytosine." }
+];
+
+window.CH8_MCQS = [
+  { q: "How are the fungi classified?", 
+    o: ["Yeast, molds and dimorphic", "Gram positive, gram negative and anaerobic", "Capsulated and non-capsulated", "Aerobic and anaerobic only"], a: 0,
+    why: "The fungi are classified into yeast, molds and dimorphic fungi." },
+  { q: "Which of these is a mold?", 
+    o: ["Aspergillus", "Cryptococcus", "Candida", "Histoplasma"], a: 0,
+    why: "Molds include zygomycosis (mucor), Aspergillus and fusarium. Candida and cryptococcus are yeasts, and histoplasma is a dimorphic fungus." },
+  { q: "Which of these is a dimorphic fungus?", 
+    o: ["Coccidioides", "Aspergillus", "Candida", "Rhizopus"], a: 0,
+    why: "Dimorphic fungi include histoplasma, blasmocytes and coccidioides. Aspergillus and rhizopus are molds, and candida is a yeast." },
+  { q: "On which structure do echinocandins act?", 
+    o: ["The cell wall", "The cell membrane", "Nucleic acid synthesis", "Ergosterol synthesis"], a: 0,
+    why: "Echinocandins act on cell wall inhibition. Polyenes act on the cell membrane, azoles inhibit ergosterol synthesis, and flucytosine acts on nucleic acid synthesis." },
+  { q: "Which drug acts on nucleic acid synthesis?", 
+    o: ["Flucytosine", "Caspofungin", "Amphotericin B", "Voriconazole"], a: 0,
+    why: "Flucytosine acts on nucleic acid synthesis inhibition. Caspofungin is an echinocandin, amphotericin B is a polyene, and voriconazole is an azole." },
+  { q: "Which azole is given with a full fat meal?", 
+    o: ["Posaconazole", "Fluconazole", "Voriconazole", "Isavuconazole"], a: 0,
+    why: "The oral formulation of posaconazole should be given with a full fat meal." },
+  { q: "Which antifungal needs therapeutic drug monitoring?", 
+    o: ["Voriconazole", "Fluconazole", "Micafungin", "Amphotericin B"], a: 0,
+    why: "For voriconazole, therapeutic drug monitoring is highly recommended." },
+  { q: "Which antifungal is reduced by 50% in child C cirrhosis?", 
+    o: ["Isavuconazole", "Fluconazole", "Caspofungin", "Flucytosine"], a: 0,
+    why: "Isavuconazole carries a 50% dose reduction in child C cirrhosis, and it is adjusted in liver impairment." },
+  { q: "Which echinocandin dose is raised to 70 mg every 24 hours above 80 kg?", 
+    o: ["Caspofungin", "Micafungin", "Andulafungin", "Rezafungin"], a: 0,
+    why: "Caspofungin is 70 mg on day 1, then 50 mg every 24 hours, or 70 mg every 24 hours if the patient weighs more than 80 kg." },
+  { q: "Which group has no CNS or urine penetration?", 
+    o: ["Caspofungin, micafungin and andulafungin", "Fluconazole and flucytosine", "Amphotericin B and liposomal amphotericin", "Voriconazole and posaconazole"], a: 0,
+    why: "The precaution for caspofungin, micafungin and andulafungin is no CNS or urine penetration." },
+  { q: "How is renal toxicity of amphotericin B reduced?", 
+    o: ["Hydration with saline before the infusion", "A 50% dose reduction", "Giving it with a full fat meal", "Therapeutic drug monitoring"], a: 0,
+    why: "Hydration with saline before infusion is the precaution listed for amphotericin B to reduce renal toxicity." },
+  { q: "What happens after an infusion of liposomal amphotericin?", 
+    o: ["Forty per cent develop a reaction with dyspnea, hypoxia and flushing", "Nothing, it has no side effects", "Visual disturbance only", "A prolonged QT interval only"], a: 0,
+    why: "Forty per cent developed a reaction post infusion, with dyspnea, hypoxia and flushing." },
+  { q: "What is the rule about flucytosine?", 
+    o: ["It is never used alone and should be used in combination", "It is the first line for every fungal infection", "It needs no dose adjustment in renal impairment", "It is given as a loading dose of 12 mg/kg"], a: 0,
+    why: "Flucytosine is never used alone and should be used in combination, and it does need dose adjustment in renal impairment." },
+  { q: "Which two antifungals need a renal dose adjustment?", 
+    o: ["Fluconazole and flucytosine", "Voriconazole and posaconazole", "Caspofungin and micafungin", "Amphotericin B and liposomal amphotericin"], a: 0,
+    why: "Fluconazole and flucytosine are the two agents with renal impairment adjustment in Figure 30-2." }
+];
