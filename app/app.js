@@ -2177,7 +2177,7 @@ function useLesson(id) {
   if (id === 'arabic-u3l3' && ar1.quiz && ar1.quiz.length) {
     Q = Object.fromEntries(ar1.quiz.map(q => [q.id, q]));
     QLIST = ar1.quiz.slice();
-    DEFS = (ar1.defs || []).slice();
+    DEFS = (ar1.defs || []).map(d => d.term ? d : { term: d.w || '', def: d.m || '' });
     BOOK = ar1.book || { groups: [], maps: [] };
     SECTIONS = ar1.sections.slice();
     SEC = Object.fromEntries(SECTIONS.map(s => [s.id, s]));
