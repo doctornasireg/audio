@@ -1289,5 +1289,266 @@ window.SUMMARIES = {
       ]
     }
   ]
+},
+  32: {
+  "style": "flow",
+  "map": {
+    "c": "Respiratory viral infection in critically ill patients",
+    "b": [
+      {
+        "t": "The viruses",
+        "l": [
+          "Molecular assays detect more of them every year",
+          "Severe respiratory viral infection is 17 to 50% of cases",
+          "Influenza A and B",
+          "Picornaviruses: rhinovirus, enterovirus D68",
+          "Human coronaviruses",
+          "Respiratory syncytial virus",
+          "Parainfluenza",
+          "Adenovirus"
+        ]
+      },
+      {
+        "t": "SARS-CoV-2: the first evaluation",
+        "l": [
+          "Date of onset of symptoms, not the date of the first positive test",
+          "That date sets the duration and the timing of treatment",
+          "Then disease severity",
+          "Then the risk factors for severe disease",
+          "Named risks: age above 65, diabetes, chronic kidney disease"
+        ]
+      },
+      {
+        "t": "SARS-CoV-2: the antivirals",
+        "l": [
+          "Molnupiravir 800 mg every 12 hours for 5 days",
+          "For mild to moderate illness with one risk factor",
+          "Nirmatrelvir 300 mg with ritonavir 100 mg twice daily for 5 days",
+          "Ritonavir inhibits CYP 3A4: check interactions",
+          "Remdesivir 200 mg IV on day 1 then 100 mg daily",
+          "Infuse each remdesivir dose over 30 to 120 minutes"
+        ]
+      },
+      {
+        "t": "SARS-CoV-2: the immune drugs",
+        "l": [
+          "Baricitinib 4 mg daily up to 14 days with remdesivir and dexamethasone",
+          "Not on mechanical ventilation or ECMO",
+          "Ideally within 72 hours of admission",
+          "Tocilizumab 8 mg/kg up to 800 mg, second dose at 12 to 24 hours",
+          "Best within 48 hours of admission or 24 hours of ICU admission",
+          "Dexamethasone 6 mg daily for 10 days on oxygen or ventilation",
+          "Not recommended unless the patient is on supplemental oxygen"
+        ]
+      },
+      {
+        "t": "Influenza",
+        "l": [
+          "Oseltamivir 75 mg every 12 hours",
+          "Zanamivir two inhalations every 12 hours",
+          "Baloxavir 40 mg once for 20 to 80 kg, 80 mg above 80 kg",
+          "Favipiravir 1600 mg every 12 hours on day 1, then 600 mg",
+          "Beneficial even up to 5 days after onset in hospital",
+          "Consider 10 or more days in the critically ill"
+        ]
+      },
+      {
+        "t": "Respiratory syncytial virus",
+        "l": [
+          "Ribavirin",
+          "Indicated in lung transplant",
+          "Indicated in hematopoietic stem cell transplant",
+          "Weak recommendation in the non-transplanted patient",
+          "IVIG 0.5 g/kg once"
+        ]
+      },
+      {
+        "t": "Adenovirus and cytomegalovirus",
+        "l": [
+          "Adenovirus: cidofovir 5 mg/kg weekly for 2 weeks, then every 2 weeks",
+          "Probenecid 1.25 g/m2 three hours before and 3 and 9 hours after",
+          "CMV: ganciclovir 5 mg/kg every 12 hours",
+          "Then valganciclovir 900 mg every 12 hours",
+          "Alternatives: foscarnet 90 mg/kg, cidofovir weekly",
+          "CMV immune globulin in life-threatening pneumonitis"
+        ]
+      },
+      {
+        "t": "Herpes simplex and parainfluenza",
+        "l": [
+          "Acyclovir 5 to 10 mg/kg IV every 8 hours",
+          "Or 400 mg by mouth every 8 hours",
+          "Parainfluenza has no specific treatment",
+          "IVIG 0.5 g/kg",
+          "Ribavirin in severe or transplanted cases"
+        ]
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "h": "What it is, and who gets it",
+      "p": [
+        "With molecular assays in wider use, viral pathogens are increasingly found in critically ill adults, and severe respiratory viral infection runs between 17 and 50%. The commonest are influenza A and B, the picornaviruses including enterovirus D68, the human coronaviruses, respiratory syncytial virus, parainfluenza and adenovirus."
+      ],
+      "callouts": [
+        {
+          "t": "The date that matters",
+          "d": "In SARS-CoV-2 the clock starts at the onset of symptoms, not at the first positive test, because that date sets the duration of illness and the timing of treatment."
+        }
+      ]
+    },
+    {
+      "h": "SARS-CoV-2: antivirals",
+      "groups": [
+        {
+          "t": "Molnupiravir",
+          "chips": [
+            "800 mg, four capsules",
+            "Every 12 hours for 5 days",
+            "With or without food",
+            "Mild to moderate illness",
+            "At least one risk factor for severe disease"
+          ]
+        },
+        {
+          "t": "Nirmatrelvir with ritonavir",
+          "chips": [
+            "300 mg with 100 mg",
+            "Three tablets twice daily",
+            "5 days",
+            "12 years and older",
+            "One risk factor for severe disease",
+            "Ritonavir inhibits CYP 3A4: check interactions"
+          ]
+        },
+        {
+          "t": "Remdesivir",
+          "chips": [
+            "200 mg IV loading on day 1",
+            "Then 100 mg IV daily",
+            "Infuse over 30 to 120 minutes",
+            "Hospitalized patients with severe disease",
+            "Considered in severe and critical disease"
+          ]
+        }
+      ]
+    },
+    {
+      "h": "SARS-CoV-2: the immune drugs",
+      "groups": [
+        {
+          "t": "Baricitinib",
+          "chips": [
+            "4 mg by mouth daily",
+            "Up to 14 days",
+            "With remdesivir and dexamethasone",
+            "Not on mechanical ventilation or ECMO",
+            "Severe and critical disease",
+            "Within the first 72 hours of admission"
+          ]
+        },
+        {
+          "t": "Tocilizumab",
+          "chips": [
+            "8 mg/kg actual body weight",
+            "Up to 800 mg",
+            "Single IV infusion",
+            "Second dose 12 to 24 hours later if no improvement",
+            "Progressive severe or critical disease",
+            "Best within 48 hours of admission or 24 hours of ICU admission"
+          ]
+        },
+        {
+          "t": "Dexamethasone",
+          "chips": [
+            "6 mg once daily",
+            "IV or by mouth",
+            "10 days",
+            "On supplemental oxygen or ventilation",
+            "Not recommended unless on supplemental oxygen"
+          ]
+        }
+      ]
+    },
+    {
+      "h": "Influenza",
+      "groups": [
+        {
+          "t": "First line",
+          "chips": [
+            "Oseltamivir 75 mg every 12 hours",
+            "Zanamivir two inhalations every 12 hours",
+            "Baloxavir 40 mg once for 20 to 80 kg",
+            "Baloxavir 80 mg once above 80 kg",
+            "Favipiravir 1600 mg every 12 hours on day 1, then 600 mg every 12 hours on days 2 to 5"
+          ]
+        },
+        {
+          "t": "Timing and duration",
+          "chips": [
+            "In hospital, beneficial even up to 5 days after onset",
+            "Consider 10 or more days of oseltamivir",
+            "In the critically ill",
+            "In the severely immunocompromised"
+          ]
+        }
+      ]
+    },
+    {
+      "h": "Respiratory syncytial virus",
+      "flow": [
+        "Ribavirin is indicated in lung transplant patients",
+        "Ribavirin is indicated in hematopoietic stem cell transplant patients",
+        "In the non-transplanted patient the recommendation is weak",
+        "IVIG 0.5 g/kg once"
+      ]
+    },
+    {
+      "h": "Adenovirus and cytomegalovirus",
+      "groups": [
+        {
+          "t": "Adenovirus",
+          "chips": [
+            "Cidofovir 5 mg/kg per week for 2 weeks",
+            "Then every 2 weeks",
+            "Probenecid 1.25 g/m2",
+            "Three hours before cidofovir",
+            "And 3 and 9 hours after each infusion"
+          ]
+        },
+        {
+          "t": "Cytomegalovirus",
+          "chips": [
+            "Ganciclovir 5 mg/kg IV every 12 hours",
+            "Then valganciclovir 900 mg by mouth every 12 hours",
+            "Foscarnet 90 mg/kg IV every 12 hours",
+            "Cidofovir 5 mg/kg once weekly",
+            "CMV immune globulin as an adjunct in life-threatening pneumonitis"
+          ]
+        }
+      ]
+    },
+    {
+      "h": "Herpes simplex and parainfluenza",
+      "groups": [
+        {
+          "t": "Herpes simplex",
+          "chips": [
+            "Acyclovir 5 to 10 mg/kg IV every 8 hours",
+            "Or 400 mg by mouth every 8 hours"
+          ]
+        },
+        {
+          "t": "Parainfluenza",
+          "chips": [
+            "No specific treatment",
+            "IVIG 0.5 g/kg",
+            "Ribavirin in severe or transplanted cases"
+          ]
+        }
+      ]
+    }
+  ]
 }
 };
