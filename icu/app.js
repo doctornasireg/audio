@@ -94,7 +94,9 @@
     var pick = el('div', 'pick');
     s.chapters.forEach(function (c) {
       var rec = C[c.num] || {};
-      var card = pickCard(c.num, c.title, rec.voice ? 'Voice explanation ready' : 'Not built yet', '#/c/' + c.num);
+      var hasWritten = !!(rec.defs || rec.recall || rec.mcqs || rec.case || (window.SUMMARIES && window.SUMMARIES[c.num]));
+      var sub = rec.voice ? 'Voice explanation ready' : (hasWritten ? 'Written side ready, voice coming' : 'Not built yet');
+      var card = pickCard(c.num, c.title, sub, '#/c/' + c.num);
       if (mergedParts(rec).length) card.querySelector('h3').appendChild(starEl(null));
       pick.appendChild(card);
     });

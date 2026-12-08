@@ -95,6 +95,8 @@ window.CONTENT = {
      Chapter 5 (Hospital acquired and ventilator associated pneumonia, book chapter 26): voice 5:48, media/ch05.mp3.
      No transcripts anywhere: the chapter page is a menu of Voice, Recall questions, Definitions, MCQs, Patient case.
      merged.* lists the old-book pages a part carries, and puts the star on that part. */
+  24: { status: "built", defs: "CH24_DEFS", recall: "CH24_RECALL", mcqs: "CH24_MCQS",
+       merged: { defs: [44], recall: [44, 45, 46, 47, 48], mcqs: [44, 45, 46, 47, 48] } },
   25: { status: "built", voice: "media/ch03.mp3", dur: "9:15", defs: "CH3_DEFS", recall: "CH3_RECALL", mcqs: "CH3_MCQS", case: "CH3_CASE",
        merged: { voice: [16, 17], recall: [16], mcqs: [16], case: [16] } },
   27: { status: "built", voice: "media/ch04.mp3", dur: "3:31", defs: "CH4_DEFS", recall: "CH4_RECALL", mcqs: "CH4_MCQS", case: "CH4_CASE",
