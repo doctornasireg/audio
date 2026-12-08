@@ -1,36 +1,53 @@
-/* Chapter 3 - Community Acquired Pneumonia.
-   Definitions, recall questions and MCQs. Every item is taken from the chapter pages:
-   p14 definition, presentation and history; p15 laboratory work, severity assessment and Table 1;
-   p16 Table 2 (Pseudomonas and MRSA risk) and Table 3 (CAP treatment); p17 Figure 3;
-   chapter 4 p20 (aspiration pneumonia text) and p21 Figure 4.
-   Definitions are the book's own sentences, word for word, with the page they come from. */
+/* Chapter 3 - Community Acquired Pneumonia, chapter 25 of the 3rd edition.
+   Definitions and recall questions are rebuilt on the 3rd edition, pages 226 to 229. Definitions are the
+   book's own sentences, word for word, with the page they come from. The items marked "Old book, kept"
+   are the part of the 2nd edition that still works and is kept as the starred addition: Table 2 risk
+   factors (old p16) and Table 3 regimens and doses (old p16), against Figure 3 (old p17).
+   The aspiration items that used to sit in this chapter now live in chapter 4, where the topic belongs.
+   MCQs and the case are still the 2nd edition set and are the next rebuild. */
 
 window.CH3_DEFS = [
-  { term: "Community acquired pneumonia", page: "p14",
+  { term: "Community acquired pneumonia", page: "p226",
     text: "CAP is defined as pneumonia acquired outside of the hospital setting." },
-  { term: "Atypical presentation", page: "p14",
+  { term: "Atypical presentation", page: "p226",
     text: "Atypical presentation: non-respiratory symptoms such as malaise, myalgia, confusion, and diarrhea." },
-  { term: "Severe CAP", page: "p15",
-    text: "CAP will be considered severe if the patient has one major criterion or 3 or more minor criteria." },
-  { term: "Aspiration pneumonia", page: "p20",
+  { term: "Pneumonia severity index (PSI)", page: "p226",
+    text: "PSI is categorized into 5 levels from (I to V)." },
+  { term: "CURB-65 score", page: "p226",
+    text: "CURB-65 is categorized into 6 levels from 0 to 5." },
+  { term: "American Thoracic Society (ATS) criteria", page: "p227",
+    text: "ATS is used to identify patients with severe CAP." },
+  { term: "Severe CAP", page: "p227",
+    text: "Severe CAP is defined as any patient with one or more major criteria OR 3 or more minor criteria." },
+  { term: "MDR pathogens in CAP", page: "p228",
+    text: "MDR pathogens in CAP is either methicillin-resistant staph aureus (MRSA) or pseudomonas aeruginosa (PsA)." },
+  { term: "High risk of MDR", page: "p228",
+    text: "Patients at high risk of MDR can be either: patient with history of colonization and/or infection with MRSA or PsA within the past year, or high risk of MDR either assessed by local protocol or pseudomonas, enterobacteriaceae, staph (PES score)." },
+  { term: "PES score", page: "p228",
+    text: "PES score \u2265 5 indicates high risk of MDR." },
+  { term: "Aspiration pneumonia", page: "p20", oldBook: true,
     text: "Aspiration pneumonia should not be considered as distinct entity but as part of a continuum that also includes community- and hospital-acquired pneumonias." }
 ];
 
 window.CH3_RECALL = [
-  { q: "What is the definition of community acquired pneumonia?", a: "Pneumonia acquired outside of the hospital setting." },
-  { q: "How many major and minor criteria make CAP severe?", a: "One major criterion, or three or more minor criteria." },
-  { q: "Name the two major criteria of severe CAP.", a: "Septic shock with need for vasopressors. Respiratory failure requiring mechanical ventilation." },
-  { q: "Name the minor criteria of severe CAP.", a: "Respiratory rate 30/min or more. Hypotension requiring aggressive fluid resuscitation. Hypothermia below 36 C. PaO2/FiO2 250 or less. Confusion or disorientation. Urea 20 mg/dl or more. Multilobar infiltrate. Leukopenia below 4,000 cells/µl due to infection alone. Thrombocytopenia below 100,000/µl." },
-  { q: "Which five findings put a patient at risk for Pseudomonas?", a: "Antimicrobial therapy in the prior 3 months. Recent hospitalization or long term facility. Underlying structural lung disease such as COPD or cystic fibrosis. Immunosuppression. Prior respiratory isolation of Pseudomonas." },
-  { q: "Which findings put a patient at risk for MRSA?", a: "History or prior isolation of MRSA. Skin lesion. Injecting drug use. Necrotizing or cavitary pneumonia. Empyema. Gross hemoptysis. Antimicrobial therapy in the prior 3 months with recent influenza." },
-  { q: "What is the Table 3 regimen for a CAP patient in ICU with no risk?", a: "Ertapenem 1 g every 24 hours, plus one of azithromycin 500 mg/24 h, clarithromycin 500 mg/12 h, levofloxacin 750 mg/24 h, or moxifloxacin oral 400 mg/24 h." },
-  { q: "What do you give when Pseudomonas risk is present?", a: "One of cefepime 2 g/8 h, piperacillin-tazobactam 4.5 g/6 h, meropenem 1 g/8 h, imipenem-cilastatin 500 mg/6 h, plus one macrolide or quinolone." },
-  { q: "What do you add for MRSA risk, and at what doses?", a: "One of vancomycin IV (loading 25 to 30 mg/kg, then 15 mg/kg per dose every 8 to 12 h), teicoplanin IV (loading 6 mg/kg every 12 h for 3 doses, then 6 mg/kg every 24 h), or linezolid IV 600 mg every 12 h." },
-  { q: "In aspiration, which segment is affected when the event happens supine?", a: "The superior lower lobe or the posterior upper lobe." },
-  { q: "In aspiration, which segments are affected when the event happens upright?", a: "The basal segments of the lower lobe." },
-  { q: "When is antibiotic therapy given in aspiration pneumonia?", a: "History of aspiration with an abnormal chest X-ray, or history of aspiration with a normal chest X-ray in the presence of severe illness such as shock and/or intubation." },
-  { q: "What does Figure 4 advise when the chest X-ray is clear and the illness is mild to moderate?", a: "Withhold antibiotics and observe, and reassess at 48 to 72 hours." },
-  { q: "When is clindamycin recommended in aspiration pneumonia?", a: "In a patient with poor oral or dental hygiene who develops necrotizing pneumonia or lung abscess." }
+  { q: "What is the definition of community acquired pneumonia?", a: "Pneumonia acquired outside of the hospital setting. The chapter adds four points that go with it: symptoms of acute lower respiratory tract infection such as cough and increased sputum, a new or changed infiltrate on chest x-ray, one systemic feature such as fever, chills or shivering, and the patient not hospitalised or in a long-term care facility for more than 14 days before the symptoms started." },
+  { q: "Which three radiological patterns does CAP take?", a: "Interstitial infiltrates, lobar or multilobar consolidation, and lung cavity." },
+  { q: "Name the causative pathogens of CAP, group by group.", a: "Gram positive: Streptococcus pneumoniae and Staph aureus. Gram negative: H. influenzae and Moraxella catarrhalis. Atypical: Mycoplasma, Legionella and Chlamydia. Viruses: COVID-19 and influenza. Multidrug resistant in the high-risk patient: MRSA and Pseudomonas aeruginosa." },
+  { q: "What are the typical clinical findings of CAP?", a: "Radiologically a lung infiltrate, and clinically fever, cough, pleurisy, dyspnea and increased sputum production." },
+  { q: "What is the atypical presentation of CAP?", a: "Non-respiratory symptoms such as malaise, myalgia, confusion and diarrhea." },
+  { q: "Which two scores assess the risk of severity, and into how many levels does each divide patients?", a: "The pneumonia severity index, PSI, into 5 levels from I to V, and the CURB-65 score into 6 levels from 0 to 5." },
+  { q: "Which PSI categories are treated as outpatient and which as inpatient?", a: "Categories I and II can be treated as outpatient. Categories III to V should be treated as inpatient." },
+  { q: "Which CURB-65 scores are treated as outpatient and which as inpatient?", a: "0 to 2 points can be treated as outpatient. 3 to 5 points should be treated as inpatient." },
+  { q: "What are the five items of the CURB-65 score?", a: "Confusion, urea above 20 mg/dL, respiratory rate 30 or more, systolic below 90 or diastolic below 60 mmHg, and age 65 or more." },
+  { q: "What makes CAP severe by the ATS criteria?", a: "One major criterion, or 3 or more minor criteria." },
+  { q: "Name the two major and the nine minor ATS criteria.", a: "Major: septic shock with need for vasopressors, and respiratory failure requiring mechanical ventilation. Minor: respiratory rate 30 or more per minute, hypotension requiring aggressive fluid resuscitation, hypothermia with core temperature below 36 C, PaO2/FiO2 below 250, confusion or disorientation, uremia with blood urea nitrogen above 20 mg/dl, multilobar infiltrate, leukopenia with white cell count below 4,000 cells/ul, and thrombocytopenia with platelet count below 100,000/ul." },
+  { q: "What did the IDSA 2019 guideline recommend about PSI, CURB-65 and ATS?", a: "Use PSI over CURB-65 to identify which patients can be treated as outpatients and which need hospital admission, and use the ATS criteria to identify severe CAP that will need ICU admission." },
+  { q: "Which patients are at high risk of a multidrug resistant organism?", a: "A patient with a history of colonization and/or infection with MRSA or Pseudomonas aeruginosa within the past year, or a patient whose risk is high by the local protocol or by the PES score, where a PES score of 5 or more indicates high risk." },
+  { q: "Old book, kept: which five findings put a patient at risk for Pseudomonas?", a: "Antimicrobial therapy in the prior 3 months. Recent hospitalization or long term facility. Underlying structural lung disease such as COPD or cystic fibrosis. Immunosuppression. Prior respiratory isolation of Pseudomonas." },
+  { q: "Old book, kept: which findings put a patient at risk for MRSA?", a: "History or prior isolation of MRSA. Skin lesion. Injecting drug use. Necrotizing or cavitary pneumonia. Empyema. Gross hemoptysis. Antimicrobial therapy in the prior 3 months with recent influenza." },
+  { q: "Old book, kept: what is the Table 3 regimen for a CAP patient in ICU with no risk?", a: "Ertapenem 1 g every 24 hours, plus one of azithromycin 500 mg/24 h, clarithromycin 500 mg/12 h, levofloxacin 750 mg/24 h, or moxifloxacin oral 400 mg/24 h." },
+  { q: "Old book, kept: what do you give when Pseudomonas risk is present?", a: "One of cefepime 2 g/8 h, piperacillin-tazobactam 4.5 g/6 h, meropenem 1 g/8 h, imipenem-cilastatin 500 mg/6 h, plus one macrolide or quinolone." },
+  { q: "Old book, kept: what do you add for MRSA risk, and at what doses?", a: "One of vancomycin IV (loading 25 to 30 mg/kg, then 15 mg/kg per dose every 8 to 12 h), teicoplanin IV (loading 6 mg/kg every 12 h for 3 doses, then 6 mg/kg every 24 h), or linezolid IV 600 mg every 12 h." }
 ];
 
 window.CH3_MCQS = [
