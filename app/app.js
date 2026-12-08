@@ -75,7 +75,19 @@ function norm(s) {
 /* ---------- صوت المعلم ----------
    الصوت بيمشي على مرحلتين: الأول ملف صوت جاهز (مضمون على أندرويد كروم)،
    ولو مفيش ملف للنص بنستخدم صوت المتصفح بعد ما نصلّحه. */
-const VER = '105';
+let VER = '118';
+function verFromCache() {
+  try {
+    fetch('sw.js', { cache: 'no-store' }).then(r => r.text()).then(t => {
+      const m = /tutor-v(\d+)/.exec(t);
+      if (!m) return;
+      VER = m[1];
+      const el = document.getElementById('ver');
+      if (el) el.textContent = 'نسخة ' + AR(VER);
+    }).catch(() => {});
+  } catch (e) {}
+}
+verFromCache();
 const VOICE_MAP = (window.VOICE || {});
 // التطبيق قاعد في مكانه. باكات الصوت الكبيرة بس بتتحمّل من هوست تاني،
 // ولو الهوست مش موجود بنرجع لصوت الجهاز عادي.
@@ -505,6 +517,7 @@ function mapSvg(pin, num, noLbl) {
 /* ---------- أسئلة الدرس 3 ---------- */
 let Q = Object.fromEntries(L3.quiz.map(q => [q.id, q]));
 let QLIST = L3.quiz.slice();   // أسئلة اختبار الفهم بالترتيب
+let DRILLS = [];
 
 // نقاط التوقّف الصوتية: السؤال بيتقرا مرة واحدة، والطالبة تجاوب بصوتها أو بالضغط.
 const has = (t, re) => re.test(t);
@@ -947,6 +960,7 @@ function sectionsPage(lessonId) {
   document.querySelectorAll('[data-sec]').forEach(b => b.onclick = () => {
     const sec = SEC[b.dataset.sec] || {};
     // جزء مش موجود في الفيديو (زي التدريبات) بيفتح مكانه في التطبيق
+    if (sec.app === 'drills') return drillsPage();
     if (sec.app === 'tests') return testsHome();
     const pick = videoPartFor(lessonId, b.dataset.sec);
     if (pick.vp.length) return partsPlay(CUR.title, pick.vp, lessonId, () => sectionsPage(lessonId), pick.k, pick.at);
@@ -2203,6 +2217,7 @@ function useLesson(id) {
     SEGMENTS = ar1.segments.slice();
     MIC = ar1.mic || {};
     PARTS = [];
+    DRILLS = (ar1.drills || []).slice();
     CARDS = ar1.cards || {};
     CUR = { id: 'arabic-u3l3', subject: 'arabic', title: ar1.title, short: ar1.short, hasMap: false };
     return;
@@ -2766,6 +2781,12 @@ function mapRun(m) {
 }
 
 /* ---------- اختبار الفهم كله ---------- */
+function drillsPage() {
+  const pool = (DRILLS && DRILLS.length) ? DRILLS : QLIST.filter(q => q.sec === 'r4');
+  if (!pool.length) return examAll();
+  return examAll(null, pool.slice(), 'التدريبات');
+}
+
 function examAll(n, pool, label) {
   endSession(true); stopSpeak();
   const TITLE = label || 'اختبار الفهم';
@@ -2860,6 +2881,7 @@ function reviewPage() {
   if (go) go.onclick = () => examAll(null, rv.pool, 'المراجعة');
   document.querySelectorAll('[data-sec]').forEach(b => b.onclick = () => {
     const sec = SEC[b.dataset.sec] || {};
+    if (sec.app === 'drills') return drillsPage();
     if (sec.app === 'tests') return testsHome();
     const pick = videoPartFor(CUR.id, b.dataset.sec);
     if (pick.vp.length) return partsPlay(CUR.title, pick.vp, CUR.id, reviewPage, pick.k, pick.at);
