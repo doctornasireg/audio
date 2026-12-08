@@ -101,12 +101,53 @@ window.SUMMARIES = {
     { t: 'Healthcare associated: the regimen', l: ['Start from the higher-risk community-acquired agents', 'The choice follows ICU resistance, comorbidity and prior broad spectrum antibiotics', 'Cover enterococci and/or MRSA, multidrug resistant gram negatives, plus or minus antifungal'] }
   ] },
   blocks: [
-    { h: 'What it is, and the two ways it is split', p: ['An intra-abdominal infection is an infection of the intraperitoneal organs, and its spectrum is wide: the clinical condition, the extent of anatomic derangement, the organisms, the risk factors and the management all move. It is split by place into community-acquired and healthcare associated, and clinically into uncomplicated, which stays inside one organ and does not reach the peritoneum, and complicated, which passes the organ and gives localised or diffuse peritonitis.'] },
-    { h: 'Three types of peritonitis', p: ['Primary peritonitis is a diffuse bacterial infection with the gastrointestinal tract intact and no source found at surgery. Secondary peritonitis is the commonest form, an acute peritoneal infection from loss of gut integrity, a perforated hollow viscus or an anastomotic leak, or from infected viscera. Tertiary peritonitis is a recurrent infection after a primary or secondary episode, a persistent or recurrent infection after source control. Each type has its own organisms: primary is E coli, Enterococcus, Streptococcus and Klebsiella; secondary is E coli, Bacteroides fragilis, Clostridium and other anaerobes with Klebsiella; tertiary is Pseudomonas, Enterobacter, Acinetobacter, Klebsiella, Enterococcus, Staph aureus and Candida.'] },
-    { h: 'Who does badly', p: ['Age above 70, a medical comorbidity such as renal or liver disease, malignancy or chronic malnutrition, and an immunocompromising condition such as poorly controlled diabetes, long-term high dose corticosteroid, other immunosuppressive agents, neutropenia, advanced HIV or a B or T leukocyte deficiency. Source control delayed beyond 24 hours, debridement or drainage that cannot be made adequate, and an APACHE II above 15.'] },
-    { h: 'Community-acquired: how it is treated', p: ['Third generation cephalosporins are not used, because ESBLs are common in the population. Low to moderate risk gets ertapenem, tigecycline, cefoperazone-sulbactam, high dose cefepime plus metronidazole, ceftazidime-avibactam plus metronidazole, or ceftolozane-tazobactam plus metronidazole. High risk gets meropenem or imipenem-cilastatin, and piperacillin-tazobactam with the warning that it is generally not recommended in severe cases because of the high failure rate, plus or minus vancomycin, teicoplanin or linezolid. Before the antibiotic: history, examination and laboratory work, rapid restoration of intravascular volume, source control, a CT scan when the patient is not going to immediate laparotomy, then culture and gram stain of the peritoneal collection with a blood culture.'] },
-    { h: 'Healthcare associated: how it is treated', p: ['The broader-spectrum agents used for the higher-risk community-acquired patient become the starting point. The choice depends on the prevalence of multidrug resistance in the ICU, on other comorbidities, and on prior exposure to broad spectrum antibiotics. The regimen covers enterococci and/or MRSA with vancomycin, teicoplanin or linezolid, covers multidrug resistant gram negative bacteria, and adds antifungal therapy or leaves it out.'] }
+    { h: 'What it is, and the two ways it is split',
+      p: ['An intra-abdominal infection is an infection of the intraperitoneal organs, and its spectrum is wide: the clinical condition, the extent of anatomic derangement, the organisms, the risk factors and the management all move.',
+          'It is split by place into community-acquired and healthcare associated, and clinically into uncomplicated, which stays inside one organ and does not reach the peritoneum, and complicated, which passes the organ and gives localised or diffuse peritonitis.'] },
+    { h: 'Three types of peritonitis',
+      groups: [
+        { t: 'Primary', chips: ['Diffuse bacterial infection', 'Gastrointestinal tract intact', 'No source found at surgery'] },
+        { t: 'Secondary', chips: ['The commonest form', 'Loss of gut integrity', 'Perforated hollow viscus or anastomotic leak', 'Infected viscera'] },
+        { t: 'Tertiary', chips: ['Recurrent after a primary or secondary episode', 'Persistent or recurrent after source control'] }
+      ] },
+    { h: 'Organisms by type',
+      groups: [
+        { t: 'Primary', chips: ['E coli', 'Enterococcus', 'Streptococcus', 'Klebsiella'] },
+        { t: 'Secondary', chips: ['E coli', 'Bacteroides fragilis', 'Clostridium', 'Other anaerobes', 'Klebsiella'] },
+        { t: 'Tertiary', chips: ['Pseudomonas', 'Enterobacter', 'Acinetobacter', 'Klebsiella', 'Enterococcus', 'Staph aureus', 'Candida'] }
+      ] },
+    { h: 'Who does badly',
+      p: ['A medical comorbidity such as renal or liver disease, malignancy or chronic malnutrition, and an immunocompromising condition such as poorly controlled diabetes, long-term high dose corticosteroid, other immunosuppressive agents, neutropenia, advanced HIV or a B or T leukocyte deficiency.'],
+      stats: [
+        { n: 'above 70', l: 'age, in years' },
+        { n: '24 hours', l: 'delay in source control beyond this' },
+        { n: 'APACHE II above 15', l: 'severity score' }
+      ] },
+    { h: 'Before the antibiotic',
+      flow: [
+        'Routine history, physical examination and laboratory investigations',
+        'Rapid restoration of intravascular volume',
+        'Source control',
+        'CT scan when the patient is not going to immediate laparotomy, the imaging modality of choice for the abdominal source',
+        'Culture and gram stain of the peritoneal collection, with a blood culture',
+        'Start empirical antibiotic coverage'
+      ] },
+    { h: 'Community-acquired: the regimens',
+      groups: [
+        { t: 'Low to moderate risk', chips: ['ertapenem', 'tigecycline', 'cefoperazone-sulbactam', 'high dose cefepime + metronidazole', 'ceftazidime-avibactam + metronidazole', 'ceftolozane-tazobactam + metronidazole'] },
+        { t: 'High risk', chips: ['meropenem', 'imipenem-cilastatin', 'piperacillin-tazobactam', 'ceftazidime-avibactam + metronidazole', 'ceftolozane-tazobactam + metronidazole', 'plus or minus vancomycin, teicoplanin or linezolid'] }
+      ] },
+    { h: 'Rules not to miss',
+      callouts: [
+        { t: 'No third generation cephalosporins', d: 'They are not used in community-acquired intra-abdominal infection, because the prevalence of ESBLs in the population is high.' },
+        { t: 'Piperacillin-tazobactam in severe cases', d: 'It is generally not recommended in severe cases, because of the high failure rate.' }
+      ] },
+    { h: 'Healthcare associated: the regimen',
+      p: ['The broader-spectrum agents used for the higher-risk community-acquired patient become the starting point. The choice depends on the prevalence of multidrug resistance in the ICU, on other comorbidities, and on prior exposure to broad spectrum antibiotics.'],
+      groups: [
+        { t: 'Cover', chips: ['enterococci and/or MRSA: vancomycin, teicoplanin or linezolid', 'multidrug resistant gram negative bacteria', 'plus or minus antifungal therapy'] }
+      ] }
   ]
-},
+}
 
 };

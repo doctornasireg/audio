@@ -321,71 +321,73 @@
   // Flow figure: the chapter's structure drawn as a book-style flow chart, colour per branch,
   // leaves in bordered boxes on bracket connectors.
   function flowMap(map) {
-    var W = 1000, pad = 18, cols = 4, gap = 20;
-    var colW = (W - pad * 2 - gap * (cols - 1)) / cols;
-    var xs = [];
-    for (var i = 0; i < cols; i++) xs.push(pad + i * (colW + gap));
-    var rootLines = wrapText(map.c, 40);
-    var rootH = rootLines.length * 34 + 26;
-    var out = [];
-    var rootW = 600, rootX = (W - rootW) / 2;
-
-    out.push('<rect x="' + rootX + '" y="8" width="' + rootW + '" height="' + rootH + '" rx="12" fill="#123b4f"/>');
-    out.push(svgLines(rootLines, W / 2, 8 + (rootH - rootLines.length * 34) / 2 + 25, 34, 27, '700', '#ffffff', 'middle'));
-
     var branches = map.b || [];
     var rows = [];
-    for (var r = 0; r < branches.length; r += cols) rows.push(branches.slice(r, r + cols));
-
-    var y = 8 + rootH + 46;
-    var rowGeom = rows.map(function (row) {
-      var g = { y: y, items: [], h: 0 };
+    for (var r = 0; r < branches.length; r += 3) rows.push(branches.slice(r, r + 3));
+    var html = '<div class="fm"><div class="fm-root">' + esc(map.c) + '</div><div class="fm-drop"></div>';
+    rows.forEach(function (row, ri) {
+      html += '<div class="fm-row' + (row.length === 1 ? ' n1' : (row.length === 2 ? ' n2' : '')) + '">';
       row.forEach(function (br, k) {
-        var bl = wrapText(br.t, 21);
-        var branchH = bl.length * 21 + 18;
-        var leaves = (br.l || []).map(function (l) {
-          var ls = wrapText(l, 21);
-          return { lines: ls, h: ls.length * 18 + 20 };
-        });
-        var leavesH = leaves.reduce(function (a, x) { return a + x.h + 8; }, 0);
-        g.items.push({ br: br, x: xs[k], color: MAP_COLORS[(r + k) % MAP_COLORS.length], bl: bl, branchH: branchH, leaves: leaves, leavesH: leavesH });
-        g.h = Math.max(g.h, branchH + 16 + leavesH);
+        var color = MAP_COLORS[(ri * 3 + k) % MAP_COLORS.length];
+        html += '<div class="fm-col" style="--c:' + color + ';background:' + color + '14">';
+        html += '<div class="fm-b">' + esc(br.t) + '</div><div class="fm-leaves">';
+        (br.l || []).forEach(function (leaf) { html += '<div class="fm-leaf">' + esc(leaf) + '</div>'; });
+        html += '</div></div>';
       });
-      y += g.h + 40;
-      return g;
+      html += '</div>';
     });
-    var H = y + 4;
+    return html + '</div>';
+  }
 
-    // rail from the root down the middle gap, feeding each row's bus
-    var railX = W / 2;
-    out.push('<path d="M' + railX + ' ' + (8 + rootH) + ' L' + railX + ' ' + (rowGeom[rowGeom.length - 1].y - 22) + '" stroke="#123b4f" stroke-width="2.5" fill="none" opacity="0.35"/>');
-
-    rowGeom.forEach(function (g, ri) {
-      var n = g.items.length;
-      var first = g.items[0].x + colW / 2, last = g.items[n - 1].x + colW / 2;
-      out.push('<path d="M' + first + ' ' + (g.y - 22) + ' L' + last + ' ' + (g.y - 22) + '" stroke="#123b4f" stroke-width="2.5" fill="none" opacity="0.35"/>');
-      g.items.forEach(function (it) {
-        var cx = it.x + colW / 2;
-        out.push('<rect x="' + (it.x - 5) + '" y="' + (g.y - 7) + '" width="' + (colW + 10) + '" height="' + (it.branchH + 20 + it.leavesH) + '" rx="14" fill="' + it.color + '" opacity="0.07"/>');
-        out.push('<path d="M' + cx + ' ' + (g.y - 22) + ' L' + cx + ' ' + g.y + '" stroke="' + it.color + '" stroke-width="2.5" fill="none" opacity="0.7"/>');
-        out.push('<rect x="' + it.x + '" y="' + g.y + '" width="' + colW + '" height="' + it.branchH + '" rx="9" fill="' + it.color + '"/>');
-        out.push(svgLines(it.bl, cx, g.y + (it.branchH - it.bl.length * 21) / 2 + 15, 21, 17, '700', '#ffffff', 'middle'));
-        var ly = g.y + it.branchH + 16;
-        var spineX = it.x + 12;
-        var lastY = ly;
-        it.leaves.forEach(function (lf, li) {
-          var bx = it.x + 20, bw = colW - 28;
-          out.push('<path d="M' + spineX + ' ' + (ly + lf.h / 2) + ' L' + bx + ' ' + (ly + lf.h / 2) + '" stroke="' + it.color + '" stroke-width="2" fill="none" opacity="0.55"/>');
-          out.push('<rect x="' + bx + '" y="' + ly + '" width="' + bw + '" height="' + lf.h + '" rx="7" fill="#ffffff" stroke="' + it.color + '" stroke-width="1.4" stroke-opacity="0.55"/>');
-          out.push('<rect x="' + bx + '" y="' + ly + '" width="5" height="' + lf.h + '" rx="2.5" fill="' + it.color + '"/>');
-          out.push(svgLines(lf.lines, bx + 13, ly + 14, 18, 14, '400', '#1d2a33', 'start'));
-          lastY = ly + lf.h;
-          ly += lf.h + 8;
+  function summaryBody(blocks) {
+    var wrap = el('div', 'sbody');
+    (blocks || []).forEach(function (bl) {
+      var card = el('div', 'scard2');
+      if (bl.h) card.appendChild(el('h3', 'sh', esc(bl.h)));
+      if (bl.p) bl.p.forEach(function (t) { card.appendChild(el('p', 'sp', esc(t))); });
+      if (bl.li) {
+        var ul = el('ul', 'sl');
+        bl.li.forEach(function (t) { ul.appendChild(el('li', null, esc(t))); });
+        card.appendChild(ul);
+      }
+      if (bl.stats) {
+        var row = el('div', 'sstats');
+        bl.stats.forEach(function (st) {
+          var t = el('div', 'stat');
+          t.appendChild(el('b', null, esc(st.n)));
+          t.appendChild(el('span', null, esc(st.l)));
+          row.appendChild(t);
         });
-        out.push('<path d="M' + spineX + ' ' + (g.y + it.branchH) + ' L' + spineX + ' ' + lastY + '" stroke="' + it.color + '" stroke-width="2" fill="none" opacity="0.55"/>');
-      });
+        card.appendChild(row);
+      }
+      if (bl.flow) {
+        var f = el('ol', 'sflow');
+        bl.flow.forEach(function (t) { f.appendChild(el('li', null, esc(t))); });
+        card.appendChild(f);
+      }
+      if (bl.groups) {
+        var g = el('div', 'sgroups');
+        bl.groups.forEach(function (gr) {
+          var box = el('div', 'grp');
+          box.appendChild(el('div', 'gt', esc(gr.t)));
+          var chips = el('div', 'chips');
+          (gr.chips || []).forEach(function (c) { chips.appendChild(el('span', 'chip', esc(c))); });
+          box.appendChild(chips);
+          g.appendChild(box);
+        });
+        card.appendChild(g);
+      }
+      if (bl.callouts) {
+        bl.callouts.forEach(function (co) {
+          var c2 = el('div', 'callout');
+          c2.appendChild(el('b', null, esc(co.t)));
+          c2.appendChild(el('span', null, esc(co.d)));
+          card.appendChild(c2);
+        });
+      }
+      wrap.appendChild(card);
     });
-    return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" preserveAspectRatio="xMidYMin meet" style="height:auto;display:block" role="img" aria-label="Mind map of the chapter">' + out.join('') + '</svg>';
+    return wrap;
   }
 
   function summaryCards(num) {
@@ -399,15 +401,7 @@
 
     var textCard = el('div', 'card');
     textCard.appendChild(el('h2', null, 'Condensed summary'));
-    (sum.blocks || []).forEach(function (bl) {
-      textCard.appendChild(el('h3', null, esc(bl.h)));
-      if (bl.p) bl.p.forEach(function (t) { textCard.appendChild(el('p', null, esc(t))); });
-      if (bl.li) {
-        var ul = el('ul', 'sl');
-        bl.li.forEach(function (t) { ul.appendChild(el('li', null, esc(t))); });
-        textCard.appendChild(ul);
-      }
-    });
+    textCard.appendChild(summaryBody(sum.blocks));
     return [mapCard, textCard];
   }
 

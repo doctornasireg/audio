@@ -116,3 +116,37 @@ audio{width:100%;margin:6px 0 2px}
 .card h3 { margin:16px 0 6px; font-size:1.02rem; color:#123b4f; }
 ul.sl { margin:6px 0 0 18px; padding:0; }
 ul.sl li { margin:4px 0; line-height:1.45; }
+
+/* Condensed summary as a designed study sheet */
+.sbody { display: grid; gap: 12px; }
+.scard2 { background: #fff; border: 1px solid #dbe6ec; border-left: 6px solid #123b4f; border-radius: 12px; padding: 12px 14px; }
+.sh { margin: 0 0 8px; font-size: 1rem; color: #123b4f; }
+.sp { margin: 6px 0; line-height: 1.5; }
+.sstats { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+.stat { flex: 1 1 92px; background: #eef4f7; border-radius: 10px; padding: 8px; text-align: center; }
+.stat b { display: block; font-size: 1.02rem; color: #123b4f; }
+.stat span { display: block; font-size: 0.76rem; color: #4a5c66; line-height: 1.25; }
+.sflow { list-style: none; counter-reset: st; margin: 4px 0 0; padding: 0; }
+.sflow li { counter-increment: st; position: relative; padding: 7px 0 7px 36px; line-height: 1.45; border-left: 2px dashed #b9cdd6; margin-left: 13px; }
+.sflow li:before { content: counter(st); position: absolute; left: -13px; top: 5px; width: 24px; height: 24px; border-radius: 50%; background: #123b4f; color: #fff; font-size: 0.78rem; display: flex; align-items: center; justify-content: center; }
+.sgroups { display: grid; gap: 10px; margin-top: 6px; }
+.grp { background: #f7fafb; border-radius: 10px; padding: 10px; }
+.gt { font-weight: 700; font-size: 0.82rem; color: #123b4f; margin-bottom: 7px; text-transform: uppercase; letter-spacing: 0.04em; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { background: #fff; border: 1px solid #c8dbe4; border-radius: 999px; padding: 4px 10px; font-size: 0.82rem; line-height: 1.3; }
+.callout { background: #fdf3e7; border: 1px solid #e8c9a0; border-left: 5px solid #b26b1f; border-radius: 10px; padding: 9px 12px; margin-top: 8px; }
+.callout b { display: block; color: #8a4d10; font-size: 0.9rem; margin-bottom: 2px; }
+.callout span { font-size: 0.88rem; line-height: 1.4; }
+
+/* Flow figure built from the chapter structure */
+.fm { display: block; }
+.fm-root { background: #123b4f; color: #fff; font-weight: 700; text-align: center; padding: 12px 10px; border-radius: 12px; max-width: 68%; margin: 0 auto; font-size: 1rem; }
+.fm-drop { width: 2px; height: 14px; background: #123b4f66; margin: 0 auto; }
+.fm-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 12px; }
+.fm-row.n1 { grid-template-columns: 1fr; max-width: 34%; margin-left: auto; margin-right: auto; }
+.fm-row.n2 { grid-template-columns: repeat(2, 1fr); max-width: 70%; margin-left: auto; margin-right: auto; }
+.fm-col { border-radius: 14px; padding: 8px 8px 10px; }
+.fm-b { background: var(--c); color: #fff; font-weight: 700; text-align: center; padding: 7px 6px; border-radius: 9px; font-size: 0.84rem; line-height: 1.2; }
+.fm-leaves { margin: 9px 0 0 6px; padding-left: 9px; border-left: 2px solid var(--c); }
+.fm-leaf { position: relative; background: #fff; border: 1px solid var(--c); border-left: 4px solid var(--c); border-radius: 8px; padding: 6px 8px; font-size: 0.78rem; line-height: 1.32; margin: 6px 0; }
+.fm-leaf:before { content: ''; position: absolute; left: -15px; top: 50%; width: 9px; height: 2px; background: var(--c); opacity: 0.7; }
