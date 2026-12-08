@@ -126,6 +126,78 @@
     return c;
   }
 
+
+  function defsCard(rec) {
+    var c = el('div', 'card');
+    c.appendChild(el('h2', null, 'Definitions'));
+    var items = rec.defs && window[rec.defs];
+    if (!items || !items.length) { c.appendChild(el('p', null, 'Not built yet.')); return c; }
+    items.forEach(function (d) {
+      var b = el('div', 'def');
+      b.appendChild(el('strong', null, esc(d.term)));
+      b.appendChild(el('p', null, esc(d.text)));
+      if (d.page) b.appendChild(el('span', 'pg', esc(d.page)));
+      c.appendChild(b);
+    });
+    return c;
+  }
+
+  function recallCard(rec) {
+    var c = el('div', 'card');
+    c.appendChild(el('h2', null, 'Recall questions'));
+    var items = rec.recall && window[rec.recall];
+    if (!items || !items.length) { c.appendChild(el('p', null, 'Not built yet.')); return c; }
+    items.forEach(function (r, i) {
+      var b = el('div', 'rec');
+      b.appendChild(el('div', 'rq', (i + 1) + '. ' + esc(r.q)));
+      var btn = el('button', 'btn alt small', 'Show answer');
+      btn.type = 'button';
+      var ans = el('div', 'ra', esc(r.a));
+      ans.style.display = 'none';
+      btn.addEventListener('click', function () {
+        var open = ans.style.display !== 'none';
+        ans.style.display = open ? 'none' : 'block';
+        btn.textContent = open ? 'Show answer' : 'Hide answer';
+      });
+      b.appendChild(btn);
+      b.appendChild(ans);
+      c.appendChild(b);
+    });
+    return c;
+  }
+
+  function mcqsCard(rec) {
+    var c = el('div', 'card');
+    c.appendChild(el('h2', null, 'MCQs'));
+    var items = rec.mcqs && window[rec.mcqs];
+    if (!items || !items.length) { c.appendChild(el('p', null, 'Not built yet.')); return c; }
+    items.forEach(function (m, i) {
+      var b = el('div', 'mcq');
+      b.appendChild(el('div', 'rq', (i + 1) + '. ' + esc(m.q)));
+      var why = el('div', 'why', esc(m.why || ''));
+      why.style.display = 'none';
+      m.o.forEach(function (opt, k) {
+        var o = el('button', 'opt', esc(opt));
+        o.type = 'button';
+        o.addEventListener('click', function () {
+          if (b.getAttribute('data-done')) return;
+          b.setAttribute('data-done', '1');
+          var kids = b.querySelectorAll('.opt');
+          for (var n = 0; n < kids.length; n++) {
+            kids[n].disabled = true;
+            if (n === m.a) kids[n].classList.add('ok');
+          }
+          if (k !== m.a) o.classList.add('no');
+          why.style.display = 'block';
+        });
+        b.appendChild(o);
+      });
+      b.appendChild(why);
+      c.appendChild(b);
+    });
+    return c;
+  }
+
   function chapter(num) {
     var f = findChapter(num);
     if (!f) { location.hash = '#/'; return; }
@@ -145,13 +217,9 @@
 
     var rec = C[num] || {};
     app.appendChild(voiceCard(num, rec));
-
-    ['Recall questions', 'Definitions', 'MCQs'].forEach(function (title) {
-      var c = el('div', 'card');
-      c.appendChild(el('h2', null, title));
-      c.appendChild(el('p', null, 'Not built yet.'));
-      app.appendChild(c);
-    });
+    app.appendChild(defsCard(rec));
+    app.appendChild(recallCard(rec));
+    app.appendChild(mcqsCard(rec));
     app.appendChild(el('p', 'foot', 'ICU for Study'));
   }
 

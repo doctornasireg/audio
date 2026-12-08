@@ -92,6 +92,6 @@ window.SECTIONS = [
 window.CONTENT = {
   /* Chapter 3: the recorded voice explanation (7:01, 61 lines) is in media/ch03.mp3,
      its transcript is data/ch3lines.js. Recall questions, definitions and MCQs are not built yet. */
-  3: { status: "voice_ready", voice: "media/ch03.mp3", lines: "CH3_LINES" },
+  3: { status: "built", voice: "media/ch03.mp3", lines: "CH3_LINES", defs: "CH3_DEFS", recall: "CH3_RECALL", mcqs: "CH3_MCQS" },
   4: { status: "in_progress" }
 };
