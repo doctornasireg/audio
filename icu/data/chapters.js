@@ -99,5 +99,5 @@ window.CONTENT = {
        merged: { voice: [16, 17], recall: [16], mcqs: [16], case: [16] } },
   4: { status: "built", voice: "media/ch04.mp3", dur: "3:38", defs: "CH4_DEFS", recall: "CH4_RECALL", mcqs: "CH4_MCQS", case: "CH4_CASE",
        merged: { voice: [20, 21] } },
-  5: { status: "built", voice: "media/ch05.mp3", dur: "5:48", defs: "CH5_DEFS", recall: "CH5_RECALL" }
+  5: { status: "built", voice: "media/ch05.mp3", dur: "5:48", defs: "CH5_DEFS", recall: "CH5_RECALL", mcqs: "CH5_MCQS", case: "CH5_CASE" }
 };
