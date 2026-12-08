@@ -92,12 +92,13 @@ window.SECTIONS = [
 window.CONTENT = {
   /* Chapter 3 (Community Acquired Pneumonia, book chapter 25): voice 9:15, media/ch03.mp3.
      Chapter 4 (Aspiration pneumonia, book chapter 27): voice 3:31, media/ch04.mp3.
-     Chapter 5 (Hospital acquired and ventilator associated pneumonia, chapter 26 of the 3rd edition): voice 5:48, media/ch05.mp3.
+     Chapter 5 (Hospital acquired and ventilator associated pneumonia, book chapter 26): voice 5:48, media/ch05.mp3.
      No transcripts anywhere: the chapter page is a menu of Voice, Recall questions, Definitions, MCQs, Patient case.
      merged.* lists the old-book pages a part carries, and puts the star on that part. */
   3: { status: "built", voice: "media/ch03.mp3", dur: "9:15", defs: "CH3_DEFS", recall: "CH3_RECALL", mcqs: "CH3_MCQS", case: "CH3_CASE",
        merged: { voice: [16, 17], recall: [16], mcqs: [16], case: [16] } },
   4: { status: "built", voice: "media/ch04.mp3", dur: "3:31", defs: "CH4_DEFS", recall: "CH4_RECALL", mcqs: "CH4_MCQS", case: "CH4_CASE",
        merged: { voice: [20, 21], recall: [20], mcqs: [20, 21], case: [20, 21] } },
-  5: { status: "built", voice: "media/ch05.mp3", dur: "5:48", defs: "CH5_DEFS", recall: "CH5_RECALL", mcqs: "CH5_MCQS", case: "CH5_CASE" }
+  5: { status: "built", voice: "media/ch05.mp3", dur: "5:48", defs: "CH5_DEFS", recall: "CH5_RECALL", mcqs: "CH5_MCQS", case: "CH5_CASE" },
+  6: { status: "built", voice: "media/ch06.mp3", dur: "7:28" }
 };
