@@ -173,7 +173,7 @@
       var pct = d ? Math.min(100, (t / d) * 100) : 0;
       fill.style.width = pct + '%';
       cur.textContent = fmtTime(t);
-      tot.textContent = fmtTime(d);
+      tot.textContent = rec.dur ? rec.dur : fmtTime(d);
       var i = lineAt(t);
       for (var k = 0; k < segEls.length; k++) {
         segEls[k].className = 'seg' + (k < i ? ' done' : '') + (k === i ? ' on' : '');
