@@ -1,0 +1,143 @@
+/* Chapter 4 - Fluid resuscitation, the fluid responsiveness part, built from the photographed pages 66 to 71.
+   Definitions are the book's own sentences, word for word, with the page they come from. */
+
+window.CH4S_DEFS = [
+  { term: "Fluid responsiveness", page: "p66",
+    text: "Fluid responsiveness (FR) is defined as the ability of the left ventricle to increase its stroke volume (SV) in response to fluid administration" },
+  { term: "Dynamic resuscitation markers", page: "p66",
+    text: "Dynamic resuscitation markers induce a change in cardiac preload and observe the resulting effect on stroke volume or cardiac output." },
+  { term: "Pulse pressure variation", page: "p66",
+    text: "Pulse pressure variation (PPV) refers to the difference between the maximum (PPmax) and minimum (PPmin) pulse pressure divided by their means over a single mechanical breath." },
+  { term: "Stroke volume variation", page: "p66",
+    text: "Stroke volume variation (SVV) refers to the difference between the maximum (SVmax) and minimum (SVmin) stroke volume divided by their means volume over a single mechanical breath." },
+  { term: "Fluid challenge tests", page: "p67",
+    text: "Fluid challenge tests are procedures that allow the clinician to test whether the patient has a preload reserve that can be used to increase the SV with further fluids." },
+  { term: "Central venous pressure as a safety limit", page: "p68",
+    text: "CVP can be used during fluid challenge as a safety limit not to predict fluid responsiveness" }
+];
+
+window.CH4S_RECALL = [
+  { q: "What is fluid responsiveness, and how is it assessed?",
+    a: "Fluid responsiveness is the ability of the left ventricle to increase its stroke volume in response to fluid administration. It can be assessed using dynamic resuscitation markers, which induce a change in cardiac preload and observe the resulting effect on stroke volume or cardiac output." },
+  { q: "What are the two ways to change cardiac preload?",
+    a: "By positive pressure ventilation, or by a fluid challenge." },
+  { q: "Which dynamic indices use positive pressure ventilation, and what are their cut-offs?",
+    a: "Pulse pressure variation, where 13% or more is a specific and sensitive indicator of preload responsiveness. Stroke volume variation, where 14% or more. Inferior vena cava distensibility index, where more than 18% with the difference over the minimum diameter, or more than 12% with the difference over the mean diameter, indicates fluid responsiveness. And aortic velocity variation, where more than 12% indicates fluid responsiveness." },
+  { q: "How is pulse pressure variation calculated and what does the cut-off mean?",
+    a: "It is the difference between the maximum and minimum pulse pressure divided by their means over a single mechanical breath, and a pulse pressure variation of 13% or more is a specific and sensitive indicator of preload responsiveness." },
+  { q: "What does LIMITS stand for, and what does it mean?",
+    a: "The conditions that preclude the use of dynamic indices: low heart rate to respiratory rate ratio, as in extreme bradycardia or high frequency oscillation, where PPV becomes negligible when the ratio falls below 3.6; irregular heart rate, where only the IVC distensibility index can be used; mechanical ventilation with a tidal volume under 8 mL/kg; increased abdominal pressure; thorax open; and spontaneous breathing." },
+  { q: "How is passive leg raising done, and what counts as positive?",
+    a: "The patient is tilted from a 45 degree semi-recumbent head up position to a 45 degree leg up position. Stroke volume is measured before and 1 minute after, and an increment of 10% suggests fluid responsiveness. Cardiac output must be measured not only before and during the manoeuvre but also after the patient is moved back to the semi-recumbent position, and pain, cough, discomfort and awakening can provoke adrenergic stimulation and cause a mistaken interpretation." },
+  { q: "What is the mini-fluid challenge?",
+    a: "The infusion of 4 mL/kg over 5 minutes, with stroke volume measured before and 1 minute after, and an increment of 10% suggests fluid responsiveness." },
+  { q: "How is a fluid challenge assessed?",
+    a: "By direct measurement of stroke volume using a continuous cardiac output monitor, or by measurement of the velocity time integral using echocardiography pulsed Doppler over the subaortic area." },
+  { q: "What does a pulse pressure response show, and when does it fail?",
+    a: "An increase in the difference between systolic and diastolic pressure by 10% could indicate that the patient is fluid responsive. Pulse pressure may give a false negative result, that is pulse pressure does not increase, and a low pulse pressure under 40 mmHg, especially in the elderly, indicates low stroke volume." },
+  { q: "How is central venous pressure used in a fluid challenge?",
+    a: "As a safety limit, not to predict fluid responsiveness. An increase in CVP of more than 5 mmHg after the fluid challenge, or a CVP reaching 15 mmHg, may limit the use of a second fluid bolus." },
+  { q: "When do we need to use fluid responsiveness?",
+    a: "If there is a sign of acute circulatory failure, or a sign of hypoperfusion with no obvious sign of hypovolemia or bleeding." },
+  { q: "Which tests can be used, and what does the choice depend on?",
+    a: "It depends on the type of monitor available, such as whether there is continuous cardiac output or not; on the presence of any contraindication to the dynamic tests that use positive pressure ventilation; and on the experience of using echocardiography or ultrasound." }
+];
+
+window.CH4S_MCQS = [
+  { q: "What is fluid responsiveness?",
+    o: ["The ability of the left ventricle to increase stroke volume in response to fluid", "A rise in central venous pressure after fluid", "A rise in blood pressure after fluid", "Urine output after a bolus"], a: 0,
+    why: "It is the ability of the left ventricle to increase its stroke volume in response to fluid administration." },
+  { q: "Which pulse pressure variation indicates preload responsiveness?",
+    o: ["13% or more", "10% or more", "18% or more", "12% or more"], a: 0,
+    why: "A PPV of 13% or more has been shown to be a specific and sensitive indicator of preload responsiveness." },
+  { q: "Which stroke volume variation indicates preload responsiveness?",
+    o: ["13%", "14%", "18%", "12%"], a: 1,
+    why: "A stroke volume variation of 14% or more is a specific and sensitive indicator of preload responsiveness." },
+  { q: "Which IVC distensibility cut-off applies when the difference is divided by the minimum diameter?",
+    o: ["More than 12%", "More than 18%", "More than 13%", "More than 14%"], a: 1,
+    why: "Over the minimum diameter, more than 18% indicates fluid responsiveness; over the mean diameter, more than 12%." },
+  { q: "What does the I in LIMITS stand for, and what follows from it?",
+    o: ["Increased abdominal pressure, which precludes the dynamic indices", "Irregular heart rate, where only the IVC distensibility index can be used", "Inspired oxygen, which changes the cut-off", "Intubation, which is required for all indices"], a: 1,
+    why: "I is irregular heart rate, and in its presence only the IVC distensibility index can be used. Increased abdominal pressure is the second I." },
+  { q: "Below what heart rate to respiratory rate ratio does pulse pressure variation become negligible?",
+    o: ["2.6", "3.6", "4.6", "5.6"], a: 1,
+    why: "PPV becomes negligible when the ratio between heart rate and respiratory rate decreased below 3.6." },
+  { q: "How is passive leg raising performed?",
+    o: ["From a 45 degree semi-recumbent head up position to a 45 degree leg up position", "From flat to a 30 degree head up position", "From sitting to standing", "From supine to prone"], a: 0,
+    why: "The patient is tilted from a 45 degree semi-recumbent head up position to a 45 degree leg up position, and stroke volume is measured before and 1 minute after." },
+  { q: "What increment in stroke volume after passive leg raising suggests fluid responsiveness?",
+    o: ["5%", "10%", "13%", "20%"], a: 1,
+    why: "An increment of 10% suggests fluid responsiveness, and the same threshold applies to the mini-fluid challenge." },
+  { q: "What is the mini-fluid challenge?",
+    o: ["4 mL/kg over 5 minutes", "4 mL/kg over 30 minutes", "10 mL/kg over 5 minutes", "500 mL over 15 minutes"], a: 0,
+    why: "It is the infusion of 4 mL/kg over 5 minutes, with stroke volume measured before and 1 minute after." },
+  { q: "How is the velocity time integral measured for a fluid challenge?",
+    o: ["Echocardiography pulsed Doppler over the subaortic area", "Pulmonary artery catheter thermodilution", "Arterial line waveform only", "Central venous pressure trend"], a: 0,
+    why: "Measurement of the velocity time integral uses echocardiography pulsed Doppler over the subaortic area, or a continuous cardiac output monitor for direct stroke volume." },
+  { q: "A CVP reaches which value after a fluid challenge that may limit a second bolus?",
+    o: ["10 mmHg", "12 mmHg", "15 mmHg", "20 mmHg"], a: 2,
+    why: "An increase in CVP of more than 5 mmHg after the challenge, or a CVP reaching 15 mmHg, may limit the use of a second fluid bolus." },
+  { q: "A positive fluid responsiveness test is found in a severely hypoxic patient with ARDS. What does the chapter say?",
+    o: ["Give fluid because the test is positive", "Do not give fluid, because the risk of fluid loading exceeds its benefit", "Give fluid only if the CVP is below 15", "Repeat the test after 10 minutes"], a: 1,
+    why: "The answer to whether a positive test should automatically lead to fluid is no: with severe hypoxemia such as ARDS or cardiogenic pulmonary edema, the risk of fluid loading exceeds its benefit, and with no sign of tissue hypoperfusion fluid is not given." }
+];
+
+window.CH4S_CASE = {
+  title: "The patient-decision case",
+  stem: [
+    "A 55-year-old man in the intensive care unit after laparotomy is hypotensive, with a mean arterial pressure of 58 mmHg, a lactate of 3.2 mmol/L and capillary refill of 4 seconds.",
+    "He is ventilated with a tidal volume of 6 mL/kg, has no arrhythmia, and his abdomen is tense.",
+    "There is no obvious bleeding."
+  ],
+  steps: [
+    { q: "Step 1. Does he need an assessment of fluid responsiveness at all?",
+      o: [
+        {"t": "Yes, there is a sign of hypoperfusion with no obvious sign of hypovolemia or bleeding", "ok": true, "why": "Correct. The chapter says fluid responsiveness is used with a sign of acute circulatory failure or hypoperfusion and no obvious sign of hypovolemia or bleeding."},
+        {"t": "No, because his abdomen is tense", "why": "Wrong. A tense abdomen affects which test is used, not whether one is needed."},
+        {"t": "No, because he is ventilated", "why": "Wrong. Ventilation is what allows the positive pressure tests."},
+        {"t": "Yes, but only after a central line is placed", "why": "Wrong. The choice of test depends on the monitor available, not on a mandatory line first."}
+      ]},
+    { q: "Step 2. Which of these rules out the dynamic indices in his case?",
+      o: [
+        {"t": "The increased abdominal pressure and the tidal volume of 6 mL/kg", "ok": true, "why": "Correct. LIMITS includes increased abdominal pressure and mechanical ventilation with a tidal volume under 8 mL/kg, and he has both."},
+        {"t": "The absence of arrhythmia", "why": "Wrong. Irregular heart rate is the limitation, and he has a regular rhythm."},
+        {"t": "The lactate of 3.2", "why": "Wrong. Lactate is a perfusion measure, not a limitation of the indices."},
+        {"t": "The mean arterial pressure of 58", "why": "Wrong. The pressure is the problem being assessed, not a limitation."}
+      ]},
+    { q: "Step 3. What do you use instead?",
+      o: [
+        {"t": "Passive leg raising or a mini-fluid challenge", "ok": true, "why": "Correct. When the dynamic indices are precluded, the fluid challenge tests are used: passive leg raising, the internal fluid challenge, or a mini-fluid challenge of 4 mL/kg over 5 minutes."},
+        {"t": "Pulse pressure variation", "why": "Wrong. A tidal volume under 8 mL/kg and increased abdominal pressure preclude PPV."},
+        {"t": "Central venous pressure as the predictor", "why": "Wrong. CVP is a safety limit, not a predictor of fluid responsiveness."},
+        {"t": "Aortic velocity variation", "why": "Wrong. That is one of the dynamic indices that the limitations rule out here."}
+      ]},
+    { q: "Step 4. You choose passive leg raising. What is the correct method?",
+      o: [
+        {"t": "Tilt from 45 degrees head up to 45 degrees leg up, measure stroke volume before and 1 minute after", "ok": true, "why": "Correct. That is the described method, with the 10% increment suggesting fluid responsiveness."},
+        {"t": "Raise the legs from flat and measure blood pressure after 5 minutes", "why": "Wrong. The manoeuvre starts from a 45 degree semi-recumbent head up position and stroke volume is measured before and 1 minute after."},
+        {"t": "Measure cardiac output only during the manoeuvre", "why": "Wrong. Cardiac output must be measured before and during the manoeuvre and also after the patient is moved back to the semi-recumbent position."},
+        {"t": "Give 500 mL and see what the pressure does", "why": "Wrong. That is a fluid challenge without the stroke volume measurement the chapter describes."}
+      ]},
+    { q: "Step 5. During the manoeuvre he coughs and becomes uncomfortable. What does that do?",
+      o: [
+        {"t": "It can provoke adrenergic stimulation and cause a mistaken interpretation of the cardiac output change", "ok": true, "why": "Correct. Pain, cough, discomfort and awakening could provoke adrenergic stimulation, resulting in mistaken interpretation of cardiac output changes."},
+        {"t": "It makes the test more reliable", "why": "Wrong. It is a source of error, not of reliability."},
+        {"t": "It has no effect at all", "why": "Wrong. The chapter lists it as a cause of mistaken interpretation."},
+        {"t": "It converts the test into a mini-fluid challenge", "why": "Wrong. The mini-fluid challenge is a separate test with 4 mL/kg over 5 minutes."}
+      ]},
+    { q: "Step 6. Repeated properly, stroke volume rises by 14%. What does that mean, and what do you do?",
+      o: [
+        {"t": "He is fluid responsive, so fluid is given, watching CVP as a safety limit", "ok": true, "why": "Correct. An increment of 10% or more suggests fluid responsiveness, and CVP is used during the challenge as a safety limit, not to predict responsiveness."},
+        {"t": "He is not fluid responsive, so no fluid is given", "why": "Wrong. 14% is above the 10% threshold."},
+        {"t": "He needs a second mini-fluid challenge first", "why": "Wrong. The test is already positive."},
+        {"t": "He needs inotropes instead of fluid", "why": "Wrong. A positive preload test points to fluid, with CVP as the safety limit."}
+      ]},
+    { q: "Step 7. After the fluid, CVP has risen by 7 mmHg and now reads 16 mmHg. What does that mean?",
+      o: [
+        {"t": "A second fluid bolus may be limited, because CVP rose by more than 5 mmHg and reached 15 mmHg", "ok": true, "why": "Correct. An increase in CVP of more than 5 mmHg after the challenge, or a CVP reaching 15 mmHg, may limit the use of a second fluid bolus."},
+        {"t": "CVP proves he is still fluid responsive, so give more", "why": "Wrong. CVP is a safety limit, not a predictor of fluid responsiveness."},
+        {"t": "CVP above 15 means the fluid must be stopped and diuretics given", "why": "Wrong. The chapter limits the second bolus; it does not order diuretics."},
+        {"t": "CVP changes mean nothing here", "why": "Wrong. The chapter gives it a specific safety role during the challenge."}
+      ]}
+  ]
+};

@@ -1756,4 +1756,51 @@ window.SUMMARIES = {
       ] }
   ]
 }
+,
+  4: {
+  "style": "flow",
+  "map": {
+    "c": "Fluid responsiveness",
+    "b": [
+      { "t": "What it is", "l": ["Left ventricle raises stroke volume with fluid", "Assessed by dynamic markers", "Markers change preload, watch stroke volume"] },
+      { "t": "Change preload by", "l": ["Positive pressure ventilation", "Or a fluid challenge"] },
+      { "t": "Dynamic indices", "l": ["PPV 13% or more", "SVV 14% or more", "IVC distensibility over 18% or over 12%", "Aortic velocity variation over 12%"] },
+      { "t": "LIMITS", "l": ["Low HR to RR ratio", "Irregular heart rate", "Tidal volume under 8 mL/kg", "Increased abdominal pressure", "Thorax open", "Spontaneous breathing"] },
+      { "t": "Fluid challenge tests", "l": ["Passive leg raising", "Mini-fluid challenge 4 mL/kg", "Stroke volume before and 1 minute after", "10% means responsive"] },
+      { "t": "Safety limit", "l": ["CVP is not a predictor", "Rise over 5 mmHg limits a second bolus", "CVP 15 mmHg limits it too"] },
+      { "t": "When and whether", "l": ["Hypoperfusion with no obvious loss", "Positive test does not always mean fluid", "ARDS or cardiogenic edema: no fluid", "Also before dialysis and before a breathing trial"] }
+    ]
+  },
+  "blocks": [
+    { "h": "The definition and the two ways to test",
+      "groups": [
+        { "t": "Fluid responsiveness", "chips": ["Left ventricle increases stroke volume", "In response to fluid administration"] },
+        { "t": "Dynamic markers", "chips": ["Change cardiac preload", "Watch stroke volume or cardiac output", "Two routes: positive pressure ventilation, or a fluid challenge"] }
+      ] },
+    { "h": "The dynamic indices and their cut-offs",
+      "stats": [ { "n": "13%", "l": "pulse pressure variation" }, { "n": "14%", "l": "stroke volume variation" }, { "n": "18% / 12%", "l": "IVC distensibility, over minimum or mean diameter" }, { "n": "12%", "l": "aortic velocity variation" } ],
+      "callouts": [ { "t": "How PPV is built", "d": "The difference between maximum and minimum pulse pressure, divided by their means, over a single mechanical breath. SVV is the same arithmetic on stroke volume." } ] },
+    { "h": "LIMITS: when the indices cannot be used",
+      "groups": [
+        { "t": "L", "chips": ["Low HR to RR ratio", "Extreme bradycardia or high frequency oscillation", "PPV negligible below a ratio of 3.6"] },
+        { "t": "I", "chips": ["Irregular heart rate", "Only the IVC distensibility index can be used"] },
+        { "t": "M", "chips": ["Mechanical ventilation with tidal volume under 8 mL/kg"] },
+        { "t": "I, T, S", "chips": ["Increased abdominal pressure", "Thorax open", "Spontaneous breathing"] }
+      ] },
+    { "h": "The fluid challenge tests",
+      "flow": ["Passive leg raising: 45 degrees head up to 45 degrees leg up", "Stroke volume before and 1 minute after", "Increment of 10% suggests fluid responsiveness", "Cardiac output is also measured after the patient is moved back", "Pain, cough, discomfort and awakening can mislead", "Mini-fluid challenge: 4 mL/kg over 5 minutes, stroke volume before and 1 minute after", "Assessment: continuous cardiac output monitor, or velocity time integral by pulsed Doppler over the subaortic area"] },
+    { "h": "Pulse pressure and CVP",
+      "groups": [
+        { "t": "Pulse pressure", "chips": ["A rise of 10% in the systolic minus diastolic difference", "May be falsely negative", "Low pulse pressure under 40 mmHg means low stroke volume", "Especially in the elderly"] },
+        { "t": "CVP", "chips": ["A safety limit, not a predictor", "Rise over 5 mmHg after the challenge", "Or CVP reaching 15 mmHg", "May limit a second fluid bolus"] }
+      ] },
+    { "h": "How to apply it in intensive care",
+      "groups": [
+        { "t": "When", "chips": ["Sign of acute circulatory failure", "Or hypoperfusion with no obvious hypovolemia or bleeding"] },
+        { "t": "Which test", "chips": ["The monitor available, such as continuous cardiac output", "Any contraindication to positive pressure tests", "Experience with echocardiography or ultrasound"] },
+        { "t": "Does a positive test mean fluid", "chips": ["No, not automatically", "Severe hypoxemia, ARDS or cardiogenic pulmonary edema: risk exceeds benefit", "No sign of tissue hypoperfusion: no fluid"] },
+        { "t": "Other uses", "chips": ["Before dialysis, if passive leg raising is positive", "Before a spontaneous breathing trial", "Before weaning in a high risk patient"] }
+      ] }
+  ]
+}
 };
