@@ -759,5 +759,441 @@ window.SUMMARIES = {
       ]
     }
   ]
+},
+  33: {
+  "style": "flow",
+  "map": {
+    "c": "Specific types of infections",
+    "b": [
+      {
+        "t": "Urinary tract infection",
+        "l": [
+          "Uncomplicated: local bladder signs, no systemic disease",
+          "Complicated: extends beyond the bladder, fever, chills, rigors, sepsis",
+          "Catheter-associated: symptomatic bacteriuria with a catheter within 48 hours",
+          "Pyuria above 10 white cells, symptoms, and bacteriuria",
+          "Above 1000/ml with a catheter, above 100000/ml without",
+          "CAUTI pathogens: Klebsiella, E. coli, Proteus, Pseudomonas, Enterococcus, MRSA"
+        ]
+      },
+      {
+        "t": "Meningitis, the first hour",
+        "l": [
+          "Antibiotics as soon as the possibility is evident, ideally within 30 minutes",
+          "Do not wait for CT or lumbar puncture",
+          "If the lumbar puncture is delayed, take blood cultures and treat",
+          "Dexamethasone in all adults with suspected pneumococcal meningitis",
+          "0.15 mg/kg IV every 6 hours for 2 to 4 days",
+          "First dose 10 to 20 minutes before, or with, the first antibiotic dose",
+          "Not if antibiotics have already started, continued only for Gram-positive diplococci or S. pneumoniae"
+        ]
+      },
+      {
+        "t": "Regimens by host",
+        "l": [
+          "Under 50, immunocompetent: ceftriaxone with vancomycin",
+          "Over 50: ceftriaxone with vancomycin and ampicillin",
+          "Immunocompromised: the same three",
+          "Skull base fracture, catheter or shunt: ceftazidime or cefepime with vancomycin",
+          "Second line: meropenem with vancomycin",
+          "Shunt removal with external drainage gives the highest cure rate"
+        ]
+      },
+      {
+        "t": "Brain abscess",
+        "l": [
+          "Aspiration and drainage for diagnosis and definitive therapy",
+          "Drainage in most cases unless small or in a vital area",
+          "Cerebritis, or under 2.5 cm in a stable conscious patient, may be treated medically",
+          "Nocardia: immunocompromised, often with lung infection",
+          "Toxoplasma: ring-enhancing lesions in HIV or AIDS"
+        ]
+      },
+      {
+        "t": "Encephalitis",
+        "l": [
+          "20 to 50% attributed to viruses",
+          "Major criterion: altered mental status for 24 hours or more, no other cause",
+          "Two minor criteria: possible; three or more: probable or confirmed",
+          "Fever 38 C or more within 72 hours, seizures, focal findings, CSF white cells 5 or more",
+          "Imaging abnormality, EEG abnormality"
+        ]
+      },
+      {
+        "t": "Cerebrospinal fluid patterns",
+        "l": [
+          "Bacterial: turbid, glucose below 40, neutrophils 10 to 2000",
+          "Tuberculous: glucose below 40, lymphocytes under 100",
+          "Viral: normal to high glucose, lymphocytes around 100",
+          "Fungal: normal to high glucose, lymphocytes 10 to 50",
+          "Aseptic: elevated protein, mildly elevated neutrophils"
+        ]
+      },
+      {
+        "t": "Necrotizing fasciitis",
+        "l": [
+          "Rapidly progressive, life-threatening soft tissue infection",
+          "Group A Streptococcus, or mixed aerobic and anaerobic bacteria",
+          "Type 1 polymicrobial: Meleney, Fournier",
+          "Type 2 monomicrobial: S. pyogenes, Clostridia, S. aureus",
+          "Surgical emergency: antibiotics are an adjunct to debridement",
+          "Vancomycin or linezolid or daptomycin plus piperacillin-tazobactam or a carbapenem",
+          "Add clindamycin if streptococcal toxic shock is suspected"
+        ]
+      },
+      {
+        "t": "Diabetic foot infection",
+        "l": [
+          "Moderate: more than 2 cm cellulitis, deep abscess, gangrene, bone or joint involved",
+          "Ertapenem, or ciprofloxacin with clindamycin or metronidazole",
+          "Severe: adds systemic toxicity or metabolic instability",
+          "Piperacillin-tazobactam, a carbapenem, or ciprofloxacin with clindamycin",
+          "Avoid fluoroquinolones if the patient was on them as an outpatient",
+          "MRSA cover for prior MRSA, or hospital stay over 2 weeks"
+        ]
+      },
+      {
+        "t": "Febrile neutropenia",
+        "l": [
+          "Fever 38.3 C or more for an hour, or sustained over 38 C, with neutropenia",
+          "Cefepime, or an anti-pseudomonal carbapenem",
+          "Vancomycin for suspected line infection, mucositis, skin infection, pneumonia, instability",
+          "Tobramycin with vancomycin and an echinocandin if unstable"
+        ]
+      },
+      {
+        "t": "Infective endocarditis",
+        "l": [
+          "Native valve: vancomycin with ceftriaxone or gentamicin",
+          "Daptomycin 6 mg/kg as the vancomycin substitute",
+          "Every 48 hours if creatinine clearance is under 30",
+          "Prosthetic valve: vancomycin with gentamicin and rifampin",
+          "Prosthetic presentation can be subtle, fever may not be prominent"
+        ]
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "h": "Urinary tract infection",
+      "groups": [
+        {
+          "t": "Uncomplicated",
+          "chips": [
+            "Local bladder signs",
+            "No systemic disease",
+            "Dysuria, frequency, urgency",
+            "Suprapubic pain",
+            "Hematuria"
+          ]
+        },
+        {
+          "t": "Complicated",
+          "chips": [
+            "Extends beyond the bladder",
+            "Fever",
+            "Chills",
+            "Rigors",
+            "Sepsis"
+          ]
+        },
+        {
+          "t": "Catheter-associated",
+          "chips": [
+            "Symptomatic bacteriuria",
+            "Catheter within the past 48 hours",
+            "Enterobacteriaceae: Klebsiella, E. coli, Proteus",
+            "Pseudomonas aeruginosa",
+            "Enterococcus",
+            "MRSA"
+          ]
+        }
+      ],
+      "callouts": [
+        {
+          "t": "Bacteriuria",
+          "d": "Above 1000/ml in a patient with a urinary catheter, and above 100000/ml without a catheter. Pyuria is a quantitative urine white cell count above 10."
+        }
+      ]
+    },
+    {
+      "h": "Meningitis: the first thirty minutes",
+      "flow": [
+        "Start antibiotics as soon as the possibility becomes evident, ideally within 30 minutes",
+        "Do not wait for CT or lumbar puncture",
+        "If the lumbar puncture must be delayed, take blood cultures and start therapy",
+        "Give dexamethasone 0.15 mg/kg IV every 6 hours for 2 to 4 days in all adults with suspected pneumococcal meningitis",
+        "First dose 10 to 20 minutes before, or together with, the first antibiotic dose",
+        "Not for a patient who has already started antibiotics",
+        "Continue only if the CSF Gram stain shows Gram-positive diplococci, or blood or CSF grows S. pneumoniae"
+      ],
+      "callouts": [
+        {
+          "t": "Why the timing",
+          "d": "The steroid has to be in before the first antibiotic dose does its work. Once antibiotics have started, dexamethasone is not given."
+        }
+      ]
+    },
+    {
+      "h": "Meningitis regimens by host",
+      "groups": [
+        {
+          "t": "Under 50, immunocompetent",
+          "chips": [
+            "Ceftriaxone 2 g every 12 hours",
+            "Vancomycin 15 to 20 mg/kg every 8 to 12 hours"
+          ]
+        },
+        {
+          "t": "Over 50",
+          "chips": [
+            "Ceftriaxone 2 g every 12 hours",
+            "Vancomycin 15 to 20 mg/kg every 8 to 12 hours",
+            "Ampicillin 2 g every 4 hours"
+          ]
+        },
+        {
+          "t": "Immunocompromised",
+          "chips": [
+            "Ceftriaxone",
+            "Vancomycin",
+            "Ampicillin"
+          ]
+        },
+        {
+          "t": "Skull base fracture, catheter or shunt",
+          "chips": [
+            "Ceftazidime 2 g every 8 hours",
+            "Or cefepime 2 g every 8 hours",
+            "Vancomycin 15 to 20 mg/kg"
+          ]
+        },
+        {
+          "t": "Second line",
+          "chips": [
+            "Meropenem 2 g every 8 hours",
+            "Vancomycin 15 to 20 mg/kg",
+            "Dexamethasone 0.15 mg/kg every 6 hours for 2 to 4 days",
+            "Stop the steroid if the pathogen is not S. pneumoniae"
+          ]
+        }
+      ]
+    },
+    {
+      "h": "Shunt infection and brain abscess",
+      "groups": [
+        {
+          "t": "CNS shunt infection",
+          "chips": [
+            "CSF culture is the mainstay",
+            "Symptoms may be mild or non-specific",
+            "CSF chemistry and cells may be normal",
+            "Remove all shunt components",
+            "External ventricular drainage or ventricular taps",
+            "Plus intravenous antibiotics",
+            "Intraventricular antibiotics: controversial, refractory cases only"
+          ]
+        },
+        {
+          "t": "Brain abscess",
+          "chips": [
+            "Aspiration and drainage for diagnosis and definitive therapy",
+            "Drainage in most cases",
+            "Unless small or in a vital area",
+            "Cerebritis or under 2.5 cm, stable and conscious: medical therapy may succeed",
+            "Nocardia: immunocompromised host, lung infection",
+            "Toxoplasma: ring-enhancing lesions in HIV or AIDS"
+          ]
+        }
+      ]
+    },
+    {
+      "h": "Encephalitis",
+      "stats": [
+        {
+          "n": "24 h",
+          "l": "altered mental status required"
+        },
+        {
+          "n": "2",
+          "l": "minor criteria: possible"
+        },
+        {
+          "n": "3+",
+          "l": "minor criteria: probable or confirmed"
+        },
+        {
+          "n": "20-50%",
+          "l": "attributed to viruses"
+        }
+      ],
+      "groups": [
+        {
+          "t": "Major criterion",
+          "chips": [
+            "Altered mental status",
+            "Decreased consciousness, lethargy or personality change",
+            "Lasting 24 hours or more",
+            "No alternative cause identified"
+          ]
+        },
+        {
+          "t": "Minor criteria",
+          "chips": [
+            "Fever 38 C or more within 72 hours",
+            "Generalized or partial seizures",
+            "New focal neurologic findings",
+            "CSF white cells 5 per cubic mm or more",
+            "New or acute parenchymal abnormality on imaging",
+            "EEG abnormality consistent with encephalitis"
+          ]
+        }
+      ]
+    },
+    {
+      "h": "Cerebrospinal fluid, five patterns",
+      "groups": [
+        {
+          "t": "Bacterial",
+          "chips": [
+            "Clear to turbid",
+            "Glucose below 40 mg/dl",
+            "Protein elevated",
+            "White cells 10 to 2000",
+            "Neutrophils"
+          ]
+        },
+        {
+          "t": "Tuberculous",
+          "chips": [
+            "Glucose below 40 mg/dl",
+            "Protein elevated",
+            "White cells under 100",
+            "Lymphocytes"
+          ]
+        },
+        {
+          "t": "Viral",
+          "chips": [
+            "Normal to high glucose",
+            "Normal to high protein",
+            "White cells about 100",
+            "Lymphocytes"
+          ]
+        },
+        {
+          "t": "Fungal",
+          "chips": [
+            "Normal to high glucose",
+            "Normal to high protein",
+            "White cells 10 to 50",
+            "Lymphocytes"
+          ]
+        },
+        {
+          "t": "Aseptic",
+          "chips": [
+            "Normal to high glucose",
+            "Protein elevated",
+            "White cells mildly elevated",
+            "Neutrophils"
+          ]
+        }
+      ]
+    },
+    {
+      "h": "Necrotizing fasciitis",
+      "flow": [
+        "Call surgery at once: antibiotics are only an adjunct to prompt debridement",
+        "Tetanus toxoid if more than 10 years since the last dose",
+        "Wound Gram stain and culture, and blood cultures",
+        "Vancomycin or linezolid or daptomycin, plus piperacillin-tazobactam or a carbapenem or ceftriaxone with metronidazole",
+        "Add clindamycin if streptococcal toxic shock is suspected"
+      ],
+      "callouts": [
+        {
+          "t": "Two types",
+          "d": "Type 1 is polymicrobial, such as Meleney and Fournier. Type 2 is monomicrobial, such as S. pyogenes, Clostridia species and S. aureus."
+        }
+      ]
+    },
+    {
+      "h": "Diabetic foot infection, by severity",
+      "groups": [
+        {
+          "t": "Moderate",
+          "chips": [
+            "More than 2 cm of cellulitis",
+            "Spread beneath the superficial fascia",
+            "Deep tissue abscess",
+            "Gangrene",
+            "Muscle, tendon, joint or bone involved",
+            "Ertapenem 1 g every 24 hours",
+            "Or ciprofloxacin plus clindamycin or metronidazole"
+          ]
+        },
+        {
+          "t": "Severe",
+          "chips": [
+            "Moderate plus systemic toxicity",
+            "Or metabolic instability",
+            "Piperacillin-tazobactam 4.5 g every 6 hours",
+            "Or a carbapenem",
+            "Or ciprofloxacin with clindamycin"
+          ]
+        },
+        {
+          "t": "MRSA cover",
+          "chips": [
+            "History of MRSA colonization or infection",
+            "Recent or current hospital stay over 2 weeks",
+            "Add vancomycin when clindamycin is not in the regimen"
+          ]
+        }
+      ],
+      "callouts": [
+        {
+          "t": "Fluoroquinolones",
+          "d": "Avoid them in patients who were already on a fluoroquinolone as outpatients."
+        }
+      ]
+    },
+    {
+      "h": "Febrile neutropenia and endocarditis",
+      "groups": [
+        {
+          "t": "Febrile neutropenia",
+          "chips": [
+            "Fever 38.3 C or more for an hour, or sustained over 38 C",
+            "Neutropenia below 500 to below 1000 cells/L",
+            "Cefepime 2 g every 8 hours",
+            "Or meropenem, imipenem or doripenem",
+            "Vancomycin for line infection, mucositis, skin infection, pneumonia, instability",
+            "Unstable: tobramycin with vancomycin and an echinocandin"
+          ]
+        },
+        {
+          "t": "Native valve endocarditis",
+          "chips": [
+            "Vancomycin 15 to 20 mg/kg every 8 to 12 hours",
+            "Ceftriaxone 2 g every 24 hours",
+            "Or gentamicin 1 mg/kg every 8 hours",
+            "Daptomycin 6 mg/kg as the vancomycin substitute",
+            "Every 48 hours if creatinine clearance is under 30"
+          ]
+        },
+        {
+          "t": "Prosthetic valve endocarditis",
+          "chips": [
+            "Vancomycin",
+            "Gentamicin 1 mg/kg every 8 hours",
+            "Rifampin 300 mg every 8 hours",
+            "Fever may not be prominent",
+            "Unexplained heart failure may be the presentation"
+          ]
+        }
+      ]
+    }
+  ]
 }
 };
