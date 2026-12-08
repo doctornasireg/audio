@@ -1,0 +1,44 @@
+/* Chapter 6 - Catheter related blood stream infection (CRBSI), book chapter 28, pages 243 to 248.
+   Everything here is printed in the book; nothing is merged from an older edition, so nothing in this
+   chapter carries a star. Definitions are the book's own sentences, word for word, with the page they
+   come from. The diagnosis techniques and the therapy durations come from Figure 28-1 and Figure 28-2,
+   read from the printed pages. */
+
+window.CH6_DEFS = [
+  { term: "Catheter-related blood stream infection (CRBSI)", page: "p243",
+    text: "Intravenous catheter is the source of blood stream infection. Positive blood culture with same organism isolated from IV line. CRBSI definition requires microbiological data." },
+  { term: "Central line-associated infection (CLABSI)", page: "p243",
+    text: "Blood stream infection in patient with central line in situ > 48 hours not attributable to other sources of infection. The definition is used for surveillance. CLABSI definition doesn't require microbiological data." },
+  { term: "Paired quantitative blood culture", page: "p244",
+    text: "Both sets are +ve for the same organism. Colony counts central / peripheral 3:1." },
+  { term: "Differential time of positivity", page: "p244",
+    text: "Both sets are +ve for same organism. Set obtained from cath +ve > 120 min earlier." },
+  { term: "Superficial skin culture + peripheral blood culture", page: "p244",
+    text: "Semiquantitative culture from skin surrounding entry. Positive peripheral blood culture with same organism." },
+  { term: "Semi-quantitative catheter culture", page: "p244",
+    text: "Semiquantitative catheter tip culture > 15 colony count. Positive peripheral blood culture with same organism." },
+  { term: "Quantitative catheter culture", page: "p244",
+    text: "Quantitative catheter culture > 1000 CFU. Positive peripheral blood culture with same organism." }
+];
+
+window.CH6_RECALL = [
+  { q: "What is a catheter-related blood stream infection, and what does its definition require?", a: "The intravenous catheter is the source of the blood stream infection, there is a positive blood culture with the same organism isolated from the IV line, and the CRBSI definition requires microbiological data." },
+  { q: "What is a central line-associated infection, and how does it differ from CRBSI?", a: "CLABSI is a blood stream infection in a patient with a central line in situ for more than 48 hours that is not attributable to other sources of infection. The definition is used for surveillance and does not require microbiological data, while CRBSI does." },
+  { q: "Which four findings make you suspect CRBSI?", a: "A local sign of infection; an IV catheter with metastatic infection such as lung abscess or infective endocarditis; an IV catheter with fever or chills and no other source of infection even in the absence of a local sign; and an IV catheter with persistent or recurrent infection caused by organisms that colonize skin, such as coagulase-negative staphylococci." },
+  { q: "Which three techniques confirm CRBSI without removing the catheter?", a: "Paired quantitative blood cultures, where both sets grow the same organism and the colony counts central to peripheral are 3:1; paired quantitative cultures with differential time of positivity, where the set from the catheter turns positive more than 120 minutes earlier; and superficial skin culture with peripheral blood culture, where the semiquantitative culture from the skin surrounding the entry is positive with a positive peripheral blood culture growing the same organism." },
+  { q: "Which two techniques confirm CRBSI after the catheter is removed?", a: "A semiquantitative catheter tip culture of more than 15 colonies, and a quantitative catheter culture of more than 1000 CFU, each with a positive peripheral blood culture growing the same organism." },
+  { q: "Which five findings count as a high risk of complications?", a: "Hemodynamic instability, neutropenia below 500/mm3, organ transplantation, an intravascular device such as a pacemaker or prosthetic valve, and suppuration, induration or erythema of more than 0.5 cm at the entry site." },
+  { q: "How does Figure 28-1 choose the diagnostic technique?", a: "In a patient with suspected CRBSI, if there is a high risk of complications, remove the catheter tip and send a peripheral blood culture. If there is no high risk and a differential time to positivity or quantitative culture is available, the catheter is maintained. If neither is available, the catheter tip is removed and a peripheral blood culture is sent. In every case a positive culture means adapt the antibiotic, and a negative culture means consider an alternative diagnosis." },
+  { q: "Which measures are used for aseptic insertion of a central venous catheter?", a: "Aseptic technique including a cap, mask, sterile gown, sterile gloves and a large sterile sheet, and disinfection of clean skin with an appropriate antiseptic before insertion, for which 70% alcohol can be used." },
+  { q: "What are the rules for the catheter site dressing?", a: "Wear clean or sterile gloves when changing the dressing, replace the dressing if it becomes damp, loosened or visibly soiled, and replace dressings on short-term CVC sites every 2 days for gauze dressings and at least every 7 days for transparent dressings." },
+  { q: "What does the chapter say about antibiotic ointment and about routine catheter replacement?", a: "Do not use topical antibiotic ointment or creams on insertion sites, and do not routinely replace central venous catheters solely to reduce the incidence of infection." },
+  { q: "What do you do when aseptic technique cannot be ensured, as in an emergency insertion?", a: "Replace all catheters as soon as possible and after no longer than 48 hours." },
+  { q: "When must a short-term CVC be replaced because of the insertion site?", a: "Replace any short-term CVC if purulence is observed at the insertion site, which indicates infection." },
+  { q: "What are the rules for ports, stopcocks and infusions?", a: "Clean injection ports with 70% alcohol or an iodophor before accessing the system, cap all stopcocks when not in use, wipe the access port with an appropriate antiseptic and access it only with sterile devices, complete the infusion of lipid-containing solutions such as 3-in-1 solutions within 24 hours, and complete infusions of blood or other blood products within 4 hours of hanging the blood." },
+  { q: "What is the rule for hemodialysis catheters?", a: "Do not use hemodialysis catheters for blood drawing or applications other than hemodialysis, except during dialysis or under emergency circumstances." },
+  { q: "Which empirical coverage does every patient receive, and which agent is first line?", a: "All patients should receive empirical coverage of gram-positive cocci. Vancomycin is the first line. Daptomycin is indicated in CRBSI with septic shock, acute kidney injury, or recent exposure to vancomycin for more than 1 week, and linezolid is used only in a patient with a contraindication to the previous agent." },
+  { q: "When is gram-negative coverage indicated, and what does the regimen include?", a: "It is indicated in neutropenia below 500/mm3, organ transplantation, femoral catheter, prolonged ICU stay, and a high index of colonization with gram-negative bacilli. The regimen is adapted to local epidemiology and includes an antipseudomonal agent such as cefepime, piperacillin/tazobactam, aztreonam, meropenem, a quinolone, or an aminoglycoside." },
+  { q: "When is Candida coverage indicated, and what is first line?", a: "Figure 28-2 lists recent abdominal surgery with recurrent GIT perforations, total parenteral nutrition, femoral catheter, and Candida colonization at multiple sites; the text also lists bone marrow or organ transplants, hematologic malignancy, and prolonged use of broad-spectrum antibiotics. Echinocandins are the first line in a hemodynamically unstable patient, after previous exposure to an azole, and where there is a high incidence of Candida non-albicans." },
+  { q: "What makes the infection complicated, and how long is therapy?", a: "Endocarditis, septic thrombophlebitis, or osteomyelitis; Figure 28-2 also puts persistent fever or bacteremia beyond 72 hours, septic metastasis and an immunocompromised patient in the complicated group. Therapy is IV antibiotics for 4 to 6 weeks and echocardiography is mandatory." },
+  { q: "How long is therapy in an uncomplicated infection, by pathogen?", a: "Staphylococcus aureus 14 days, coagulase-negative staphylococci 7 days, and Candida 14 days after the first negative blood culture. For enterococci and gram-negative bacilli the text gives 10 to 14 days, while Figure 28-2 prints 7-14 days for both. Echocardiography is mandatory in S. aureus, enterococci and Candida, and a fundus examination is mandatory in Candida." }
+];
