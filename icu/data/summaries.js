@@ -1711,4 +1711,49 @@ window.SUMMARIES = {
       ] }
   ]
 }
+,
+  7: {
+  "style": "flow",
+  "map": {
+    "c": "Cardiogenic shock",
+    "b": [
+      { "t": "Definition and criteria", "l": ["Low cardiac output state", "End-organ hypoperfusion and hypoxia", "SBP under 90 for 30 minutes or more", "Or support to keep SBP at 90 or more"] },
+      { "t": "End-organ hypoperfusion", "l": ["Altered mental status", "Cold clammy extremities", "Urine output under 30 mL/h", "Lactate 2 mmol/L or more"] },
+      { "t": "The four boxes", "l": ["Wet and cold: classic", "Dry and cold: euvolemic", "Wet and warm: vasodilatory or mixed", "Dry and warm: vasodilatory, not cardiogenic"] },
+      { "t": "Assessment", "l": ["Arterial line", "Central line", "Echocardiography and lung ultrasound", "LV and RV function", "VTI under 15 cm is low output", "Diffuse B lines are congestion"] },
+      { "t": "Tissue perfusion", "l": ["Mental status", "Urine output", "Capillary refill time", "Serum lactate", "ScvO2"] },
+      { "t": "Pressure target", "l": ["MAP 60 to 65 mmHg", "Excess lung water: noradrenaline", "No excess water: test preload first", "Then noradrenaline if still below"] },
+      { "t": "After the target", "l": ["Assess perfusion", "Poor: dobutamine or levosimendan", "Persistent: V-A ECMO", "Always: treat the cause"] }
+    ]
+  },
+  "blocks": [
+    { "h": "Definition and clinical criteria",
+      "groups": [
+        { "t": "What it is", "chips": ["Low-cardiac-output state", "Life-threatening end-organ hypoperfusion", "Hypoxia"] },
+        { "t": "Pressure criteria", "chips": ["SBP under 90 mmHg for 30 minutes or more", "Or support to maintain SBP at 90 mmHg or more"] },
+        { "t": "Hypoperfusion", "chips": ["Altered mental status", "Cold clammy skin extremities", "Urine output under 30 mL/h", "Lactate 2 mmol/L or more"] }
+      ] },
+    { "h": "Figure 28: volume status against peripheral circulation",
+      "groups": [
+        { "t": "Wet and cold: classic cardiogenic", "chips": ["Cardiac index down", "SVR up", "PCWP up"] },
+        { "t": "Dry and cold: euvolemic cardiogenic", "chips": ["Cardiac index down", "SVR up", "PCWP unchanged"] },
+        { "t": "Wet and warm: vasodilatory cardiogenic or mixed", "chips": ["Cardiac index down", "SVR down or unchanged", "PCWP up"] },
+        { "t": "Dry and warm: vasodilatory, not cardiogenic", "chips": ["Cardiac index up", "SVR down", "PCWP down"] }
+      ] },
+    { "h": "Assessment",
+      "flow": ["Arterial line for invasive blood pressure", "Central line", "Echocardiography and lung ultrasound", "Left ventricular function, right ventricular function", "Cardiac output by velocity time integral: under 15 cm is low output", "Lung congestion by lung ultrasound or chest x-ray: diffuse B lines", "Tissue perfusion: mental status, urine output, capillary refill time, serum lactate, ScvO2"] },
+    { "h": "Hemodynamic management",
+      "stats": [ { "n": "60-65", "l": "mmHg, the MAP target" }, { "n": "300-500", "l": "mL, the fluid bolus" }, { "n": "15-30", "l": "minutes, over which it is given" } ],
+      "flow": ["Keep MAP between 60 and 65 mmHg", "Excess lung water: titrate noradrenaline to the target", "No excess lung water: assess fluid responsiveness with dynamic measures or a fluid challenge", "Target not achieved: infuse noradrenaline", "After the target: assess tissue perfusion", "Hypoperfusion: dobutamine or levosimendan", "Persistent hypoperfusion despite inotropes: V-A ECMO"] },
+    { "h": "Figure 29, the pathway",
+      "flow": ["Cardiogenic shock, arterial and central lines, echocardiography", "Cardiac output by VTI and lung water by lung ultrasound", "VTI under 15 cm with no excess lung water: euvolemic cardiogenic shock", "Assess preload responsiveness", "Spontaneous breathing, arrhythmia, or tidal volume under 8 mL/kg: mini fluid challenge or passive leg raising", "Otherwise: pulse pressure variation, stroke volume variation, respiratory variation of IVC or SVC", "Positive: fluid bolus 300 to 500 mL over 15 to 30 minutes", "Negative: noradrenaline", "Both: target MAP 60 to 65 mmHg", "Low output with excess lung water: classic cardiogenic shock, straight to noradrenaline"] },
+    { "h": "After the pressure target",
+      "groups": [
+        { "t": "Assess tissue perfusion", "chips": ["Urine output", "Capillary refill time", "Skin mottling score", "Lactate", "ScvO2"] },
+        { "t": "Good perfusion", "chips": ["Observe"] },
+        { "t": "Poor perfusion", "chips": ["Add inotropic support", "Dobutamine", "Levosimendan"] },
+        { "t": "Persistent hypoperfusion", "chips": ["Mechanical support", "V-A ECMO"] }
+      ] }
+  ]
+}
 };
