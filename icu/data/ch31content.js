@@ -63,7 +63,21 @@ window.CH31_RECALL = [
   { q: "How is invasive pulmonary aspergillosis diagnosed, and which CT signs are described?",
     a: "Diagnosis includes histopathological examination, bronchoalveolar lavage, sputum culture, fungal stain and galactomannan, and CT chest. The CT may show a pulmonary nodule, the halo sign and the air crescent sign, but all of these signs are not specific and may be found in other lesions such as disseminated malignancy." },
   { q: "What are the primary and alternative regimens for invasive pulmonary aspergillosis?",
-    a: "Primary: voriconazole 6 mg/kg IV or orally every 12 hours on day 1, then 4 mg/kg IV or orally every 12 hours. Alternatives: isavuconazole 200 mg orally or IV every 8 hours for 6 doses then 200 mg daily; posaconazole as delayed-release tablets, suspension or IV; and liposomal amphotericin B, where 5 to 10 mg/kg may be required in CNS infection. In resistant cases an echinocandin is added to voriconazole, and an echinocandin is not recommended as monotherapy." }
+    a: "Primary: voriconazole 6 mg/kg IV or orally every 12 hours on day 1, then 4 mg/kg IV or orally every 12 hours. Alternatives: isavuconazole 200 mg orally or IV every 8 hours for 6 doses then 200 mg daily; posaconazole as delayed-release tablets, suspension or IV; and liposomal amphotericin B, where 5 to 10 mg/kg may be required in CNS infection. In resistant cases an echinocandin is added to voriconazole, and an echinocandin is not recommended as monotherapy." },
+  { q: "In the approach to empirical antifungal therapy, which abdominal surgical patient goes straight to early therapy, and which risk factors bring the other patients in?",
+    a: "An abdominal surgical case with anastomotic leakage goes straight to early antifungal therapy. Without leakage, and for medical and non-abdominal surgical cases, a combination of risk factors brings the patient in: multiple organ failure, sepsis of unknown origin, multisite colonization with candida spp, mechanically ventilated for more than 7 days, and receipt of broad-spectrum antibiotics. Blood is then withdrawn for beta-D glucans or mannan with anti-mannan, plus a blood culture." },
+  { q: "What does the approach decide at 72 hours?",
+    a: "The Candida score is crossed with the beta-D glucan. A score below 3 with a beta-D glucan below 80 or negative stops the antifungal, a score of exactly 3 with a beta-D glucan of 80 or more or positive continues it, and a score above 3 with a beta-D glucan below 80 or negative stops it." },
+  { q: "Which five steps follow a positive blood culture in the approach?",
+    a: "Remove the central line within 24 hours. If the patient is clinically stable and the susceptibility report is pending, de-escalate to fluconazole. Continue the antifungal for 2 weeks after the first negative blood culture. Ask for an ophthalmic consultation to rule out endophthalmitis. Do echocardiography if the patient has persistent candidemia despite adequate therapy." },
+  { q: "How do the three echinocandins differ in dose, half-life and handling?",
+    a: "Anidulafungin is 200 mg loading then 100 mg daily, with a half-life of 24 to 26 hours and chemical degradation in serum. Caspofungin is 70 mg loading then 50 mg daily, with a half-life of 9 to 11 hours, hepatic metabolism, and a reduced 35 mg dose after the loading dose in Child-Pugh 7 to 8. Micafungin is 100 mg daily with no loading dose needed, a half-life of 11 to 17 hours, and a lower dose in severe hepatic impairment. All three are given intravenously, have low CSF penetration, and need no dose adjustment in renal impairment." },
+  { q: "Which species are not covered by which agent?",
+    a: "Fluconazole has no activity against C. krusei, and amphotericin B has no activity against C. lusitaniae. The echinocandins have no activity against Cryptococcus neoformans, Zygomycetes or Fusarium, and C. parapsilosis is only weakly covered. Amphotericin B at high dose covers Zygomycetes, voriconazole at high dose covers Fusarium, and flucytosine should never be used alone." },
+  { q: "Which adverse effects belong to which antifungal?",
+    a: "Nephrotoxicity belongs to amphotericin B, and it can also occur with intravenous itraconazole or voriconazole. Abdominal discomfort comes with the azoles. Raised hepatic transaminases can come with all of them. Rash and photosensitivity come with the azoles, and with voriconazole especially in malignancy. Infusion-related reactions and histamine release come with amphotericin B and the echinocandins. CNS and visual disturbances are voriconazole. Cardiomyopathy with itraconazole and QT prolongation with the azoles, with the echinocandins uncertain." },
+  { q: "Which first-line and alternative regimens does the guideline table give for candidemia and for invasive aspergillosis?",
+    a: "For candidemia in the non-neutropenic patient, first line is caspofungin 70 mg loading then 50 mg daily, or micafungin 100 mg daily, or anidulafungin 200 mg loading then 100 mg daily, with fluconazole 800 mg loading then 400 mg daily as the alternative. In the neutropenic patient the same echinocandins come first, and voriconazole is used if mould coverage is wanted. For invasive aspergillosis, first line is voriconazole 6 mg/kg every 12 hours for 2 doses then 4 mg/kg every 12 hours, with lipid amphotericin B, caspofungin, micafungin, posaconazole or itraconazole as alternatives." }
 ];
 
 window.CH31_MCQS = [
@@ -102,7 +116,19 @@ window.CH31_MCQS = [
     why: "The primary regimen is voriconazole 6 mg/kg IV or orally every 12 hours on day 1, then 4 mg/kg IV or orally every 12 hours. An echinocandin is not recommended as monotherapy, and it is added to voriconazole in resistant cases." },
   { q: "A patient with asthma has a noninvasive, exaggerated immune response to Aspergillus. What is this?",
     o: ["Aspergilloma", "Invasive pulmonary aspergillosis", "Allergic bronchopulmonary aspergillosis", "Invasive candidiasis"], a: 2,
-    why: "ABPA is a noninvasive, exaggerated immune response to Aspergillus in patients with preexisting asthma or cystic fibrosis." }
+    why: "ABPA is a noninvasive, exaggerated immune response to Aspergillus in patients with preexisting asthma or cystic fibrosis." },
+  { q: "At 72 hours the Candida score is 2 and the beta-D glucan is negative. What does the approach say?",
+    o: ["Continue the antifungal", "Stop the antifungal", "Repeat the score in 7 days", "Change to an echinocandin"], a: 1,
+    why: "A score below 3 with a beta-D glucan below 80 or negative stops the antifungal. A score of exactly 3 with a positive beta-D glucan continues it." },
+  { q: "A blood culture grows Candida. Within what time is the central line removed?",
+    o: ["Within 24 hours", "Within 72 hours", "After the susceptibility report", "Only if the fever persists"], a: 0,
+    why: "The approach says to remove the central line within 24 hours." },
+  { q: "Which statement about the echinocandins is correct?",
+    o: ["They need a dose reduction in renal impairment", "They have good CSF penetration", "They need no dose adjustment in renal impairment and have low CSF penetration", "Micafungin needs a 200 mg loading dose"], a: 2,
+    why: "All three need no dose adjustment in renal impairment, have low CSF penetration, and micafungin is 100 mg daily with no loading dose needed." },
+  { q: "Which antifungal must never be used alone?",
+    o: ["Flucytosine", "Micafungin", "Voriconazole", "Liposomal amphotericin B"], a: 0,
+    why: "The spectrum table carries the note that flucytosine should never be used alone." }
 ];
 
 window.CH31_CASE = {
@@ -162,6 +188,13 @@ window.CH31_CASE = {
         {"t": "Amphotericin B 1 mg/kg IV once daily or AmBisome 5 mg/kg IV once daily, in conjunction with ophthalmology", "ok": true, "why": "Correct. Amphotericin B 1 mg/kg IV once daily or AmBisome (liposomal amphotericin) 5 mg/kg IV once daily is the preferred therapy, managed in conjunction with ophthalmology."},
         {"t": "Fluconazole alone for 14 days", "why": "Wrong. Fluconazole 400 mg for 14 days is the regimen the chapter gives for pyelonephritis, not for endophthalmitis."},
         {"t": "Stop treatment, because the candidemia has cleared", "why": "Wrong. Endophthalmitis needs its own treatment, and the amphotericin regimen above is the preferred one."}
+      ]},
+    { q: "Step 8. At 72 hours her Candida score is 3 and the beta-D glucan is positive. What does the approach say?",
+      o: [
+        {"t": "Continue the antifungal therapy", "ok": true, "why": "Correct. A Candida score of exactly 3 with a beta-D glucan of 80 or more or positive continues the antifungal therapy."},
+        {"t": "Stop the antifungal therapy", "why": "Wrong. Stopping follows a score below 3 with a negative beta-D glucan, or a score above 3 with a negative beta-D glucan."},
+        {"t": "De-escalate to fluconazole now", "why": "Wrong. De-escalation to fluconazole is for the stable patient while the susceptibility report is pending. It is a change of agent, not the 72-hour decision."},
+        {"t": "Repeat the assessment after 4 weeks of therapy", "why": "Wrong. The reassessment in the approach happens at 72 hours."}
       ]}
   ]
 };

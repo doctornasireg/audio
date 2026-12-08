@@ -427,6 +427,26 @@ window.SUMMARIES = {
           "Allergic bronchopulmonary: asthma or cystic fibrosis",
           "Voriconazole is the primary regimen, an echinocandin is never monotherapy"
         ]
+      },
+      {
+        "t": "The 72-hour decision",
+        "l": [
+          "An abdominal surgical case with anastomotic leakage goes straight to early therapy",
+          "Without leakage the risk factors bring the patient in: multiple organ failure, sepsis of unknown origin, multisite colonization, ventilation beyond 7 days, broad-spectrum antibiotics",
+          "Blood for beta-D glucans or mannan, plus a blood culture",
+          "At 72 hours the Candida score is crossed with the beta-D glucan"
+        ]
+      },
+      {
+        "t": "The agents themselves",
+        "l": [
+          "Echinocandins: IV only, low CSF penetration, no renal adjustment",
+          "Anidulafungin 200 mg then 100 mg daily, half-life 24 to 26 hours",
+          "Caspofungin 70 mg then 50 mg daily, half-life 9 to 11 hours, 35 mg in Child-Pugh 7 to 8",
+          "Micafungin 100 mg daily, no loading dose",
+          "Flucytosine is never used alone",
+          "Amphotericin B causes nephrotoxicity, voriconazole the CNS and visual effects, the azoles the QT"
+        ]
       }
     ]
   },
@@ -669,6 +689,72 @@ window.SUMMARIES = {
         {
           "t": "CT chest",
           "d": "A nodule, the halo sign and the air crescent sign, but none of them is specific and they can appear in other lesions such as disseminated malignancy."
+        }
+      ]
+    },
+    {
+      "h": "The 72-hour decision, and the line",
+      "flow": [
+        "An abdominal surgical case with anastomotic leakage starts early antifungal therapy straight away",
+        "Without leakage, five risk factors decide: multiple organ failure, sepsis of unknown origin, multisite colonization, ventilation beyond 7 days, broad-spectrum antibiotics",
+        "Withdraw blood for beta-D glucans or mannan with anti-mannan, and a blood culture",
+        "Start early therapy, then assess at 72 hours",
+        "Score below 3 with a beta-D glucan below 80 or negative: stop",
+        "Score exactly 3 with a beta-D glucan of 80 or more or positive: continue",
+        "Score above 3 with a beta-D glucan below 80 or negative: stop"
+      ],
+      "callouts": [
+        {
+          "t": "If the blood culture is positive",
+          "d": "Remove the central line within 24 hours, de-escalate to fluconazole if stable and the susceptibility report is pending, continue 2 weeks after the first negative culture, ophthalmic consultation to rule out endophthalmitis, and echocardiography if the candidemia persists despite adequate therapy."
+        }
+      ]
+    },
+    {
+      "h": "The agents themselves",
+      "groups": [
+        {
+          "t": "Echinocandins",
+          "chips": [
+            "Anidulafungin 200 mg loading then 100 mg daily",
+            "Half-life 24 to 26 hours",
+            "Chemical degradation in serum",
+            "Caspofungin 70 mg loading then 50 mg daily",
+            "Half-life 9 to 11 hours",
+            "35 mg after loading in Child-Pugh 7 to 8",
+            "Micafungin 100 mg daily, no loading dose",
+            "All intravenous, low CSF penetration, no renal adjustment"
+          ]
+        },
+        {
+          "t": "Where they fail",
+          "chips": [
+            "Fluconazole and C. krusei",
+            "Amphotericin B and C. lusitaniae",
+            "Echinocandins and Cryptococcus, Zygomycetes, Fusarium",
+            "C. parapsilosis only weakly covered by the candins",
+            "Flucytosine never alone",
+            "Amphotericin B high dose for Zygomycetes, voriconazole high dose for Fusarium"
+          ]
+        },
+        {
+          "t": "Adverse effects",
+          "chips": [
+            "Nephrotoxicity: amphotericin B",
+            "Also possible with intravenous itraconazole or voriconazole",
+            "Abdominal discomfort: the azoles",
+            "Rash and photosensitivity: the azoles, voriconazole in malignancy",
+            "Infusion reactions: amphotericin B and the echinocandins",
+            "CNS and visual disturbances: voriconazole",
+            "Cardiomyopathy: itraconazole",
+            "QT prolongation: the azoles"
+          ]
+        }
+      ],
+      "callouts": [
+        {
+          "t": "Guideline first line",
+          "d": "Candidemia: caspofungin, micafungin or anidulafungin, with fluconazole 800 mg loading then 400 mg daily as the alternative. Invasive aspergillosis: voriconazole 6 mg/kg every 12 hours for 2 doses then 4 mg/kg every 12 hours, with lipid amphotericin B, caspofungin, micafungin, posaconazole or itraconazole as alternatives."
         }
       ]
     }
