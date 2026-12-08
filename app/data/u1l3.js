@@ -6,8 +6,8 @@ window.U1L3 = {
   short: 'الدرس ٣',
   hasMap: false,
   ready: true,
-  video: 'media/u1l3_v.mp4',
-  videoParts: ['media/u1l3_v.mp4'],
+  video: 'media/u1l3_p0.mp4',
+  videoParts: ['media/u1l3_p0.mp4', 'media/u1l3_p1.mp4'],
   sections: [
     { id: 'r1', name: 'تطوّر رسم الخرائط', img: 'img/u3_r1.svg' },
     { id: 'r2', name: 'تطوّر تحديد المواقع: الإسطرلاب وGPS', img: 'img/u3_r2.svg' },
