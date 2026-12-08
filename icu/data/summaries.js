@@ -1803,4 +1803,44 @@ window.SUMMARIES = {
       ] }
   ]
 }
+,
+  8: {
+  "style": "flow",
+  "map": {
+    "c": "Traumatic hemorrhagic shock",
+    "b": [
+      { "t": "Why it matters", "l": ["Traumatic death is the main cause of life years lost", "Hemorrhage is almost 50% of deaths in 24 hours", "Fluid choice and targets remain open questions"] },
+      { "t": "Airway", "l": ["Critical hypoxemia despite high flow oxygen", "Dynamic airway injury", "Blunt, penetrating or burn injury", "Head, neck or oropharynx"] },
+      { "t": "Shock and occult shock", "l": ["Systolic under 110 mmHg", "Shock index above 1.0", "eFAST for pneumothorax and hemothorax", "Lactate 4 or more, base deficit -6", "Lost central pulses", "Poorly perfused extremities"] },
+      { "t": "Coagulation", "l": ["Tranexamic acid within 3 hours", "Plasma when PT or PTT 1.5 times normal", "Fibrinogen 150 to 200 mg/dL", "Ionized calcium 1.1 to 1.3 mmol/L", "Idarucizumab for dabigatran"] },
+      { "t": "Hemodynamics", "l": ["Systolic 80 to 90 without head injury", "Systolic 100 to 110 with head injury", "Lactate down 20% per 2 hours", "Lactated Ringer's first line", "No albumin with head injury"] },
+      { "t": "Vasopressor", "l": ["Early norepinephrine", "Limits fluid and hemodilution", "Titrated to the target systolic pressure"] },
+      { "t": "Treat the cause", "l": ["Chest decompression for tension pneumothorax", "Pericardiocentesis for tamponade", "Pelvic binder for pelvic fracture"] }
+    ]
+  },
+  "blocks": [
+    { "h": "Airway and the recognition of shock",
+      "groups": [
+        { "t": "Definitive airway", "chips": ["Critical hypoxemia despite high flow oxygen", "Dynamic airway: blunt, penetrating or burn injury", "Head, neck or oropharynx", "Compromised oxygenation, ventilation or airway"] },
+        { "t": "Shock and occult shock", "chips": ["Systolic under 110 mmHg, isolated or persistent", "Shock index above 1.0, delta SI above 0.1", "eFAST for pneumothorax and hemothorax", "Lactate 4 mmol/L or more, base deficit -6 or more", "Loss of central pulses", "Poorly perfused extremities"] }
+      ] },
+    { "h": "Coagulation management",
+      "stats": [ { "n": "3 h", "l": "window for tranexamic acid" }, { "n": "1.5x", "l": "PT or PTT for plasma" }, { "n": "150-200", "l": "mg/dL fibrinogen target" }, { "n": "1.1-1.3", "l": "mmol/L ionized calcium" } ],
+      "flow": ["Tranexamic acid 1 g over 10 minutes, then 1 g over 8 hours, within 3 hours of injury", "Fresh frozen plasma 10 to 15 mL/kg when PT or PTT is 1.5 times normal or more", "That volume only raises fibrinogen to about 40 mg/dL; more than 30 mL/kg is needed to reach 100 mg/dL", "Ten single bags of cryoprecipitate raise fibrinogen by 100 mg/dL", "Initial fibrinogen 3 to 4 g, equal to 15 to 20 single donor units of cryoprecipitate", "Ionized calcium kept at 1.1 to 1.3 mmol/L", "Factor VIIa off-label only if bleeding and coagulopathy persist despite everything else", "Oral anticoagulants: early prothrombin complex concentrate", "Dabigatran: idarucizumab 5 g IV, or high-dose 25 to 50 U/kg PCC or aPCC with tranexamic acid"] },
+    { "h": "Table 17: the coagulation targets",
+      "groups": [
+        { "t": "Without traumatic brain injury", "chips": ["Hemoglobin 7 to 9 g/dL", "PT and PTT under 1.5 times normal", "Platelets above 50000", "Fibrinogen 1.5 to 2.0 g/L", "Ionized calcium 1.1 to 1.3 mmol/l"] },
+        { "t": "With traumatic brain injury", "chips": ["Hemoglobin 10 g/dL or more", "PT and PTT under 1.5 times normal", "Platelets above 100000", "Fibrinogen 1.5 to 2.0 g/L", "Ionized calcium 1.1 to 1.3 mmol/l"] }
+      ] },
+    { "h": "Hemodynamic management",
+      "groups": [
+        { "t": "Pressure targets", "chips": ["Without traumatic brain injury: systolic 80 to 90 mmHg", "With traumatic brain injury: systolic 100 to 110 mmHg"] },
+        { "t": "Lactate", "chips": ["Decrease by 20% or more per 2 hours", "For the initial 8 hours of resuscitation"] },
+        { "t": "Fluids", "chips": ["Crystalloids 1000 mL for adults", "20 mL/kg for pediatrics under 40 kg", "Lactated Ringer's first line", "No albumin with traumatic brain injury", "Isotonic saline over hypotonic fluids with head injury", "Base deficit -6 and lactate above 4 mean a large volume is needed"] },
+        { "t": "Vasopressor", "chips": ["Early norepinephrine", "Limits fluid resuscitation and hemodilution", "Titrated to the target systolic pressure"] }
+      ] },
+    { "h": "Targeted intervention by etiology",
+      "flow": ["Tension pneumothorax: chest decompression", "Tamponade: pericardiocentesis", "Pelvic fracture: pelvic binder"] }
+  ]
+}
 };
