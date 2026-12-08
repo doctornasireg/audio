@@ -136,10 +136,10 @@ window.SCIENCE = {
     maps: [],
     groups: [
       { id: 'sci_tf', title: 'صح وغلط', page: 'أسئلة', items: [
-        { q: 'اهتزازات الصوت لا تنتقل في الهواء.', en: 'Sound vibrations do not travel in air.', a: 'خطأ', w: 'غلط: اهتزازات الصوت بتنتقل في الهوا، والهوا هو اللي بينقلها لحد ودنك.' },
-        { q: 'يمكن لجسم أن يُصدر صوتاً دون أن يهتز.', en: 'An object can produce a sound without vibrating.', a: 'خطأ', w: 'غلط: مفيش صوت من غير اهتزاز.' },
-        { q: 'عندما تلمس حنجرتك دون أن تتكلم، تشعر باهتزازها.', en: 'When you touch your throat without speaking, you feel it vibrating.', a: 'خطأ', w: 'غلط: الحنجرة بتهتز لما بتتكلم بس.' },
-        { q: 'لا يصدر صوت إذا كان اهتزاز الجسم ضعيفاً.', en: 'No sound is produced if the vibration of an object is slight.', a: 'خطأ', w: 'غلط: الاهتزاز الضعيف برضه بيطلّع صوت، حتى لو مش باين.' }
+        { q: 'اهتزازات الصوت لا تنتقل في الهواء.', say: 'اهتزازات الصوت مش بتنتقل في الهوا.', en: 'Sound vibrations do not travel in air.', a: 'خطأ', w: 'غلط: اهتزازات الصوت بتنتقل في الهوا، والهوا هو اللي بينقلها لحد ودنك.' },
+        { q: 'يمكن لجسم أن يُصدر صوتاً دون أن يهتز.', say: 'ممكن الجسم يطلّع صوت من غير ما يهتز.', en: 'An object can produce a sound without vibrating.', a: 'خطأ', w: 'غلط: مفيش صوت من غير اهتزاز.' },
+        { q: 'عندما تلمس حنجرتك دون أن تتكلم، تشعر باهتزازها.', say: 'لما تلمسي حنجرتك وإنتي مش بتتكلمي، هتحسي إنها بتهتز.', en: 'When you touch your throat without speaking, you feel it vibrating.', a: 'خطأ', w: 'غلط: الحنجرة بتهتز لما بتتكلم بس.' },
+        { q: 'لا يصدر صوت إذا كان اهتزاز الجسم ضعيفاً.', say: 'مفيش صوت بيطلع لو اهتزاز الجسم كان ضعيف.', en: 'No sound is produced if the vibration of an object is slight.', a: 'خطأ', w: 'غلط: الاهتزاز الضعيف برضه بيطلّع صوت، حتى لو مش باين.' }
       ] },
       { id: 'sci_fill', title: 'أكمل', page: 'أسئلة', items: [
         { q: 'When an object vibrates, it produces a ___ and this movement is called ___.', say: 'اقرأ الجملة بالإنجليزي، واختاري اللي يكملها صح.', a: 'sound, vibration',
