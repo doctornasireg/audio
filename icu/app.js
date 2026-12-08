@@ -145,14 +145,12 @@
     row.appendChild(fwd);
     c.appendChild(row);
 
-    var lineNote = el('p', 'linenote', '');
-    c.appendChild(lineNote);
-    if (rec.dur) c.appendChild(el('p', 'vcap', 'Recorded voice explanation, ' + rec.dur + '.'));
 
-    var lines = null, segEls = [];
+    var lines = null, segEls = [], fallbackTotal = 0;
 
     function duration() {
       if (isFinite(a.duration) && a.duration > 0) return a.duration;
+      if (fallbackTotal) return fallbackTotal;
       var last = lines && lines.length ? lines[lines.length - 1].end : 0;
       return last || 0;
     }
@@ -180,7 +178,6 @@
       for (var k = 0; k < segEls.length; k++) {
         segEls[k].className = 'seg' + (k < i ? ' done' : '') + (k === i ? ' on' : '');
       }
-      if (lines) lineNote.textContent = i >= 0 ? 'Line ' + (i + 1) + ' of ' + lines.length : '';
       play.textContent = a.paused ? '\u25B6' : '\u275A\u275A';
     }
 
@@ -218,6 +215,7 @@
       }).then(function (data) {
         if (!data || !data.lines || !data.lines.length) return;
         lines = data.lines;
+        fallbackTotal = data.total || 0;
         segWrap.innerHTML = '';
         segEls = [];
         var total = data.total || lines[lines.length - 1].end || 1;
