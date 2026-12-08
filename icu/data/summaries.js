@@ -1842,5 +1842,65 @@ window.SUMMARIES = {
     { "h": "Targeted intervention by etiology",
       "flow": ["Tension pneumothorax: chest decompression", "Tamponade: pericardiocentesis", "Pelvic fracture: pelvic binder"] }
   ]
+},
+  5: {
+  "style": "flow",
+  "map": {
+    "c": "Sepsis management",
+    "b": [
+      { "t": "What it is", "l": ["Dysregulated host response to infection", "Septic shock: vasopressors for MAP 65 or more", "Lactate 2 or more despite volume"] },
+      { "t": "Recognition", "l": ["SIRS no longer enough", "SOFA 2 or more means organ dysfunction", "Baseline SOFA presumed zero", "Shock mortality over 40%"] },
+      { "t": "qSOFA", "l": ["Breathing 22 or more", "Altered mentation", "Systolic 100 or less", "Two or more: investigate"] },
+      { "t": "First hour", "l": ["Blood cultures", "Antibiotics", "Serum lactate", "30 mL/kg crystalloid in 3 hours"] },
+      { "t": "Fluids and pressors", "l": ["500 cc boluses over 15 to 30 min", "Norepinephrine 0.2 to 1.0", "Vasopressin or epinephrine added", "MAP 70 to 80 in chronic hypertension"] },
+      { "t": "Perfusion", "l": ["Capillary refill time", "Mottling score", "Perfusion index", "ScvO2 and PCO2 gap"] },
+      { "t": "The rest", "l": ["Combination antibiotics, then de-escalate", "Crystalloids, albumin, no starches", "Steroids when pressure fails", "Glucose below 180"] }
+    ]
+  },
+  "blocks": [
+    { "h": "The two definitions",
+      "groups": [
+        { "t": "Sepsis", "chips": ["Life-threatening organ dysfunction", "Caused by a dysregulated host response to infection"] },
+        { "t": "Septic shock", "chips": ["A subset of sepsis", "Circulatory, cellular and metabolic abnormalities", "Greater risk of mortality than sepsis alone"] },
+        { "t": "The shock criteria", "chips": ["Persisting hypotension", "Vasopressors to keep MAP 65 mm Hg or more", "Serum lactate 2 mmol/L or more", "Despite adequate volume resuscitation"] }
+      ],
+      "callouts": [ { "t": "Why the old criteria went", "d": "Two or more SIRS criteria plus infection did not fully identify the complexity of organ dysfunction." } ] },
+    { "h": "Recognition: SOFA and qSOFA",
+      "stats": [ { "n": "2", "l": "SOFA points or more means organ dysfunction" }, { "n": "10%", "l": "mortality when SOFA rises by 2" }, { "n": "40%+", "l": "hospital mortality of septic shock" } ],
+      "groups": [
+        { "t": "SOFA", "chips": ["Sequential Organ Failure Assessment", "Used to diagnose organ dysfunction", "Baseline presumed 0 unless known organ dysfunction", "A rise of 2 points predicts 10% mortality"] },
+        { "t": "qSOFA", "chips": ["Quick bedside score", "Breathing 22 per minute or more", "Acute mental status change", "Systolic pressure 100 mm Hg or less", "Two or more: investigate further", "Emergency department and ward only, not the ICU"] }
+      ] },
+    { "h": "The pathway from suspected sepsis to septic shock",
+      "flow": ["Patient with suspected sepsis", "qSOFA 2 or more: assess for evidence of organ dysfunction", "qSOFA under 2 but sepsis still suspected: assess organ dysfunction anyway", "qSOFA under 2 and sepsis not suspected: monitor and re-evaluate", "SOFA 2 or more: sepsis", "SOFA under 2: monitor and re-evaluate", "Despite adequate fluid resuscitation: vasopressor for MAP above 65 and lactate above 2", "Septic shock"] },
+    { "h": "The first hour and the fluid",
+      "stats": [ { "n": "30 mL/kg", "l": "crystalloid in the first 3 hours" }, { "n": "500 cc", "l": "each bolus" }, { "n": "15-30 min", "l": "for each bolus" } ],
+      "flow": ["Withdraw blood cultures and start antibiotics", "Withdraw serum lactate", "At least 30 mL/kg of crystalloid within the first 3 hours, even in end stage renal disease and chronic heart failure", "Balance the fluid against worsening hypoxemia in pneumonia or acute lung injury", "Give it as 500 cc boluses, each over 15 to 30 minutes", "After the first two boluses assess the diastolic pressure and or the mean arterial pressure"] },
+    { "h": "Vasopressors and the pressure target",
+      "groups": [
+        { "t": "When to start", "chips": ["Diastolic pressure under 50 mm Hg", "Or MAP under 65 mm Hg", "Norepinephrine within the first hour", "0.2 microgram/kg/min"] },
+        { "t": "Titration", "chips": ["Consider echocardiography for cardiac function", "MAP still under 65: titrate up to 1.0 microgram/kg/min", "Vasopressin or terlipressin in a hyperdynamic heart", "Epinephrine in a heart with poor contractility"] },
+        { "t": "The target", "chips": ["MAP 65 mm Hg or more", "70 to 80 mm Hg with chronic hypertension"] }
+      ],
+      "callouts": [ { "t": "When the pressure will not come", "d": "Minimise sedation and use midazolam instead of propofol; vitamin C 4.5 g daily; fludrocortisone 100 micrograms daily with hydrocortisone 50 mg every 6 hours; methylene blue 1 to 2 mg per kg over 20 minutes, repeated twice or three times." } ] },
+    { "h": "Assessing tissue perfusion after the pressure is reached",
+      "stats": [ { "n": "3 s / 5 s", "l": "capillary refill above this on finger or knee is prolonged" }, { "n": "0.7", "l": "perfusion index below this means hypoperfusion" }, { "n": "0.3", "l": "or less predicts the need of a vasopressor" }, { "n": "0.2", "l": "or less predicts mortality" } ],
+      "groups": [
+        { "t": "Capillary refill time", "chips": ["Time for the skin to return to baseline colour", "Pressure for 5 seconds on the nail bed or the knee", "Above 3 seconds on the index finger", "Above 5 seconds on the knee"] },
+        { "t": "Mottling score", "chips": ["Purple patches from patella to periphery", "The higher the score, the higher the mortality"] },
+        { "t": "Perfusion index", "chips": ["Below 0.7: hypoperfusion", "0.3 or less: vasopressor likely", "0.2 or less: mortality likely"] }
+      ] },
+    { "h": "The ScvO2 approach",
+      "flow": ["Any sign of hypoperfusion: assess hemoglobin, ScvO2 and the CO2 gap", "ScvO2 under 70% and hemoglobin low: blood transfusion", "ScvO2 under 70% and hemoglobin normal: insufficient cardiac output, assess fluid responsiveness", "Responder: 500 cc crystalloid every 30 minutes, reassess the dynamic predictors", "CVP rises under 5 mm Hg and still fluid responsive: another bolus", "CVP rises 5 mm Hg or more, or fluid unresponsiveness: stop fluids", "Non-responder: inotrope test with dobutamine 5 micrograms/kg/min for two hours", "ScvO2 or PCO2 gap falls: continue; perfusion does not improve: stop", "ScvO2 70 to 80%: assess the PCO2 gap", "PCO2 gap above 6 mm Hg: insufficient cardiac output, treat as above", "PCO2 gap 6 mm Hg or less, or ScvO2 above 80%: no value in more oxygen delivery"] },
+    { "h": "The rest of the protocol",
+      "groups": [
+        { "t": "Antimicrobials", "chips": ["Empiric combination of two classes", "Aimed at the most likely pathogens", "De-escalate within the first few days", "Procalcitonin guides discontinuation"] },
+        { "t": "Fluid choice", "chips": ["Crystalloids are the fluid of choice", "Albumin added when large volumes are needed", "No hydroxyethyl starches", "No gelatins"] },
+        { "t": "Steroids", "chips": ["When volume and vasopressors fail", "Hydrocortisone 50 mg every 6 hours", "With or without fludrocortisone 100 micrograms daily"] },
+        { "t": "Blood products", "chips": ["Red cells below 7.0 g/dL", "9 to 10 g/dL in ischemia, hypoxemia or hemorrhage", "No routine plasma without bleeding or planned procedure", "Platelets under 10,000, or above 50,000 for procedures"] },
+        { "t": "ARDS and immunoglobulins", "chips": ["Same ARDS recommendation as any patient", "No beta 2 agonists without bronchospasm, they raise mortality", "No value for intravenous immunoglobulins"] },
+        { "t": "Glucose and nutrition", "chips": ["Glucose kept below 180 mg/dL", "Checked every 1 to 2 hours, then every 4", "Enteral feeding within 24 hours if stable", "No total parenteral nutrition in the first 7 days", "No omega 3 or selenium"] }
+      ] }
+  ]
 }
 };
