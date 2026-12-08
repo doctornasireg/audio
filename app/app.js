@@ -1290,7 +1290,7 @@ function micCheckpoint(seg) {
 
   const finishWith = (ok, via, answer) => {
     record({ id: seg.id, type: 'mic', via, prompt: def.say, answer: answer || '', correct: ok, solved: ok, right: def.options[def.right], sec: def.sec });
-    feedback(p, ok ? def.ok : def.no);
+    feedback(p, isEnPrimary() ? (ok ? (def.okEn || def.ok) : (def.noEn || def.no)) : (ok ? def.ok : def.no));
   };
 
   const tapOptions = (why) => {
@@ -1346,11 +1346,11 @@ function micCheckpoint(seg) {
     if (res === 'unclear') { S.rec.speechErr = 'unclear'; return recordFallback('مش عارف أفهم الكلمة. خلّينا نسمع صوتك انت.'); }
     if (res === 'open' && def.open) {
       record({ id: seg.id, type: 'mic', via: 'voice', prompt: def.say, answer: raw, correct: null, solved: true, right: def.options[def.right], open: true, sec: def.sec });
-      return feedback(p, 'شكراً إنك جاوبت بصوتك! ' + def.ok);
+      return feedback(p, isEnPrimary() ? ("Thanks for answering with your voice! " + (def.okEn || def.ok)) : ('شكراً إنك جاوبت بصوتك! ' + def.ok));
     }
     const ok = res === 'right';
     record({ id: seg.id, type: 'mic', via: 'voice', prompt: def.say, answer: raw, correct: ok, solved: ok, right: def.options[def.right], sec: def.sec });
-    feedback(p, ok ? def.ok : def.no);
+    feedback(p, isEnPrimary() ? (ok ? (def.okEn || def.ok) : (def.noEn || def.no)) : (ok ? def.ok : def.no));
   };
 
   // التعرف يبدأ جوه الضغطة نفسها
@@ -1548,7 +1548,7 @@ function finish() {
   document.getElementById('defs2').onclick = () => defsHome();
   document.getElementById('tests').onclick = () => testsHome();
   document.getElementById('rev2').onclick = () => reviewPage();
-  speak('برافو! خلّصت الدرس.');
+  speak(isEnPrimary() ? 'Well done! You finished the lesson.' : 'برافو! خلّصت الدرس.');
 }
 
 function endSession(abandon) {
@@ -2537,7 +2537,7 @@ function bookGroup(g, startK) {
       fb.innerHTML = `<div class="fb">${teacherSays(esc(item.w || item.a))}<div class="row" style="margin-top:12px"><button class="btn" id="nx">${k + 1 >= g.items.length ? 'خلصنا' : 'التالي ◀'}</button></div></div>`;
       document.getElementById('nx').onclick = () => { k++; draw(); };
       document.getElementById('nx').scrollIntoView({ block: 'end', behavior: 'smooth' });
-      speak(item.w || item.sayA || item.a);
+      speak((isEnPrimary() && item.wEn) ? item.wEn : (item.w || item.sayA || item.a));
     });
   };
   draw();
@@ -2797,7 +2797,7 @@ function examAll(n, pool, label) {
     document.getElementById('back').onclick = testsHome;
     document.getElementById('back2').onclick = testsHome;
     document.getElementById('again').onclick = () => examAll();
-    speak(solved === qs.length ? 'برافو! كل الإجابات صح.' : 'خلصنا. نشوف اللي محتاج مراجعة سوا.');
+    speak(isEnPrimary() ? (solved === qs.length ? 'Well done! Every answer is right.' : "We're done. Let's see together what needs review.") : (solved === qs.length ? 'برافو! كل الإجابات صح.' : 'خلصنا. نشوف اللي محتاج مراجعة سوا.'));
   };
 
   const navHTML = (done) => `<div class="row" style="margin-top:14px;justify-content:space-between">
