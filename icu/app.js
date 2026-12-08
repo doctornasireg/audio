@@ -16,8 +16,8 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
     });
   }
-  // A part is starred when it carries material merged in from the old book.
-  // rec.merged = { voice: [old book pages], defs: [...], recall: [...], mcqs: [...], case: [...] }
+  // A part is starred when it carries additional material, with the pages it comes from.
+  // rec.merged = { voice: [pages], defs: [...], recall: [...], mcqs: [...], case: [...] }
   function mergedPages(rec, part) {
     var m = rec && rec.merged;
     var pages = m && m[part];
@@ -30,16 +30,8 @@
   }
   function starEl(pages) {
     var s = el('span', 'star', '\u2605');
-    s.title = pages && pages.length ? 'Merged with the old book, page ' + pages.join(', ') : 'Merged with the old book';
+    s.title = pages && pages.length ? 'Additional material, page ' + pages.join(', ') : 'Additional material';
     return s;
-  }
-
-  // An item that came from the older edition carries its own label, so a dose or a regimen
-  // is never read as the current recommendation.
-  function oldTag() {
-    var t = el('span', 'oldtag', 'Older edition');
-    t.title = 'Older edition: kept as an addition, not the 3rd edition recommendation';
-    return t;
   }
 
   function findChapter(num) {
@@ -122,12 +114,6 @@
     var c = el('div', 'card');
     c.appendChild(playerEl(rec));
     c.appendChild(el('p', null, rec.dur ? 'Recorded voice explanation, ' + rec.dur + '.' : 'Recorded voice explanation.'));
-    var pages = mergedPages(rec, 'voice');
-    if (pages) {
-      var n = el('p', 'note', 'Part of this recording is older-edition material, kept as an addition and not the 3rd edition recommendation: old book p. ' + pages.join(', ') + '.');
-      n.appendChild(oldTag());
-      c.appendChild(n);
-    }
     return c;
   }
 
@@ -142,9 +128,7 @@
     var blocks = [];
     cs.steps.forEach(function (st, i) {
       var b = el('div', 'step');
-      var cq = el('div', 'rq', esc(st.q));
-      if (st.old) cq.appendChild(oldTag());
-      b.appendChild(cq);
+      b.appendChild(el('div', 'rq', esc(st.q)));
       var note = el('div', 'why', '');
       note.style.display = 'none';
       st.o.forEach(function (opt) {
@@ -185,7 +169,6 @@
     items.forEach(function (d) {
       var b = el('div', 'def');
       b.appendChild(el('strong', null, esc(d.term)));
-      if (d.old) b.appendChild(oldTag());
       b.appendChild(el('p', null, esc(d.text)));
       if (d.page) b.appendChild(el('span', 'pg', esc(d.page)));
       c.appendChild(b);
@@ -200,9 +183,7 @@
     if (!items || !items.length) { c.appendChild(el('p', null, 'Not built yet.')); return c; }
     items.forEach(function (r, i) {
       var b = el('div', 'rec');
-      var rq = el('div', 'rq', (i + 1) + '. ' + esc(r.q));
-      if (r.old) rq.appendChild(oldTag());
-      b.appendChild(rq);
+      b.appendChild(el('div', 'rq', (i + 1) + '. ' + esc(r.q)));
       var btn = el('button', 'btn alt small', 'Show answer');
       btn.type = 'button';
       var ans = el('div', 'ra', esc(r.a));
@@ -226,9 +207,7 @@
     if (!items || !items.length) { c.appendChild(el('p', null, 'Not built yet.')); return c; }
     items.forEach(function (m, i) {
       var b = el('div', 'mcq');
-      var mq = el('div', 'rq', (i + 1) + '. ' + esc(m.q));
-      if (m.old) mq.appendChild(oldTag());
-      b.appendChild(mq);
+      b.appendChild(el('div', 'rq', (i + 1) + '. ' + esc(m.q)));
       var why = el('div', 'why', esc(m.why || ''));
       why.style.display = 'none';
       m.o.forEach(function (opt, k) {
@@ -260,7 +239,7 @@
     var h = el('h3', null, esc(label));
     if (pages) h.appendChild(starEl(pages));
     body.appendChild(h);
-    if (sub) body.appendChild(el('span', 'sub', sub + (pages ? ' \u00B7 old book p. ' + pages.join(', ') : '')));
+    if (sub) body.appendChild(el('span', 'sub', sub + (pages ? ' \u00B7 p. ' + pages.join(', ') : '')));
     b.appendChild(body);
     b.appendChild(el('span', 'chev', '\u203A'));
     b.addEventListener('click', function () { location.hash = href; });

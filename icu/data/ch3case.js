@@ -3,11 +3,11 @@
    against the chapter. Every step is anchored to the chapter pages: severity to Table 1 (p15),
    risk to Table 2 (p16), regimen to Table 3 (p16), and the sequence to Figure 3 (p17). */
 
-/* Chapter 3 - the patient-decision case, rebuilt on the 3rd edition.
+/* Chapter 3 - the patient-decision case.
    One ICU patient with CAP. The learner decides at each step; a wrong choice explains why it is wrong
    against the chapter. The sequence follows Figure 23-2 (book p232) the way the voice does: severity to
    Table 25-3 (p228), the culture question and the 90 day question to Figure 23-2, then the antiviral.
-   The last step is the old book's risk-group algorithm, kept as the starred addition (old p16, Table 3). */
+   The last step is the risk-group algorithm and its doses, which carry the star and page 16. */
 
 window.CH3_CASE = {
   title: "The patient-decision case",
@@ -51,7 +51,7 @@ window.CH3_CASE = {
         {"t": "Was he hospitalized and did he receive IV antibiotics in the last 90 days?", "ok": true, "why": "Correct. With no positive culture for MRSA or Pseudomonas, the figure moves to the previous hospitalization and IV antibiotic question."},
         {"t": "Is he over 65 years old?", "why": "Wrong. Age belongs to the scores, not to this branch of the figure."},
         {"t": "Does he have a pleural effusion?", "why": "Wrong. Pleural effusion is one point in the PSI, not a branch of the figure."},
-        {"t": "Has he had influenza vaccination this year?", "why": "Wrong. Influenza appears only in the antiviral step and in the old book's MRSA risk list."}
+        {"t": "Has he had influenza vaccination this year?", "why": "Wrong. Influenza appears only in the antiviral step and in the MRSA risk list of the risk-group algorithm."}
       ]},
     { q: "Step 6. The answer to that question is yes: he was in hospital six weeks ago and had IV ceftriaxone. How does the figure split him now?",
       o: [
@@ -63,7 +63,7 @@ window.CH3_CASE = {
     { q: "Step 7. Which antibiotic choice matches the figure for a severe patient on the ICU side of that branch?",
       o: [
         {"t": "Cefepime plus vancomycin from the start", "why": "Wrong. That is the Pseudomonas and MRSA path, and he has no positive culture and no prior isolation of either."},
-        {"t": "Ertapenem alone", "why": "Wrong. Ertapenem appears in the old book's no risk regimen together with a macrolide or quinolone, and on this figure only as the alternative when the risk of ESBL is high."},
+        {"t": "Ertapenem alone", "why": "Wrong. Ertapenem appears in the no risk regimen of the risk-group algorithm together with a macrolide or quinolone, and on this figure only as the alternative when the risk of ESBL is high."},
         {"t": "Ceftriaxone, considering ertapenem if he is at high risk of ESBL, plus a macrolide or respiratory quinolones", "ok": true, "why": "Correct. Both therapy boxes on the yes branch are built on ceftriaxone with ertapenem if there is a high risk of ESBL, plus a macrolide or respiratory quinolones, and the figure prints them as combined or monotherapy and as combined therapy only."},
         {"t": "No antibiotics until the culture comes back", "why": "Wrong. He is in septic shock with severe CAP. The cultures are taken, and treatment is not delayed for them."}
       ]},
@@ -74,7 +74,7 @@ window.CH3_CASE = {
         {"t": "Only if he is ventilated", "why": "Wrong. Severity is not a condition for the antiviral here."},
         {"t": "Oseltamivir or zanamivir, irrespective of disease severity or duration of illness", "ok": true, "why": "Correct. The figure adds oseltamivir or zanamivir when the patient tested positive for influenza, irrespective of severity or duration of illness."}
       ]},
-    { old: true, q: "Step 9. Older edition, kept as the starred addition: in the old risk-group algorithm, which group is he in, and what does it give?",
+    { old: true, q: "Step 9. The chapter also carries an algorithm that starts from the risk group instead of the culture. In that algorithm, which group is he in, and what does it give?",
       o: [
         {"t": "No risk group: ertapenem 1 g every 24 hours plus one macrolide or quinolone, here azithromycin 500 mg every 24 hours", "ok": true, "why": "Correct. He has none of the Pseudomonas risk factors and none of the MRSA risk factors in Table 2, so he falls in the no risk group, and Table 3 gives ertapenem 1 g/24 h plus one of the four macrolides or quinolones."},
         {"t": "Pseudomonas risk group: cefepime plus a macrolide", "why": "Wrong. He has no prior antimicrobials in the last 3 months, no recent hospitalization as the old table counts it for Pseudomonas risk, no structural lung disease, no immunosuppression and no prior Pseudomonas isolation."},

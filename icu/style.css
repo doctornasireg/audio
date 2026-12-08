@@ -107,6 +107,5 @@ audio{width:100%;margin:6px 0 2px}
 .scard .sub{display:block;margin-top:3px;font-size:.84rem;color:var(--muted)}
 .scard .chev{color:var(--muted);font-size:1.1rem}
 
-/* Star: this topic carries material merged in from the old book. */
+/* Star: this topic carries additional material, with its page reference. */
 .star{color:#c9a227;font-size:.95rem;margin-inline-start:6px;vertical-align:baseline}
-.oldtag{display:inline-block;margin-inline-start:8px;font-size:.66rem;letter-spacing:.03em;text-transform:uppercase;color:#8a6d1f;background:#fdf6e3;border:1px solid #ecd9a3;border-radius:999px;padding:1px 7px;vertical-align:middle;font-weight:600}

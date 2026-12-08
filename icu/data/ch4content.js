@@ -107,18 +107,18 @@ window.CH4_CASE = {
         {"t": "Bronchoscopy in every patient", "why": "Wrong. Bronchoscopy is for a large volume particulate aspirate, not for everyone."},
         {"t": "No investigations until he is febrile", "why": "Wrong. The investigations are listed for the diagnosis, and the film can be negative early."}
       ]},
-    { old: true, q: "Step 6. He is not in shock and not intubated, and the X-ray is clear. What does the older edition advise about antibiotics now?",
+    { old: true, q: "Step 6. He is not in shock and not intubated, and the X-ray is clear. The treatment part of this chapter gives antibiotics for a history of aspiration with an abnormal chest X-ray, or with a normal X-ray and severe illness such as shock or intubation. What does it advise now?",
       o: [
-        {"t": "Start meropenem now", "why": "Wrong. That is not what the older edition's algorithm does for a clear film in a mild to moderate illness."},
-        {"t": "Withhold antibiotics and reassess in 48 to 72 hours", "ok": true, "why": "Correct. The older edition gives antibiotics for a history of aspiration with an abnormal chest X-ray, or with a normal X-ray but severe illness such as shock or intubation. He has neither, and Figure 4 withholds antibiotics and reassesses at 48 to 72 hours."},
+        {"t": "Start meropenem now", "why": "Wrong. That is not what the treatment algorithm does for a clear film in a mild to moderate illness."},
+        {"t": "Withhold antibiotics and reassess in 48 to 72 hours", "ok": true, "why": "Correct. Antibiotics are for a history of aspiration with an abnormal chest X-ray, or with a normal X-ray but severe illness such as shock or intubation. He has neither, and Figure 4 withholds antibiotics and reassesses at 48 to 72 hours."},
         {"t": "Start clindamycin now", "why": "Wrong. Clindamycin is for poor oral hygiene with necrotizing pneumonia or lung abscess, which he does not have yet."},
-        {"t": "Start antibiotics and repeat the X-ray in a month", "why": "Wrong. The reassessment window in the older edition is 48 to 72 hours."}
+        {"t": "Start antibiotics and repeat the X-ray in a month", "why": "Wrong. The reassessment window in the treatment algorithm is 48 to 72 hours."}
       ]},
     { old: true, q: "Step 7. Two days later he is febrile with a new right basal infiltrate. He is still in hospital. What decides the antibiotic now?",
       o: [
         {"t": "Clindamycin in every patient", "why": "Wrong. Clindamycin is for poor oral or dental hygiene with necrotizing pneumonia or lung abscess. His dental hygiene is poor, so it is a possibility only if that picture develops."},
         {"t": "Nothing, because the first X-ray was clear", "why": "Wrong. The film can be negative early, and he now has a new infiltrate with fever."},
-        {"t": "The site of acquisition, community or hospital, and cover for multidrug resistant organisms when the risk is present", "ok": true, "why": "Correct. The older edition ties the choice to the site of acquisition and to MDR cover when the risk is there. He acquired it in hospital, so the hospital branch applies."},
+        {"t": "The site of acquisition, community or hospital, and cover for multidrug resistant organisms when the risk is present", "ok": true, "why": "Correct. The choice is tied to the site of acquisition and to MDR cover when the risk is there. He acquired it in hospital, so the hospital branch applies."},
         {"t": "Only the fever height matters", "why": "Wrong. The choice is driven by the site of acquisition and the MDR risk, not by the temperature alone."}
       ]}
   ]
