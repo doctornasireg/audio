@@ -93,5 +93,5 @@ window.CONTENT = {
   /* Chapter 3: the recorded voice explanation (7:01, 61 lines) is in media/ch03.mp3,
      its transcript is data/ch3lines.js. Recall questions, definitions and MCQs are not built yet. */
   3: { status: "built", voice: "media/ch03.mp3", lines: "CH3_LINES", timing: "CH3_TIMING", defs: "CH3_DEFS", recall: "CH3_RECALL", mcqs: "CH3_MCQS", case: "CH3_CASE" },
-  4: { status: "in_progress" }
+  4: { status: "built", defs: "CH4_DEFS", recall: "CH4_RECALL", mcqs: "CH4_MCQS", case: "CH4_CASE" }
 };
