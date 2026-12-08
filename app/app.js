@@ -1430,7 +1430,7 @@ function isEnPrimary() { return !!(CUR && CUR.primary === 'en'); }
 function isLatin(t) { const s = String(t || ''); const la = (s.match(/[A-Za-z]/g) || []).length; const ar = (s.match(/[\u0600-\u06FF]/g) || []).length; return la > ar; }
 function qSay(q) { return (isEnPrimary() && q && q.en) ? q.en : ((q && (q.say || q.text)) || ''); }
 function bookSay(item) { return (isEnPrimary() && item && item.en) ? item.en : ((item && (item.say || item.q)) || ''); }
-function defSay(d) { return (isEnPrimary() && d && d.defEn) ? (d.term + '. ' + d.defEn) : ((d && d.term ? d.term + '. ' : '') + (d && d.def ? d.def : '')); }
+function defSay(d) { return (isEnPrimary() && d && d.defEn) ? d.defEn : ((d && d.term ? d.term + '. ' : '') + (d && d.def ? d.def : '')); }
 function defHtml(d) {
   if (isEnPrimary() && d && d.defEn) return `<div class="defbox"><p class="defen">${esc(d.defEn)}</p><p class="arhelp">${esc(d.def)}</p></div>`;
   return `<p>${esc((d && d.def) || '')}</p>`;
