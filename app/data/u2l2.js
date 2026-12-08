@@ -7,7 +7,7 @@ window.U2L2 = {
   hasMap: false,
   ready: true,
   video: 'media/u2l2_p0.mp4',
-  videoParts: ['media/u2l2_p0.mp4', 'media/u2l2_p1.mp4'],
+  videoParts: ['media/u2l2_p0.mp4', 'media/u2l2_p1.mp4', 'media/u2l2_p2.mp4'],
   sections: [
     { id: 'r1', name: 'تطوّر شكل القرى والمدن' },
     { id: 'r2', name: 'جهود الدولة في تطوير المساكن' },
