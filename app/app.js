@@ -2031,7 +2031,7 @@ function defCard(k) {
       </div>
     </div>`);
   const q = (s) => document.querySelector(s);
-  const say = () => speak('يعني إيه ' + d.term + '؟ قول ورايا.');
+  const say = () => speak(isEnPrimary() ? ('What does ' + d.term + ' mean? Say it with me.') : ('يعني إيه ' + d.term + '؟ قول ورايا.'));
   say();
   const hearBtn = q('#hear'); if (hearBtn) hearBtn.onclick = say;
   if (isEnPrimary()) {
