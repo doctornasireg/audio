@@ -1,0 +1,171 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الدرس ٤: مصادر جمع المعلومات</title><style>
+:root{--g:#1f6f5c;--g2:#e3f3ee;--o:#f4a02c;--r:#c8453b;--ink:#1d2a2f;--bg:#f7f4ea;--card:#fff;--line:#d9d3c0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Naskh Arabic","Noto Sans Arabic","Noto Kufi Arabic",Tahoma,system-ui,sans-serif;font-size:clamp(18px,2vw,23px);line-height:1.8}
+.wrap{max-width:1000px;margin:0 auto;padding:clamp(12px,2vw,22px) clamp(12px,2vw,22px) 60px}
+h1{font-size:clamp(28px,3.6vw,38px);margin:6px 0;line-height:1.35}
+h2{font-size:clamp(23px,2.7vw,30px);margin:22px 0 8px}
+h3{font-size:clamp(21px,2.3vw,26px);margin:4px 0 10px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:clamp(15px,2.2vw,24px);margin-bottom:16px;box-shadow:0 2px 12px rgba(29,42,47,.05)}
+.tag{display:inline-block;background:var(--g2);color:var(--g);border-radius:14px;padding:2px 14px;font-size:.85em;font-weight:700}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 4px}
+.chip{background:#fff;border:2px solid var(--line);border-radius:16px;padding:6px 14px;font-size:.8em;font-weight:700;color:var(--g);text-decoration:none}
+.card img{max-width:100%;border-radius:16px;display:block;margin:6px auto 12px}
+p{margin:10px 0}
+.drill{background:#fffdf5;border:3px solid var(--o);border-radius:22px;padding:clamp(14px,2vw,22px);margin-bottom:16px}
+.drill .q{font-weight:700;font-size:1.03em;line-height:1.6}
+.opts{display:grid;gap:12px;margin-top:14px}
+.opt{font:inherit;text-align:right;background:#fff;border:2px solid var(--g);color:var(--ink);border-radius:18px;padding:13px 18px;min-height:64px;cursor:pointer;line-height:1.55}
+.opt.right{background:#d7f0d2;border-color:#2f8f3a}
+.opt.wrong{background:#f8dcd9;border-color:var(--r)}
+.why{margin-top:12px;font-size:.94em;background:var(--g2);border-radius:16px;padding:10px 14px;display:none}
+.why.on{display:block}
+.btn{font:inherit;font-weight:700;border:0;border-radius:20px;padding:14px 26px;background:var(--g);color:#fff;min-height:62px;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.16);text-decoration:none;display:inline-block}
+.btn.alt{background:#fff;color:var(--g);border:3px solid var(--g);box-shadow:none}
+.bar{height:12px;background:#e7e1d2;border-radius:8px;overflow:hidden;margin:10px 0 16px}
+.bar i{display:block;height:100%;background:var(--g);width:0;transition:width .25s}
+.defs{display:grid;gap:10px}
+.deft{background:#fff;border:2px solid var(--line);border-radius:18px;padding:12px 16px}
+.deft b{color:var(--g)}
+.score{font-size:clamp(30px,4vw,44px);font-weight:800;color:var(--g);text-align:center;margin:10px 0}
+.hint{color:#6b7a80;font-size:.85em}
+</style></head><body><div class="wrap">
+<div class="card"><span class="tag">الدراسات الاجتماعية</span><h1>الدرس ٤: مصادر جمع المعلومات</h1>
+<div class="chips"><a class="chip" href="#sec-r1">المصادر الأولية</a><a class="chip" href="#sec-r2">المصادر الثانوية والتمييز بينهما</a><a class="chip" href="#sec-r3">أهمية جمع المعلومات من مصادر متعددة</a><a class="chip" href="#sec-r4">الحقائق والآراء والشائعات</a></div></div>
+<h2 id="sec-r1">المصادر الأولية</h2>
+<div class="card"><h3>إيه المصادر الأولية؟</h3><img src="img/u1l4/artifacts.jpg" alt=""><p>عشان نعرف كيف عاش أجدادنا، وتاريخ الأمم اللي قبلنا، وأماكن المدن والبلاد، بنستعين بمصادر متعددة نجمع منها معلومات دقيقة وموثوقة.</p><p>مصادر جمع المعلومات بتنقسم لقسمين: المصادر الأولية، والمصادر الثانوية.</p></div>
+<div class="drill" data-why="المصادر الأولية سُجلت في زمن وقوع الحدث، وتتميز بالدقة، لكن يصعب الحصول عليها أحيانًا."><div class="q">إيه المقصود بالمصادر الأولية؟</div><div class="opts"><button class="opt" onclick="pk(this,0,0,'v1')">مصادر سُجلت في زمن وقوع الحدث</button><button class="opt" onclick="pk(this,1,0,'v1')">مصادر سُجلت بعد الحدث بفترة طويلة</button><button class="opt" onclick="pk(this,2,0,'v1')">أي كلام نسمعه من الناس</button></div><div class="why" id="w-v1"></div></div>
+<div class="card"><h3>المصادر الأولية وأمثلتها</h3><img src="img/u1l4/inscriptions.jpg" alt=""><p>المصادر الأولية هي مصادر سُجلت في زمن وقوع الحدث، وبتتميز بالدقة، لكن يصعب الحصول عليها أحيانًا.</p><p>من أمثلتها: الآثار، والنقوش الأثرية، والبرديات، وكتابات المؤرخين.</p></div>
+<div class="drill" data-why="من أمثلة المصادر الأولية: الآثار، والنقوش الأثرية، والبرديات، وكتابات المؤرخين."><div class="q">من أمثلة المصادر الأولية؟</div><div class="opts"><button class="opt" onclick="pk(this,0,0,'v2')">الآثار والنقوش الأثرية والبرديات</button><button class="opt" onclick="pk(this,1,0,'v2')">المقالات والأفلام التاريخية</button><button class="opt" onclick="pk(this,2,0,'v2')">الموسوعات الحديثة</button></div><div class="why" id="w-v2"></div></div>
+<div class="card"><h3>الآثار والنقوش والبرديات</h3><img src="img/u1l4/papyrus.jpg" alt=""><p>الآثار هي كل ما تركه القدماء من مبانٍ وتماثيل وأدوات وغيرها، والنقوش الأثرية تشمل الصور والكتابات والرموز المحفورة على الحجر وغيره.</p><p>والبرديات نوع من الورق ابتكره المصريون القدماء لتسجيل أخبارهم وأحداث حياتهم، صنعوه من نبات البردي اللي ينمو على ضفاف نهر النيل.</p><p>وكتابات المؤرخين هي كل ما كتبه المؤرخون اللي عاصروا الحدث.</p></div>
+<div class="drill" data-why="برافو! من المصادر الأولية: الآثار والنقوش الأثرية والبرديات وكتابات المؤرخين."><div class="q">قول بصوت عالي: عدّلي مثالين من المصادر الأولية.</div><div class="opts"><button class="opt" onclick="pk(this,0,0,'m1')">الآثار والنقوش الأثرية</button><button class="opt" onclick="pk(this,1,0,'m1')">المقالات والأفلام</button><button class="opt" onclick="pk(this,2,0,'m1')">الموسوعات</button></div><div class="why" id="w-m1"></div></div>
+<h2 id="sec-r2">المصادر الثانوية والتمييز بينهما</h2>
+<div class="card"><h3>إيه المصادر الثانوية؟</h3><img src="img/u1l4/encyclopedia.jpg" alt=""><p>المصادر الثانوية هي مصادر سُجلت بعد وقوع الحدث بفترة زمنية طويلة، وبتكون متوافرة ويسهل الحصول عليها.</p><p>من أمثلتها: المقالات، والكتب والموسوعات، والأفلام التاريخية.</p></div>
+<div class="drill" data-why="المصادر الثانوية سُجلت بعد وقوع الحدث بفترة طويلة، وهي متوافرة ويسهل الحصول عليها."><div class="q">إيه المقصود بالمصادر الثانوية؟</div><div class="opts"><button class="opt" onclick="pk(this,0,0,'v3')">مصادر سُجلت بعد وقوع الحدث بفترة زمنية طويلة</button><button class="opt" onclick="pk(this,1,0,'v3')">مصادر سُجلت وقت الحدث</button><button class="opt" onclick="pk(this,2,0,'v3')">أدوات قديمة زي البردي</button></div><div class="why" id="w-v3"></div></div>
+<div class="card"><h3>إزاي نميّز بينهم؟</h3><img src="img/u1l4/film.jpg" alt=""><p>التمييز بين المصادر الأولية والثانوية بيعتمد على زمن إنتاج المصدر.</p><p>الكتاب اللي اتكتب وقت الحدث يبقى مصدر أولي، والكتاب اللي اتكتب بعد الحدث بفترة طويلة يبقى مصدر ثانوي.</p></div>
+<div class="drill" data-why="التمييز يعتمد على زمن إنتاج المصدر: كُتب وقت الحدث يبقى أولي، وبعد الحدث بفترة طويلة يبقى ثانوي."><div class="q">التمييز بين المصادر الأولية والثانوية بيعتمد على إيه؟</div><div class="opts"><button class="opt" onclick="pk(this,0,0,'v4')">زمن إنتاج المصدر</button><button class="opt" onclick="pk(this,1,0,'v4')">لون الكتاب</button><button class="opt" onclick="pk(this,2,0,'v4')">عدد الصفحات</button></div><div class="why" id="w-v4"></div></div>
+<h2 id="sec-r3">أهمية جمع المعلومات من مصادر متعددة</h2>
+<div class="card"><h3>ليه ناخد من أكتر من مصدر؟</h3><img src="img/u1l4/ms_ar.jpg" alt=""><p>جمع المعلومات من مصادر متعددة وموثوقة بيساعدنا نحصل على معلومات شاملة ودقيقة عن الأحداث والأماكن.</p><p>وكمان بنقدر نقارن المعلومات ونتأكد من صحتها، ونتجنب التحيز لمصدر واحد.</p></div>
+<div class="drill" data-why="المصادر المتعددة بتدينا معلومات شاملة ودقيقة، وبتخلينا نقارن ونتأكد من الصحة، ونتجنب التحيز لمصدر واحد."><div class="q">ليه بنجمع المعلومات من مصادر متعددة وموثوقة؟</div><div class="opts"><button class="opt" onclick="pk(this,0,0,'v5')">عشان نحصل على معلومات شاملة ودقيقة ونتجنب التحيز لمصدر واحد</button><button class="opt" onclick="pk(this,1,0,'v5')">عشان نطول الوقت</button><button class="opt" onclick="pk(this,2,0,'v5')">عشان نلاقي آراء أكتر</button></div><div class="why" id="w-v5"></div></div>
+<h2 id="sec-r4">الحقائق والآراء والشائعات</h2>
+<div class="card"><h3>الحقائق</h3><img src="img/u1l4/newspaper.jpg" alt=""><p>لما نقرأ معلومة أو نشوف فيديو أو نسمع خبر، لازم نفكر الأول ونتأكد من صحته قبل ما نصدقه أو ننشره.</p><p>الحقائق هي معلومات صحيحة تم التأكد منها، ويمكن إثباتها.</p></div>
+<div class="drill" data-why="الحقائق معلومات صحيحة تم التأكد منها، ويمكن إثباتها."><div class="q">إيه المقصود بالحقائق؟</div><div class="opts"><button class="opt" onclick="pk(this,0,0,'v6')">معلومات صحيحة تم التأكد منها ويمكن إثباتها</button><button class="opt" onclick="pk(this,1,0,'v6')">وجهات نظر شخصية</button><button class="opt" onclick="pk(this,2,0,'v6')">أخبار من غير مصدر</button></div><div class="why" id="w-v6"></div></div>
+<div class="card"><h3>الآراء</h3><p>الآراء بتعبّر عن وجهات نظر شخصية، ويمكن تكون صحيحة أو غير صحيحة.</p><p>فما ناخدش رأي حد على إنه حقيقة من غير ما نتأكد.</p></div>
+<div class="drill" data-why="الجمال حكم شخصي، فالعبارة رأي يعبّر عن وجهة نظر شخصية، وقد تكون صحيحة أو غير صحيحة."><div class="q">عبارة «مدينة الغردقة أجمل مدينة في العالم» تُعد إيه؟</div><div class="opts"><button class="opt" onclick="pk(this,0,0,'v7')">رأي</button><button class="opt" onclick="pk(this,1,0,'v7')">حقيقة</button><button class="opt" onclick="pk(this,2,0,'v7')">شائعة</button></div><div class="why" id="w-v7"></div></div>
+<div class="card"><h3>الشائعات ودور الدولة</h3><p>الشائعات هي الأخبار غير الصحيحة اللي بيتناقلها الناس من غير ما يعرفوا مصدرها.</p><p>وعشان كده الدولة بتحرص على تقديم المعلومات الصحيحة لمساعدة المواطنين في التمييز بين الحقائق والشائعات، وده بيساهم في مواجهة الأخبار الزائفة اللي ممكن تسبب الفوضى أو الخوف.</p></div>
+<div class="drill" data-why="بالظبط! الحقيقة معلومة صحيحة يمكن إثباتها، والشائعة خبر غير صحيح يتناقله الناس دون معرفة مصدره."><div class="q">قول بصوت عالي: قوللي الفرق بين الحقيقة والشائعة.</div><div class="opts"><button class="opt" onclick="pk(this,0,0,'m2')">الحقيقة معلومة صحيحة يمكن إثباتها، والشائعة خبر غير صحيح يتناقله الناس من غير مصدر</button><button class="opt" onclick="pk(this,1,0,'m2')">مفيش فرق</button><button class="opt" onclick="pk(this,2,0,'m2')">الشائعة هي الحقيقة</button></div><div class="why" id="w-m2"></div></div>
+<h2>الكلمات المهمة</h2><div class="defs">
+<div class="deft"><b>المصادر الأولية</b> — المصادر الأولية: مصادر سُجلت في زمن وقوع الحدث، تتميز بالدقة، لكن يصعب الحصول عليها أحيانًا، مثل: الآثار والنقوش الأثرية والبرديات وكتابات المؤرخين.</div>
+<div class="deft"><b>المصادر الثانوية</b> — المصادر الثانوية: مصادر سُجلت بعد وقوع الحدث بفترة زمنية طويلة، وهي متوافرة ويسهل الحصول عليها، مثل: المقالات والكتب والموسوعات والأفلام التاريخية.</div>
+<div class="deft"><b>الآثار</b> — الآثار: كل ما تركه القدماء من مبانٍ وتماثيل وأدوات وغيرها.</div>
+<div class="deft"><b>النقوش الأثرية</b> — النقوش الأثرية: تشمل الصور والكتابات والرموز المحفورة على الحجر وغيره.</div>
+<div class="deft"><b>البرديات</b> — البرديات: أحد أنواع الورق ابتكره المصريون القدماء لتسجيل أخبارهم وأحداث حياتهم، صُنع من نبات البردي الذي ينمو على ضفاف نهر النيل.</div>
+<div class="deft"><b>الحقائق</b> — الحقائق: معلومات صحيحة تم التأكد منها، ويمكن إثباتها.</div>
+<div class="deft"><b>الشائعات</b> — الشائعات: الأخبار غير الصحيحة التي يتناقلها الناس دون معرفة مصدرها.</div>
+</div>
+<h2>تدريبات الكتاب</h2>
+<div class="card"><h3>أكمل</h3>
+<div class="drill" style="border-color:var(--g)" data-why="سُجلت وقت الحدث = أولية."><div class="q">المصادر التي سُجلت في زمن وقوع الحدث تُسمى المصادر ___.</div><div class="opts">
+<button class="opt" onclick="pk(this,0,0,'bk84426')">الأولية</button>
+<button class="opt" onclick="pk(this,1,0,'bk84426')">الثانوية</button>
+<button class="opt" onclick="pk(this,2,0,'bk84426')">الرقمية</button>
+</div><div class="why" id="w-bk84426"></div></div>
+<div class="drill" style="border-color:var(--g)" data-why="سُجلت بعد الحدث بفترة طويلة."><div class="q">المقالات والكتب والموسوعات والأفلام التاريخية من المصادر ___.</div><div class="opts">
+<button class="opt" onclick="pk(this,0,0,'bk51199')">الثانوية</button>
+<button class="opt" onclick="pk(this,1,0,'bk51199')">الأولية</button>
+<button class="opt" onclick="pk(this,2,0,'bk51199')">الأثرية</button>
+</div><div class="why" id="w-bk51199"></div></div>
+<div class="drill" style="border-color:var(--g)" data-why="البردي نبات ينمو على ضفاف النيل."><div class="q">نوع من الورق ابتكره المصريون القدماء لتسجيل أخبارهم هو ___.</div><div class="opts">
+<button class="opt" onclick="pk(this,0,0,'bk60596')">البرديات</button>
+<button class="opt" onclick="pk(this,1,0,'bk60596')">النقوش</button>
+<button class="opt" onclick="pk(this,2,0,'bk60596')">الآثار</button>
+</div><div class="why" id="w-bk60596"></div></div>
+<div class="drill" style="border-color:var(--g)" data-why="محفورة على الحجر وغيره."><div class="q">الصور والكتابات والرموز المحفورة على الحجر تُسمى ___.</div><div class="opts">
+<button class="opt" onclick="pk(this,0,0,'bk69255')">النقوش الأثرية</button>
+<button class="opt" onclick="pk(this,1,0,'bk69255')">البرديات</button>
+<button class="opt" onclick="pk(this,2,0,'bk69255')">الموسوعات</button>
+</div><div class="why" id="w-bk69255"></div></div>
+<div class="drill" style="border-color:var(--g)" data-why="غير صحيحة وبلا مصدر."><div class="q">الأخبار غير الصحيحة التي يتناقلها الناس دون معرفة مصدرها تُسمى ___.</div><div class="opts">
+<button class="opt" onclick="pk(this,0,0,'bk63698')">الشائعات</button>
+<button class="opt" onclick="pk(this,1,0,'bk63698')">الحقائق</button>
+<button class="opt" onclick="pk(this,2,0,'bk63698')">الآراء</button>
+</div><div class="why" id="w-bk63698"></div></div>
+</div>
+<div class="card"><h3>صح وغلط</h3>
+<div class="drill" style="border-color:var(--g)" data-why="صح: لأنها سُجلت وقت وقوع الحدث."><div class="q">المصادر الأولية تتميز بالدقة.</div><div class="opts">
+</div><div class="why" id="w-bk6092"></div></div>
+<div class="drill" style="border-color:var(--g)" data-why="غلط: يصعب الحصول عليها أحيانًا."><div class="q">يسهل الحصول على المصادر الأولية دائمًا.</div><div class="opts">
+</div><div class="why" id="w-bk91622"></div></div>
+<div class="drill" style="border-color:var(--g)" data-why="صح: عاصروا الحدث فسجلوه في زمنه."><div class="q">كتابات المؤرخين الذين عاصروا الحدث من المصادر الأولية.</div><div class="opts">
+</div><div class="why" id="w-bk91086"></div></div>
+<div class="drill" style="border-color:var(--g)" data-why="صح: ده المعيار الأساسي."><div class="q">التمييز بين المصادر الأولية والثانوية يعتمد على زمن إنتاج المصدر.</div><div class="opts">
+</div><div class="why" id="w-bk72598"></div></div>
+<div class="drill" style="border-color:var(--g)" data-why="غلط: دي الآراء، أما الحقائق فمعلومات صحيحة يمكن إثباتها."><div class="q">الحقائق تعبّر عن وجهات نظر شخصية.</div><div class="opts">
+</div><div class="why" id="w-bk4159"></div></div>
+<div class="drill" style="border-color:var(--g)" data-why="صح: لمساعدتهم في التمييز بين الحقائق والشائعات."><div class="q">تحرص الدولة على تقديم المعلومات الصحيحة للمواطنين.</div><div class="opts">
+</div><div class="why" id="w-bk64270"></div></div>
+</div>
+<div class="card"><h3>صنّف العبارة</h3>
+<div class="drill" style="border-color:var(--g)" data-why="معلومة علمية يمكن إثباتها."><div class="q">الشمس تشرق من الشرق وتغرب من الغرب.</div><div class="opts">
+<button class="opt" onclick="pk(this,0,0,'bk48688')">حقيقة</button>
+<button class="opt" onclick="pk(this,1,0,'bk48688')">رأي</button>
+<button class="opt" onclick="pk(this,2,0,'bk48688')">شائعة</button>
+</div><div class="why" id="w-bk48688"></div></div>
+<div class="drill" style="border-color:var(--g)" data-why="دي وظيفة المدرسة المعروفة."><div class="q">المدرسة مكان للتعلم وتنمية المهارات.</div><div class="opts">
+<button class="opt" onclick="pk(this,0,0,'bk65470')">حقيقة</button>
+<button class="opt" onclick="pk(this,1,0,'bk65470')">رأي</button>
+<button class="opt" onclick="pk(this,2,0,'bk65470')">شائعة</button>
+</div><div class="why" id="w-bk65470"></div></div>
+<div class="drill" style="border-color:var(--g)" data-why="تفضيل شخصي، مش معلومة مثبتة."><div class="q">الذهاب إلى الحديقة أفضل من الذهاب إلى النادي.</div><div class="opts">
+<button class="opt" onclick="pk(this,0,1,'bk7707')">حقيقة</button>
+<button class="opt" onclick="pk(this,1,1,'bk7707')">رأي</button>
+<button class="opt" onclick="pk(this,2,1,'bk7707')">شائعة</button>
+</div><div class="why" id="w-bk7707"></div></div>
+<div class="drill" style="border-color:var(--g)" data-why="الجمال حكم شخصي."><div class="q">مدينة الغردقة أجمل مدينة في العالم.</div><div class="opts">
+<button class="opt" onclick="pk(this,0,1,'bk78555')">حقيقة</button>
+<button class="opt" onclick="pk(this,1,1,'bk78555')">رأي</button>
+<button class="opt" onclick="pk(this,2,1,'bk78555')">شائعة</button>
+</div><div class="why" id="w-bk78555"></div></div>
+<div class="drill" style="border-color:var(--g)" data-why="خبر غير صحيح يتناقله الناس بلا مصدر."><div class="q">التطعيمات تسبب الأمراض للأطفال.</div><div class="opts">
+<button class="opt" onclick="pk(this,0,2,'bk95090')">حقيقة</button>
+<button class="opt" onclick="pk(this,1,2,'bk95090')">رأي</button>
+<button class="opt" onclick="pk(this,2,2,'bk95090')">شائعة</button>
+</div><div class="why" id="w-bk95090"></div></div>
+<div class="drill" style="border-color:var(--g)" data-why="شائعة منتشرة وليست معلومة صحيحة."><div class="q">استخدام النظارة الطبية يضعف النظر تدريجيًا بمرور الوقت.</div><div class="opts">
+<button class="opt" onclick="pk(this,0,2,'bk21759')">حقيقة</button>
+<button class="opt" onclick="pk(this,1,2,'bk21759')">رأي</button>
+<button class="opt" onclick="pk(this,2,2,'bk21759')">شائعة</button>
+</div><div class="why" id="w-bk21759"></div></div>
+</div>
+<div class="card"><h3>ما المقصود بـ؟</h3>
+<div class="drill" style="border-color:var(--g)" data-why="سُجلت وقت الحدث."><div class="q">ما المقصود بالمصادر الأولية؟</div><div class="opts">
+</div><div class="why" id="w-bk59522"></div></div>
+<div class="drill" style="border-color:var(--g)" data-why="سُجلت بعد الحدث."><div class="q">ما المقصود بالمصادر الثانوية؟</div><div class="opts">
+</div><div class="why" id="w-bk55188"></div></div>
+<div class="drill" style="border-color:var(--g)" data-why="صحيحة وقابلة للإثبات."><div class="q">ما المقصود بالحقائق؟</div><div class="opts">
+</div><div class="why" id="w-bk41101"></div></div>
+<div class="drill" style="border-color:var(--g)" data-why="غير صحيحة وبلا مصدر."><div class="q">ما المقصود بالشائعات؟</div><div class="opts">
+</div><div class="why" id="w-bk86427"></div></div>
+</div>
+<div class="card"><h3>بم تفسر وأجيبي</h3>
+<div class="drill" style="border-color:var(--g)" data-why="الدقة لأنها معاصرة للحدث."><div class="q">بم تفسر: أهمية المصادر الأولية؟</div><div class="opts">
+</div><div class="why" id="w-bk70596"></div></div>
+<div class="drill" style="border-color:var(--g)" data-why="ثلاث فوائد معروفة."><div class="q">بم تفسر: أهمية جمع المعلومات من مصادر متعددة وموثوقة؟</div><div class="opts">
+</div><div class="why" id="w-bk70245"></div></div>
+<div class="drill" style="border-color:var(--g)" data-why="التمييز بين الصح والزائف."><div class="q">بم تفسر: حرص الدولة على تقديم معلومات صحيحة للمواطنين؟</div><div class="opts">
+</div><div class="why" id="w-bk45674"></div></div>
+<div class="drill" style="border-color:var(--g)" data-why="أي نصيحة عملية حقيقية."><div class="q">اكتب نصيحة لأصدقائك عن التعامل مع الأخبار على الإنترنت.</div><div class="opts">
+</div><div class="why" id="w-bk4699"></div></div>
+</div><script>
+function pk(btn,k,ans,id){
+  const box=btn.closest('.drill'); if(box.dataset.done) return; box.dataset.done=1;
+  const opts=[...box.querySelectorAll('.opt')];
+  opts.forEach((b,idx)=>{b.disabled=true; if(idx===ans) b.classList.add('right');});
+  if(k!==ans) btn.classList.add('wrong');
+  const w=document.getElementById('w-'+id); if(w){ const why=box.dataset.why||''; w.innerHTML = (k===ans?'صح. ':'الإجابة الصح: '+opts[ans].textContent+'. ')+why; w.classList.add('on'); }
+}
+</script>
+<div class="card" style="text-align:center"><a class="btn" href="u1l4_quiz.html">ابدأ الاختبار</a></div>
+</div></body></html>

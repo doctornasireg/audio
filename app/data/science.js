@@ -26,10 +26,10 @@ window.SCIENCE = {
   ];
 
   S.sections = [
-    { id: 'k1', name: 'إيه اللي بيعمل الصوت؟', a: 0, b: 135, img: 'img/topic_k1.jpg' },
-    { id: 'k2', name: 'تجارب بإيدينا', a: 135, b: 270, img: 'img/topic_k2.jpg' },
-    { id: 'k3', name: 'الصوت بيوصل لودنك إزاي؟', a: 270, b: 405, img: 'img/topic_k3.jpg' },
-    { id: 'k4', name: 'الخلاصة', a: 405, b: 540, img: 'img/topic_k4.jpg' }
+    { id: 'k1', name: 'إيه اللي بيعمل الصوت؟', a: 0, b: 135, },
+    { id: 'k2', name: 'تجارب بإيدينا', a: 135, b: 270, },
+    { id: 'k3', name: 'الصوت بيوصل لودنك إزاي؟', a: 270, b: 405, },
+    { id: 'k4', name: 'الخلاصة', a: 405, b: 540, }
   ];
 
   // أسئلة الفهم
@@ -135,13 +135,13 @@ window.SCIENCE = {
   S.book = {
     maps: [],
     groups: [
-      { id: 'sci_tf', title: 'صح وغلط', page: 'أسئلة كتاب المدرسة', items: [
+      { id: 'sci_tf', title: 'صح وغلط', page: 'أسئلة', items: [
         { q: 'اهتزازات الصوت لا تنتقل في الهواء.', en: 'Sound vibrations do not travel in air.', a: 'خطأ', w: 'غلط: اهتزازات الصوت بتنتقل في الهوا، والهوا هو اللي بينقلها لحد ودنك.' },
         { q: 'يمكن لجسم أن يُصدر صوتاً دون أن يهتز.', en: 'An object can produce a sound without vibrating.', a: 'خطأ', w: 'غلط: مفيش صوت من غير اهتزاز.' },
         { q: 'عندما تلمس حنجرتك دون أن تتكلم، تشعر باهتزازها.', en: 'When you touch your throat without speaking, you feel it vibrating.', a: 'خطأ', w: 'غلط: الحنجرة بتهتز لما بتتكلم بس.' },
         { q: 'لا يصدر صوت إذا كان اهتزاز الجسم ضعيفاً.', en: 'No sound is produced if the vibration of an object is slight.', a: 'خطأ', w: 'غلط: الاهتزاز الضعيف برضه بيطلّع صوت، حتى لو مش باين.' }
       ] },
-      { id: 'sci_fill', title: 'أكمل', page: 'أسئلة كتاب المدرسة', items: [
+      { id: 'sci_fill', title: 'أكمل', page: 'أسئلة', items: [
         { q: 'When an object vibrates, it produces a ___ and this movement is called ___.', say: 'اقرأ الجملة بالإنجليزي، واختاري اللي يكملها صح.', a: 'sound, vibration',
           choices: ['sound, vibration', 'light, heat', 'water, air'], w: 'الجسم لما بيهتز بيطلّع صوت (sound)، والحركة السريعة دي اسمها اهتزاز (vibration).' },
         { q: 'When the vibration stops, the ___.', say: 'اقرأ الجملة بالإنجليزي، واختاري اللي يكملها صح.', a: 'sound stops',
@@ -151,12 +151,12 @@ window.SCIENCE = {
         { q: 'When a thing makes a sound, it shakes finely. This movement is called ___.', say: 'اقرأ الجملة بالإنجليزي، واختاري اللي يكملها صح.', a: 'vibration',
           choices: ['vibration', 'transmission', 'flick'], w: 'الكلمة اللي بتوصف الحركة السريعة رايح جاي هي vibration.' }
       ] },
-      { id: 'sci_reason', title: 'اشرح السبب', page: 'أسئلة كتاب المدرسة', items: [
+      { id: 'sci_reason', title: 'اشرح السبب', page: 'أسئلة', items: [
         { q: 'الصوت اللي بتعمله المسطرة وهي بتهتز بيقف لما تمسكيها بإيدك. اشرح السبب.',
           en: 'Give a reason: the sound made by a vibrating ruler stops when you hold it with your hand.', a: 'إيدك وقّفت اهتزاز المسطرة، والاهتزاز لما يقف الصوت يقف.',
           choices: ['إيدك وقّفت اهتزاز المسطرة، والاهتزاز لما يقف الصوت يقف.', 'المسطرة خلص منها الصوت.', 'إيدك سخّنت المسطرة.'], choicesEn: ['Your hand stops the ruler from vibrating, and when the vibration stops the sound stops.', 'The ruler has run out of sound.', 'Your hand heated the ruler.'], w: 'دايماً جاوب بالسبب: إيدك منعت المسطرة إنها تهتز، ومن غير اهتزاز مفيش صوت.' }
       ] },
-      { id: 'sci_what', title: 'إيه اللي يحصل؟', page: 'أسئلة كتاب المدرسة', items: [
+      { id: 'sci_what', title: 'إيه اللي يحصل؟', page: 'أسئلة', items: [
         { q: 'إيه اللي يحصل لما الاهتزازات توصل للودن؟',
           en: 'What happens when vibrations reach the ear?', a: 'بنسمع الصوت',
           choices: ['بنسمع الصوت', 'بنشوف النور', 'مفيش حاجة'], choicesEn: ['We hear the sound', 'We see the light', 'Nothing happens'], w: 'الاهتزاز لما يوصل للودن، الودن بتحس بيه ومخّنا بيفهمه على إنه صوت.' },
@@ -170,7 +170,7 @@ window.SCIENCE = {
           en: 'What do you feel when you touch the triangle with your finger after striking it?', a: 'بحس بالاهتزاز، والصوت بيقف',
           choices: ['بحس بالاهتزاز، والصوت بيقف', 'بحس إنه سخن', 'مفيش حاجة خالص'], choicesEn: ['I feel the vibration, and the sound stops', 'I feel that it is hot', 'Nothing at all'], w: 'صباعك بيوقّف الاهتزاز فالصوت بيقف، وده بيثبت إن الصوت وراه اهتزاز.' }
       ] },
-      { id: 'sci_order', title: 'رتّب', page: 'أسئلة كتاب المدرسة', items: [
+      { id: 'sci_order', title: 'رتّب', page: 'أسئلة', items: [
         { q: 'صوت العود بيوصل لودنك إزاي؟ إيه أول خطوة؟',
           en: 'Arrange: how the sound of the lute is heard.', a: 'أوتار العود تهتز',
           choices: ['أوتار العود تهتز', 'الاهتزاز يوصل للودن', 'الهوا اللي حواليه يهتز'], choicesEn: ['The strings of the lute vibrate', 'The vibration reaches the ear', 'The air around it vibrates'], w: 'الترتيب: الوتر يهتز، بعدين الهوا اللي حواليه يهتز، بعدين الاهتزاز يمشي في الهوا، وأخيراً يوصل للودن فنسمع.' }

@@ -75,19 +75,7 @@ function norm(s) {
 /* ---------- صوت المعلم ----------
    الصوت بيمشي على مرحلتين: الأول ملف صوت جاهز (مضمون على أندرويد كروم)،
    ولو مفيش ملف للنص بنستخدم صوت المتصفح بعد ما نصلّحه. */
-let VER = '118';
-function verFromCache() {
-  try {
-    fetch('sw.js', { cache: 'no-store' }).then(r => r.text()).then(t => {
-      const m = /tutor-v(\d+)/.exec(t);
-      if (!m) return;
-      VER = m[1];
-      const el = document.getElementById('ver');
-      if (el) el.textContent = 'نسخة ' + AR(VER);
-    }).catch(() => {});
-  } catch (e) {}
-}
-verFromCache();
+const VER = '105';
 const VOICE_MAP = (window.VOICE || {});
 // التطبيق قاعد في مكانه. باكات الصوت الكبيرة بس بتتحمّل من هوست تاني،
 // ولو الهوست مش موجود بنرجع لصوت الجهاز عادي.
@@ -517,7 +505,6 @@ function mapSvg(pin, num, noLbl) {
 /* ---------- أسئلة الدرس 3 ---------- */
 let Q = Object.fromEntries(L3.quiz.map(q => [q.id, q]));
 let QLIST = L3.quiz.slice();   // أسئلة اختبار الفهم بالترتيب
-let DRILLS = [];
 
 // نقاط التوقّف الصوتية: السؤال بيتقرا مرة واحدة، والطالبة تجاوب بصوتها أو بالضغط.
 const has = (t, re) => re.test(t);
@@ -542,20 +529,20 @@ let MIC = {
 
 /* ---------- أجزاء الدرس: أي جزء فين في الفيديو ---------- */
 let SECTIONS = [
-  { id: 'i1', name: 'المقدمة', a: 0, b: 22.62, img: 'img/sec_i1.jpg' },
-  { id: 'f1', name: 'الأراضي المرتفعة', a: 22.62, b: 37.88, img: 'img/sec_f1.jpg' },
-  { id: 'f2', name: 'الجبل', a: 37.88, b: 54.5, img: 'img/sec_f2.jpg' },
-  { id: 'f3', name: 'التل', a: 54.5, b: 72.44, img: 'img/sec_f3.jpg' },
-  { id: 'f4', name: 'الهضبة', a: 72.44, b: 90.46, img: 'img/sec_f4.jpg' },
-  { id: 'f5', name: 'إزاي تفرق بينهم', a: 90.46, b: 108.68, img: 'img/sec_f5.jpg' },
-  { id: 'f6', name: 'سانت كاترين والمقطم', a: 108.68, b: 127.22, img: 'img/sec_f6.jpg' },
-  { id: 's1', name: 'الجزيرة', a: 127.22, b: 143.92, img: 'img/sec_s1.jpg' },
-  { id: 's2', name: 'شبه الجزيرة', a: 143.92, b: 174.16, img: 'img/sec_s2.jpg' },
-  { id: 'd1', name: 'المنخفض', a: 174.16, b: 203.52, img: 'img/sec_d1.jpg' },
-  { id: 'p1', name: 'السهل الفيضي', a: 203.52, b: 248.38, img: 'img/sec_p1.jpg' },
-  { id: 'c1', name: 'السهل الساحلي', a: 248.38, b: 281.82, img: 'img/sec_c1.jpg' },
-  { id: 'w1', name: 'البحر والبحيرة والنهر', a: 281.82, b: 320.06, img: 'img/sec_w1.jpg' },
-  { id: 'r1', name: 'المراجعة', a: 320.06, b: 356.78, img: 'img/sec_r1.jpg' },
+  { id: 'i1', name: 'المقدمة', a: 0, b: 22.62, },
+  { id: 'f1', name: 'الأراضي المرتفعة', a: 22.62, b: 37.88, },
+  { id: 'f2', name: 'الجبل', a: 37.88, b: 54.5, },
+  { id: 'f3', name: 'التل', a: 54.5, b: 72.44, },
+  { id: 'f4', name: 'الهضبة', a: 72.44, b: 90.46, },
+  { id: 'f5', name: 'إزاي تفرق بينهم', a: 90.46, b: 108.68, },
+  { id: 'f6', name: 'سانت كاترين والمقطم', a: 108.68, b: 127.22, },
+  { id: 's1', name: 'الجزيرة', a: 127.22, b: 143.92, },
+  { id: 's2', name: 'شبه الجزيرة', a: 143.92, b: 174.16, },
+  { id: 'd1', name: 'المنخفض', a: 174.16, b: 203.52, },
+  { id: 'p1', name: 'السهل الفيضي', a: 203.52, b: 248.38, },
+  { id: 'c1', name: 'السهل الساحلي', a: 248.38, b: 281.82, },
+  { id: 'w1', name: 'البحر والبحيرة والنهر', a: 281.82, b: 320.06, },
+  { id: 'r1', name: 'المراجعة', a: 320.06, b: 356.78, },
 ];
 let SEC = Object.fromEntries(SECTIONS.map(s => [s.id, s]));
 // صورة الجزء اللي بيتكلم عن كل سؤال، عشان المراجعة تبقى بالصور مش بالكلام بس
@@ -612,8 +599,6 @@ function videoPartFor(lessonId, secId) {
   const sec = (typeof SEC === 'object' && SEC) ? (SEC[secId] || {}) : {};
   if (!vp.length) return { vp: vp, k: 0, at: null };
   if (own.length) {
-    // درس بملف فيديو واحد: الجزء بيفتح من وقته هو جوه الفيديو
-    if (own.length === 1) return { vp: vp, k: 0, at: (typeof sec.a === 'number' ? sec.a : null) };
     const idx = SECTIONS.findIndex(x => x.id === secId);
     return { vp: vp, k: Math.max(0, Math.min(vp.length - 1, idx)), at: null };
   }
@@ -746,19 +731,13 @@ function goBack() {
   bgo(t.n, t.a);
 }
 function wireBackBar() {
-  // زرار رجوع واحد بس في الصفحة
-  $app.querySelectorAll('.backbar').forEach(function (n) { n.remove(); });
-  if ($app.querySelector('#back')) { const g0 = $app.querySelector('#gback'); if (g0) g0.remove(); return; }
-  if ($app.querySelector('#gback')) return;
-  if (BNAV.length < 2) {
-    // أول صفحة في التطبيق: زرار رجوع برضه، بيرجع للرئيسية
-    if ($app.querySelector('.home') || $app.dataset.home === '1') return;
-  }
+  if (BNAV.length < 2) return;
+  if ($app.querySelector('#back') || $app.querySelector('#gback')) return;
   const bar = document.createElement('div');
   bar.className = 'backbar';
   const b = document.createElement('button');
   b.className = 'btn alt small'; b.id = 'gback'; b.textContent = 'رجوع ↩';
-  b.onclick = function () { if (BNAV.length >= 2) goBack(); else home(); };
+  b.onclick = function () { goBack(); };
   bar.appendChild(b);
   $app.insertBefore(bar, $app.firstChild);
 }
@@ -906,7 +885,8 @@ function intro(lessonId) {
     <div class="row"><button class="btn" id="go">يلا نبدأ ◀</button></div>
   </div>
   <div class="grid">
-    <button class="tile quiet" data-o="session"><h3>شرح تفاعلي من غير فيديو</h3><p>بطاقات وسؤال بين كل جزء</p></button>
+    <button class="tile" data-o="video"><h3>شرح الدرس بالفيديو</h3><p>${vids.length ? AR(vids.length) + ' أجزاء فيديو ورا بعض' : 'الفيديو لسه مش جاهز'}</p></button>
+    <button class="tile" data-o="session"><h3>شرح تفاعلي</h3><p>بطاقات وسؤال بين كل جزء</p></button>
     <button class="tile" data-o="defs"><h3>التعريفات بصوتك</h3><p>${AR(DEFS.length)} تعريف تحفظهم بالتسميع</p></button>
     <button class="tile" data-o="sections"><h3>ابدأ من جزء معيّن</h3><p>تختار الجزء اللي عايز تراجعه</p></button>
     <button class="tile" data-o="quick"><h3>اختبار سريع</h3><p>${AR(8)} أسئلة عشوائية من الدرس</p></button>
@@ -955,16 +935,12 @@ function sectionsPage(lessonId) {
   h(`<div class="top"><h1>أجزاء الدرس</h1><button class="btn alt small" id="back">رجوع ↩</button></div>
   <p>${videoSrcs(lessonId).length ? 'اضغط على أي جزء، والفيديو بتاعه هيشتغل من مكانه.' : 'اضغط على أي جزء، وهنشغله من مكانه بالظبط.'}</p>
   <div class="secs">${SECTIONS.map(s => `<button class="sectile" data-sec="${s.id}">
-      ${s.img ? `<img src="${s.img}" alt="">` : '<span class="noimg" aria-hidden="true">◼</span>'}<span>${esc(s.name)}</span></button>`).join('')}</div>`);
+      <img src="${s.img}" alt=""><span>${esc(s.name)}</span></button>`).join('')}</div>`);
   document.getElementById('back').onclick = () => intro(lessonId);
   document.querySelectorAll('[data-sec]').forEach(b => b.onclick = () => {
-    const sec = SEC[b.dataset.sec] || {};
-    // جزء مش موجود في الفيديو (زي التدريبات) بيفتح مكانه في التطبيق
-    if (sec.app === 'drills') return drillsPage();
-    if (sec.app === 'tests') return testsHome();
     const pick = videoPartFor(lessonId, b.dataset.sec);
     if (pick.vp.length) return partsPlay(CUR.title, pick.vp, lessonId, () => sectionsPage(lessonId), pick.k, pick.at);
-    beginSession(lessonId, true, sec.a);
+    beginSession(lessonId, true, (SEC[b.dataset.sec] || {}).a);
   });
 }
 
@@ -1722,9 +1698,11 @@ let DEFMIC = micSupported() ? 'on' : 'off';
 
 function defScreen(html, onExit) {
   stopSpeak();
-  h(`<div class="top"><h3>${esc(CUR.short)} · حفظ التعريفات</h3><button class="btn alt small" id="back">رجوع ↩</button></div>${html}`);
-  const b = document.getElementById('back');
+  h(`<div class="top"><h3>${esc(CUR.short)} · حفظ التعريفات</h3><button class="btn alt small" id="dq">رجوع ↩</button><button class="btn alt small" id="dhome">الرئيسية</button></div>${html}`);
+  const b = document.getElementById('dq');
   if (b) b.onclick = () => { Meter.stop(); (onExit || defsHome)(); };
+  const hb = document.getElementById('dhome');
+  if (hb) hb.onclick = () => { Meter.stop(); home(); };
 }
 
 function defsHome() {
@@ -2042,7 +2020,7 @@ function defCard(k) {
       <div class="row" style="justify-content:center;margin-top:12px">
         <button class="btn small" id="done2" style="display:none">خلصت ✔</button>
         <button class="btn alt small" id="said" style="display:none">قلتها ✔</button>
-        <button class="btn alt small" id="reveal" disabled title="اسمعك الأول، وبعدين يظهر التعريف">وريني التعريف</button>
+        <button class="btn alt small" id="reveal">وريني التعريف</button>
       </div>
     </div>`);
   const q = (s) => document.querySelector(s);
@@ -2110,9 +2088,8 @@ function defCard(k) {
   }
   q('#dm').onclick = async () => {
     const m = q('#dm'), dp = q('#dp');
-    if (!m) return;
-    if (window.__dmic) { try { window.__dmic.stoppedByUser = true; window.__dmic.stop(); } catch (e) {} return; }
-    stopSpeak(); m.classList.add('on');
+    if (!m || m.disabled) return;
+    stopSpeak(); m.classList.add('on'); m.disabled = true;
     dp.textContent = 'بسمعك… قول ورايا';
     q('#done2').style.display = 'inline-block';
     const dres = q('#dres');
@@ -2120,7 +2097,6 @@ function defCard(k) {
     const lvl = q('#lvl'); if (lvl) lvl.classList.add('anim');
     setTimeout(() => { const l = q('#live'); if (l) { try { l.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {} } }, 200);
     const ctl = {};
-    window.__dmic = ctl;
     window.__recLang = DEF_LANG;
     const pr = listenLong(45000, ctl, (txt) => {
       const l = q('#live'); if (l) l.textContent = txt || 'بسمعك… اتكلم';
@@ -2129,21 +2105,14 @@ function defCard(k) {
     }, (st) => { const hn = q('#lhint'); if (hn && st === 'again') hn.textContent = 'بسمعك تاني…'; });
     q('#done2').onclick = () => { try { ctl.stop(); } catch (e) {} };
     const r = await pr;
-    window.__dmic = null;
     window.__recLang = '';
     if (lvl) lvl.classList.remove('anim');
     m.classList.remove('on'); m.disabled = false;
     const dn = q('#done2'); if (dn) dn.style.display = 'none';
-    // ضغطة تانية على المايك = وقّف السمع ورجّع الصفحة زي ما كانت
-    if (ctl.stoppedByUser) {
-      const dres = q('#dres'); if (dres) dres.innerHTML = '';
-      if (dp) dp.textContent = 'اضغط على الميكروفون، وقول التعريف بصوتك';
-      return;
-    }
     tries++;
     const raw = String(r.text || '').replace(/\s+/g, ' ').trim();
     if (r.err === 'unsupported') DEFMIC = 'off';
-    if (raw && norm(raw).length >= 2) { const rv = q('#reveal'); if (rv) rv.disabled = false; return showDiff(raw); }
+    if (raw && norm(raw).length >= 2) return showDiff(raw);
     return micFail(r, raw);
   };
 }
@@ -2209,7 +2178,7 @@ function useLesson(id) {
   if (id === 'arabic-u3l3' && ar1.quiz && ar1.quiz.length) {
     Q = Object.fromEntries(ar1.quiz.map(q => [q.id, q]));
     QLIST = ar1.quiz.slice();
-    DEFS = (ar1.defs || []).map(function(d){ return (d && d.term) ? d : { term: (d && (d.w || d.q)) || '', def: (d && (d.m || d.a)) || '' }; });
+    DEFS = (ar1.defs || []).slice();
     BOOK = ar1.book || { groups: [], maps: [] };
     SECTIONS = ar1.sections.slice();
     SEC = Object.fromEntries(SECTIONS.map(s => [s.id, s]));
@@ -2217,7 +2186,6 @@ function useLesson(id) {
     SEGMENTS = ar1.segments.slice();
     MIC = ar1.mic || {};
     PARTS = [];
-    DRILLS = (ar1.drills || []).slice();
     CARDS = ar1.cards || {};
     CUR = { id: 'arabic-u3l3', subject: 'arabic', title: ar1.title, short: ar1.short, hasMap: false };
     return;
@@ -2605,13 +2573,12 @@ function sciPlay() {
     <video id="lv" playsinline controls preload="auto"></video>
     <div class="attnov" id="attnov"><div class="attnbox"><h2>بص على الشاشة</h2><p>الفيديو واقف، وهيكمل لوحده أول ما ترجع تبص.</p></div></div>
   </div>
-  ${parts.length > 1 ? `<p class="note" id="pt">الجزء ١ من ${AR(parts.length)}</p>` : ''}`);
+  <p class="note" id="pt">الجزء ١ من ${AR(parts.length)}</p>`);
   const v = document.getElementById('lv');
   const pt = document.getElementById('pt');
   const ov = document.getElementById('attnov');
   let i = 0, pausedByAtt = false;
-  const setPt = (txt) => { if (pt) pt.textContent = txt; };
-  const setPart = (k) => { i = k; v.src = parts[i]; setPt('الجزء ' + AR(i + 1) + ' من ' + AR(parts.length)); };
+  const setPart = (k) => { i = k; v.src = parts[i]; pt.textContent = 'الجزء ' + AR(i + 1) + ' من ' + AR(parts.length); };
   setPart(0);
   v.addEventListener('ended', () => {
     if (i + 1 < parts.length) { setPart(i + 1); v.play().catch(() => {}); return; }
@@ -2642,73 +2609,32 @@ function partsPlay(title, parts, lessonId, backFn, startIdx, startAt) {
   const st = store();
   st.lessons[lessonId] = Object.assign({}, st.lessons[lessonId] || {}, { status: 'part', date: Date.now() });
   saveStore();
-  h(`<div class="fsplay" id="fswrap">
-    <video id="lv" playsinline preload="auto"></video>
+  h(`<div class="top"><h3>${esc(title)}</h3><button class="btn alt small" id="back">رجوع ↩</button></div>
+  <div class="sciwrap">
+    <video id="lv" playsinline controls preload="auto"></video>
     <div class="attnov" id="attnov"><div class="attnbox"><h2>بص على الشاشة</h2><p>الفيديو واقف، وهيكمل لوحده أول ما ترجع تبص.</p></div></div>
-    <button class="fsexit" id="back" aria-label="رجوع">✕</button>
-    <p class="rot" id="rot">لف الموبايل بالعرض</p>
-    <div class="fsctl" id="fsctl">
-      <button class="fsbtn" id="pp" aria-label="تشغيل">▶</button>
-      <input class="fsseek" id="seek" type="range" min="0" max="1000" value="0" aria-label="تقديم الفيديو">
-      <span class="fstime" id="tt">0:00 / 0:00</span>
-      <select class="fsspd" id="spd" aria-label="سرعة العرض"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
-    </div>
-    ${parts.length > 1 ? `<p class="fsnote" id="pt">الجزء ١ من ${AR(parts.length)}</p>` : ''}
-  </div>`);
+  </div>
+  <p class="note" id="pt">الجزء ١ من ${AR(parts.length)}</p>`);
   const v = document.getElementById('lv');
   const pt = document.getElementById('pt');
   const ov = document.getElementById('attnov');
-  const wrap = document.getElementById('fswrap');
-  const seek = document.getElementById('seek');
-  const tt = document.getElementById('tt');
-  const pp = document.getElementById('pp');
-  const spd = document.getElementById('spd');
-  const rot = document.getElementById('rot');
-  let i = 0, pausedByAtt = false, hideT = null, wasOrient = null;
-  const fmt = (x) => { if (!isFinite(x)) x = 0; const m = Math.floor(x / 60), q = Math.floor(x % 60); return m + ':' + String(q).padStart(2, '0'); };
-  const showCtl = () => {
-    wrap.classList.remove('hide');
-    clearTimeout(hideT);
-    if (!v.paused) hideT = setTimeout(() => wrap.classList.add('hide'), 2600);
-  };
-  const lockLand = () => {
-    try {
-      wasOrient = screen.orientation && screen.orientation.type;
-      const p = screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape');
-      if (p && p.catch) p.catch(() => { rot.style.display = 'block'; setTimeout(() => rot.style.display = 'none', 4500); });
-    } catch (e) { rot.style.display = 'block'; setTimeout(() => rot.style.display = 'none', 4500); }
-  };
-  const unlockLand = () => { try { screen.orientation && screen.orientation.unlock && screen.orientation.unlock(); } catch (e) {} };
-  lockLand();
-  v.addEventListener('timeupdate', () => {
-    if (v.duration) { seek.value = String(Math.round(v.currentTime / v.duration * 1000)); tt.textContent = fmt(v.currentTime) + ' / ' + fmt(v.duration); }
-  });
-  seek.addEventListener('input', () => { if (v.duration) { v.currentTime = v.duration * Number(seek.value) / 1000; showCtl(); } });
-  pp.onclick = () => { if (v.paused) v.play().catch(() => {}); else v.pause(); showCtl(); };
-  spd.onchange = () => { v.playbackRate = Number(spd.value); showCtl(); };
-  v.addEventListener('play', () => { pp.textContent = '❚❚'; showCtl(); });
-  v.addEventListener('pause', () => { pp.textContent = '▶'; wrap.classList.remove('hide'); clearTimeout(hideT); });
-  v.addEventListener('click', () => { if (v.paused) v.play().catch(() => {}); else v.pause(); showCtl(); });
-  const setPt = (txt) => { if (pt) pt.textContent = txt; };
+  let i = 0, pausedByAtt = false;
   const setPart = (k) => {
     i = k; v.src = parts[i];
-    setPt('الجزء ' + AR(i + 1) + ' من ' + AR(parts.length));
+    pt.textContent = 'الجزء ' + AR(i + 1) + ' من ' + AR(parts.length);
     prefetchPart(parts[i + 1]);
   };
   const first = Math.max(0, Math.min(parts.length - 1, startIdx || 0));
   setPart(first);
-  // الدرس اللي عنده ملف واحد بس: الوقت اللي جاي من الجزء هو مكانه في نفس الملف
-  const firstOff = (startAt == null) ? 0
-    : (PARTS[first] && PARTS[first].start != null) ? Math.max(0, startAt - PARTS[first].start)
-    : Math.max(0, startAt);
+  const firstOff = (startAt != null && PARTS[first] && PARTS[first].start != null) ? Math.max(0, startAt - PARTS[first].start) : 0;
   v.addEventListener('ended', () => {
     if (i + 1 < parts.length) { setPart(i + 1); v.play().catch(() => {}); return; }
     const s2 = store();
     s2.lessons[lessonId] = Object.assign({}, s2.lessons[lessonId] || {}, { status: 'done', date: Date.now() });
     saveStore();
-    setPt('خلصنا الفيديو ✔');
+    pt.textContent = 'خلصنا الفيديو ✔';
   });
-  document.getElementById('back').onclick = () => { try { Attention.stop(); } catch (e) {} unlockLand(); backFn(); };
+  document.getElementById('back').onclick = () => { try { Attention.stop(); } catch (e) {} backFn(); };
   if (firstOff > 0.1) {
     const go = () => { try { v.currentTime = firstOff; } catch (e) {} v.play().catch(() => {}); };
     if (v.readyState >= 1) go(); else v.addEventListener('loadedmetadata', go, { once: true });
@@ -2781,12 +2707,6 @@ function mapRun(m) {
 }
 
 /* ---------- اختبار الفهم كله ---------- */
-function drillsPage() {
-  const pool = (DRILLS && DRILLS.length) ? DRILLS : QLIST.filter(q => q.sec === 'r4');
-  if (!pool.length) return examAll();
-  return examAll(null, pool.slice(), 'التدريبات');
-}
-
 function examAll(n, pool, label) {
   endSession(true); stopSpeak();
   const TITLE = label || 'اختبار الفهم';
@@ -2874,18 +2794,15 @@ function reviewPage() {
     <p class="note">${rv.fromWrong ? AR(rv.fromWrong) + ' سؤال من اللي محتاجين مراجعة' : AR(rv.pool.length) + ' سؤال من الدرس'}</p>
     <div class="row" style="margin-top:12px"><button class="btn" id="rvgo">يلا نراجع ◀</button></div></div>` : ''}
   <div class="card"><h3>كل جزء بصورة</h3><p class="note">اضغط على أي صورة تشغّل الجزء بتاعها.</p>
-    <div class="secs">${SECTIONS.map(sec => `<button class="sectile" data-sec="${sec.id}">${sec.img ? `<img src="${sec.img}" alt="">` : '<span class="noimg" aria-hidden="true">◼</span>'}<span>${esc(sec.name)}</span></button>`).join('')}</div>
+    <div class="secs">${SECTIONS.map(sec => `<button class="sectile" data-sec="${sec.id}"><img src="${sec.img}" alt=""><span>${esc(sec.name)}</span></button>`).join('')}</div>
   </div>`);
   document.getElementById('back').onclick = testsHome;
   const go = document.getElementById('rvgo');
   if (go) go.onclick = () => examAll(null, rv.pool, 'المراجعة');
   document.querySelectorAll('[data-sec]').forEach(b => b.onclick = () => {
-    const sec = SEC[b.dataset.sec] || {};
-    if (sec.app === 'drills') return drillsPage();
-    if (sec.app === 'tests') return testsHome();
     const pick = videoPartFor(CUR.id, b.dataset.sec);
     if (pick.vp.length) return partsPlay(CUR.title, pick.vp, CUR.id, reviewPage, pick.k, pick.at);
-    beginSession(CUR.id, true, sec.a);
+    beginSession(CUR.id, true, (SEC[b.dataset.sec] || {}).a);
   });
 }
 
