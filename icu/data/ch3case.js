@@ -74,7 +74,7 @@ window.CH3_CASE = {
         {"t": "Only if he is ventilated", "why": "Wrong. Severity is not a condition for the antiviral here."},
         {"t": "Oseltamivir or zanamivir, irrespective of disease severity or duration of illness", "ok": true, "why": "Correct. The figure adds oseltamivir or zanamivir when the patient tested positive for influenza, irrespective of severity or duration of illness."}
       ]},
-    { q: "Step 9. Old book, kept as the starred addition: in the old risk-group algorithm, which group is he in, and what does it give?",
+    { old: true, q: "Step 9. Older edition, kept as the starred addition: in the old risk-group algorithm, which group is he in, and what does it give?",
       o: [
         {"t": "No risk group: ertapenem 1 g every 24 hours plus one macrolide or quinolone, here azithromycin 500 mg every 24 hours", "ok": true, "why": "Correct. He has none of the Pseudomonas risk factors and none of the MRSA risk factors in Table 2, so he falls in the no risk group, and Table 3 gives ertapenem 1 g/24 h plus one of the four macrolides or quinolones."},
         {"t": "Pseudomonas risk group: cefepime plus a macrolide", "why": "Wrong. He has no prior antimicrobials in the last 3 months, no recent hospitalization as the old table counts it for Pseudomonas risk, no structural lung disease, no immunosuppression and no prior Pseudomonas isolation."},

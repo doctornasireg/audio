@@ -42,11 +42,11 @@ window.CH3_RECALL = [
   { q: "Name the two major and the nine minor ATS criteria.", a: "Major: septic shock with need for vasopressors, and respiratory failure requiring mechanical ventilation. Minor: respiratory rate 30 or more per minute, hypotension requiring aggressive fluid resuscitation, hypothermia with core temperature below 36 C, PaO2/FiO2 below 250, confusion or disorientation, uremia with blood urea nitrogen above 20 mg/dl, multilobar infiltrate, leukopenia with white cell count below 4,000 cells/ul, and thrombocytopenia with platelet count below 100,000/ul." },
   { q: "What did the IDSA 2019 guideline recommend about PSI, CURB-65 and ATS?", a: "Use PSI over CURB-65 to identify which patients can be treated as outpatients and which need hospital admission, and use the ATS criteria to identify severe CAP that will need ICU admission." },
   { q: "Which patients are at high risk of a multidrug resistant organism?", a: "A patient with a history of colonization and/or infection with MRSA or Pseudomonas aeruginosa within the past year, or a patient whose risk is high by the local protocol or by the PES score, where a PES score of 5 or more indicates high risk." },
-  { q: "Which five findings put a patient at risk for Pseudomonas?", a: "Antimicrobial therapy in the prior 3 months. Recent hospitalization or long term facility. Underlying structural lung disease such as COPD or cystic fibrosis. Immunosuppression. Prior respiratory isolation of Pseudomonas." },
-  { q: "Which findings put a patient at risk for MRSA?", a: "History or prior isolation of MRSA. Skin lesion. Injecting drug use. Necrotizing or cavitary pneumonia. Empyema. Gross hemoptysis. Antimicrobial therapy in the prior 3 months with recent influenza." },
-  { q: "What is the Table 3 regimen for a CAP patient in ICU with no risk?", a: "Ertapenem 1 g every 24 hours, plus one of azithromycin 500 mg/24 h, clarithromycin 500 mg/12 h, levofloxacin 750 mg/24 h, or moxifloxacin oral 400 mg/24 h." },
-  { q: "What do you give when Pseudomonas risk is present?", a: "One of cefepime 2 g/8 h, piperacillin-tazobactam 4.5 g/6 h, meropenem 1 g/8 h, imipenem-cilastatin 500 mg/6 h, plus one macrolide or quinolone." },
-  { q: "What do you add for MRSA risk, and at what doses?", a: "One of vancomycin IV (loading 25 to 30 mg/kg, then 15 mg/kg per dose every 8 to 12 h), teicoplanin IV (loading 6 mg/kg every 12 h for 3 doses, then 6 mg/kg every 24 h), or linezolid IV 600 mg every 12 h." }
+  { old: true, q: "Which five findings put a patient at risk for Pseudomonas?", a: "Antimicrobial therapy in the prior 3 months. Recent hospitalization or long term facility. Underlying structural lung disease such as COPD or cystic fibrosis. Immunosuppression. Prior respiratory isolation of Pseudomonas." },
+  { old: true, q: "Which findings put a patient at risk for MRSA?", a: "History or prior isolation of MRSA. Skin lesion. Injecting drug use. Necrotizing or cavitary pneumonia. Empyema. Gross hemoptysis. Antimicrobial therapy in the prior 3 months with recent influenza." },
+  { old: true, q: "What is the Table 3 regimen for a CAP patient in ICU with no risk?", a: "Ertapenem 1 g every 24 hours, plus one of azithromycin 500 mg/24 h, clarithromycin 500 mg/12 h, levofloxacin 750 mg/24 h, or moxifloxacin oral 400 mg/24 h." },
+  { old: true, q: "What do you give when Pseudomonas risk is present?", a: "One of cefepime 2 g/8 h, piperacillin-tazobactam 4.5 g/6 h, meropenem 1 g/8 h, imipenem-cilastatin 500 mg/6 h, plus one macrolide or quinolone." },
+  { old: true, q: "What do you add for MRSA risk, and at what doses?", a: "One of vancomycin IV (loading 25 to 30 mg/kg, then 15 mg/kg per dose every 8 to 12 h), teicoplanin IV (loading 6 mg/kg every 12 h for 3 doses, then 6 mg/kg every 24 h), or linezolid IV 600 mg every 12 h." }
 ];
 
 window.CH3_MCQS = [
@@ -83,13 +83,13 @@ window.CH3_MCQS = [
   { q: "A PES score of what value indicates a high risk of a multidrug resistant organism?",
     o: ["2 or more", "8 or more", "5 or more", "Any score above 0"], a: 2,
     why: "The chapter prints that a PES score of 5 or more indicates high risk of MDR." },
-  { q: "Which regimen matches Table 3 for a CAP patient in ICU with no risk?",
+  { old: true, q: "Which regimen matches Table 3 for a CAP patient in ICU with no risk?",
     o: ["Meropenem 1 g every 8 hours alone", "Vancomycin plus cefepime", "Cefepime 2 g every 8 hours plus linezolid", "Ertapenem 1 g every 24 hours plus azithromycin 500 mg every 24 hours"], a: 3,
     why: "The no risk row is ertapenem 1 g/24 h plus one of the macrolides or quinolones listed." },
-  { q: "What is the correct vancomycin dosing when it is added for MRSA risk?",
+  { old: true, q: "What is the correct vancomycin dosing when it is added for MRSA risk?",
     o: ["Loading 25 to 30 mg/kg, then 15 mg/kg per dose every 8 to 12 hours", "15 mg/kg every 12 hours from the first dose", "1 g every 24 hours", "Loading 6 mg/kg every 12 hours for 3 doses"], a: 0,
     why: "Table 3 gives vancomycin IV as a loading dose of 25 to 30 mg/kg followed by 15 mg/kg per dose every 8 to 12 hours." },
-  { q: "Which finding is a risk factor for Pseudomonas rather than for MRSA?",
+  { old: true, q: "Which finding is a risk factor for Pseudomonas rather than for MRSA?",
     o: ["Empyema", "Underlying structural lung disease such as COPD or cystic fibrosis", "Gross hemoptysis", "Skin lesion"], a: 1,
     why: "Structural lung disease is on the Pseudomonas list. Empyema, gross hemoptysis and skin lesion are on the MRSA list." }
 ];

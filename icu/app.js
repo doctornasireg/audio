@@ -34,6 +34,14 @@
     return s;
   }
 
+  // An item that came from the older edition carries its own label, so a dose or a regimen
+  // is never read as the current recommendation.
+  function oldTag() {
+    var t = el('span', 'oldtag', 'Older edition');
+    t.title = 'Older edition: kept as an addition, not the 3rd edition recommendation';
+    return t;
+  }
+
   function findChapter(num) {
     for (var i = 0; i < S.length; i++) {
       for (var j = 0; j < S[i].chapters.length; j++) {
@@ -114,6 +122,12 @@
     var c = el('div', 'card');
     c.appendChild(playerEl(rec));
     c.appendChild(el('p', null, rec.dur ? 'Recorded voice explanation, ' + rec.dur + '.' : 'Recorded voice explanation.'));
+    var pages = mergedPages(rec, 'voice');
+    if (pages) {
+      var n = el('p', 'note', 'Part of this recording is older-edition material, kept as an addition and not the 3rd edition recommendation: old book p. ' + pages.join(', ') + '.');
+      n.appendChild(oldTag());
+      c.appendChild(n);
+    }
     return c;
   }
 
@@ -128,7 +142,9 @@
     var blocks = [];
     cs.steps.forEach(function (st, i) {
       var b = el('div', 'step');
-      b.appendChild(el('div', 'rq', esc(st.q)));
+      var cq = el('div', 'rq', esc(st.q));
+      if (st.old) cq.appendChild(oldTag());
+      b.appendChild(cq);
       var note = el('div', 'why', '');
       note.style.display = 'none';
       st.o.forEach(function (opt) {
@@ -169,6 +185,7 @@
     items.forEach(function (d) {
       var b = el('div', 'def');
       b.appendChild(el('strong', null, esc(d.term)));
+      if (d.old) b.appendChild(oldTag());
       b.appendChild(el('p', null, esc(d.text)));
       if (d.page) b.appendChild(el('span', 'pg', esc(d.page)));
       c.appendChild(b);
@@ -183,7 +200,9 @@
     if (!items || !items.length) { c.appendChild(el('p', null, 'Not built yet.')); return c; }
     items.forEach(function (r, i) {
       var b = el('div', 'rec');
-      b.appendChild(el('div', 'rq', (i + 1) + '. ' + esc(r.q)));
+      var rq = el('div', 'rq', (i + 1) + '. ' + esc(r.q));
+      if (r.old) rq.appendChild(oldTag());
+      b.appendChild(rq);
       var btn = el('button', 'btn alt small', 'Show answer');
       btn.type = 'button';
       var ans = el('div', 'ra', esc(r.a));
@@ -207,7 +226,9 @@
     if (!items || !items.length) { c.appendChild(el('p', null, 'Not built yet.')); return c; }
     items.forEach(function (m, i) {
       var b = el('div', 'mcq');
-      b.appendChild(el('div', 'rq', (i + 1) + '. ' + esc(m.q)));
+      var mq = el('div', 'rq', (i + 1) + '. ' + esc(m.q));
+      if (m.old) mq.appendChild(oldTag());
+      b.appendChild(mq);
       var why = el('div', 'why', esc(m.why || ''));
       why.style.display = 'none';
       m.o.forEach(function (opt, k) {
