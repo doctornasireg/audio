@@ -1,8 +1,6 @@
-/* Chapter 7 - Abdominal infection, book chapter 29, pages 249 to 250. Everything here is printed in the
-   book; nothing is merged from an older edition, so nothing in this chapter carries a star.
-   Definitions are the book's own sentences, word for word, with the page they come from. The
-   classification and the microbiology of the three types of peritonitis come from Figure 29-1, read
-   from the printed page. */
+/* Chapter 7 - Abdominal infection, book chapter 29. Definitions and classification are printed on pages
+   249 and 250; the management pages 39 to 41 of the photographed chapter carry the treatment material,
+   which sits on the recall and MCQ parts with its page reference. */
 
 window.CH7_DEFS = [
   { term: "Intra-abdominal infection (IAI)", page: "p249",
@@ -35,7 +33,19 @@ window.CH7_RECALL = [
   { q: "Which organisms does Figure 29-1 list for secondary peritonitis?", a: "E coli, Bacteroides fragilis, Clostridium spp, other anaerobes and Klebsiella spp." },
   { q: "Which organisms does Figure 29-1 list for tertiary peritonitis?", a: "Pseudomonas spp, Enterobacter, Acinetobacter, Klebsiella spp, Enterococcus, Staph aureus and Candida spp." },
   { q: "Which factors put the patient at risk of mortality or treatment failure?", a: "Age above 70 years; a medical comorbidity such as renal or liver disease, malignancy or chronic malnutrition; an immunocompromising condition such as poorly controlled diabetes, chronic high-dose corticosteroid use, other immunosuppressive agents, neutropenia, advanced HIV infection or B or T leukocyte deficiency; delay in initial intervention, meaning source control, beyond 24 hours; inability to achieve adequate debridement or drainage control; and an APACHE II score above 15. The figure adds poor source control and sepsis." },
-  { q: "Which factors put the patient at risk of multidrug resistant bacteria?", a: "A healthcare-acquired infection, travel to an area with higher rates of antibiotic-resistant organisms within the few weeks before the infection started, and known colonization with antibiotic-resistant organisms." }
+  { q: "Which factors put the patient at risk of multidrug resistant bacteria?", a: "A healthcare-acquired infection, travel to an area with higher rates of antibiotic-resistant organisms within the few weeks before the infection started, and known colonization with antibiotic-resistant organisms." },
+  { q: "Why should third generation cephalosporins not be used for a community-acquired intra-abdominal infection?",
+    a: "Because of the high prevalence of ESBLs in the population." },
+  { q: "Which regimens does the chapter list for a community-acquired intra-abdominal infection of low to moderate risk?",
+    a: "Ertapenem; tigecycline; high dose cefepime plus metronidazole; ceftazidime-avibactam plus metronidazole; and ceftolozane-tazobactam plus metronidazole. Cefoperazone-sulbactam is printed in this group as well." },
+  { q: "Which regimens does the chapter list for a high risk community-acquired intra-abdominal infection, and what does it say about piperacillin-tazobactam?",
+    a: "Meropenem, imipenem-cilastatin, or piperacillin-tazobactam, with piperacillin-tazobactam generally not recommended in severe cases because of the high failure rate, plus or minus vancomycin, teicoplanin or linezolid. Ceftazidime-avibactam plus metronidazole and ceftolozane-tazobactam plus metronidazole are printed in this severe group too." },
+  { q: "Which steps come before the empirical antibiotic in a community-acquired abdominal infection?",
+    a: "Routine history, physical examination and laboratory investigations; rapid restoration of intravascular volume; source control; a CT scan, which is the imaging modality of choice for evaluating the abdominal source in a patient not undergoing immediate laparotomy; then culture and gram stain of the peritoneal collection with a blood culture; then start empirical antibiotic coverage." },
+  { q: "Which organisms must the empirical regimen cover in a healthcare-associated intra-abdominal infection, and with which drugs?",
+    a: "Enterococcus and/or MRSA, with vancomycin, teicoplanin or linezolid; multidrug resistant gram negative bacteria; and plus or minus antifungal therapy. The gram negative side goes on to the multidrug resistant gram negative algorithm, and the Candida side to the antifungal therapy in the ICU algorithm." },
+  { q: "What decides the choice of empirical therapy in a healthcare-associated intra-abdominal infection?",
+    a: "The prevalence of multidrug resistance in the ICU, the presence of other comorbidities, and prior exposure to broad spectrum antibiotics. The broader-spectrum agents recommended for the higher-risk community-acquired patient are used for the initial empirical therapy." },
 ];
 
 window.CH7_MCQS = [
@@ -69,4 +79,23 @@ window.CH7_MCQS = [
   { q: "Which patient has a healthcare associated IAI?",
     o: ["A patient who develops the infection while hospitalized", "A patient who develops the infection at home with no hospital contact", "A patient with a single organ infection only", "A patient with spontaneous bacterial peritonitis"], a: 0,
     why: "Healthcare associated IAIs develop in hospitalized patients or residents of long-term care facilities, while community-acquired IAI are acquired in the community." }
+,
+  { q: "A patient has a community-acquired intra-abdominal infection of low to moderate risk. Which regimen is listed for him?",
+    o: ["Ertapenem", "Meropenem", "Vancomycin", "Piperacillin-tazobactam"], a: 0,
+    why: "The low to moderate risk group is ertapenem, tigecycline, high dose cefepime plus metronidazole, ceftazidime-avibactam plus metronidazole or ceftolozane-tazobactam plus metronidazole." },
+  { q: "Why does the chapter say third generation cephalosporins should not be used in community-acquired intra-abdominal infection?",
+    o: ["Because of the high prevalence of ESBLs in the population", "Because they do not cover anaerobes at all", "Because they are nephrotoxic", "Because they must be given with vancomycin"], a: 0,
+    why: "The chapter gives one reason: the high prevalence of ESBLs in the population." },
+  { q: "A patient has a high risk community-acquired intra-abdominal infection. What does the chapter say about piperacillin-tazobactam?",
+    o: ["It is generally not recommended in severe cases because of the high failure rate", "It is the first choice in septic shock", "It is used only with an aminoglycoside", "It is preferred over meropenem in severe cases"], a: 0,
+    why: "It is listed with meropenem and imipenem-cilastatin, but generally not recommended in severe cases because of the high failure rate." },
+  { q: "When the patient is not going to immediate laparotomy, which imaging is the modality of choice?",
+    o: ["CT scan", "Plain abdominal film", "Abdominal ultrasound", "MRI abdomen"], a: 0,
+    why: "When the patient is not undergoing immediate laparotomy, a CT scan is the imaging modality of choice for evaluation of the abdominal source." },
+  { q: "Which three groups does the empirical regimen cover in a healthcare-associated intra-abdominal infection?",
+    o: ["Gram positive enterococci or MRSA, gram negative bacteria, and Candida species", "Gram positive cocci only", "Anaerobes and Candida only", "Gram negative bacteria only"], a: 0,
+    why: "The empirical coverage is split into gram positive enterococci or MRSA, gram negative bacteria, and Candida species, the last two going on to their own algorithms." },
+  { q: "Which two combinations are printed beside meropenem and imipenem-cilastatin in the high severity septic shock arm?",
+    o: ["Ceftazidime-avibactam plus metronidazole, and ceftolozane-tazobactam plus metronidazole", "Ertapenem and tigecycline", "Cefoperazone-sulbactam and ertapenem", "Ampicillin and gentamicin"], a: 0,
+    why: "The severe arm lists meropenem, imipenem-cilastatin, piperacillin-tazobactam, ceftazidime-avibactam plus metronidazole and ceftolozane-tazobactam plus metronidazole, plus or minus vancomycin, teicoplanin or linezolid." }
 ];
