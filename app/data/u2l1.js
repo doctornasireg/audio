@@ -7,7 +7,7 @@ window.U2L1 = {
   hasMap: false,
   ready: true,
   video: 'media/u2l1_p0.mp4',
-  videoParts: ['media/u2l1_p0.mp4', 'media/u2l1_p1.mp4', 'media/u2l1_p2.mp4'],
+  videoParts: ['media/u2l1_p0.mp4', 'media/u2l1_p1.mp4'],
   sections: [
     { id: 'r1', name: 'نشأة القرى والمدن في مصر قديمًا' },
     { id: 'r2', name: 'المدينة والقرية حديثًا' },
