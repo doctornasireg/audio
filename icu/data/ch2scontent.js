@@ -3,11 +3,11 @@
 
 window.CH2S_DEFS = [
   { term: "Oxygen delivery", page: "p21",
-    text: "Oxygen delivery (DO2)=Cardiac output (CO) X arteria oxygen content (CaO2)" },
+    text: "Oxygen delivery (DO2)=Cardiac output (CO) X arterial oxygen content (CaO2)" },
   { term: "Arterial oxygen content", page: "p21",
     text: "CaO2=(SaO2XHemoglobinX1.38)" },
   { term: "Venous oxygen content", page: "p21",
-    text: "Venous oxygen contente (CvO2)=(SvO2 X Hb X 1.38)" },
+    text: "Venous oxygen content (CvO2)=(SvO2 X Hb X 1.38)" },
   { term: "Oxygen consumption", page: "p21",
     text: "Oxygen consumption (VO2)=COX(CaO2-CvO2)=COXHBX1.38X(SaO2-SvO2)" },
   { term: "Mixed venous oxygen saturation", page: "p21",
