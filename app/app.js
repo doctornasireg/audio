@@ -1279,7 +1279,7 @@ function micCheckpoint(seg) {
       <div class="cprow">${stepBackHTML()}</div>
       <div class="qrow"><button class="icobtn" id="replay" aria-label="أعد السؤال">${IC.spk(34)}</button>
         ${qlineHTML({ en: def.sayEn, text: def.say })}</div>
-      ${isEnPrimary() ? '<p class="note enans">Answer in English · جاوب بالإنجليزي</p>' : ''}
+      ${isEnPrimary() ? '<p class="note enans">جاوب بالإنجليزي</p>' : ''}
       <div id="area"></div>
     </div>`);
   wireStepBack();
@@ -1290,7 +1290,7 @@ function micCheckpoint(seg) {
 
   const finishWith = (ok, via, answer) => {
     record({ id: seg.id, type: 'mic', via, prompt: def.say, answer: answer || '', correct: ok, solved: ok, right: def.options[def.right], sec: def.sec });
-    feedback(p, isEnPrimary() ? (ok ? (def.okEn || def.ok) : (def.noEn || def.no)) : (ok ? def.ok : def.no));
+    feedback(p, (ok ? def.ok : def.no));
   };
 
   const tapOptions = (why) => {
@@ -1346,11 +1346,11 @@ function micCheckpoint(seg) {
     if (res === 'unclear') { S.rec.speechErr = 'unclear'; return recordFallback('مش عارف أفهم الكلمة. خلّينا نسمع صوتك انت.'); }
     if (res === 'open' && def.open) {
       record({ id: seg.id, type: 'mic', via: 'voice', prompt: def.say, answer: raw, correct: null, solved: true, right: def.options[def.right], open: true, sec: def.sec });
-      return feedback(p, isEnPrimary() ? ("Thanks for answering with your voice! " + (def.okEn || def.ok)) : ('شكراً إنك جاوبت بصوتك! ' + def.ok));
+      return feedback(p, ('شكراً إنك جاوبت بصوتك! ' + def.ok));
     }
     const ok = res === 'right';
     record({ id: seg.id, type: 'mic', via: 'voice', prompt: def.say, answer: raw, correct: ok, solved: ok, right: def.options[def.right], sec: def.sec });
-    feedback(p, isEnPrimary() ? (ok ? (def.okEn || def.ok) : (def.noEn || def.no)) : (ok ? def.ok : def.no));
+    feedback(p, (ok ? def.ok : def.no));
   };
 
   // التعرف يبدأ جوه الضغطة نفسها
@@ -1475,7 +1475,7 @@ function runQuestion(q, qa, fb, done) {
     if (answered) return; answered = true;
     const why = qReason(q);
     fb.innerHTML = `<div>${teacherSays((ok ? 'برافو! ' : 'مفيش مشكلة، خلّينا نفهمها سوا. ') + esc(why))}</div>`;
-    speak(isEnPrimary() ? ((ok ? 'Well done! ' : 'No problem. ') + (q.whyEn || why)) : ((ok ? 'برافو! ' : 'مفيش مشكلة. ') + why));
+    speak(((ok ? 'برافو! ' : 'مفيش مشكلة. ') + why));
     fb.scrollIntoView({ block: 'center', behavior: 'smooth' });
     done({ correct: ok && attempts === 0, solved: ok, answer: answerText, rightText, wrong });
   };
@@ -1548,7 +1548,7 @@ function finish() {
   document.getElementById('defs2').onclick = () => defsHome();
   document.getElementById('tests').onclick = () => testsHome();
   document.getElementById('rev2').onclick = () => reviewPage();
-  speak(isEnPrimary() ? 'Well done! You finished the lesson.' : 'برافو! خلّصت الدرس.');
+  speak('برافو! خلّصت الدرس.');
 }
 
 function endSession(abandon) {
@@ -2031,7 +2031,7 @@ function defCard(k) {
       </div>
     </div>`);
   const q = (s) => document.querySelector(s);
-  const say = () => speak(isEnPrimary() ? ('What does ' + d.term + ' mean? Say it with me.') : ('يعني إيه ' + d.term + '؟ قول ورايا.'));
+  const say = () => speak(('يعني إيه ' + d.term + '؟ قول ورايا.'));
   say();
   const hearBtn = q('#hear'); if (hearBtn) hearBtn.onclick = say;
   if (isEnPrimary()) {
@@ -2487,7 +2487,7 @@ function bookChoices(g, item) {
     merged.splice(Math.floor(Math.random() * (rest.length + 1)), 0, correct);
     return { options: merged, right: merged.indexOf(correct), optionsEn: merged.map(enOf) };
   }
-  if (/^(صواب|خطأ)/.test(a)) return { options: ['صواب', 'خطأ'], right: a.startsWith('صواب') ? 0 : 1, optionsEn: ['True', 'False'] };
+  if (/^(صواب|خطأ)/.test(a)) return { options: ['صواب', 'خطأ'], right: a.startsWith('صواب') ? 0 : 1 };
   const short = (s) => (s.length > 60 ? s.slice(0, 60) + '…' : s);
   const mine = short(a);
   // البدائل لازم تكون من نفس نوع الإجابة: لو الإجابة كلمة أو جملة قصيرة،
@@ -2537,7 +2537,7 @@ function bookGroup(g, startK) {
       fb.innerHTML = `<div class="fb">${teacherSays(esc(item.w || item.a))}<div class="row" style="margin-top:12px"><button class="btn" id="nx">${k + 1 >= g.items.length ? 'خلصنا' : 'التالي ◀'}</button></div></div>`;
       document.getElementById('nx').onclick = () => { k++; draw(); };
       document.getElementById('nx').scrollIntoView({ block: 'end', behavior: 'smooth' });
-      speak((isEnPrimary() && item.wEn) ? item.wEn : (item.w || item.sayA || item.a));
+      speak(item.w || item.sayA || item.a);
     });
   };
   draw();
@@ -2797,7 +2797,7 @@ function examAll(n, pool, label) {
     document.getElementById('back').onclick = testsHome;
     document.getElementById('back2').onclick = testsHome;
     document.getElementById('again').onclick = () => examAll();
-    speak(isEnPrimary() ? (solved === qs.length ? 'Well done! Every answer is right.' : "We're done. Let's see together what needs review.") : (solved === qs.length ? 'برافو! كل الإجابات صح.' : 'خلصنا. نشوف اللي محتاج مراجعة سوا.'));
+    speak((solved === qs.length ? 'برافو! كل الإجابات صح.' : 'خلصنا. نشوف اللي محتاج مراجعة سوا.'));
   };
 
   const navHTML = (done) => `<div class="row" style="margin-top:14px;justify-content:space-between">

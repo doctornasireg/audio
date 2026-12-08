@@ -14,7 +14,7 @@
 <path d="M330 130 l-60 40 h190 l-60 -40" fill="#9fb2bd" stroke="#5b6b75" stroke-width="3" />
 <path d="M400 150 q-40 -30 -80 0" stroke="#1f6fb2" stroke-width="4" fill="none" stroke-dasharray="7 6" />
 <text x="430" y="300" text-anchor="middle" font-size="22" fill="#1d5b83">أقمار صناعية</text>
-<text x="430" y="330" text-anchor="middle" font-size="17" fill="#3a5a70">نظام GPS</text>
+<text x="430" y="330" text-anchor="middle" font-size="17" fill="#3a5a70">نظام تحديد المواقع</text>
 </g>
 <path d="M265 190 l30 -10 v20 z" fill="#8a8a8a" />
 </svg>
