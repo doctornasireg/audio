@@ -2503,5 +2503,337 @@ window.SUMMARIES = {
       ]
     }
   ]
+},
+
+10: {
+ "style": "flow",
+ "map": {
+  "c": "Acute dyspnea and hypoxemia",
+  "b": [
+   {
+    "t": "The two words",
+    "l": [
+     "Hypoxemia: PaO2 below normal, normal 90 to 110 mm Hg",
+     "Hypercapnia: PaCO2 above 45 mm Hg",
+     "Dyspnea and hypoxia are frequent in hospital",
+     "Cause may be respiratory, cardiac, or outside the chest"
+    ]
+   },
+   {
+    "t": "Where the cause can be",
+    "l": [
+     "Airways, alveoli, vessels",
+     "Musculoskeletal and cardiac",
+     "The three As: anxiety, acidosis, anemia"
+    ]
+   },
+   {
+    "t": "The alveolar gas equation",
+    "l": [
+     "PAO2 = FiO2 x (760 minus 47) minus PaCO2 divided by 0.8",
+     "A-a gradient = PAO2 minus PaO2",
+     "Expected: age/4 + 4 + 7 per 10% rise of FiO2 above 21%"
+    ]
+   },
+   {
+    "t": "What the gradient tells you",
+    "l": [
+     "High in V/Q mismatch, diffusion limitation, shunt",
+     "Normal in hypoventilation and low FiO2",
+     "P/F ratio normal 400 to 500",
+     "P/F alone cannot separate hypoventilation from shunt"
+    ]
+   },
+   {
+    "t": "At the bedside",
+    "l": [
+     "Airway patent, then hypoxic or not",
+     "PCO2 low: pneumonia, ARDS, embolism, edema, pneumothorax",
+     "Normal or high: A-a gradient decides",
+     "Breathing hard: asthma, COPD, embolism",
+     "Not breathing hard: primary hypoventilation"
+    ]
+   },
+   {
+    "t": "Examination, x-ray, saturation",
+    "l": [
+     "Splits pulmonary from extrapulmonary",
+     "Blood gases, troponin, D-dimer, CBC",
+     "ECG, echocardiogram, CT scan"
+    ]
+   },
+   {
+    "t": "Ultrasound at the bedside",
+    "l": [
+     "Lung sliding present: no pneumothorax",
+     "Absent sliding: B line, lung pulse, lung point",
+     "A lines plus right heart strain: embolism",
+     "Table 10-1 separates ARDS from cardiogenic edema"
+    ]
+   },
+   {
+    "t": "Type I failure",
+    "l": [
+     "PaO2 below 60 mm Hg",
+     "Normal gradient: hypoventilation or low FiO2",
+     "High gradient: V/Q mismatch, diffusion, shunt"
+    ]
+   },
+   {
+    "t": "Types II, III, IV",
+    "l": [
+     "Type II: PaCO2 above 50 mm Hg, acute, acute on chronic, chronic",
+     "Type III: perioperative, atelectasis from a fall in FRC",
+     "Type IV: any shock"
+    ]
+   }
+  ]
+ },
+ "blocks": [
+  {
+   "h": "One chapter, four questions",
+   "p": ["Why is this patient short of breath and hypoxic, what type of respiratory failure is it, what is the mechanism, and what do you do at the bedside. The chapter answers them with two equations, three figures, one table and one ultrasound examination."]
+  },
+  {
+   "h": "The two definitions, and the numbers that go with them",
+   "flow": [
+    "Hypoxemia is arterial oxygen tension PaO2 below normal value, and normal PaO2 is 90 to 110 mm Hg",
+    "Hypercapnia is arterial CO2 tension PaCO2 above 45 mm Hg",
+    "Dyspnea and hypoxia are frequent in hospitalized patients, and the cause may be respiratory, cardiac, or outside the cardiopulmonary system",
+    "Physical examination, chest x-ray and oxygen saturation are what separates a pulmonary from an extrapulmonary cause"
+   ],
+   "stats": [
+    {
+     "n": "90 to 110 mm Hg",
+     "l": "normal PaO2"
+    },
+    {
+     "n": "45 mm Hg",
+     "l": "the PaCO2 that defines hypercapnia"
+    },
+    {
+     "n": "3 As",
+     "l": "anxiety, acidosis, anemia"
+    }
+   ]
+  },
+  {
+   "h": "Figure 10-1, the causes sorted into their groups",
+   "groups": [
+    {
+     "t": "Airways",
+     "chips": [
+      "Anaphylaxis",
+      "Angioedema",
+      "Mucus plugging",
+      "Airway stenosis",
+      "Bronchoconstriction in COPD and asthma"
+     ]
+    },
+    {
+     "t": "Alveoli that fill",
+     "chips": [
+      "Blood: diffuse alveolar hemorrhage",
+      "Pus: pneumonia",
+      "Water: edema"
+     ]
+    },
+    {
+     "t": "Alveoli that collapse",
+     "chips": [
+      "Atelectasis",
+      "Pleural process: blood, pus, water, air"
+     ]
+    },
+    {
+     "t": "Vessels and chest wall",
+     "chips": [
+      "Pulmonary embolism",
+      "Diaphragm dysfunction",
+      "Abdominal pressure"
+     ]
+    },
+    {
+     "t": "Cardiac",
+     "chips": [
+      "Myocardial infarction",
+      "Arrhythmias",
+      "Valvular disease",
+      "Pericardial disease"
+     ]
+    },
+    {
+     "t": "The three As",
+     "chips": [
+      "Anxiety",
+      "Acidosis, metabolic and respiratory",
+      "Anemia"
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The two equations, worked in order",
+   "flow": [
+    "Take PaO2 from the arterial blood gases",
+    "Alveolar oxygen: PAO2 equals FiO2 multiplied by atmospheric pressure minus water vapour pressure, minus PaCO2 divided by R",
+    "Subtract PaO2 from PAO2 and you have the A-a gradient",
+    "Compare it with the expected gradient for that age and that FiO2",
+    "A high gradient means V/Q mismatch, diffusion limitation or shunt; a normal gradient means hypoventilation or low inspired oxygen",
+    "Divide PaO2 by FiO2 and you have the P/F ratio, but it cannot tell hypoventilation from V/Q mismatch and shunt"
+   ],
+   "stats": [
+    {
+     "n": "760 mm Hg",
+     "l": "atmospheric pressure"
+    },
+    {
+     "n": "47 mm Hg",
+     "l": "water vapour pressure"
+    },
+    {
+     "n": "0.8",
+     "l": "the respiratory quotient R"
+    },
+    {
+     "n": "400 to 500",
+     "l": "a normal P/F ratio"
+    }
+   ]
+  },
+  {
+   "h": "Figure 10-2, respiratory distress in five questions",
+   "flow": [
+    "Is the airway patent? No: secure the airway",
+    "Is the patient hypoxic? No: think shock, acidosis, pulmonary embolism, bronchospasm",
+    "Hypoxic, with a low PCO2: pneumonia, ARDS, pulmonary embolism, pulmonary edema, pneumothorax",
+    "Normal or high PCO2, and the A-a gradient is increased: fatigue from hypoxia, acute on chronic respiratory failure",
+    "Gradient normal, breathing hard: asthma, COPD, pulmonary embolism",
+    "Gradient normal, not breathing hard: primary hypoventilation from medication, CNS injury, neuromuscular disease, toxins"
+   ]
+  },
+  {
+   "h": "Figure 10-3, what each bedside pattern points to",
+   "groups": [
+    {
+     "t": "Bilateral diffuse crackles, diffuse alveolar opacities, low saturation",
+     "chips": [
+       "No sign of hypovolemia: non-cardiogenic pulmonary edema",
+       "Sign of hypovolemia present: cardiogenic pulmonary edema",
+       "ECG, BNP, troponin, echocardiography"
+      ]
+    },
+    {
+     "t": "Bilateral diffuse crackles, interstitial opacities",
+     "chips": [
+      "Interstitial lung disease",
+      "CT chest"
+     ]
+    },
+    {
+     "t": "Unilateral focal crackles, focal opacity",
+     "chips": [
+      "Pneumonia",
+      "Sputum and blood cultures"
+     ]
+    },
+    {
+     "t": "Bilateral diminished air entry, wheeze, normal x-ray",
+     "chips": [
+      "Asthma or COPD",
+      "Sputum culture and blood gases"
+     ]
+    },
+    {
+     "t": "Unilateral diminished air entry",
+     "chips": [
+      "With an effusion: pleural effusion, thoracocentesis",
+      "With a pneumothorax: pneumothorax"
+     ]
+    },
+    {
+     "t": "Normal examination, normal x-ray",
+     "chips": [
+      "Pulmonary embolism",
+      "Metabolic acidosis",
+      "Sepsis",
+      "Anemia",
+      "Ultrasound for DVT, D-dimer, CT angiography"
+     ]
+    }
+   ],
+   "callouts": [
+    {
+     "t": "The trap in a normal chest",
+     "d": "A normal lung examination with a normal x-ray and a normal or low saturation does not exclude disease. It raises pulmonary embolism, metabolic acidosis, sepsis and anemia, and it sends the patient on to ultrasound, D-dimer and CT angiography."
+    }
+   ]
+  },
+  {
+   "h": "Figure 10-4 and Table 10-1, ultrasound at the bedside",
+   "flow": [
+    "Three examinations: lung, cardiac and vascular, with the probe in the same sitting",
+    "Lung sliding present means no pneumothorax",
+    "Bilateral A lines in the upper lung field send you to right heart dysfunction or acute DVT, which means pulmonary embolism",
+    "Right side normal with no DVT: unilateral B lines or consolidation mean pneumonia, absent B lines mean COPD, bronchospasm, anemia or sepsis",
+    "Absent lung sliding with a B line present: no pneumothorax",
+    "Absent lung sliding and no B line: a lung pulse means atelectasis, a lung point confirms pneumothorax, neither means a suspected pneumothorax",
+    "A shred sign or dynamic air bronchogram means pneumonia; a hypoechoic shadow floating in a large effusion means compressive collapse",
+    "A clear anechoic black area is a simple effusion, a septated hypoechoic area is a complex one"
+   ],
+   "groups": [
+    {
+     "t": "Cardiogenic ALI",
+     "chips": [
+      "Systolic and or diastolic dysfunction",
+      "Normal lung sliding",
+      "Normal pleural line",
+      "Homogenous distribution",
+      "No consolidation",
+      "Lung pulse absent",
+      "Pleural effusion common"
+     ]
+    },
+    {
+     "t": "ARDS",
+     "chips": [
+      "Usually normal left ventricular function",
+      "Sliding reduced or absent",
+      "Pleural line irregular, thickened, coarse",
+      "Spared areas",
+      "Dependent consolidation",
+      "Lung pulse present where sliding is reduced",
+      "Effusion less common"
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The four types of respiratory failure",
+   "flow": [
+    "Type I: PaO2 below 60 mm Hg, with a normal or a high A-a gradient",
+    "Normal gradient: hypoventilation with a high PaCO2, or low inspired oxygen with a normal PaCO2",
+    "High gradient: V/Q mismatch, diffusion impairment, shunt",
+    "Type II: PaCO2 above 50 mm Hg, classified by pH and bicarbonate",
+    "Acute: low pH, normal bicarbonate; acute on chronic: low pH, high bicarbonate; chronic: normal pH, high bicarbonate",
+    "Type III: perioperative, atelectasis from a fall in functional residual capacity",
+    "Type IV: any shock, through decreased perfusion to the respiratory muscle"
+   ],
+   "stats": [
+    {
+     "n": "60 mm Hg",
+     "l": "the PaO2 that defines type I"
+    },
+    {
+     "n": "50 mm Hg",
+     "l": "the PaCO2 that defines type II"
+    },
+    {
+     "n": "FRC",
+     "l": "the functional residual capacity whose fall causes type III"
+    }
+   ]
+  }
+ ]
 }
 };
