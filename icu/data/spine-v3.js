@@ -110,4 +110,4 @@ window.SPINE_V3 = {
   ] },
   ]
 };
-window.SPINE_V3_ON = false;   // flip to true only when the parent confirms the spine
+window.SPINE_V3_ON = true;    // flipped on the parent's confirmation: the app now runs on the 3rd edition numbering

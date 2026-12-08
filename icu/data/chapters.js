@@ -95,11 +95,11 @@ window.CONTENT = {
      Chapter 5 (Hospital acquired and ventilator associated pneumonia, book chapter 26): voice 5:48, media/ch05.mp3.
      No transcripts anywhere: the chapter page is a menu of Voice, Recall questions, Definitions, MCQs, Patient case.
      merged.* lists the old-book pages a part carries, and puts the star on that part. */
-  3: { status: "built", voice: "media/ch03.mp3", dur: "9:15", defs: "CH3_DEFS", recall: "CH3_RECALL", mcqs: "CH3_MCQS", case: "CH3_CASE",
+  25: { status: "built", voice: "media/ch03.mp3", dur: "9:15", defs: "CH3_DEFS", recall: "CH3_RECALL", mcqs: "CH3_MCQS", case: "CH3_CASE",
        merged: { voice: [16, 17], recall: [16], mcqs: [16], case: [16] } },
-  4: { status: "built", voice: "media/ch04.mp3", dur: "3:31", defs: "CH4_DEFS", recall: "CH4_RECALL", mcqs: "CH4_MCQS", case: "CH4_CASE",
+  27: { status: "built", voice: "media/ch04.mp3", dur: "3:31", defs: "CH4_DEFS", recall: "CH4_RECALL", mcqs: "CH4_MCQS", case: "CH4_CASE",
        merged: { voice: [20, 21], recall: [20], mcqs: [20, 21], case: [20, 21] } },
-  5: { status: "built", voice: "media/ch05.mp3", dur: "5:48", defs: "CH5_DEFS", recall: "CH5_RECALL", mcqs: "CH5_MCQS", case: "CH5_CASE" },
-  6: { status: "built", voice: "media/ch06.mp3", dur: "7:28", defs: "CH6_DEFS", recall: "CH6_RECALL", mcqs: "CH6_MCQS", case: "CH6_CASE" },
-  7: { status: "built", voice: "media/ch07.mp3", dur: "3:56", defs: "CH7_DEFS", recall: "CH7_RECALL", mcqs: "CH7_MCQS", case: "CH7_CASE" },
+  26: { status: "built", voice: "media/ch05.mp3", dur: "5:48", defs: "CH5_DEFS", recall: "CH5_RECALL", mcqs: "CH5_MCQS", case: "CH5_CASE" },
+  28: { status: "built", voice: "media/ch06.mp3", dur: "7:28", defs: "CH6_DEFS", recall: "CH6_RECALL", mcqs: "CH6_MCQS", case: "CH6_CASE" },
+  29: { status: "built", voice: "media/ch07.mp3", dur: "3:56", defs: "CH7_DEFS", recall: "CH7_RECALL", mcqs: "CH7_MCQS", case: "CH7_CASE" },
 };

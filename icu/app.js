@@ -1,6 +1,6 @@
 (function () {
   var app = document.getElementById('app');
-  var S = window.SECTIONS || [];
+  var S = (window.SPINE_V3_ON && window.SPINE_V3) ? window.SPINE_V3.sections : (window.SECTIONS || []);
   var C = window.CONTENT || {};
   var total = 0;
   S.forEach(function (s) { total += s.chapters.length; });
