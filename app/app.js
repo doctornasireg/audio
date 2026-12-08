@@ -793,7 +793,7 @@ function lessonParts(id) {
   if (id === 'social-u2l5') { const u = window.U2L5 || {}; return [u.sections, u.segments, u.quiz, u.defs, u.book && u.book.groups]; }
   if (id === 'social-u3l1') { const u = window.U3L1 || {}; return [u.sections, u.segments, u.quiz, u.defs, u.book && u.book.groups]; }
   if (id === 'social-4') { const l4 = window.L4 || {}; return [l4.sections, l4.segments, l4.quiz, l4.defs, l4.book && l4.book.groups]; }
-  if (id === 'arabic-u3l3') { const a = window.AR1 || {}; return [a.sections, a.segments, a.quiz, a.defs, (a.book && a.book.groups) || ['-']]; }
+  if (id === 'arabic-u3l3') { const a = window.AR1 || {}; const ex = window.AR1BOOK || {}; return [a.sections, a.segments, a.quiz, a.defs, (a.book && a.book.groups) || ex.groups || ['-']]; }
   if (id === 'science-1') { const s = window.SCIENCE || {}; return [s.sections, s.segments, s.quiz, s.defs, s.book && s.book.groups]; }
   return [TERRAIN.sections, TERRAIN.segments, TERRAIN.quiz, TERRAIN.defs, TERRAIN.book && TERRAIN.book.groups];
 }
@@ -890,7 +890,7 @@ function intro(lessonId) {
     <button class="tile" data-o="sections"><h3>ابدأ من جزء معيّن</h3><p>تختار الجزء اللي عايز تراجعه</p></button>
     <button class="tile" data-o="quick"><h3>اختبار سريع</h3><p>${AR(8)} أسئلة عشوائية من الدرس</p></button>
     <button class="tile" data-o="exam"><h3>اختبار الفهم كله</h3><p>${AR(QLIST.length)} سؤال من الدرس</p></button>
-    <button class="tile" data-o="book"><h3>أسئلة الكتاب</h3><p>${AR(BOOK.groups.length)} تدريب من كتاب المدرسة</p></button>
+    <button class="tile" data-o="book"><h3>${bookLabel().h}</h3><p>${AR(BOOK.groups.length)} ${bookLabel().p}</p></button>
     <button class="tile" data-o="review"><h3>المراجعة</h3><p>أسئلة تراجع بيها، وكل جزء بصورة</p></button>
     ${CUR.hasMap ? `<button class="tile" data-o="map"><h3>الخريطة الصماء</h3><p>اكتب مدلول الأرقام على الخريطة</p></button>` : ''}
   </div>`);
@@ -2186,7 +2186,7 @@ function useLesson(id) {
     Q = Object.fromEntries(ar1.quiz.map(q => [q.id, q]));
     QLIST = ar1.quiz.slice();
     DEFS = (ar1.defs || []).map(d => d.term ? d : { term: d.w || '', def: d.m || '' });
-    BOOK = ar1.book || { groups: [], maps: [] };
+    BOOK = (ar1.book && ar1.book.groups && ar1.book.groups.length) ? ar1.book : (window.AR1BOOK || { groups: [], maps: [] });
     SECTIONS = ar1.sections.slice();
     SEC = Object.fromEntries(SECTIONS.map(s => [s.id, s]));
     QSEC = ar1.qsec || {};
@@ -2441,7 +2441,7 @@ function testsHome() {
     </table></div>` : ''}
   <div class="grid">
     <button class="tile" data-go="exam"><h3>اختبار الفهم كله</h3><p>${AR(QLIST.length)} سؤال من الدرس</p></button>
-    <button class="tile" data-go="book"><h3>أسئلة الكتاب</h3><p>${AR(BOOK.groups.length)} تدريب من كتاب المدرسة</p></button>
+    <button class="tile" data-go="book"><h3>${bookLabel().h}</h3><p>${AR(BOOK.groups.length)} ${bookLabel().p}</p></button>
     ${CUR.hasMap ? `<button class="tile" data-go="map"><h3>الخريطة الصماء</h3><p>اكتب مدلول الأرقام على الخريطة</p></button>
 ` : ''}    <button class="tile" data-go="review"><h3>المراجعة</h3><p>أسئلة مراجعة، وكل جزء بصورة</p></button>
   </div>`);
@@ -2456,10 +2456,16 @@ function testsHome() {
 }
 
 /* ---------- أسئلة الكتاب ---------- */
+// لو التدريبات من كلام الدرس نفسه مش من صفحات الكتاب، العنوان بيقول كده
+function bookLabel() {
+  return (BOOK && BOOK.fromLesson)
+    ? { h: 'تدريبات الدرس', p: 'تدريب من كلام الدرس' }
+    : { h: 'أسئلة الكتاب', p: 'تدريب من كتاب المدرسة' };
+}
 function bookHome() {
   remember('bookHome');
   endSession(true); stopSpeak();
-  h(`<div class="top"><h1>أسئلة الكتاب</h1><button class="btn alt small" id="back">رجوع ↩</button></div>
+  h(`<div class="top"><h1>${bookLabel().h}</h1><button class="btn alt small" id="back">رجوع ↩</button></div>
   <p>اختار تدريب. كل تدريب بيخلص لوحده.</p>
   <div class="grid">${BOOK.groups.map(g => `<button class="tile" data-g="${g.id}">
       <h3>${esc(g.title)}</h3><p>${esc(g.page)} · ${AR(g.items.length)} فقرة</p></button>`).join('')}</div>`);
@@ -2514,7 +2520,7 @@ function bookGroup(g, startK) {
     <div class="cp">
       <span class="tag">${AR(k + 1)} من ${AR(g.items.length)}</span>
       ${qlineHTML({ text: item.en ? item.q : (isLatin(item.q) ? '' : item.q), en: item.en || (isLatin(item.q) ? item.q : '') })}
-      <div class="opts">${options.map((o, i) => `<button class="opt" data-k="${i}">${optHTML(o, (optsEn || [])[i])}</button>`).join('')}</div>
+      <div class="opts">${options.map((o, i) => `<button class="opt" data-k="${i}">${optHTML(o, isEnPrimary() ? (optsEn || [])[i] : '')}</button>`).join('')}</div>
       <div id="fb"></div>
     </div>`);
     document.getElementById('back').onclick = bookHome;
