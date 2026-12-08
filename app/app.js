@@ -312,6 +312,17 @@ async function whenSpeechIdle(alive, ms) {
 // صوت واحد بس في نفس الوقت: أي صوت جديد بيوقف اللي شغّال، والفيديو كمان
 // كل طلب نطق واخد رقم دور؛ لو طلب جديد جه، القديم بيسكت خالص ومابيروحش لصوت المتصفح
 let SPEAKGEN = 0;
+// أي خروج من الشاشة أو رجوع للتطبيق لورا: الفيديو يقف ويسيب الصوت فورًا
+function killVideo() {
+  const v = document.getElementById('lv');
+  if (!v) return;
+  try { v.pause(); } catch (e) {}
+  try { v.removeAttribute('src'); v.load(); } catch (e) {}
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) killVideo(); });
+window.addEventListener('pagehide', () => killVideo());
+window.addEventListener('blur', () => { const v = document.getElementById('lv'); if (v && !v.paused) { try { v.pause(); } catch (e) {} } });
+
 function stopAllAudio() {
   SPEAKGEN++;
   try { speechSynthesis.cancel(); } catch (e) {}
@@ -748,6 +759,7 @@ function wrapScreen(name, fn) {
 function h(html) {
   if (SCIWATCH) { try { SCIWATCH(); } catch (e) {} SCIWATCH = null; }
   stopAllAudio();          // أي تنقّل بين الشاشات بيوقف أي صوت أو فيديو شغّال
+  killVideo();             // والفيديو بيتقفل خالص، صوته ما يفضلش شغّال
   // نقفل أي ميكروفون فاضل من شاشة قديمة، عشان ما يزنقش التعرّف على الكلام
   try { if (Meter && Meter.stop) Meter.stop(); } catch (e) {}
   try { if (MicEngine && MicEngine.release) MicEngine.release(); } catch (e) {}
@@ -2585,8 +2597,8 @@ function sciPlay() {
   <div class="sciwrap">
     <video id="lv" playsinline controls preload="auto"></video>
     <div class="attnov" id="attnov"><div class="attnbox"><h2>بص على الشاشة</h2><p>الفيديو واقف، وهيكمل لوحده أول ما ترجع تبص.</p></div></div>
+    <div class="pctl" id="pctl"><div class="pctlrow">${[0.75, 1, 1.25, 1.5, 2].map(x => `<button class="pbtn spd" data-spd="${x}">${spdLabel(x)}</button>`).join('')}</div><button class="pbtn" id="fsbtn">ملء الشاشة ⛶</button></div>
   </div>
-  <div class="spdrow" id="spdrow"><span>السرعة:</span>${[0.75, 1, 1.25, 1.5, 2].map(x => `<button class="btn alt small spd" data-spd="${x}">${spdLabel(x)}</button>`).join('')}<button class="btn alt small" id="fsbtn">ملء الشاشة ⛶</button></div>
   <p class="note" id="pt">الجزء ١ من ${AR(parts.length)}</p>`);
   const v = document.getElementById('lv');
   const spdSaved = Number(localStorage.getItem('teacher.speed') || 1) || 1;
@@ -2602,6 +2614,13 @@ function sciPlay() {
     } catch (e) {}
   };
   document.getElementById('fsbtn').onclick = goLandscape;
+  const _wrap = document.querySelector('.sciwrap'), _ctl = document.getElementById('pctl');
+  let _ctlT = null;
+  const _showCtl = () => { if (!_ctl) return; _ctl.classList.add('on'); clearTimeout(_ctlT); _ctlT = setTimeout(() => _ctl.classList.remove('on'), 3200); };
+  if (_wrap && _ctl) {
+    _wrap.addEventListener('click', (e) => { if (e.target.closest('#pctl')) return; _showCtl(); });
+    _ctl.addEventListener('click', (e) => { if (e.target.closest('.spd')) _showCtl(); });
+  }
   v.addEventListener('play', () => { if (!document.fullscreenElement && window.innerHeight > window.innerWidth) goLandscape(); }, { once: true });
   const pt = document.getElementById('pt');
   const ov = document.getElementById('attnov');
@@ -2667,8 +2686,8 @@ function partsPlay(title, parts, lessonId, backFn, startIdx, startAt) {
   <div class="sciwrap">
     <video id="lv" playsinline controls preload="auto"></video>
     <div class="attnov" id="attnov"><div class="attnbox"><h2>بص على الشاشة</h2><p>الفيديو واقف، وهيكمل لوحده أول ما ترجع تبص.</p></div></div>
+    <div class="pctl" id="pctl"><div class="pctlrow">${[0.75, 1, 1.25, 1.5, 2].map(x => `<button class="pbtn spd" data-spd="${x}">${spdLabel(x)}</button>`).join('')}</div><button class="pbtn" id="fsbtn">ملء الشاشة ⛶</button></div>
   </div>
-  <div class="spdrow" id="spdrow"><span>السرعة:</span>${[0.75, 1, 1.25, 1.5, 2].map(x => `<button class="btn alt small spd" data-spd="${x}">${spdLabel(x)}</button>`).join('')}<button class="btn alt small" id="fsbtn">ملء الشاشة ⛶</button></div>
   <p class="note" id="pt">الجزء ١ من ${AR(parts.length)}</p>`);
   const v = document.getElementById('lv');
   const spdSaved = Number(localStorage.getItem('teacher.speed') || 1) || 1;
@@ -2684,6 +2703,13 @@ function partsPlay(title, parts, lessonId, backFn, startIdx, startAt) {
     } catch (e) {}
   };
   document.getElementById('fsbtn').onclick = goLandscape;
+  const _wrap = document.querySelector('.sciwrap'), _ctl = document.getElementById('pctl');
+  let _ctlT = null;
+  const _showCtl = () => { if (!_ctl) return; _ctl.classList.add('on'); clearTimeout(_ctlT); _ctlT = setTimeout(() => _ctl.classList.remove('on'), 3200); };
+  if (_wrap && _ctl) {
+    _wrap.addEventListener('click', (e) => { if (e.target.closest('#pctl')) return; _showCtl(); });
+    _ctl.addEventListener('click', (e) => { if (e.target.closest('.spd')) _showCtl(); });
+  }
   v.addEventListener('play', () => { if (!document.fullscreenElement && window.innerHeight > window.innerWidth) goLandscape(); }, { once: true });
   const pt = document.getElementById('pt');
   const ov = document.getElementById('attnov');

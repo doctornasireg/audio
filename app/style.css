@@ -165,6 +165,12 @@ textarea:focus{outline:3px solid var(--g)}
 
 .sciwrap{position:relative;width:100%;background:#000;border-radius:16px;overflow:hidden}
 .sciwrap #lv{display:block;width:100%;max-height:66vh;background:#000}
+.pctl{position:absolute;inset-inline-start:8px;bottom:8px;display:inline-flex;align-items:center;gap:4px;flex-wrap:nowrap;max-width:calc(100% - 16px);padding:4px 5px;border-radius:12px;background:rgba(12,32,28,.72);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .22s;z-index:5}
+.pctl.on{opacity:1;pointer-events:auto}
+.pbtn{border:0;border-radius:8px;padding:4px 7px;font:inherit;font-size:13px;font-weight:700;white-space:nowrap;color:#f3f7f6;background:rgba(255,255,255,.14);cursor:pointer}
+.pbtn.spd.on{background:#f0c04a;color:#1d2b28}
+.pbtn#fsbtn{background:rgba(255,255,255,.22);font-size:12px}
+.sciwrap:fullscreen .pctl{bottom:18px;inset-inline-start:18px}
 .attnov{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(15,43,37,.86);color:#fff;text-align:center;padding:20px}
 .attnbox h2{margin:0 0 8px;font-size:26px}
 .attnbox p{margin:0;font-size:20px}
