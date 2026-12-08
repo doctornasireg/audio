@@ -892,7 +892,7 @@ function intro(lessonId) {
     <button class="tile" data-o="exam"><h3>اختبار الفهم كله</h3><p>${AR(QLIST.length)} سؤال من الدرس</p></button>
     <button class="tile" data-o="book"><h3>${bookLabel().h}</h3><p>${AR(BOOK.groups.length)} ${bookLabel().p}</p></button>
     <button class="tile" data-o="review"><h3>المراجعة</h3><p>أسئلة تراجع بيها، وكل جزء بصورة</p></button>
-    ${CUR.hasMap ? `<button class="tile" data-o="map"><h3>الخريطة الصماء</h3><p>اكتب مدلول الأرقام على الخريطة</p></button>` : ''}
+    ${(CUR.hasMap && BOOK.maps && BOOK.maps.length) ? `<button class="tile" data-o="map"><h3>الخريطة الصماء</h3><p>اكتب مدلول الأرقام على الخريطة</p></button>` : ''}
   </div>`);
   document.getElementById('back').onclick = () => subject(CUR.subject);
   document.getElementById('go').onclick = start;
@@ -1705,7 +1705,7 @@ let DEFMIC = micSupported() ? 'on' : 'off';
 
 function defScreen(html, onExit) {
   stopSpeak();
-  h(`<div class="top"><h3>${esc(CUR.short)} · حفظ التعريفات</h3><button class="btn alt small" id="dq">رجوع ↩</button><button class="btn alt small" id="dhome">الرئيسية</button></div>${html}`);
+  h(`<div class="top"><h3>${esc(CUR.short)} · حفظ التعريفات</h3><button class="btn alt small" id="dq">رجوع ↩</button></div>${html}`);
   const b = document.getElementById('dq');
   if (b) b.onclick = () => { Meter.stop(); (onExit || defsHome)(); };
   const hb = document.getElementById('dhome');
@@ -2442,7 +2442,7 @@ function testsHome() {
   <div class="grid">
     <button class="tile" data-go="exam"><h3>اختبار الفهم كله</h3><p>${AR(QLIST.length)} سؤال من الدرس</p></button>
     <button class="tile" data-go="book"><h3>${bookLabel().h}</h3><p>${AR(BOOK.groups.length)} ${bookLabel().p}</p></button>
-    ${CUR.hasMap ? `<button class="tile" data-go="map"><h3>الخريطة الصماء</h3><p>اكتب مدلول الأرقام على الخريطة</p></button>
+    ${(CUR.hasMap && BOOK.maps && BOOK.maps.length) ? `<button class="tile" data-go="map"><h3>الخريطة الصماء</h3><p>اكتب مدلول الأرقام على الخريطة</p></button>
 ` : ''}    <button class="tile" data-go="review"><h3>المراجعة</h3><p>أسئلة مراجعة، وكل جزء بصورة</p></button>
   </div>`);
   document.getElementById('back').onclick = () => intro(CUR.id);
