@@ -4554,5 +4554,186 @@ window.SUMMARIES = {
    ]
   }
  ]
+},
+"37": {
+ "style": "flow",
+ "map": {
+  "c": "Prophylaxis of venous thromboembolism",
+  "b": [
+   {
+    "t": "What this chapter is",
+    "l": [
+     "One balance: clot risk against bleed risk",
+     "Two scores for clot risk, one for bleed risk",
+     "A protocol for the medical patient, one for the surgical patient",
+     "Then orthopedics, trauma, special populations, and how long to continue"
+    ]
+   },
+   {
+    "t": "The governing principles",
+    "l": [
+     "Critically ill patients are a heterogeneous group",
+     "The risk of VTE is balanced against the bleeding risk",
+     "Padua in the medically ill, Caprini in the surgical patient",
+     "Padua 4 or more, Caprini 5 or more, both mean high risk",
+     "D-dimer above twice the upper limit alone marks high risk",
+     "IMPROVE bleed score 7 or more means high bleeding risk"
+    ]
+   },
+   {
+    "t": "Choosing the method",
+    "l": [
+     "High clot risk and low bleed risk: pharmacological",
+     "High bleed risk or contraindication: mechanical, which is intermittent pneumatic compression",
+     "Mechanical is the routine answer while the drug cannot be given"
+    ]
+   },
+   {
+    "t": "Padua, the three point items",
+    "l": [
+     "Previous VTE",
+     "Reduced mobility, bed rest for at least 3 days",
+     "Thrombophilic condition",
+     "Active cancer"
+    ]
+   },
+   {
+    "t": "Padua, the rest",
+    "l": [
+     "Recent trauma or surgery within 1 month: 2",
+     "Age 70 or more, heart or respiratory failure, acute MI or stroke: 1 each",
+     "Acute infection or rheumatologic disorder, BMI 30 or more: 1 each"
+    ]
+   },
+   {
+    "t": "Caprini, the four and three point columns",
+    "l": [
+     "4: acute spinal cord injury, elective lower extremity arthroplasty, stroke within 1 month",
+     "3: age 75 or more, established thrombophilia, HIT, history of VTE, family history of VTE",
+     "2: age 61 to 74, central venous access, immobile over 72 hours, cast or brace, malignancy, arthroscopy, surgery over 45 minutes",
+     "1: the long list, plus a women only row for contraceptives, pregnancy, and pregnancy loss"
+    ]
+   },
+   {
+    "t": "The bleeding risk score",
+    "l": [
+     "Active peptic ulcer 4.5",
+     "Platelets under 50 and bleeding in the last 3 months, 4 each",
+     "Age 85 or more 3.5",
+     "ICU, severe renal failure, hepatic failure with INR over 1.5, 2.5 each"
+    ]
+   },
+   {
+    "t": "Medical protocol, Table 37-4",
+    "l": [
+     "Assess on ICU admission and daily",
+     "Padua below 4: no prophylaxis",
+     "Padua 4 or more with a bleed score below 7: pharmacological",
+     "Padua 4 or more with a bleed score 7 or more, or active bleeding: mechanical alone",
+     "Routine ultrasound screening for DVT is not recommended"
+    ]
+   },
+   {
+    "t": "Special populations",
+    "l": [
+     "Severe renal insufficiency: low dose UFH, dalteparin, or reduced dose LMWH",
+     "Cirrhosis: Padua, then LMWH or mechanical by the bleed risk",
+     "Acute ischemic stroke: IPC, not stockings alone",
+     "Intracerebral hemorrhage: IPC, heparin after 48 hours if the hematoma is stable",
+     "Subarachnoid hemorrhage: heparin at least 24 hours after the aneurysm is secured",
+     "Brain tumors: LMWH or UFH if the major bleeding risk is low"
+    ]
+   },
+   {
+    "t": "Surgical protocol, Table 37-5",
+    "l": [
+     "0: early and frequent ambulation",
+     "1 to 2: mechanical",
+     "3 to 4 with a low bleed risk: pharmacological",
+     "5 or more with a low bleed risk: mechanical and pharmacological together",
+     "High bleed risk: mechanical alone until it settles"
+    ]
+   },
+   {
+    "t": "Orthopedics, Table 37-6",
+    "l": [
+     "Hip and knee arthroplasty and hip fracture surgery",
+     "LMWH or UFH, fondaparinux, warfarin, a new oral anticoagulant, or aspirin",
+     "Aspirin alone is now suggested by recent European guidelines",
+     "Enoxaparin 40 mg daily, or 30 mg below a clearance of 30",
+     "Rivaroxaban and apixaban avoided in renal impairment, fondaparinux avoided below 30",
+     "Warfarin target INR 1.8 to 2.2, aspirin 81 mg daily"
+    ]
+   },
+   {
+    "t": "Trauma",
+    "l": [
+     "IPC as soon as possible after the second survey",
+     "Set up post-operatively if there is immediate surgery",
+     "Heparin 6 hours after surgery or an invasive procedure",
+     "Hemorrhagic shock: heparin only after bleeding control and hemostasis",
+     "Latent hemorrhagic risk: heparin after the first 24 hours",
+     "TBI: IPC within 24 hours, heparin at 48 hours with a stable CT"
+    ]
+   },
+   {
+    "t": "How long",
+    "l": [
+     "Major general and abdominal-pelvic surgery: until discharge",
+     "Major cancer surgery or previous VTE: up to 28 days",
+     "Hip replacement or hip fracture surgery: beyond 10 days, up to 35 days"
+    ]
+   },
+   {
+    "t": "Table 37-7, the agents",
+    "l": [
+     "Enoxaparin, tinzaparin, hirudin, fondaparinux, heparin, new oral anticoagulants",
+     "Each has a renal band and a weight band",
+     "Heparin 5000 units twice or three times daily, 7500 units if above 100 kg",
+     "New oral anticoagulants are not recommended below a clearance of 30"
+    ]
+   }
+  ]
+ },
+ "blocks": [
+  {
+   "h": "The numbers to carry",
+   "flow": [
+    "Padua 4, Caprini 5, bleed score 7",
+    "D-dimer twice the upper limit",
+    "IPC for the bleed risk, the drug for the clot risk",
+    "6 hours after surgery in trauma, 24 hours for latent bleeding, 48 hours for the injured brain",
+    "28 days for cancer surgery, 35 days for the hip"
+   ]
+  },
+  {
+   "h": "The three scores in one line each",
+   "flow": [
+    "Padua asks what makes this medical patient clot",
+    "Caprini asks what makes this surgical patient clot",
+    "The bleed score asks what makes this patient bleed",
+    "Two of them are added up, the third decides which method"
+   ]
+  },
+  {
+   "h": "What goes wrong",
+   "flow": [
+    "Giving a drug to the patient who is bleeding",
+    "Using Caprini on a medical patient",
+    "Forgetting the women only Caprini row",
+    "Screening with ultrasound instead of scoring",
+    "Stopping at discharge when the operation was cancer surgery or a hip"
+   ]
+  },
+  {
+   "h": "One line on each table",
+   "flow": [
+    "37-1 Padua, 37-2 Caprini, 37-3 bleeding, all scored",
+    "37-4 medical protocol, 37-5 surgical protocol",
+    "37-6 orthopedic agents by renal function",
+    "37-7 every agent by renal function and weight"
+   ]
+  }
+ ]
 }
 };
