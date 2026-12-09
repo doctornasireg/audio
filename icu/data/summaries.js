@@ -4007,5 +4007,197 @@ window.SUMMARIES = {
         { t: "Give the allopurinol before the chemotherapy, not after", d: "It decreases the formation of uric acid, so it cannot undo what is already there; the dialysis criteria are the safety net." }
       ] }
   ]
+},
+63: {
+  style: "flow",
+  map: {
+    c: "Critical care ultrasound",
+    b: [
+      { t: "What this chapter is",
+        l: [
+          "The bedside probe, read by the intensivist",
+          "Carried by six tables and figures, not by paragraphs",
+          "Four questions: is the right ventricle failing, is there tamponade, what type of shock, will fluid help"
+        ] },
+      { t: "Right ventricular size, Table 63-2",
+        l: [
+          "Relative size, standard apical 4 chamber at end diastole",
+          "Normal RV/LV area ratio 0.6 or less",
+          "Moderate dilatation 0.6 to 1.0, severe above 1.0",
+          "Diameter: base above 41 mm, mid cavity above 35 mm, base to apex above 83 mm",
+          "Avoid foreshortening the right ventricle and avoid opening up the aortic valve"
+        ] },
+      { t: "Right ventricular wall, Table 63-2",
+        l: [
+          "Subcostal view, end diastole, 2D or M-mode",
+          "Decrease the depth and avoid epicardial fat",
+          "5 mm means hypertrophy from chronic pressure overload, pulmonary hypertension"
+        ] },
+      { t: "Right ventricular function, Table 63-3",
+        l: [
+          "Fractional area change below 35 per cent is dysfunction",
+          "End diastolic area minus end systolic area, over end diastolic area",
+          "Trace the endocardial border beneath the trabeculation, valve leaflet included",
+          "Tricuspid annular plane systolic excursion below 1.7 cm is abnormal",
+          "Pulsed tissue Doppler S' below 9.5 cm/s is abnormal"
+        ] },
+      { t: "Pericardial effusion, Table 63-4",
+        l: [
+          "Small: under 100 ml, posterior only, under 1 cm",
+          "Moderate: 100 to 500 ml, anterior and posterior, 1 to 2 cm",
+          "Large: above 500 ml, anterior and posterior, above 2 cm",
+          "The space is looked for in both systole and diastole"
+        ] },
+      { t: "Tamponade, Table 63-5",
+        l: [
+          "Right atrial systolic collapse: apical 4 chamber and subcostal",
+          "Right ventricular diastolic collapse: apical 4 chamber, parasternal long and short axis",
+          "Inspiration fills the right ventricle and empties the left",
+          "Expiration does the reverse",
+          "A plethoric inferior vena cava with under 50 per cent collapse"
+        ] },
+      { t: "Naming shock, Figure 63-1",
+        l: [
+          "Systolic pressure below 90 mmHg, or mean below 65 mmHg",
+          "Shock index above 0.9 in trauma",
+          "With organ dysfunction, increased capillary refill time, and lactate"
+        ] },
+      { t: "The shock algorithm",
+        l: [
+          "Tamponade findings mean obstructive shock",
+          "Right ventricular strain with a paradoxical septum also means obstructive shock",
+          "Ejection fraction below 40 per cent with a wet lung and VTI below 15 cm: cardiogenic",
+          "Ejection fraction below 40 per cent with a dry lung and VTI 18 cm or more: septic cardiomyopathy",
+          "Normal left ventricle with free fluid and a collapsed vena cava: hypovolemic",
+          "Normal left ventricle with a variable vena cava and a sepsis source: septic"
+        ] },
+      { t: "Heart-lung interaction, Figure 63-2",
+        l: [
+          "Positive pressure ventilation drives the cyclic change",
+          "Inspiration: right ventricular preload down, left ventricular preload up",
+          "Expiration: right ventricular preload up, left ventricular preload down",
+          "The stroke volume swings with the ventilator, and that swing is the test"
+        ] },
+      { t: "The two variation tests",
+        l: [
+          "Vena cava distensibility, D maximum minus D minimum over the mean, 12 per cent or more",
+          "Aortic velocity variation, same formula on velocity, 15 per cent or more",
+          "Aortic velocity is read in the apical 5 chamber view with a phased array probe",
+          "Limitations: low heart rate to respiratory rate ratio, irregular rhythm, low tidal volume",
+          "Also raised abdominal pressure, an open thorax, spontaneous breathing"
+        ] },
+      { t: "Preload challenges",
+        l: [
+          "Passive leg raising from the semi-recumbent position",
+          "Stroke volume change measured in 60 to 90 seconds",
+          "Velocity time integral of 10 per cent or more",
+          "Mini fluid challenge: 150 ml over 60 seconds",
+          "Velocity time integral of 12 per cent or more"
+        ] },
+      { t: "Will fluid help, Figure 63-3",
+        l: [
+          "Collapsed cava under 1.5 cm: give fluid",
+          "Normal 1.5 to 2.5 cm: ask about ventilation",
+          "Intubated and passive: give fluid; triggering or not intubated: intermediate",
+          "Distended and non-varying above 2.5 cm: no fluid",
+          "Exception: tamponade and pulmonary hypertension may still respond",
+          "Distensibility above 18 per cent is the figure's number"
+        ] },
+      { t: "Are fluids safe",
+        l: [
+          "A lines: likely safe, give fluid",
+          "Consolidation: caution, consider fluid",
+          "Some B lines: caution, consider fluid",
+          "Diffuse bilateral B lines: no, hold fluid"
+        ] },
+      { t: "Trauma scan, Figure 63-5",
+        l: [
+          "Morison pouch and right costophrenic angle",
+          "Perisplenic view and left costophrenic angle",
+          "Pericardium",
+          "Douglas pouch",
+          "Pleura"
+        ] }
+    ]
+  },
+  blocks: [
+    { h: "The order to put the probe on",
+      flow: [
+        "Ask the question first: is the right ventricle failing, is there a tamponade, what type of shock, or will fluid help",
+        "For the right ventricle, take the apical 4 chamber at end diastole and compare the areas, then measure the diameters",
+        "Take the subcostal view at end diastole for wall thickness, with the depth down and epicardial fat out",
+        "For function, do fractional area change, tricuspid annular plane systolic excursion and S'",
+        "For the pericardium, look in systole and diastole, anterior and posterior, and measure the space in centimetres",
+        "For tamponade, look for right atrial systolic collapse, right ventricular diastolic collapse, respiratory inflow variation and a plethoric vena cava",
+        "For the shock type, follow Figure 63-1 from tamponade to right ventricular strain to ejection fraction to normal function",
+        "For fluid, read the vena cava size, then the ventilation status, then the lung pattern"
+      ] },
+    { h: "Cut-offs that decide a decision",
+      groups: [
+        { t: "Right ventricle", chips: [
+          "RV/LV ratio above 1.0 severe",
+          "Base above 41 mm, mid above 35 mm, apex above 83 mm",
+          "Wall 5 mm means hypertrophy",
+          "FAC below 35 per cent",
+          "TAPSE below 1.7 cm",
+          "S' below 9.5 cm/s"
+        ] },
+        { t: "Pericardium", chips: [
+          "Small under 100 ml, under 1 cm",
+          "Moderate 100 to 500 ml, 1 to 2 cm",
+          "Large above 500 ml, above 2 cm",
+          "Collapse and respiratory variation make the tamponade"
+        ] },
+        { t: "Fluid responsiveness", chips: [
+          "Vena cava distensibility 12 per cent or more",
+          "Aortic velocity variation 15 per cent or more",
+          "Passive leg raising 10 per cent or more",
+          "Mini fluid challenge 12 per cent or more",
+          "Distensibility box in the algorithm 18 per cent"
+        ] },
+        { t: "Vena cava size", chips: [
+          "Collapsed under 1.5 cm",
+          "Normal 1.5 to 2.5 cm",
+          "Distended above 2.5 cm, non-varying",
+          "Plethoric with under 50 per cent collapse in tamponade"
+        ] }
+      ] },
+    { h: "Which finding means which shock",
+      groups: [
+        { t: "Obstructive", chips: [
+          "Tamponade findings",
+          "Dilated right ventricle with a paradoxical septum",
+          "Distended vena cava"
+        ] },
+        { t: "Cardiogenic", chips: [
+          "Ejection fraction below 40 per cent",
+          "Wet lung",
+          "VTI below 15 cm"
+        ] },
+        { t: "Septic cardiomyopathy", chips: [
+          "Ejection fraction below 40 per cent",
+          "Dry lung",
+          "VTI 18 cm or more"
+        ] },
+        { t: "Hypovolemic", chips: [
+          "Normal left ventricle",
+          "Free fluid on the trauma scan",
+          "Collapsed vena cava"
+        ] },
+        { t: "Septic", chips: [
+          "Normal left ventricle",
+          "A source of sepsis to find",
+          "Variable sized vena cava"
+        ] }
+      ] },
+    { h: "Rules not to miss",
+      callouts: [
+        { t: "Every right heart measurement is taken at end diastole", d: "The tables say it three times: apical 4 chamber for the areas, subcostal for the wall, and the same moment in the cycle for each." },
+        { t: "A big effusion is not a tamponade", d: "Size comes from Table 63-4 and tamponade from Table 63-5: the collapse and the respiratory variation are what make it." },
+        { t: "The respiratory variation test needs a passive, ventilated patient", d: "Spontaneous breathing, an irregular rhythm, a low tidal volume and an open thorax are all listed as limitations." },
+        { t: "The lung decides safety, not the vena cava", d: "The vena cava says whether fluid will help; the lung pattern says whether it can be given safely." },
+        { t: "Two different distensibility numbers live in this chapter", d: "12 per cent is the responsiveness cut off in Figure 63-2, and 18 per cent is the box in the fluid algorithm of Figure 63-3; keep them apart." }
+      ] }
+  ]
 }
 };
