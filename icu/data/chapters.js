@@ -160,7 +160,7 @@ window.CONTENT = {
     merged: { recall: [199,200,201,202,203,204,205,206,207,208,209,210], mcqs: [199,201,202,203,204,205,206,207,208,209,210] } },
   60: { status: "built", voice: "media/ch60b.mp3", dur: "13:50", defs: "CH35S_DEFS", recall: "CH35S_RECALL", mcqs: "CH35S_MCQS", case: "CH35S_CASE",
     merged: { defs: [508,509,512,514,517,519], recall: [508,509,510,512,513,514,515,516,517,518,519,520], mcqs: [508,509,512,513,514,515,516,517,518,519,520] } },
-  61: { status: "built", defs: "CH61S_DEFS", recall: "CH61S_RECALL", mcqs: "CH61S_MCQS", case: "CH61S_CASE",
+  61: { status: "built", voice: "media/ch61b.mp3", dur: "19:40", defs: "CH61S_DEFS", recall: "CH61S_RECALL", mcqs: "CH61S_MCQS", case: "CH61S_CASE",
     merged: { defs: [524,526,527,529,531,532], recall: [524,525,526,527,528,529,530,531,532,533,534], mcqs: [524,525,526,527,528,529,530,531,532,533,534] } },
   62: { status: "built", defs: "CH62S_DEFS", recall: "CH62S_RECALL", mcqs: "CH62S_MCQS", case: "CH62S_CASE",
     merged: { defs: [538,539,541,543,544], recall: [538,539,540,541,542,543,544], mcqs: [538,539,540,541,542,543,544] } },
@@ -171,5 +171,7 @@ window.CONTENT = {
   36: { status: "built", voice: "media/ch36b.mp3", dur: "10:50", defs: "CH36TH_DEFS", recall: "CH36TH_RECALL", mcqs: "CH36TH_MCQS", case: "CH36TH_CASE",
     merged: { defs: [294,296,297], recall: [294,296,297], mcqs: [294,296,297] } },
   37: { status: "built", defs: "CH37VTE_DEFS", recall: "CH37VTE_RECALL", mcqs: "CH37VTE_MCQS", case: "CH37VTE_CASE",
-    merged: { defs: [300,301,302,303,304,305,306,307], recall: [300,301,302,303,304,305,306,307], mcqs: [300,301,302,303,304,305,306,307] } }
+    merged: { defs: [300,301,302,303,304,305,306,307], recall: [300,301,302,303,304,305,306,307], mcqs: [300,301,302,303,304,305,306,307] } },
+  38: { status: "built", defs: "CH38DVT_DEFS", recall: "CH38DVT_RECALL", mcqs: "CH38DVT_MCQS", case: "CH38DVT_CASE",
+       merged: { defs: [309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324], recall: [309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324], mcqs: [309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324] } },
 };
