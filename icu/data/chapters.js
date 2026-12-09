@@ -171,5 +171,5 @@ window.CONTENT = {
   36: { status: "built", voice: "media/ch36b.mp3", dur: "10:50", defs: "CH36TH_DEFS", recall: "CH36TH_RECALL", mcqs: "CH36TH_MCQS", case: "CH36TH_CASE",
     merged: { defs: [294,296,297], recall: [294,296,297], mcqs: [294,296,297] } },
   37: { status: "built", defs: "CH37VTE_DEFS", recall: "CH37VTE_RECALL", mcqs: "CH37VTE_MCQS", case: "CH37VTE_CASE",
-    merged: { defs: [300,301,302,303,304,305,306], recall: [300,301,302,303,304,305,306], mcqs: [300,301,302,303,304,305,306] } }
+    merged: { defs: [300,301,302,303,304,305,306,307], recall: [300,301,302,303,304,305,306,307], mcqs: [300,301,302,303,304,305,306,307] } }
 };

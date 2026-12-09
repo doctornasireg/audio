@@ -304,3 +304,70 @@ window.CH37VTE_CASE = {
       ]}
   ]
 };
+
+/* Figure 37-1, the algorithm page (book page 307), added as its own set. */
+window.CH37VTE_DEFS.push(
+  { term: "Risk assessment by population, medical", page: "p307",
+    text: "Medical without liver cirrhosis: High risk of VTE Padua ≥ 4, High risk of bleeding IMPROVE ≥ 2" },
+  { term: "Risk assessment by population, critically ill", page: "p307",
+    text: "Critically ill: Almost all ICU patient at high risk" },
+  { term: "Risk assessment by population, orthopedic", page: "p307",
+    text: "Orthopedic: High risk of VTE total hip, total knee and hip fracture" },
+  { term: "Risk assessment by population, trauma", page: "p307",
+    text: "Trauma: High risk of VTE AIS ≥ 3, ISS ≥ 10, Head trauma, spine trauma, multiple extremities fracture, pelvic fracture" },
+  { term: "The algorithm's first branch", page: "p307",
+    text: "VTE risk: low risk leads to patient mobilization; high risk leads to the bleeding risk" },
+  { term: "The algorithm's second branch", page: "p307",
+    text: "Bleeding risk: high risk leads to mechanical prophylaxis; low risk leads to pharmacological prophylaxis" },
+  { term: "The weight branch", page: "p307",
+    text: "BMI ≥ 40, Weight ≥ 100 kg: yes and Cr Cl < 30 ml/min gives heparin sc 7500 IU/8 hrs; yes with a clearance of 30 or more gives enoxaparin 40 mg/12 hrs, fondaparinux 2.5 mg/24 hrs or heparin sc 7500 IU/8 hrs" },
+  { term: "The renal branch", page: "p307",
+    text: "No weight branch and Cr Cl < 30 ml/min gives enoxaparin 30 mg/24 hrs or heparin 5000 sc/8-12 hrs; a clearance of 30 or more gives enoxaparin 40 mg/24 hrs, fondaparinux 2.5 mg/24 hrs or heparin sc 5000 IU/8-12 hrs" },
+  { term: "Duration in the trauma patient", page: "p307",
+    text: "Duration of prophylaxis, trauma: lower extremity/pelvic 6 weeks from last surgical intervention, spinal cord injury 3 months, spine fracture 6 weeks" },
+  { term: "Duration by population", page: "p307",
+    text: "Duration of prophylaxis: medical patient till hospital discharge, critically ill till hospital discharge, surgical patient 28 days, orthopedic patient 35 days" }
+);
+window.CH37VTE_RECALL.push(
+  { q: "Walk the risk assessment table of Figure 37-1, population by population.",
+    a: "Medical without liver cirrhosis: Padua 4 or more for VTE and an IMPROVE score of 2 or more for bleeding. Medical with liver cirrhosis: Padua 4 or more, and thrombocytopenia below 50000 or an IMPROVE score of 7 or more. Critically ill: almost all ICU patients are at high risk. Surgical: Caprini 5 or more. Orthopedic: total hip, total knee and hip fracture. Trauma: an AIS of 3 or more, an ISS of 10 or more, head trauma, spine trauma, multiple extremity fracture, and pelvic fracture." },
+  { q: "Walk the algorithm of Figure 37-1 from the top.",
+    a: "VTE risk first: low risk means patient mobilization, high risk means look at the bleeding risk. Bleeding risk high means mechanical prophylaxis, bleeding risk low means pharmacological prophylaxis. Then the weight question: a BMI of 40 or more or a weight of 100 kg or more, and then the creatinine clearance, which decides between heparin, enoxaparin and fondaparinux at the doses the figure prints." },
+  { q: "What doses does the figure give for the patient above 100 kg with a clearance below 30, and with a clearance of 30 or more?",
+    a: "Below 30 it gives heparin subcutaneously 7500 IU every 8 hours. At 30 or more it gives enoxaparin 40 mg every 12 hours, fondaparinux 2.5 mg every 24 hours, or heparin subcutaneously 7500 IU every 8 hours." },
+  { q: "What doses does the figure give for the patient without the weight branch?",
+    a: "With a clearance below 30, enoxaparin 30 mg every 24 hours or heparin 5000 subcutaneously every 8 to 12 hours; with a clearance of 30 or more, enoxaparin 40 mg every 24 hours, fondaparinux 2.5 mg every 24 hours, or heparin subcutaneously 5000 IU every 8 to 12 hours." },
+  { q: "Walk the duration row of Figure 37-1.",
+    a: "Medical patient until hospital discharge, critically ill until hospital discharge, surgical patient 28 days, orthopedic patient 35 days, and trauma: 6 weeks from the last surgical intervention for lower extremity or pelvic injury, 3 months for spinal cord injury, and 6 weeks for a spine fracture." },
+  { q: "Which agent list does the figure give for each population?",
+    a: "The medical and the critically ill patient get LMWH such as enoxaparin, fondaparinux or unfractionated heparin; the surgical and the trauma patient get the same three; and the orthopedic patient gets LMWH, fondaparinux, unfractionated heparin, warfarin, a new oral anticoagulant or aspirin." }
+);
+window.CH37VTE_MCQS.push(
+  { q: "According to Figure 37-1, what does a low VTE risk lead to?",
+    o: ["Patient mobilization", "Mechanical prophylaxis", "Pharmacological prophylaxis", "No action and no assessment"], a: 0,
+    why: "High risk leads to the bleeding risk question instead." },
+  { q: "According to Figure 37-1, what does a high bleeding risk lead to?",
+    o: ["Mechanical prophylaxis", "Pharmacological prophylaxis", "Mobilization", "Warfarin"], a: 0,
+    why: "A low bleeding risk leads to pharmacological prophylaxis." },
+  { q: "Which trauma scores put the patient at high VTE risk in Figure 37-1?",
+    o: ["AIS 3 or more and ISS 10 or more", "AIS 1 or more and ISS 5 or more", "GCS below 8", "Caprini 3 or more"], a: 0,
+    why: "Alongside head trauma, spine trauma, multiple extremity fracture and pelvic fracture." },
+  { q: "What IMPROVE score marks high bleeding risk in the medical population row?",
+    o: ["2 or more", "7 or more", "4 or more", "5 or more"], a: 0,
+    why: "The cirrhosis row uses thrombocytopenia below 50000 or an IMPROVE score of 7 or more." },
+  { q: "What does the figure say about critically ill patients as a population?",
+    o: ["Almost all ICU patients are at high risk", "None are at high risk", "Only surgical ICU patients", "Only those over 70"], a: 0,
+    why: "That is the third row of the population table." },
+  { q: "What heparin dose does the figure give for the patient above 100 kg with a clearance below 30?",
+    o: ["7500 IU subcutaneously every 8 hours", "5000 IU every 12 hours", "40 mg every 12 hours", "No heparin at all"], a: 0,
+    why: "Enoxaparin 40 mg every 12 hours is for the same weight with a clearance of 30 or more." },
+  { q: "How long is prophylaxis continued after spinal cord injury?",
+    o: ["3 months", "6 weeks", "28 days", "35 days"], a: 0,
+    why: "A spine fracture is 6 weeks, and lower extremity or pelvic injury is 6 weeks from the last surgical intervention." },
+  { q: "How long is prophylaxis continued in the surgical patient according to the figure?",
+    o: ["28 days", "35 days", "Until discharge", "6 weeks"], a: 0,
+    why: "The orthopedic patient gets 35 days, and the medical patient until discharge." },
+  { q: "Which agents does the figure list for the orthopedic patient?",
+    o: ["LMWH, fondaparinux, UFH, warfarin, a new oral anticoagulant, or aspirin", "Heparin only", "Aspirin only", "Warfarin only"], a: 0,
+    why: "The other populations get LMWH, fondaparinux or UFH." }
+);

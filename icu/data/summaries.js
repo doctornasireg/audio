@@ -4737,3 +4737,18 @@ window.SUMMARIES = {
  ]
 }
 };
+
+window.SUMMARIES[37].map.b.push({ t: "Figure 37-1, the algorithm", l: [
+  "Population table: medical Padua 4, surgical Caprini 5, critically ill almost all at high risk",
+  "Orthopedic is the operation itself, trauma is AIS 3 or ISS 10",
+  "Bleeding risk high: mechanical, bleeding risk low: pharmacological",
+  "BMI 40 or weight 100 kg, then the creatinine clearance, then the drug",
+  "Durations: medical and critically ill until discharge, surgical 28 days, orthopedic 35 days",
+  "Trauma: 6 weeks for limb or pelvis, 3 months for spinal cord, 6 weeks for spine fracture"] });
+window.SUMMARIES[37].blocks.push({ h: "The algorithm in five questions", flow: [
+  "What population is this, which decides the score",
+  "Is the VTE risk high, which decides whether to act at all",
+  "Is the bleeding risk high, which decides drug or machine",
+  "Is the patient above 100 kg or a BMI above 40, which changes the dose",
+  "What is the creatinine clearance, which chooses the agent",
+  "How long, which the population also decides"] });
