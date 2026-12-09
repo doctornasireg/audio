@@ -3154,5 +3154,23 @@ window.SUMMARIES = {
     { t: "The five modes", l: ["Volume controlled: volume guaranteed, watch peak and plateau", "Pressure controlled: pressure guaranteed, watch the tidal volume", "Pressure support: spontaneous, flow cycled", "SIMV volume plus support", "SIMV pressure plus support"] },
     { t: "APRV", l: ["CPAP with pressure high and pressure low", "T high 3 to 8 seconds, T low 0.2 to 0.8 restrictive, 0.8 to 1.5 obstructive", "Frequency: 60 divided by T high plus T low", "Oxygenation: pressure high up, T high up, T low down, FiO2 up", "CO2: T high down, driving pressure up", "Weaning: stretch and drop to CPAP of 15"] }
   ] }
+},
+13: {
+  style: "flow",
+  map: { c: "Acute Respiratory Distress Syndrome", b: [
+    { t: "The definition, in four rows", l: ["Timing: within one week of a known clinical insult", "Imaging: bilateral effusion not explained by pleural effusion or lung collapse", "Origin of edema: not cardiac failure or fluid overload, echocardiography to exclude it", "Hypoxemia: the PaO2/FiO2 ratio on PEEP of 5 or more"] },
+    { t: "Three grades", l: ["Mild 201 to 300, NIV or CPAP PEEP 5 or more, or HFNO above 30 L/min", "Moderate 101 to 200 with PEEP 5 or more", "Severe 100 or less with PEEP 5 or more", "SpO2/FiO2 315 or less with SpO2 97% or less"] },
+    { t: "Two halves of management", l: ["Ventilatory and non-ventilatory", "The guideline is Figure 13-2", "No mode has a survival benefit; the goal matters, not the mode"] },
+    { t: "Body weight first", l: ["Ideal: male 50 + 0.91 [height - 152.4], female 45.5 + 0.91 [height - 152.4]", "Predicted: male height - 100, female height - 105", "Tidal volume 6 mL/kg of that weight, never the actual weight"] },
+    { t: "Initial settings", l: ["Assist control", "Tidal volume 6 mL/kg", "Rate 20 to 30", "Inspiratory time 0.8 to 1.2 seconds", "PEEP 8", "FiO2 as needed"] },
+    { t: "Targets", l: ["PaO2 55 to 80 mm Hg, SpO2 88 to 95%", "Plateau 30 cmH2O or less", "pH 7.3 to 7.45"] },
+    { t: "Three PEEP approaches", l: ["Highest compliance: start 5, up in 2 cmH2O steps", "PEEP/FiO2 table: 0.3 to 5, 0.5 to 8 to 10, 0.7 to 10 to 14, 1.0 to 18 to 24", "Stress index: 1 linear, below 1 raise PEEP, above 1 lower it"] },
+    { t: "Plateau and pH rules", l: ["Plateau above 30: tidal volume down 1 mL/kg to 5, then 4", "Plateau below 25 with volume under 6: up 1 mL/kg", "Breath stacking or severe dyspnea: 7 or 8 mL/kg if plateau 30 or less", "pH 7.15 to 7.3: rate up, maximum 35", "pH below 7.15: rate up and volume up, plateau goal may be exceeded"] },
+    { t: "Rescue by P/F", l: ["Below 200: high PEEP test above 12", "Below 150: prone at least 16 hours plus a neuromuscular blocker", "Below 80: veno-venous ECMO", "High PEEP only if oxygenation improves, hemodynamics stable, compliance holds, plateau below 30"] },
+    { t: "Prone position", l: ["Indicated at P/F below 150 on PEEP 5 or more", "Start within 24 to 48 hours, at least 12 consecutive hours", "Stop when P/F 150 or more with PEEP 10 or less and FiO2 0.6 or less, in supine 4 hours after the session", "Absolute: spinal instability, unmonitored high intracranial pressure", "Relative: open abdomen, unstable fractures, pregnancy, shock, airway and access dependency"] },
+    { t: "Drugs and fluids", l: ["Cisatracurium or atracurium, early, P/F below 150", "Methylprednisolone 80 mg bolus, then 1 mg/kg/day to day 14, taper to day 28", "COVID: dexamethasone 6 mg for 10 days", "Conservative fluids with or without furosemide, avoid hypovolemia"] },
+    { t: "ECMO", l: ["EOLIA: P/F below 80 for 3 to 6 hours optimized", "Or pH below 7.25 with PaCO2 above 60 for 6 hours at rate 35", "No if ventilated over 7 days, CNS catastrophe, multiple organ failure, age over 70"] }
+  ] }
 }
+
 };
