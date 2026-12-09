@@ -38,7 +38,7 @@ window.CH49HE_DEFS = [
   { term: "Table 49-1, nitroprusside", page: "p433",
     text: "0.25 to 10 micrograms/kg/min continuous i.v. infusion, increase by 0.5 micrograms/kg/min every 5 min, to a maximal dose only for 10 min. A nitric oxide donor, an arterial and venous dilator. Side effects: thiocyanate intoxication, methemoglobinemia, acidosis, cyanide poisoning. Contraindicated in concurrent use with phosphodiesterase-5 inhibitors and in vitamin B12 deficiency." },
   { term: "Table 49-1, phentolamine", page: "p433",
-    text: "0.5 to 1 mg/kg i.v. bolus, or 50 to 300 micrograms/kg/min continuous i.v. infusion. A non-selective alpha blocker. Side effects: tachyarrhythmias, orthostatic hypotension, chest pain." },
+    text: "1 to 10 mg i.v. bolus, followed if needed by an infusion of 0.5 to 2 mg/min. A non-selective alpha blocker. Side effects: tachyarrhythmias, orthostatic hypotension, chest pain." },
   { term: "Table 49-1, the four sites of action", page: "p433",
     text: "The table groups its seven drugs by site of action: a beta-1 blocker, which is esmolol; a non-selective alpha-1 and beta blocker, which is labetalol; the calcium channel blockers acting as arterial dilators, which are nicardipine and clevidipine; the nitric oxide donors, which are nitroglycerine as a venous dilator and nitroprusside as an arterial and venous dilator; and a non-selective alpha blocker, which is phentolamine." }
 ];

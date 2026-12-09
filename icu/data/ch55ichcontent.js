@@ -58,7 +58,7 @@ window.CH55ICH_DEFS = [
  {
   "term": "Nitroprusside and phentolamine",
   "page": "p482",
-  "text": "Nitroprusside 0.25 to 10 micrograms per kg per minute, increased by 0.5 every 5 minutes, at the maximal dose only for 10 minutes, a nitric oxide donor and an arterial and venous dilator, with thiocyanate intoxication, methemoglobinemia and cyanide poisoning, contraindicated with phosphodiesterase-5 inhibitors and in vitamin B12 deficiency. Phentolamine is a non-selective alpha blocker with tachyarrhythmias, orthostatic hypotension and chest pain."
+  "text": "Nitroprusside 0.25 to 10 micrograms per kg per minute, increased by 0.5 every 5 minutes, at the maximal dose only for 10 minutes, a nitric oxide donor and an arterial and venous dilator, with thiocyanate intoxication, methemoglobinemia and cyanide poisoning, contraindicated with phosphodiesterase-5 inhibitors and in vitamin B12 deficiency. Phentolamine is a non-selective alpha blocker, 1 to 10 mg intravenous bolus followed if needed by an infusion of 0.5 to 2 mg per minute, with tachyarrhythmias, orthostatic hypotension and chest pain."
  },
  {
   "term": "Warfarin reversal by dose",
