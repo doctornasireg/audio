@@ -3592,6 +3592,50 @@ window.SUMMARIES = {
         { t: 'Drugs', chips: ['No recommendation for somatostatin or secretion reducing therapy', 'No routine prophylactic antibiotics'] }
       ] }
   ]
+},
+22: {
+  style: 'flow',
+  map: { c: 'Fever in critically ill patients', b: [
+    { t: 'The threshold', l: ['38.3 degrees C or greater in an ICU patient', 'Warrants further evaluation', 'Systematic approach, guided by clinical findings'] },
+    { t: 'Infectious causes', l: ['Ventilator associated pneumonia', 'Catheter-related bloodstream infection, primary septicemia', 'Sinusitis, surgical site or wound infection', 'Clostridium difficile colitis', 'Cellulitis or infected decubitus ulcer', 'Urinary tract infection, urosepsis', 'Suppurative thrombophlebitis, endocarditis', 'Diverticulitis, septic arthritis, abscess or empyema'] },
+    { t: 'Blood cultures', l: ['In all ICU patients who develop fever', 'Two peripheral plus one from each indwelling catheter', 'Culture expressed purulence at the insertion site', 'Do not routinely culture removed catheters', 'Culture only those suspected as the source'] },
+    { t: 'Chest and pleura', l: ['Portable AP chest radiograph or lung ultrasound', 'Quantitative cultures by bronchoscopy or catheter lavage', 'Pleural fluid culture with an adjacent infiltrate'] },
+    { t: 'Abdomen', l: ['Clostridium difficile testing for diarrhea', 'CT abdomen and pelvis for pain or recent instrumentation'] },
+    { t: 'Unidentified source', l: ['CT of the sinuses', 'Remove all nasal tubes'] },
+    { t: 'Urine', l: ['Microscopic exam, Gram stain and culture', 'All high risk patients with signs or symptoms'] },
+    { t: 'Wound', l: ['Open the wound to obtain samples', 'Gram stain and culture of the samples', 'Never culture the skin overlying a wound'] },
+    { t: 'CNS', l: ['CSF for Gram stain and culture', 'Glucose, protein', 'Cell count with differential'] },
+    { t: 'Drug fever, the drugs', l: ['Antimicrobials are the most common class', 'Penicillins, cephalosporins, piperacillin, carbapenems', 'Aminoglycosides and fluoroquinolones', 'Vancomycin, daptomycin, linezolid, clindamycin', 'Tetracyclines, macrolides, isoniazid, rifampin', 'Sulfonamides, nitrofurantoin, pentamidine', 'Antiretrovirals, amphotericin B', 'Cardiac, renal, antiepileptic and immunologic drugs too'] },
+    { t: 'Drug fever, the picture', l: ['Any degree, most commonly 38.8 to 40 degrees C', 'Rash in only about 20%', 'Maculopapular central rash, may reach palms and soles', 'Starts 1 to 2 weeks after the drug', 'May emerge after months or years', 'On re-challenge, fever within hours', 'Leukocytosis with left shift in 18%, eosinophilia in 18%'] },
+    { t: 'Neurogenic fever', l: ['Subarachnoid hemorrhage', 'Intracranial hemorrhage with ventricular extension', 'Traumatic brain injury', 'Poor response to an antipyretic', 'Diagnosis mainly by exclusion'] },
+    { t: 'Other non-infectious causes', l: ['Blood products, intravenous contrast, immunoglobulins, albumin', 'Blood in the CSF, a pontine bleed', 'Acute respiratory distress syndrome, pulmonary and fat emboli, pericarditis', 'Ischemic gut, pancreatitis, acalculous cholecystitis', 'Adrenal insufficiency, thyroid storm, gout', 'Postoperative fever at 48 hours, post bronchoscopy', 'Thrombophlebitis, decubitus ulcer, hematoma, deep venous thrombosis'] }
+  ] },
+  blocks: [
+    { h: 'The order to work in',
+      flow: [
+        'A temperature of 38.3 degrees C or more opens the workup, and the approach is systematic and guided by the clinical findings',
+        'Take blood cultures in every febrile ICU patient: two peripheral sets plus a culture from each indwelling catheter, and culture the expressed purulence at the site',
+        'If the chest is suspected, take a portable AP film or lung ultrasound, quantitative cultures by bronchoscopy or catheter lavage, and pleural fluid if there is an adjacent infiltrate',
+        'If the abdomen is suspected, test for Clostridium difficile with diarrhea and take a CT with pain or recent instrumentation',
+        'If there are urinary signs, send urine for microscopy, Gram stain and culture; if a wound is suspected, open it and sample it, never the skin over it',
+        'If the CNS is suspected, take CSF for Gram stain, culture, glucose, protein and cell count with differential',
+        'If no source is found, take a CT of the sinuses and remove all nasal tubes',
+        'Keep the non-infectious list beside the infectious one while the cultures are running'
+      ] },
+    { h: 'Two columns of Figure 22-1',
+      groups: [
+        { t: 'Non-infectious', chips: ['Brain hemorrhage', 'Acute respiratory distress syndrome', 'Acute pancreatitis', 'Drug-induced fever', 'Blood and blood products', 'Venous thrombosis'] },
+        { t: 'Sinus and device', chips: ['CT of the sinuses', 'Insertion site and echocardiography for a device'] },
+        { t: 'Chest and heart', chips: ['Chest x-ray, CT chest, lung ultrasound for pneumonia or empyema', 'Echocardiography for endocarditis'] },
+        { t: 'Abdomen and urinary', chips: ['CT and ultrasound for an abdominal infection', 'X-ray and ultrasound for a genitourinary infection'] },
+        { t: 'Skin, joint, CNS', chips: ['Clinical exam with ultrasound or CT for skin and soft tissue', 'X-ray and ultrasound for a joint', 'Lumbar puncture, CT and MRI for the CNS'] }
+      ] },
+    { h: 'Rules not to miss',
+      callouts: [
+        { t: 'Fever on antibiotics still needs the full workup', d: 'A patient already on an antimicrobial can have a new infection anywhere on the list, and the antimicrobial itself is the most common cause of drug fever.' },
+        { t: 'The removed catheter is not cultured routinely', d: 'Only a catheter suspected of being the source is cultured, and the purulence at the insertion site is cultured instead.' },
+        { t: 'Neurogenic fever is a diagnosis by exclusion', d: 'It follows subarachnoid hemorrhage, intraventricular extension or traumatic brain injury, and it responds poorly to an antipyretic.' }
+      ] }
+  ]
 }
-
 };
