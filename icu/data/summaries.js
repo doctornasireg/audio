@@ -5043,3 +5043,18 @@ window.SUMMARIES[53] = {"style": "flow", "map": {"c": "Acute ischemic stroke and
 {"h": "The numbers", "flow": ["185/110 before, 180/105 after", "0.9 mg/kg, max 90 mg", "4 h no catheters; 24 h no antithrombotics", "Glucose 140-180; LDL under 70"]},
 {"h": "Secondary prevention, Figure 53-3", "flow": ["Non-cardioembolic: dual antiplatelet for 90 days if NIHSS 3 or less within 24 h or ABCD2 4 or more, else single", "Atrial fibrillation: warfarin for moderate-severe mitral stenosis or mechanical valve, otherwise a direct oral anticoagulant", "Sinus rhythm: antiplatelet, warfarin for a mechanical valve", "Left ventricular or atrial thrombus: warfarin; antiphospholipid syndrome and congenital heart disease: warfarin", "Carotid stenosis 50% or more: consider endarterectomy"]}
 ]};
+
+
+window.SUMMARIES[54] = {"style": "flow", "map": {"c": "Aneurysmal subarachnoid hemorrhage", "b": [
+{"t": "The problem", "l": ["Mortality about 25%, prognosis follows the amount of blood", "Rebleeding and vasospasm are the serious complications", "Four phases: diagnosis, early brain injury, delayed brain injury, recovery"]},
+{"t": "Diagnosis", "l": ["Thunderclap headache peaking in 1-5 minutes", "Ottawa: age 40+, neck pain or stiffness, witnessed loss of consciousness, exertion onset, thunderclap, limited flexion", "CT first; positive goes to CTA or DSA", "Over 6 h or deficit with a negative CT: lumbar puncture, xanthochromia to angiography"]},
+{"t": "Severity", "l": ["World Federation: GCS 15, 13-15 no deficit, 13-15 deficit, 7-12, 3-6", "Hunt and Hess: asymptomatic to coma", "High grade is 4 and 5"]},
+{"t": "General measures", "l": ["Head up 20-35 degrees; sedation for grades 1-2", "Agitation: haloperidol, quetiapine, dexmedetomidine", "Pain: paracetamol, fentanyl, morphine", "Fever below 37.5 C; ibuprofen allowed", "Euvolemia, saline 100 mL/h, no hypervolemia"]},
+{"t": "Prevent rebleeding", "l": ["Short-acting antihypertensive; below 160-180; MAP not under 65", "No benefit from antifibrinolytics", "Reverse anticoagulants urgently"]},
+{"t": "Hydrocephalus and seizures", "l": ["EVD or lumbar drain for acute symptomatic hydrocephalus", "Anticonvulsant in high-risk groups for 7 days or less", "Not phenytoin"]},
+{"t": "Vasospasm", "l": ["Day 2-4 to 21; clinical change plus transcranial Doppler", "MCA: under 120 hyperemia, 120-149 mild, 150-200 moderate, over 200 severe", "Nimodipine oral 60 mg every 4 h for 21 days; IV 1 then 2 mg/h", "Euvolemia; treat with raised BP, intra-arterial vasodilator, angioplasty"]},
+{"t": "Supportive and recovery", "l": ["Hyponatremia: fludrocortisone", "Compression on admission; heparin 48-72 h after securing", "Screen anxiety and depression; amantadine, modafinil for coma"]}
+]}, "blocks": [
+{"h": "The four phases", "flow": ["Diagnosis: headache, CT, lumbar puncture", "Early brain injury: rebleeding, hydrocephalus, seizures", "Delayed brain injury: ischemia, sodium, glucose and temperature", "Recovery: rehabilitation, headache, mood screening"]},
+{"h": "The numbers", "flow": ["Pressure below 160-180, MAP not under 65", "Fever below 37.5 C", "Nimodipine 60 mg every 4 h for 21 days", "Vasospasm days 2-4 to 21"]}
+]};
