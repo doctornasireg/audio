@@ -3544,6 +3544,54 @@ window.SUMMARIES = {
         { t: 'Duration', chips: ['Generally given for 5 days', 'Stop after 5 days once hemostasis holds'] }
       ] }
   ]
+},
+21: {
+  style: 'flow',
+  map: { c: 'Acute pancreatitis', b: [
+    { t: 'Definition', l: ['An acute inflammatory process of the pancreas', 'Variable involvement of regional tissues or remote organ systems'] },
+    { t: 'Diagnosis, two of three', l: ['Abdominal pain characteristic of acute pancreatitis', 'Amylase or lipase 3 times the upper limit or more', 'Characteristic findings on ultrasonography or CT'] },
+    { t: 'Etiology workup', l: ['Ultrasound: gall stones and bile duct dilatation', 'CT: diagnosis and complications, best at 72 to 96 hours', 'MRCP or endoscopic ultrasound for occult duct stones', 'Triglycerides over 1000 mg/dl when no stone is found', 'Hepatic workup: bilirubin, ALT, AST, GGT, calcium'] },
+    { t: 'Revised Atlanta classes', l: ['Mild: no organ failure, no local or systemic complication', 'Moderately severe: transient organ failure under 48 hours', 'Severe: persistent organ failure more than 48 hours'] },
+    { t: 'Modified Marshall Score', l: ['Lung PaO2 to FiO2: above 400 is 0, 100 or less is 4', 'Kidney creatinine: 1.5 or less is 0, above 4.9 is 4', 'Cardiovascular: above 90 is 0, pH under 7.2 is 4', 'A score of at least 2 in an organ defines organ failure'] },
+    { t: 'Laboratory prognosis', l: ['C-reactive protein 150 mg/l or more at 36 hours', 'Hematocrit above 44%: risk of pancreatic necrosis', 'Urea above 20 mg/dl: independent predictor of mortality'] },
+    { t: 'Clinical scores', l: ['BISAP 2 or more: high mortality', 'Ranson 3 or more: high mortality', 'APACHE II 8 or more', 'CT severity index 3 or more'] },
+    { t: 'Fluid', l: ['Ringer lactate or Ringer acetate', '3 to 4 litres in the first 24 hours, not above 4', 'Loading 10 ml/kg if hypovolemic, then 1.5 ml/kg/hr', 'Urine output above 0.5 ml/kg/h, hematocrit 25 to 35%, falling urea'] },
+    { t: 'Intra-abdominal pressure', l: ['Measured every 4 to 6 hours in moderately severe or severe disease', 'Hypertension is above 20 mmHg', 'Compartment syndrome is above 20 mmHg with new organ failure', 'Suction, drain the effusion, limit fluid, deepen sedation, neuromuscular blockade'] },
+    { t: 'Analgesia', l: ['Morphine sulphate 0.1 mg/kg', 'Fentanyl 0.5 to 2 microgram/kg/hr is safer in renal impairment', 'No NSAID with acute kidney injury'] },
+    { t: 'Nutrition', l: ['Enteral over parenteral in severe disease', 'Early enteral in 24 to 48 hours is not recommended', 'Delay with shock, hypoxemia, acidosis, GI bleeding, bowel ischemia, hypertension', 'Intravenous glutamine 0.2 g/kg/day if enteral is not possible'] },
+    { t: 'Plasma exchange', l: ['For triglycerides above 1000 mg/dl', 'Target triglyceride under 500 mg/dl'] },
+    { t: 'Infected necrosis', l: ['Sepsis, gas bubbles on CT, raised procalcitonin', 'Gram-negative gut organisms: E coli, Proteus, Klebsiella', 'Carbapenem in the severely ill', 'Aminoglycosides do not penetrate, quinolones resist', 'Add an antifungal if no response', 'Percutaneous or endoscopic transluminal drainage'] },
+    { t: 'ERCP and surgery', l: ['Routine ERCP is not indicated', 'ERCP with cholangitis or duct obstruction', 'Surgery: compartment syndrome, bleeding after failed endovascular, bowel ischemia, necrotizing cholecystitis, bowel fistula'] }
+  ] },
+  blocks: [
+    { h: 'The order to work in',
+      flow: [
+        'Diagnose with two of the three features, and do not wait for a CT',
+        'Find the etiology: ultrasound first, triglycerides and calcium, MRCP only if the cause is unknown',
+        'Classify with the Revised Atlanta, and score the organs with the Modified Marshall Score',
+        'Judge prognosis with the laboratory criteria, the BISAP, Ranson and the CT severity index',
+        'Resuscitate with Ringer lactate, 3 to 4 litres in the first 24 hours, watching urine output and hematocrit',
+        'Analgesia without an NSAID, and measure the intra-abdominal pressure every 4 to 6 hours',
+        'Feed enterally, but not early, and delay it in the six listed situations',
+        'Treat infected necrosis with antibiotics and drainage, and reserve ERCP and surgery for their indications'
+      ] },
+    { h: 'Severity at a glance',
+      groups: [
+        { t: 'Mild', chips: ['No organ failure', 'No local or systemic complication'] },
+        { t: 'Moderately severe', chips: ['Transient organ failure under 48 hours', 'Local or systemic complications without persistent failure'] },
+        { t: 'Severe', chips: ['Persistent organ failure more than 48 hours', 'Single or multiple organs'] },
+        { t: 'Organ failure rule', chips: ['Modified Marshall Score of at least 2 in that organ', 'Lung, kidney, cardiovascular'] }
+      ] },
+    { h: 'The management bundle, from Figure 21-1',
+      groups: [
+        { t: 'Fluid', chips: ['Balanced solution', '10 ml/kg bolus', 'Then 1.5 ml/kg/hr'] },
+        { t: 'Analgesia', chips: ['No NSAID in acute kidney injury', 'Morphine 0.1 mg/kg', 'Fentanyl 0.5 to 2 microgram/kg'] },
+        { t: 'Nutrition', chips: ['Enteral over parenteral', 'Early enteral under 24 to 48 hours not recommended', 'Intravenous glutamine if enteral is not tolerated', 'No role for anti-oxidant or probiotics'] },
+        { t: 'Plasma exchange', chips: ['Triglycerides above 1000 mg/dl', 'Target under 500 mg/dl'] },
+        { t: 'Infected necrosis', chips: ['Antibiotics with or without antifungal', 'CT guided or endoscopic drainage'] },
+        { t: 'Drugs', chips: ['No recommendation for somatostatin or secretion reducing therapy', 'No routine prophylactic antibiotics'] }
+      ] }
+  ]
 }
 
 };
