@@ -202,7 +202,7 @@ window.CONTENT = {
        voice: "media/ch43c.mp3", dur: "8:53",
        merged: { defs: [357, 358, 359, 360, 361, 362, 363, 364, 365, 367, 368, 369], recall: [357, 358, 359, 360, 361, 362, 363, 364, 365, 367, 368, 369], mcqs: [357, 358, 359, 360, 361, 362, 363, 364, 365, 367, 368, 369] } },
   44: { status: "built", defs: "CH44KC_DEFS", recall: "CH44KC_RECALL", mcqs: "CH44KC_MCQS", case: "CH44KC_CASE",
-       voice: "media/ch44b.mp3", dur: "12:21",
+       voice: "media/ch44c.mp3", dur: "7:25",
        merged: { defs: [371, 372, 373, 374, 375, 376], recall: [371, 372, 373, 374, 375, 376], mcqs: [371, 372, 373, 374, 375, 376] } },
   45: { status: "built", defs: "CH45NU_DEFS", recall: "CH45NU_RECALL", mcqs: "CH45NU_MCQS", case: "CH45NU_CASE",
        voice: "media/ch45b.mp3", dur: "19:56",
