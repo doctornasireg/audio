@@ -3171,6 +3171,19 @@ window.SUMMARIES = {
     { t: "Drugs and fluids", l: ["Cisatracurium or atracurium, early, P/F below 150", "Methylprednisolone 80 mg bolus, then 1 mg/kg/day to day 14, taper to day 28", "COVID: dexamethasone 6 mg for 10 days", "Conservative fluids with or without furosemide, avoid hypovolemia"] },
     { t: "ECMO", l: ["EOLIA: P/F below 80 for 3 to 6 hours optimized", "Or pH below 7.25 with PaCO2 above 60 for 6 hours at rate 35", "No if ventilated over 7 days, CNS catastrophe, multiple organ failure, age over 70"] }
   ] }
+},
+14: {
+  style: "flow",
+  map: { c: "COPD management", b: [
+    { t: "What an exacerbation is", l: ["An acute change in one or more cardinal symptoms", "Cough more frequent and more severe", "Sputum more in volume or different in character", "Dyspnea worse"] },
+    { t: "Tests", l: ["Continuous pulse oximetry", "Arterial blood gas in every severe exacerbation", "Portable chest radiograph: pneumonia, heart failure, pneumothorax", "Full blood count, electrolytes with bicarbonate, BUN, creatinine", "Troponin, BNP or NT-proBNP if the diagnosis is uncertain", "ECG: arrhythmia, ischemia, cor pulmonale"] },
+    { t: "ICU admission", l: ["High-risk comorbidity: pneumonia, arrhythmia, heart failure, diabetes, renal or liver failure", "Hemodynamic instability", "Frequent nebulizers or monitoring"] },
+    { t: "Oxygen", l: ["Target saturation 88 to 92% or PaO2 60 to 70 mm Hg", "Venturi mask for titrating FiO2", "A high FiO2 is not needed", "Not corrected on 4 L or 35%: think embolism, ARDS, edema, severe pneumonia", "Adequate oxygenation even if the CO2 rises"] },
+    { t: "Drugs", l: ["Albuterol 2.5 mg in 3 mL or 4 to 8 inhalations", "Ipratropium 500 micrograms or 4 to 8 inhalations every four hours", "Methylprednisolone 60 to 125 mg IV every 6 to 12 hours", "Steroids 5 to 14 days, stopped not tapered if recovered", "No benefit: N-acetylcysteine, aminophylline and theophylline, nebulized magnesium"] },
+    { t: "NIV", l: ["Contraindicated: severe impaired consciousness, cannot clear secretions or protect the airway, high aspiration risk", "Bilevel when pH 7.35 or less, PaCO2 above 45, rate above 20 to 24 despite therapy", "Start 8 inspiratory and 3 expiratory, up to 15 inspiratory", "Gas after two hours: worse or pH below 7.25 means intubate"] },
+    { t: "Early phase, passive", l: ["Objective: prevent dynamic hyperinflation", "Do not normalize the blood gases", "Tidal volume 6 to 8 mL/kg", "Rate 12, constant flow 60 to 90 L/min", "I:E 1:4 to 1:6", "Plateau 28 cmH2O or less", "PEEP 5 cmH2O or less", "AutoPEEP by inspiratory or expiratory hold"] },
+    { t: "Late phase, active", l: ["Objective: least work of breathing, limit ineffective triggering", "Switch to pressure support", "PEEP about 80% of intrinsic PEEP", "Ineffective triggering: support down to tidal volume about 6 mL/kg", "Raise expiratory sensitivity to shorten inspiration"] },
+    { t: "Weaning", l: ["Facilitative NIV: after repeated failed breathing trials", "Preventive NIV: immediately after extubation", "High flow nasal oxygen between NIV sessions", "Figure 14-2: trial, then preventive or facilitative, monitor, failure means intubate"] }
+  ] }
 }
-
 };
