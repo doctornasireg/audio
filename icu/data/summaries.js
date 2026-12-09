@@ -5121,3 +5121,19 @@ window.SUMMARIES[58] = {"style": "flow", "map": {"c": "Neuromuscular disorder in
 {"h": "The numbers", "flow": ["25 percent respiratory failure in Guillain-Barre", "20 percent myasthenic crisis", "CSF cells below 50", "IVIG 0.4 g/kg/day for 5 days in Guillain-Barre", "IVIG 2 g/kg in myasthenia gravis"]},
 {"h": "One line", "flow": ["Ascending symmetric weakness", "CSF and EMG", "IVIG or plasma exchange", "Leave the blood pressure swings alone"]}
 ]};
+
+
+window.SUMMARIES[59] = {"style": "flow", "map": {"c": "Post resuscitation care", "b": [
+{"t": "Airway and breathing", "l": ["SpO2 94 to 98 percent", "Avoid hypoxemia and hyperoxemia", "Advanced airway", "Normocapnia: PaCO2 35 to 45 millimetres of mercury"]},
+{"t": "Circulation", "l": ["12-lead ECG and reliable intravenous access", "Systolic above 100 millimetres of mercury", "Crystalloid to normovolemia", "Intra-arterial monitoring", "Vasopressor or inotrope if needed"]},
+{"t": "Temperature", "l": ["32 to 36 degrees Celsius, constant, at least 24 hours", "Avoid fever above 37.7 for at least 72 hours in coma", "Sedation and shivering control"]},
+{"t": "Diagnosis of the cause", "l": ["Emergent catheterization and PCI for ST elevation", "Catheterization if high probability of acute coronary syndrome", "Echocardiography", "CT brain with or without CT angiography"]},
+{"t": "Intensive care management", "l": ["Short acting sedatives and opioids, no routine paralysis", "Stress ulcer and DVT prophylaxis", "Glucose 140 to 180, avoid below 70", "Trophic enteral feeding during cooling", "No routine prophylactic antibiotics", "Valproate or levetiracetam for seizures"]},
+{"t": "Hemodynamics", "l": ["Systolic above 100 or mean pressure above 65", "Urine output 0.5 ml per kg per hour, normalizing lactate", "Norepinephrine with or without dobutamine", "No routine steroids", "Mechanical circulatory support in cardiogenic shock"]},
+{"t": "Prognostication", "l": ["Only after confounders are excluded", "Glasgow Motor Score of 3 or less at 72 hours or later", "At least 2 criteria for a poor outcome", "No pupillary and corneal reflex, absent N20, malignant EEG, suppressed background, NSE above 60", "The figure adds status myoclonus and diffuse anoxic injury on CT or MRI"]},
+{"t": "Cooling complications", "l": ["Bradycardia, hypotension, decreased cardiac output", "Atrial fibrillation, severe dysrhythmias below 30 degrees", "Prolonged PR, QRS and QT", "Low potassium, magnesium, calcium or phosphate", "Hyperglycemia, slowed drug metabolism"]},
+{"t": "Shivering", "l": ["Prevent: wrap head, hands and feet, magnesium 4 grams over 4 hours", "Treat: fentanyl 50 micrograms bolus", "Deepen sedation with propofol or midazolam", "Neuromuscular blocking agent bolus then infusion if needed"]}
+]}, "blocks": [
+{"h": "The numbers", "flow": ["94 to 98 percent SpO2", "PaCO2 35 to 45", "Systolic above 100, mean above 65", "32 to 36 degrees for 24 hours", "Glucose 140 to 180, avoid below 70", "NSE above 60 micrograms per litre"]},
+{"h": "One line", "flow": ["Oxygenate and ventilate", "Restore the pressure", "Cool to 32 to 36", "Find and treat the cause", "Wait 72 hours before prognostication"]}
+]};
