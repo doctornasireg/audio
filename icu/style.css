@@ -142,9 +142,9 @@ ul.sl li { margin:4px 0; line-height:1.45; }
 .fm { display: block; }
 .fm-root { background: #123b4f; color: #fff; font-weight: 700; text-align: center; padding: 12px 10px; border-radius: 12px; max-width: 68%; margin: 0 auto; font-size: 1rem; }
 .fm-drop { width: 2px; height: 14px; background: #123b4f66; margin: 0 auto; }
-.fm-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 12px; }
+.fm-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 12px; align-items: start; }
 .fm-row.n1 { grid-template-columns: 1fr; max-width: 34%; margin-left: auto; margin-right: auto; }
-.fm-row.n2 { grid-template-columns: repeat(2, 1fr); max-width: 70%; margin-left: auto; margin-right: auto; }
+.fm-row.n2 { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); max-width: 70%; margin-left: auto; margin-right: auto; }
 .fm-col { border-radius: 14px; padding: 8px 8px 10px; }
 .fm-b { background: var(--c); color: #fff; font-weight: 700; text-align: center; padding: 7px 6px; border-radius: 9px; font-size: 0.84rem; line-height: 1.2; }
 .fm-leaves { margin: 9px 0 0 6px; padding-left: 9px; border-left: 2px solid var(--c); }
@@ -167,3 +167,15 @@ ul.sl li { margin:4px 0; line-height:1.45; }
 .linenote { text-align: center; font-size: 0.8rem; color: #4a5c66; margin: 8px 0 0; min-height: 1em; }
 
 .vcap { text-align: center; font-size: 0.82rem; color: #4a5c66; margin: 6px 0 0; }
+
+/* Mind map on a phone: the branch boxes sit side by side, two to a row, and only
+   drop to one column when a box genuinely cannot fit. */
+@media (max-width: 640px) {
+  .fm-row, .fm-row.n1, .fm-row.n2 { grid-template-columns: repeat(auto-fit, minmax(138px, 1fr)); max-width: none; gap: 8px; margin-bottom: 8px; }
+  .fm-root { max-width: 88%; font-size: 0.95rem; padding: 10px 8px; }
+  .fm-col { padding: 6px 6px 8px; border-radius: 12px; }
+  .fm-b { font-size: 0.78rem; padding: 6px 4px; }
+  .fm-leaves { margin: 7px 0 0 4px; padding-left: 7px; }
+  .fm-leaf { font-size: 0.71rem; line-height: 1.28; padding: 5px 6px; margin: 5px 0; }
+  .fm-leaf:before { left: -12px; width: 7px; }
+}
