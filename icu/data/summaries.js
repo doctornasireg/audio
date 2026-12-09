@@ -5058,3 +5058,18 @@ window.SUMMARIES[54] = {"style": "flow", "map": {"c": "Aneurysmal subarachnoid h
 {"h": "The four phases", "flow": ["Diagnosis: headache, CT, lumbar puncture", "Early brain injury: rebleeding, hydrocephalus, seizures", "Delayed brain injury: ischemia, sodium, glucose and temperature", "Recovery: rehabilitation, headache, mood screening"]},
 {"h": "The numbers", "flow": ["Pressure below 160-180, MAP not under 65", "Fever below 37.5 C", "Nimodipine 60 mg every 4 h for 21 days", "Vasospasm days 2-4 to 21"]}
 ]};
+
+
+window.SUMMARIES[55] = {"style": "flow", "map": {"c": "Intracerebral hemorrhage", "b": [
+{"t": "The emergency", "l": ["More than 20% lose 2 or more GCS points early", "ICH score done routinely", "Plan: hemorrhage characteristics, medical, surgical"]},
+{"t": "Workup", "l": ["5 minute neurologic exam with GCS", "Anticoagulant type and dose, time of onset, blood pressure", "Glucose, CBC, PT/PTT/INR, creatinine", "Non-contrast CT: mass effect, intraventricular expansion, hydrocephalus"]},
+{"t": "CT angiography if", "l": ["Age under 50", "No hypertension", "Lobar location", "No small vessel disease", "Primary intraventricular hemorrhage"]},
+{"t": "Volume and ICH score", "l": ["Volume = A x B x C / 2", "GCS 3-4 = 2, 5-12 = 1, 13-15 = 0", "Volume 30 mL or more, IVH, infratentorial, age 80+ = 1 each", "Mortality 0, 13, 26, 72, 94, 100%"]},
+{"t": "Blood pressure", "l": ["Systolic 140 or less (130-140)", "Labetalol, nicardipine, clevidipine", "Nitroprusside as alternative"]},
+{"t": "Warfarin", "l": ["Stop, check INR, vitamin K 10 mg IV", "Four-factor PCC by INR; superior to FFP", "Dose = (target % - current %) x kg", "INR 7.5 to 1.5 at 80 kg = 2,800", "Repeat INR every 3-6 h"]},
+{"t": "Other anticoagulants", "l": ["Dabigatran: charcoal 50 g if under 4 h, idarucizumab 2 x 2.5 g", "Factor Xa inhibitors: charcoal, andexanet alfa", "Heparin: protamine 1 mg per 100 units, max 50 mg"]},
+{"t": "Seizures and surgery", "l": ["No prophylactic anticonvulsants; benzodiazepine then anticonvulsant", "Evacuation for GCS 9-12 or delayed deterioration", "Craniectomy for midline shift or refractory ICP", "EVD for IVH with hydrocephalus"]}
+]}, "blocks": [
+{"h": "Reversal at a glance", "flow": ["Warfarin: vitamin K and PCC", "Dabigatran: idarucizumab", "Xa inhibitors: andexanet alfa", "Heparin: protamine"]},
+{"h": "The numbers", "flow": ["Systolic 140 or less", "Volume 30 mL, age 80, GCS 3-4", "Score 4 = 94%, 5-6 = 100%", "Vitamin K 10 mg, protamine max 50 mg"]}
+]};
