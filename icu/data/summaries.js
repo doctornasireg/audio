@@ -4799,6 +4799,24 @@ window.SUMMARIES = {
 {"h":"The one rule to remember","flow":["Treat the cause first","Laboratory numbers alone do not transfuse","Bleeding transfuses"]},
 {"h":"The two phenotypes on one line each","flow":["Hemorrhagic: trauma, peripartum, leukemia, pancreatic cancer","Thrombotic: sepsis-induced and solid cancer"]}
 ]},
+"41": {"style":"flow","map":{"c":"Anemia","b":[
+{"t":"How common","l":["60% of ICU admissions are anaemic, and 20-30% have a first hemoglobin under 9.0 g/dL","After 7 days 80% are under 9.0 and 30-50% have received red cells"]},
+{"t":"The causes","l":["Iron deficiency, bleeding, infection, cancer","Chemotherapy, medication","Reduced erythropoietin production, hemolysis"]},
+{"t":"The workup","l":["Complete blood picture and reticulocyte count","Bilirubin, LDH and haptoglobin when retics are high","Coomb's test to exclude hemolytic anemia","Ferritin and transferrin saturation, creatinine and TSH"]},
+{"t":"The trigger","l":["Acute bleeding with instability, or inadequate oxygen delivery shown by high lactate or base deficit","Non-bleeding: 7.0 g/dL or below, target 7.0 to 9.0","One unit, then review the indication","Ceiling 9.0, and 10 in brain injury and acute coronary syndrome","Subarachnoid hemorrhage: individualized"]},
+{"t":"The stimulating agent","l":["Critically ill anemic, hemoglobin 10.0 to 12.0 g/dL or less, and/or trauma, no contraindication","40,000 IU subcutaneously once weekly with an iron supplement","Iron alone is not recommended except in that combination"]},
+{"t":"Figure 41-1, the tree","l":["Under 13 g/dL in men, under 12 in women","Low retics: microcytic iron workup, normocytic creatinine and CRP, macrocytic TSH","High retics: hemolysis workup, then occult blood for GIT bleeding"]},
+{"t":"The table of two anemias","l":["Iron deficiency: low MCV, low MCH, high transferrin, low ferritin","Anemia of inflammation: normal MCV, normal MCH, low transferrin, high ferritin"]},
+{"t":"Figure 41-2, the bands","l":["Low bound starts, upper bound stops, interrupted bound is uncertainty","General intensive care 7 to 9, trauma 7 to 9","Brain injury 7 to 10, acute coronary syndrome 8 to 10"]},
+{"t":"Figure 41-2, the doses","l":["Epoetin alpha to darbepoetin alpha by the printed table, 6.25 to 200 micrograms","Epoetin alpha 300 IU/kg three times weekly or 600 IU/kg weekly","Iron deficit = weight × (target - actual Hb) × 2.4, plus 10 mg/kg for stores"]},
+{"t":"Figure 41-3, iron deficiency","l":["Ferritin under 30: IV iron","30 to 100 with transferrin under 20% and CRP over 5: IV iron, then add erythropoietin if no response","Over 100 with the same pattern: IV iron plus erythropoietin"]},
+{"t":"Figure 41-3, postoperative","l":["Deficiency: ferritin under 100, or under 300 with saturation under 20% or reticulocyte hemoglobin under 28 pg","Blood loss over 500 cc or over 2 hours: check hemoglobin and iron status","Mild 11 or above and moderate 8-11: IV iron and search for a cause","Severe under 8: IV iron if asymptomatic, transfusion if symptomatic"]}
+]},"blocks":[
+{"h":"The numbers to carry","flow":["Trigger 7.0, target 7.0 to 9.0, ceiling 9.0 and 10","Stimulating agent 40,000 IU weekly with iron","Ferritin 30 and 100, transferrin 20%, CRP 5","Iron deficit weight × deficit × 2.4 plus 10 mg/kg","Postoperative ferritin 100 and 300, hemoglobin 11, 10 and 8"]},
+{"h":"The one rule to remember","flow":["A stable non-bleeding patient waits at 7.0","One unit, then ask whether another is needed","An unstable bleeding patient is transfused on the clinical picture, not the number"]},
+{"h":"The two traps","flow":["A high ferritin with a low transferrin in sepsis is inflammation, not iron deficiency","Iron alone does not help; it travels with the stimulating agent"]},
+{"h":"The postoperative rule","flow":["Check after big or long operations","Treat iron deficiency in its own right","Always search for another cause"]}
+]},
 };
 
 window.SUMMARIES[37].map.b.push({ t: "Figure 37-1, the algorithm", l: [
