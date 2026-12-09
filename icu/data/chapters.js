@@ -157,5 +157,7 @@ window.CONTENT = {
   22: { status: "built", defs: "CH22S_DEFS", recall: "CH22S_RECALL", mcqs: "CH22S_MCQS", case: "CH22S_CASE",
     merged: { recall: [194,195,196,197], mcqs: [194,195,196,197] } },
   23: { status: "built", defs: "CH23S_DEFS", recall: "CH23S_RECALL", mcqs: "CH23S_MCQS", case: "CH23S_CASE",
-    merged: { recall: [199,200,201,202,203,204,205,206,207,208,209,210], mcqs: [199,201,202,203,204,205,206,207,208,209,210] } }
+    merged: { recall: [199,200,201,202,203,204,205,206,207,208,209,210], mcqs: [199,201,202,203,204,205,206,207,208,209,210] } },
+  60: { status: "built", defs: "CH35S_DEFS", recall: "CH35S_RECALL", mcqs: "CH35S_MCQS", case: "CH35S_CASE",
+    merged: { defs: [508,509,512,514,517,519], recall: [508,509,510,512,513,514,515,516,517,518,519,520], mcqs: [508,509,512,513,514,515,516,517,518,519,520] } }
 };

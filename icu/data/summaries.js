@@ -3684,5 +3684,61 @@ window.SUMMARIES = {
         { t: 'Ertapenem is the carbapenem that spares Pseudomonas', d: 'In Figure 23-4 every other carbapenem reaches Pseudomonas, ertapenem does not.' }
       ] }
   ]
-}
+},
+60: {
+  style: 'flow',
+  map: { c: 'Critical care of burn patient', b: [
+    { t: 'Why the burn patient dies', l: ['The inflammatory response to burn injury causes multiorgan failure', 'And early death without adequate resuscitation', 'Survival and a meaningful recovery depend on fluid, airway and timely burn care'] },
+    { t: 'The two tracks of Figure 60-1', l: ['Medical: primary survey, burn assessment and fluid resuscitation', 'With multi-organ monitoring, microbiological surveillance and sepsis management', 'Then nutrition, then pain control', 'Surgical: hydrotherapy and escharotomy in the first days, debridement, autografting from day 7'] },
+    { t: 'Primary survey, Table 60-1', l: ['Airway with cervical spine control, and signs of inhalation injury', 'Breathing: humidified oxygen, early intubation if compromised', 'Circulation: pulses, blood pressure, access, escharotomy for the tourniquet effect', 'Disability: the conscious state', 'Exposure: percentage burned, and avoid hypothermia', 'Brief history: allergy, past history, tetanus, drugs, last meal'] },
+    { t: 'Airway at risk', l: ['Facial burn', 'Cough, stridor or wheezes', 'Oropharyngeal blister or edema', 'Hypoxia and hypercapnia', 'Circumferential neck burn'] },
+    { t: 'Carbon monoxide', l: ['Suspected inhalational injury means suspected carbon monoxide poisoning', 'Assess with a cooximeter', 'Impaired consciousness comes from hypoxia, not from the burn alone'] },
+    { t: 'Fluid, first 24 hours', l: ['Parkland: 4 ml/kg per percent burn, half in 8 hours, half in 16', 'Rule of 10: 10 times the percentage for 40 to 80 kg, plus 10 times the kilograms above 80', 'Modified brooks: 3 ml/kg per percent burn, for burns of 20 per cent or more'] },
+    { t: 'Titration and colloid', l: ['Urine output sets the hourly rate, from minus 20 to plus 20 per cent', 'At 12 hours: infused volume above 250 ml/kg, urine under 0.5 ml/kg, MAP under 65', 'Then albumin 5% at 50, 100 or 150 ml per hour by burn size', 'Refractory shock: vasopressin, norepinephrine, calcium, hydrocortisone, missed injuries'] },
+    { t: 'Children', l: ['Modified brooks 3 ml/kg per percent burn', 'Maintenance D5 0.45% sodium chloride by 4:2:1', 'The book example: 12 kg with 40 per cent, 90 then 45 ml per hour, plus 44 ml per hour'] },
+    { t: 'Resuscitation endpoints', l: ['Arterial lactate every 4 hours until under 2 mmol/L', 'Urine output 30 to 50 ml per hour', 'Creatine kinase daily until under 2500 mcg/L in electrical injury', 'Hemoglobin not trending upward'] },
+    { t: 'Nutrition', l: ['Indirect calorimetry first, a predictive equation when it is absent', 'Toronto equation in adults, Schoffield in children', 'Protein 1.5 to 2 g/kg a day', 'Copper, selenium, zinc, vitamins C, A and E, glutamine', 'Propranolol to cut hypermetabolism, heart rate down 15 to 20 per cent'] },
+    { t: 'Pain', l: ['BSPAS and CPOT in adults, FLACC in non-verbal children, PAAT from 4 to 12 years', 'Background, procedural, breakthrough and chronic pain', 'Chronic means more than 6 months after healing, usually neuropathic'] },
+    { t: 'Sepsis, the SSABC triggers', l: ['SOFA up 2 points or more', 'Lactate change above 2 mmol/L', 'Fever or hypothermia, platelet drop, urine output drop', 'KDIGO acute kidney injury stage 1 or more', 'Respiratory change, altered mental status, gut dysfunction', 'Wound appearance change, procalcitonin up 2 ng/ml'] },
+    { t: 'Sepsis, prevention and tests', l: ['Barrier precautions, MRSA screening by unit rate', 'Wash the wound with running water at each dressing change', 'VAP bundles, topical antimicrobials until excision and coverage', 'No prophylactic systemic antibiotics, no selective gut decontamination', 'Blood cultures before antibiotics, and trends over single values'] },
+    { t: 'Sepsis, treatment', l: ['Broad spectrum antibiotics in 1 hour for shock, 3 hours for sepsis', 'Chosen on antibiograms and the patient own cultures', 'Antifungal only with the listed risk factors', 'Reassess daily, procalcitonin as an adjunct to de-escalate', 'Monotherapy once sensitivities are known, about 1 week when responding', 'Source control within 1 hour: examine, excise, culture, remove lines'] },
+    { t: 'Toxic shock and the inhalation burn', l: ['Toxic shock is missed because its signs are non-specific', 'Pyrexia, rash, diarrhea, irritability, hypotension, lymphopenia', 'Clindamycin, immunoglobulin, fresh frozen plasma', 'Inhalation: 100% oxygen, intubate on stridor or facial and neck burn', 'Bronchial wall above 3 mm, 2 cm distal to the carina, predicts pneumonia'] }
+  ] },
+  blocks: [
+    { h: 'The first 24 hours, in order',
+      flow: [
+        'Primary survey, and intubate when the airway is compromised or at risk',
+        'Suspect carbon monoxide in every inhalational injury, and measure it',
+        'Start fluid from the time of the burn: Parkland in the adult, modified brooks in the child',
+        'Titrate the hourly rate by urine output, and reassess at 12 hours',
+        'Add albumin 5% or fresh frozen plasma when volume passes 250 ml/kg with persistent oliguria',
+        'Escalate to vasopressin and norepinephrine when shock stays refractory',
+        'Feed by the Toronto equation with 1.5 to 2 g/kg of protein, and treat pain by type'
+      ] },
+    { h: 'Fluids at a glance',
+      groups: [
+        { t: 'Parkland, adult', chips: ['4 ml/kg per percent burn', 'Half in the first 8 hours', 'Half in the next 16 hours'] },
+        { t: 'Rule of 10', chips: ['10 times the percentage, for 40 to 80 kg', 'Plus 10 times the kilograms above 80 kg', 'A single bolus figure'] },
+        { t: 'Modified brooks', chips: ['3 ml/kg per percent burn', 'Burns of 20 per cent or more', 'Half in 8 hours, half in 16'] },
+        { t: 'Urine output bands', chips: ['Under 0.25: plus 20 per cent', '0.25 to 0.5: plus 10 per cent', '0.5 to 1: same rate', '1 to 2: minus 10 per cent', 'Above 2: minus 20 per cent'] },
+        { t: 'Colloid trigger', chips: ['Volume above 250 ml/kg over 24 hours', 'Urine output under 0.5 ml/kg', 'MAP under 65 mmHg'] },
+        { t: 'Albumin 5% rate', chips: ['30 to 49 per cent: 50 ml per hour', '50 to 69 per cent: 100 ml per hour', 'Above 70 per cent: 150 ml per hour'] }
+      ] },
+    { h: 'Sepsis in the burn patient',
+      groups: [
+        { t: 'Triggers', chips: ['SOFA up 2 points', 'Lactate change above 2 mmol/L', 'Temperature change', 'Platelet drop', 'Urine output drop', 'KDIGO stage 1', 'Respiratory change', 'Altered mental status', 'Gut dysfunction', 'Wound change', 'Procalcitonin up 2 ng/ml'] },
+        { t: 'Prevention', chips: ['Barrier precautions', 'MRSA screening by unit rate', 'Running water at each dressing change', 'VAP bundle', 'Topical antimicrobials', 'No prophylactic systemic antibiotics'] },
+        { t: 'Antibiotics', chips: ['1 hour in septic shock', '3 hours in sepsis', 'By antibiogram and own cultures', 'No routine antifungal', 'Monotherapy once known', 'About 1 week when responding'] },
+        { t: 'Source control', chips: ['Examine the wound within 1 hour', 'Excise early if invasive', 'Tissue to culture', 'Remove non-essential lines'] },
+        { t: 'Toxic shock', chips: ['Pyrexia, rash, diarrhea', 'Irritability, confusion', 'Hypotension, tachycardia', 'Lymphopenia', 'Clindamycin 20 to 40 mg/kg a day', 'Immunoglobulin 400 to 500 mg/kg once'] }
+      ] },
+    { h: 'Rules not to miss',
+      callouts: [
+        { t: 'The fluid clock starts at the time of the burn', d: 'Not at the time of arrival, and the half goes in over the first 8 hours.' },
+        { t: 'An elevated white cell count is poorly indicative of sepsis in burns', d: 'Read trends, and treat procalcitonin as an adjunct, never alone.' },
+        { t: 'Prophylactic systemic antibiotics do not prevent burn sepsis', d: 'They may select resistant organisms; topical antimicrobials cover the wound until excision.' },
+        { t: 'Extubation needs a positive leak test', d: 'In addition to the standard extubation criteria.' }
+      ] }
+  ]
+},
 };
