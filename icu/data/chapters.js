@@ -215,7 +215,7 @@ window.CONTENT = {
        merged: { defs: [446, 447, 449, 450, 451, 452, 453, 454], recall: [446, 447, 449, 450, 451, 452, 453, 454], mcqs: [446, 447, 449, 450, 451, 452, 453, 454] } },
   52: { voice: "media/ch52b.mp3", dur: "6:33", status: "built", defs: "CH52SCI_DEFS", recall: "CH52SCI_RECALL", mcqs: "CH52SCI_MCQS", case: "CH52SCI_CASE",
        merged: { defs: [456, 457, 458], recall: [456, 457, 458], mcqs: [456, 457, 458] } },
-  53: { status: "built", defs: "CH53ISC_DEFS", recall: "CH53ISC_RECALL", mcqs: "CH53ISC_MCQS", case: "CH53ISC_CASE",
+  53: { voice: "media/ch53b.mp3", dur: "11:02", status: "built", defs: "CH53ISC_DEFS", recall: "CH53ISC_RECALL", mcqs: "CH53ISC_MCQS", case: "CH53ISC_CASE",
        merged: { defs: [460, 461, 463, 464, 466, 467, 469], recall: [460, 461, 462, 463, 464, 466, 467, 468, 469], mcqs: [460, 461, 463, 464, 466, 467, 469] } },
   54: { status: "built", defs: "CH54SAH_DEFS", recall: "CH54SAH_RECALL", mcqs: "CH54SAH_MCQS", case: "CH54SAH_CASE",
        merged: { defs: [471, 472, 473, 474, 475, 476, 477], recall: [471, 472, 473, 474, 475, 476, 477, 478], mcqs: [471, 472, 473, 474, 475, 476, 477] } }};
