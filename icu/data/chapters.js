@@ -154,7 +154,7 @@ window.CONTENT = {
         merged: { recall: [182, 183], mcqs: [182, 183] } },
   21: { status: "built", voice: "media/ch21b.mp3", dur: "5:40", defs: "CH21S_DEFS", recall: "CH21S_RECALL", mcqs: "CH21S_MCQS", case: "CH21S_CASE",
         merged: { recall: [186, 187, 189, 190, 191], mcqs: [186, 187, 189, 190, 191] } },
-  22: { status: "built", defs: "CH22S_DEFS", recall: "CH22S_RECALL", mcqs: "CH22S_MCQS", case: "CH22S_CASE",
+  22: { status: "built", voice: "media/ch22b.mp3", dur: "6:47", defs: "CH22S_DEFS", recall: "CH22S_RECALL", mcqs: "CH22S_MCQS", case: "CH22S_CASE",
     merged: { recall: [194,195,196,197], mcqs: [194,195,196,197] } },
   23: { status: "built", defs: "CH23S_DEFS", recall: "CH23S_RECALL", mcqs: "CH23S_MCQS", case: "CH23S_CASE",
     merged: { recall: [199,200,201,202,203,204,205,206,207,208,209,210], mcqs: [199,201,202,203,204,205,206,207,208,209,210] } },
