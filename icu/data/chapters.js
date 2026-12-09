@@ -184,4 +184,6 @@ window.CONTENT = {
   41: { status: "built", defs: "CH41ANE_DEFS", recall: "CH41ANE_RECALL", mcqs: "CH41ANE_MCQS", case: "CH41ANE_CASE",
        voice: "media/ch41b.mp3", dur: "11:16",
        merged: { defs: [341, 342, 343, 344, 345, 346], recall: [341, 342, 343, 344, 345, 346], mcqs: [341, 342, 343, 344, 345, 346] } },
+  42: { status: "built", defs: "CH42FLU_DEFS", recall: "CH42FLU_RECALL", mcqs: "CH42FLU_MCQS", case: "CH42FLU_CASE",
+       merged: { defs: [350, 351, 352, 353, 354, 355], recall: [350, 351, 352, 353, 354, 355], mcqs: [350, 351, 352, 353, 354, 355] } },
 };

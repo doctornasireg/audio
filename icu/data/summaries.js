@@ -4817,6 +4817,26 @@ window.SUMMARIES = {
 {"h":"The two traps","flow":["A high ferritin with a low transferrin in sepsis is inflammation, not iron deficiency","Iron alone does not help; it travels with the stimulating agent"]},
 {"h":"The postoperative rule","flow":["Check after big or long operations","Treat iron deficiency in its own right","Always search for another cause"]}
 ]},
+"42": {"style":"flow","map":{"c":"Fluid therapy and electrolyte replacement protocol","b":[
+{"t":"The four definitions","l":["Crystalloids: small molecular weight solutes","Colloids: larger molecules, albumin and starch","Balanced: they do not significantly alter the homeostasis of the extracellular compartment","Osmolarity in mOsm per litre; tonicity has no units and cannot be measured"]},
+{"t":"Why osmolarity is not tonicity","l":["Osmolarity counts every solute, including dextrose that enters the cell","Tonicity counts only solutes that stay outside and are osmotically active"]},
+{"t":"Table 42-1, plasma and the isotonic group","l":["Normal plasma: Na 142, osmolarity 291","0.9% saline 154 and 308; Plasma-Lyte 148 with acetate 27","Ringer acetate with acetate 36.8; D5% 0.9% NS at 506","Isotonic bicarbonate at 514, made from 150 mL of 8.4% in 850 mL of D5%"]},
+{"t":"Table 42-1, hypotonic and hypertonic","l":["D5% 278; D5% 0.45% NS 406; 0.45% NaCl 154","0.18% saline in 4% dextrose 284","Hartmann's 278 and Lactated Ringer's 273, both with lactate","NaCl 3% at 1027"]},
+{"t":"Resuscitation fluid","l":["Crystalloids with sodium 130 to 154 mmol/l, 500 ml over 15 to 30 minutes","Sepsis: saline or balanced, never hydroxyethyl starches, albumin when lots of crystalloid is needed","Trauma: isotonic or balanced, avoid excessive 0.9% NaCl","Brain injury: normal saline, avoid hypotonic fluid and albumin","AKI with hypovolemia: albumin 20%","Burn: Lactated Ringer for Parkland","Acidosis: isotonic bicarbonate; alkalosis: normal saline"]},
+{"t":"Maintenance","l":["25-30 ml/kg/day of water","About 1 mmol/kg/day of potassium, sodium and chloride","50-100 g/day of glucose to limit starvation ketosis","D5% 0.2% NS with 40 mmol/l potassium, or two bags of 5% glucose to one of 0.9% saline"]},
+{"t":"Replacement","l":["Diarrhea, vomiting, fistula, polyuric phase of acute renal failure, sweating","Polyuria and sweating: more maintenance hypotonic fluid","Gastrointestinal losses rich in sodium chloride: balanced solution such as Lactated Ringer"]},
+{"t":"Table 42-2","l":["Gastric and small bowel: 0.45% NaCl with KCl 10 meq/L","Biliary: Ringer Lactate or acetate","Large bowel diarrhea: 0.45% NaCl with KCl 20 meq/L","Urine: 0.45% NaCl with KCl 10 meq/L"]},
+{"t":"Who may enter the protocols","l":["Creatinine under 2 mg/dL and weight over 40 kg"]},
+{"t":"Potassium","l":["Normal 3.6-5.5; mild 3.0-3.5, moderate 2.5-3.0, severe under 2.5","Rate 10 mEq/h, maximum 20 with ECG, 40 in an emergency","Central 20 mEq/50 ml, peripheral 10 mEq/50 ml","Table 42-3: 40, 60, 80, 100 mEq by band"]},
+{"t":"Magnesium","l":["Normal 1.7-2.5; mild 1.5-1.9, moderate 1.0-1.5, severe under 1.0","No faster than 1 g over 30-60 minutes; 1 g/100 mL and 2 g/50 mL","1 mmol = 2 mEq = 24 mg elemental = 240 mg magnesium sulphate","Table 42-4: 1-2 g, 2-4 g, 4-8 g, and 1-2 g over 2-15 minutes if unstable"]},
+{"t":"Phosphate","l":["Normal 2.8-4.5; mild 2.0-2.5, moderate 1.0-2.0, severe under 1.0","Central 15 mmol/h, peripheral about 6.5 mmol/h","Potassium under 4: K-Phos; above 4: Na-Phos","Table 42-6: 15, 30 and 45 mmol","It can precipitate with calcium and cause hypocalcemia and arrhythmia"]},
+{"t":"Calcium","l":["Corrected calcium = measured total + 0.8 x (4 - albumin)","Mild 3.5-4.3 ionized and 8-8.5 total; moderate 2.5-3.4 and 7.5-8.0; severe under 2.5 and under 7.5","Chloride has three times the elemental calcium and goes centrally, 1 g over 10 minutes","Gluconate goes centrally or peripherally, 3 g over 10 minutes","Table 42-8: 2, 4, 6 and 8 g"]}
+]},"blocks":[
+{"h":"The numbers to carry","flow":["Sodium 130-154 for resuscitation, bolus 500 ml over 15-30 minutes","Maintenance 25-30 ml/kg/day, 1 mmol/kg/day, 50-100 g glucose","Potassium 10, 20, 40 mEq/h and 20 or 10 mEq/50 ml","Magnesium 1 g over 30-60 minutes","Phosphate 15 mmol/h central","Calcium 2 g/hour, 1 g chloride or 3 g gluconate over 10 minutes"]},
+{"h":"The one rule to remember","flow":["Match the fluid to the loss and the patient","Numbers decide the dose, the line decides the concentration","Recheck time is part of every protocol"]},
+{"h":"The two traps","flow":["Osmolarity is not tonicity: dextrose raises the first, not the second","IV phosphate can precipitate with calcium"]},
+{"h":"The four tables in one line each","flow":["42-3 potassium by band","42-4 magnesium by band, with the unstable exception","42-6 phosphate by band","42-8 calcium gluconate by band"]}
+]},
 };
 
 window.SUMMARIES[37].map.b.push({ t: "Figure 37-1, the algorithm", l: [
