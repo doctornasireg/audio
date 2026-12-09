@@ -3506,6 +3506,44 @@ window.SUMMARIES = {
         { t: 'Albumin', chips: ['1.5 g/kg at diagnosis', '1 g/kg on day 3'] }
       ] }
   ]
+},
+20: {
+  style: 'flow',
+  map: { c: 'Gastro-intestinal hemorrhage', b: [
+    { t: 'General principles', l: ['A wide range of diagnoses, lesions and bleeding anywhere in the GI tract', 'Outcome depends on the severity of the bleeding and the comorbid conditions', 'Acute GI bleeding often needs intensive care monitoring'] },
+    { t: 'Assess severity', l: ['Resting tachycardia, pulse 100 or more', 'Hypotension, systolic under 100 mmHg', 'Postural pulse rise of 20 or more, or systolic drop of 20 or more'] },
+    { t: 'Resuscitate', l: ['Elective intubation if exsanguinating or delirious', 'Nasal cannula oxygen if conscious', 'Two large-bore intravenous channels at the earliest', 'Ringer\u2019s lactate or normal saline, aiming systolic above 100 mmHg', 'Nil orally, because endoscopy or intubation may be needed'] },
+    { t: 'Stop what enhances bleeding', l: ['Anticoagulants: warfarin, heparin', 'Antiplatelet agents: aspirin, clopidogrel'] },
+    { t: 'The history points to the cause', l: ['Aspirin and NSAIDs: bleeding ulcer', 'Prolonged alcohol, jaundice and ascites: variceal hemorrhage'] },
+    { t: 'Investigations', l: ['Hemoglobin, but the first value may be falsely high from hemoconcentration', 'Cross matching and availability, urgently', 'Prothrombin time, partial thromboplastin time, platelet count', 'Blood urea, creatinine, liver function tests'] },
+    { t: 'Suspected bleeding ulcer', l: ['Pump inhibitor: 80 mg loading then 8 mg/hr for 72 hours', 'Or 80 mg then 80 to 160 mg daily in divided doses', 'Endoscopy within 24 hours if stable, urgently if unstable', 'Success: continue the pump inhibitor and eradicate H pylori, oral for 4 to 8 weeks', 'Failure: transcatheter arterial embolization, then surgery', 'No role for H2 blocker, somatostatin or octreotide', 'Clear fluids 6 hours after endoscopy if stable'] },
+    { t: 'Suspected bleeding varices', l: ['Restrictive transfusion: start below 7 g/dl, goal 7 to 9 g/dl', 'Terlipressin 2 mg every 4 hours', 'Somatostatin 250 microgram bolus then 250 to 500 microgram/hr', 'Octreotide 50 microgram bolus then 50 microgram/hr', 'Generally 5 days of the vasoactive drug', 'Intravenous ceftriaxone for every variceal bleed', 'Nasogastric tube, and endoscopy within 12 hours', 'Success: stop the drug after 5 days, start a non-selective beta blocker', 'Failure or re-bleeding: rescue TIPS'] },
+    { t: 'Antiplatelets and anticoagulants', l: ['For secondary prophylaxis, aspirin could be reintroduced 3 days after control of bleeding'] }
+  ] },
+  blocks: [
+    { h: 'The order to work in',
+      flow: [
+        'Assess the severity of the bleeding from the pulse, the pressure and the postural changes',
+        'Protect the airway and give oxygen, then place two large-bore lines and start Ringer\u2019s lactate or saline',
+        'Keep the patient nil orally and stop the anticoagulant and antiplatelet drugs',
+        'Take the history that separates an ulcer from varices, and send hemoglobin, cross match, clotting and biochemistry',
+        'Choose the arm: pump inhibitor and endoscopy within 24 hours for an ulcer, or restrictive transfusion with a vasoactive drug, ceftriaxone and endoscopy within 12 hours for varices',
+        'Decide after hemostasis: eradicate H pylori, or start a non-selective beta blocker after 5 days',
+        'Plan the failure route: embolization then surgery for an ulcer, rescue TIPS for varices'
+      ] },
+    { h: 'The two arms side by side',
+      groups: [
+        { t: 'Bleeding ulcer', chips: ['Pump inhibitor 80 mg then 8 mg/hr for 72 hours', 'Endoscopy within 24 hours', 'Eradicate H pylori', 'Oral pump inhibitor 4 to 8 weeks', 'Embolization then surgery if it fails', 'No octreotide, no H2 blocker'] },
+        { t: 'Bleeding varices', chips: ['Transfuse to 7 to 9 g/dl', 'Terlipressin, somatostatin or octreotide', 'Ceftriaxone in everyone', 'Nasogastric tube', 'Endoscopy within 12 hours', 'Beta blocker after 5 days', 'Rescue TIPS if it fails'] }
+      ] },
+    { h: 'The variceal drugs, exactly as printed',
+      groups: [
+        { t: 'Terlipressin', chips: ['2 mg every 4 hours'] },
+        { t: 'Somatostatin', chips: ['250 microgram bolus', 'Then 250 to 500 microgram/hr'] },
+        { t: 'Octreotide', chips: ['50 microgram bolus', 'Then 50 microgram/hr'] },
+        { t: 'Duration', chips: ['Generally given for 5 days', 'Stop after 5 days once hemostasis holds'] }
+      ] }
+  ]
 }
 
 };

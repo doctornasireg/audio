@@ -150,4 +150,6 @@ window.CONTENT = {
         merged: { recall: [162, 163, 164, 165, 169], mcqs: [162, 163, 164, 165, 169] } },
   19: { status: "built", defs: "CH19S_DEFS", recall: "CH19S_RECALL", mcqs: "CH19S_MCQS", case: "CH19S_CASE",
         merged: { recall: [170, 171, 172, 174, 175, 177, 178, 179, 180], mcqs: [170, 171, 172, 174, 175, 177, 178, 179, 180] } },
+  20: { status: "built", defs: "CH20S_DEFS", recall: "CH20S_RECALL", mcqs: "CH20S_MCQS", case: "CH20S_CASE",
+        merged: { recall: [182, 183], mcqs: [182, 183] } },
 };
