@@ -3333,5 +3333,62 @@ window.SUMMARIES = {
         { t: 'Cardio-renal syndrome', chips: ['AKI or chronic kidney disease with worsening cardiovascular disease', '47% of decompensated heart failure', '20% of those with AKI secondary to it need dialysis', 'Figure 16-3 runs diuretic, then double, then 300 mg, then thiazide, then vasoactive, then hypertonic saline, then dialysis'] }
       ] }
   ]
+},
+17: {
+  style: 'flow',
+  map: { c: 'Acid base disturbance', b: [
+    { t: 'Step 1, the status', l: ['Acidemia: pH below 7.35', 'Alkalemia: pH above 7.45'] },
+    { t: 'The primary process', l: ['Acidemia with PCO2 above 44: respiratory acidosis', 'Acidemia with HCO3 below 22: metabolic acidosis', 'Alkalemia with PCO2 below 35: respiratory alkalosis', 'Alkalemia with HCO3 above 26: metabolic alkalosis'] },
+    { t: 'Anion gap', l: ['AG equals Na minus (Cl plus HCO3)', 'Corrected for albumin: plus 0.25 times the albumin deficit', 'High gap: lactate, ketones, renal function', 'If all normal: osmolal gap above 10 means toxin'] },
+    { t: 'Normal gap acidosis', l: ['Urinary anion gap: (Na plus K) minus Cl', 'Negative: bowel loss of bicarbonate', 'Positive: renal loss of bicarbonate'] },
+    { t: 'Delta ratio', l: ['Delta AG over delta HCO3', 'Below 1: combined with normal gap acidosis', '1 to 2: pure high gap acidosis', 'Above 2: with metabolic alkalosis'] },
+    { t: 'Respiratory acidosis', l: ['Less carbon dioxide elimination: obstruction, COPD, asthma, neuromuscular', 'More production: sepsis, overfeeding, hyperthyroidism'] },
+    { t: 'Metabolic alkalosis', l: ['Gastrointestinal or renal loss of hydrogen', 'Chloride responsive and non-responsive', 'Chloride rich fluid corrects the responsive type', 'Vomiting, nasogastric drainage, diuretics, hypokalemia, alkali'] },
+    { t: 'Respiratory alkalosis', l: ['Central: CNS disease, trauma, tumor, liver disease', 'Peripheral: pulmonary embolism, sepsis'] },
+    { t: 'Compensation', l: ['Respiratory compensates within minutes', 'Renal compensates within hours or days', 'Winter: PCO2 equals 1.5 times HCO3 plus 8', 'Winter for alkalosis: 0.7 times HCO3 plus 21'] },
+    { t: 'Respiratory compensation maths', l: ['Acute acidosis: HCO3 up 1 per 10 mmHg CO2', 'Chronic acidosis: up 4 per 10 mmHg', 'Acute alkalosis: HCO3 down 2 per 10 mmHg', 'Chronic alkalosis: down 2 per 10 mmHg'] }
+  ] },
+  blocks: [
+    { h: 'Reading the gas in order',
+      flow: [
+        'Identify the primary acid base status from the pH',
+        'Identify the primary process driving it from the PCO2 or the bicarbonate',
+        'Calculate the anion gap for every patient, whatever the primary process',
+        'In a high gap acidosis check lactate, ketones and renal function, then the osmolal gap',
+        'In a normal gap acidosis calculate the urinary anion gap',
+        'In a high gap acidosis calculate the delta ratio',
+        'Check that the compensation matches what the formulas predict'
+      ] },
+    { h: 'The three gaps',
+      groups: [
+        { t: 'Anion gap', chips: ['Na minus (Cl plus HCO3)', 'Corrected: plus 0.25 times (normal minus measured albumin)', 'Narrows the differential'] },
+        { t: 'Urinary anion gap', chips: ['(Na plus K) minus Cl', 'Relevant in hyperchloremic metabolic acidosis', 'Negative: bowel loss of bicarbonate', 'Positive: renal loss of bicarbonate'] },
+        { t: 'Osmolal gap', chips: ['Measured minus calculated osmolality', 'Calculated: 2 times Na plus glucose over 18 plus BUN over 2.8', 'Above 10 means toxin ingestion'] }
+      ] },
+    { h: 'The delta ratio',
+      p: ['Delta gap is the change in anion gap divided by the change in bicarbonate, calculated as the anion gap minus 12 over 24 minus the bicarbonate.'],
+      groups: [
+        { t: 'Below 1', chips: ['High gap acidosis combined with a normal gap acidosis'] },
+        { t: '1 to 2', chips: ['Pure high gap metabolic acidosis'] },
+        { t: 'Above 2', chips: ['High gap acidosis combined with a metabolic alkalosis'] }
+      ] },
+    { h: 'The causes, by primary process',
+      groups: [
+        { t: 'Respiratory acidosis', chips: ['Less elimination: airway obstruction, COPD, asthma, neuromuscular disorder', 'More production: sepsis, overfeeding, hyperthyroidism'] },
+        { t: 'Metabolic alkalosis', chips: ['Gastrointestinal loss: vomiting, nasogastric drainage', 'Renal loss: diuretics', 'Other: hypokalemia, correction, alkali', 'Chloride responsive and non-responsive'] },
+        { t: 'Respiratory alkalosis', chips: ['Central: CNS trauma, tumor, liver disease', 'Peripheral: pulmonary embolism, sepsis'] },
+        { t: 'High gap acidosis', chips: ['Lactate above 2: shock, anemia, seizure, sepsis, liver disease, linezolid, B1 deficiency', 'Ketones: diabetic, starvation, alcoholic ketoacidosis', 'Renal failure', 'Toxins through the osmolal gap'] }
+      ] },
+    { h: 'Compensation',
+      p: ['The respiratory system compensates for a metabolic process within minutes, and the renal system compensates for a respiratory process with hours or days.'],
+      groups: [
+        { t: 'Metabolic acidosis', chips: ['Predicted PCO2 equals 1.5 times HCO3 plus 8, plus or minus 2'] },
+        { t: 'Metabolic alkalosis', chips: ['Predicted PCO2 equals 0.7 times HCO3 plus 21, plus or minus 2'] },
+        { t: 'Acute respiratory acidosis', chips: ['HCO3 up 1 mEq/L per 10 mmHg CO2', 'HCO3 equals 24 plus PCO2 minus 40 over 10'] },
+        { t: 'Chronic respiratory acidosis', chips: ['HCO3 up 4 mEq/L per 10 mmHg CO2', 'Same formula times 4'] },
+        { t: 'Acute respiratory alkalosis', chips: ['HCO3 down 2 mEq/L per 10 mmHg', 'HCO3 equals 24 minus 40 minus PCO2 over 10, times 2'] },
+        { t: 'Chronic respiratory alkalosis', chips: ['HCO3 down 2 mEq/L per 10 mmHg', 'Same formula times 5'] }
+      ] }
+  ]
 }
 };

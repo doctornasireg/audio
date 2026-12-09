@@ -144,4 +144,6 @@ window.CONTENT = {
         merged: { recall: [135, 136, 137, 138], mcqs: [135, 136, 137, 138] } },
   16: { status: "built", defs: "CH16S_DEFS", recall: "CH16S_RECALL", mcqs: "CH16S_MCQS", case: "CH16S_CASE",
         merged: { recall: [142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153], mcqs: [142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153] } },
+  17: { status: "built", defs: "CH17S_DEFS", recall: "CH17S_RECALL", mcqs: "CH17S_MCQS", case: "CH17S_CASE",
+        merged: { recall: [155, 156, 157, 158], mcqs: [155, 156, 157, 158] } },
 };
