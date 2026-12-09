@@ -5105,3 +5105,19 @@ window.SUMMARIES[57] = {"style": "flow", "map": {"c": "Paroxysmal sympathetic ac
 {"h": "The numbers to remember", "flow": ["38.5 C, 120 beats, 20 breaths, 160 systolic", "Propranolol 240 mg, labetalol 300 mg per day", "Baclofen 80 mg, gabapentin 4800 mg per day", "Dantrolene 10 mg per kg per day"]},
 {"h": "One line", "flow": ["Brain injury", "Sympathetic surge", "Exclude the differential", "Opioid, beta blocker, GABA agent", "Alpha agonist in asthma"]}
 ]};
+
+
+window.SUMMARIES[58] = {"style": "flow", "map": {"c": "Neuromuscular disorder in critically ill patients", "b": [
+{"t": "Guillain-Barre syndrome", "l": ["Also called AIDP", "Autoimmune damage to the myelin sheath", "Acute or subacute, typically monophasic", "Viruses: CMV, EBV, HIV, enteroviruses, herpes simplex, hepatitis A and C", "Bacteria: Mycoplasma, Campylobacter jejuni"]},
+{"t": "Its symptoms", "l": ["Sensory disturbance first: paresthesias, radicular or neuropathic pain", "Ascending flaccid paralysis, relatively symmetric", "25 percent develop respiratory failure", "Cranial nerves: facial weakness, ophthalmoplegia, dysphagia", "Dysautonomia with PRES and Takotsubo cardiomyopathy"]},
+{"t": "Diagnosis", "l": ["CSF: protein elevated after one week, cells below 50 per cubic millimetre", "EMG and nerve conduction velocity", "MRI"]},
+{"t": "Hemodynamics", "l": ["Blood pressure swings are short-lived: avoid treatment when possible", "Avoid beta-blockers because of bradycardia", "Hypotension: fluid if true hypovolemia, then the lowest vasopressor dose", "Hypertension: only for target-organ damage or mean pressure above about 120, with nicardipine or clevidipine"]},
+{"t": "Pain", "l": ["Gabapentin for neuropathic pain", "Opioid with caution"]},
+{"t": "Specific therapy of Guillain-Barre", "l": ["IVIG 0.4 g/kg/day for 5 days, or plasmapheresis, equally effective", "IVIG has fewer side effects than plasma exchange", "IVIG after plasma exchange adds nothing", "Methylprednisolone with IVIG: minor short-term benefit", "Relapse after IVIG: a second course"]},
+{"t": "Myasthenia gravis", "l": ["Autoimmune attack on the acetylcholine receptor complex at the postsynaptic membrane", "20 percent develop myasthenic crisis with respiratory failure", "Ptosis and diplopia, dysphagia and dysarthria"]},
+{"t": "Drugs that worsen myasthenia", "l": ["Neuromuscular blocking agents", "Aminoglycosides and macrolides", "Beta-blockers, calcium channel blockers, procainamide", "Quinidine, quinine, corticosteroids, magnesium salts", "Iodinated contrast, d-penicillamine"]},
+{"t": "Treatment of myasthenia gravis", "l": ["Plasma exchange: improvement in a few days, removes the antibody", "IVIG: 2 to 3 weeks to work, more sustained, 2 g/kg over 2 or 5 days", "Prednisone 1 mg/kg/day in prolonged crises failing both"]}
+]}, "blocks": [
+{"h": "The numbers", "flow": ["25 percent respiratory failure in Guillain-Barre", "20 percent myasthenic crisis", "CSF cells below 50", "IVIG 0.4 g/kg/day for 5 days in Guillain-Barre", "IVIG 2 g/kg in myasthenia gravis"]},
+{"h": "One line", "flow": ["Ascending symmetric weakness", "CSF and EMG", "IVIG or plasma exchange", "Leave the blood pressure swings alone"]}
+]};

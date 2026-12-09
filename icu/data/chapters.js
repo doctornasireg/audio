@@ -226,4 +226,6 @@ window.CONTENT = {
        voice: "media/ch56b.mp3", dur: "8:13",
        merged: { defs: [487, 488, 489, 490, 491, 492], recall: [487, 488, 489, 490, 491, 492], mcqs: [487, 488, 489, 490, 491, 492] } },
   57: { status: "built", defs: "CH57PSA_DEFS", recall: "CH57PSA_RECALL", mcqs: "CH57PSA_MCQS", case: "CH57PSA_CASE",
-       merged: { defs: [494, 495], recall: [494, 495], mcqs: [494, 495] } }};
+       merged: { defs: [494, 495], recall: [494, 495], mcqs: [494, 495] } },
+  58: { status: "built", defs: "CH58NM_DEFS", recall: "CH58NM_RECALL", mcqs: "CH58NM_MCQS", case: "CH58NM_CASE",
+       merged: { defs: [497, 498, 499], recall: [497, 498, 499], mcqs: [497, 498, 499] } }};
