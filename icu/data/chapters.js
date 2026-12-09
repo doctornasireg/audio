@@ -96,6 +96,7 @@ window.CONTENT = {
      No transcripts anywhere: the chapter page is a menu of Voice, Recall questions, Definitions, MCQs, Patient case.
      merged.* lists the old-book pages a part carries, and puts the star on that part. */
   8: { status: "built", defs: "CH8S_DEFS", recall: "CH8S_RECALL", mcqs: "CH8S_MCQS", case: "CH8S_CASE",
+       voice: "media/ch08b.mp3", dur: "4:23",
        merged: { recall: [94, 95, 96, 97], mcqs: [94, 95, 96, 97] } },
   1: { status: "built", defs: "CH1S_DEFS", recall: "CH1S_RECALL", mcqs: "CH1S_MCQS", case: "CH1S_CASE",
        merged: { recall: [13, 14, 15, 16], mcqs: [13, 14, 15, 16] } },
