@@ -3251,5 +3251,87 @@ window.SUMMARIES = {
         { t: 'E, endocrine', chips: ['Low phosphate and magnesium', 'Hypothyroidism', 'Acid base disturbance', 'Sepsis', 'T4, TSH, blood gases, CRP procalcitonin'] }
       ] }
   ]
+},
+16: {
+  style: 'flow',
+  map: { c: 'Acute kidney injury protocol', b: [
+    { t: 'The definition', l: ['Creatinine 0.3 mg/dl or more within 48 h', 'Or 1.5 times baseline within 7 days', 'Or urine below 0.5 ml/kg/h for 6 h', 'Common in critical illness, above 50%'] },
+    { t: 'The stages', l: ['I: 1.5 to 1.9 times, or 0.3 in 48 h, or urine below 0.5 for 6 to 12 h', 'II: 2.0 to 2.9 times, or urine below 0.5 for 12 h', 'III: 3.0 times, or 4.0 mg/dl, or urine below 0.3 for 24 h, anuria 12 h, or RRT'] },
+    { t: 'Prerenal', l: ['Sepsis: always suspect it', 'Hypovolemia: hemorrhage, burns, vomiting or diarrhea, poor intake', 'Reduced cardiac output: heart failure, tamponade, massive embolism', 'Vasomodulation: NSAID, ACEi or ARB, cyclosporine, contrast, hypercalcemia, hepatorenal, abdominal compartment'] },
+    { t: 'Intra-renal', l: ['Vascular: renal artery stenosis, cross clamp', 'Microvascular: TTP, HUS', 'Glomerular: nephrotic syndrome, lupus, myeloma', 'Tubulo-interstitial: rhabdomyolysis, hemolysis, shock, medications'] },
+    { t: 'Workup', l: ['MAP, echocardiography, volume status', 'Signs of hypervolemia: edema, neck vein, distended IVC', 'Signs of hypovolemia: fluid loss history, vomiting, diarrhea', 'Renal ultrasound: obstruction or parenchymal disease', 'Creatinine, Na, K, Ca, Mg, phosphorus, urine analysis, CBC'] },
+    { t: 'Perfusion pressure', l: ['MAP 65 or more', 'High CVP: MAP minus CVP', 'High IAP: MAP minus 2 times IAP', 'IAP above 15: aim for MAP 80 to 85'] },
+    { t: 'Fluid and pressure', l: ['MAP below 65, dry: fluid boluses', 'MAP below 65, wet: norepinephrine', 'MAP 65 or more, dry: boluses by pulse pressure, up 10% means responsive', 'MAP 65 or more, wet: remove fluid'] },
+    { t: 'Furosemide stress test', l: ['Adequately resuscitated and still oliguric', '1 mg/kg, or 1.5 mg/kg if already on furosemide', 'Above 200 ml in 2 h passes', 'Failure means urine output is no longer a perfusion measure'] },
+    { t: 'Diuretics', l: ['2.5 times the home dose intravenously', 'Naive: 40 to 80 mg IV twice daily', 'Below 150 ml/h: double, up to 300 mg equivalent', 'Below 3 L/day: step up, add thiazide, then dialysis'] },
+    { t: 'Renal replacement', l: ['Refractory overload, K above 6.5, pH below 7.1', 'Uremic encephalopathy or pericarditis', 'No superiority of CRRT over intermittent', 'Intermittent Kt/V 1.2 or more, CRRT 20 ml/kg/h'] },
+    { t: 'Contrast nephropathy', l: ['eGFR below 30 highest risk', 'Saline 0.9% 1 ml/kg/h, 6 h before and after', 'No bicarbonate, no dialysis after contrast', 'Iodixanol or low-osmolar, not iohexol'] },
+    { t: 'Rhabdomyolysis', l: ['Muscle injury, myoglobinuria, often AKI', 'CK above 5 times normal or above 1000 IU/L', 'McMahon 6 or more means RRT likely', 'Ringer or saline 400 ml/h, urine 1 to 3 ml/kg/h'] }
+  ] },
+  blocks: [
+    { h: 'The definition and its stages',
+      p: ['Acute kidney injury is a common complication in the intensive care unit, with an incidence above 50% among patients with critical illness.'],
+      groups: [
+        { t: 'KDIGO criteria', chips: ['Creatinine up 0.3 mg/dl or more within 48 h', 'Or 1.5 times baseline within 7 days', 'Or urine below 0.5 ml/kg/h for 6 h'] },
+        { t: 'Stage I', chips: ['1.5 to 1.9 times baseline', 'Or 0.3 mg/dl in 48 h', 'Urine below 0.5 ml/kg/h for 6 to 12 h'] },
+        { t: 'Stage II', chips: ['2.0 to 2.9 times baseline', 'Urine below 0.5 ml/kg/h for 12 h or more'] },
+        { t: 'Stage III', chips: ['3.0 times baseline', 'Or 4.0 mg/dl or more', 'Urine below 0.3 ml/kg/h for 24 h or more', 'Anuria 12 h or more', 'Initiation of renal replacement therapy'] }
+      ] },
+    { h: 'The four causes',
+      groups: [
+        { t: 'Prerenal, decreased perfusion', chips: ['Sepsis, always suspect it', 'Hypovolemia: hemorrhage, burns, massive vomiting or diarrhea, poor oral intake', 'Reduced cardiac output: heart failure, tamponade, massive pulmonary embolism', 'Renal vasomodulation: NSAID, ACEi or ARB, cyclosporine, iodinated contrast, hypercalcemia, hepatorenal syndrome, abdominal compartment syndrome'] },
+        { t: 'Intra-renal', chips: ['Vascular: renal artery stenosis, renal cross clamp', 'Microvascular: TTP, HUS', 'Glomerular: nephrotic syndrome, lupus, multiple myeloma', 'Tubulo-interstitial: rhabdomyolysis, massive hemolysis, shock, medications'] },
+        { t: 'Postrenal', chips: ['Obstruction'] }
+      ] },
+    { h: 'The workup',
+      p: ['Hemodynamic assessment comes first, then renal ultrasound, then laboratory investigation, then specific tests according to the clinical context in Figure 16-1.'],
+      groups: [
+        { t: 'Hemodynamic', chips: ['Mean arterial pressure', 'Echocardiography for cardiac function', 'Hypervolemia: lower limb edema, distended neck vein, distended IVC', 'Hypovolemia: history of fluid loss, nausea, vomiting, diarrhea'] },
+        { t: 'Laboratory', chips: ['Serum creatinine', 'Na, K, Ca, Mg, phosphorus', 'Urine analysis', 'Complete blood count'] },
+        { t: 'Urine microscopy', chips: ['Red cell cast: glomerulonephritis', 'White cell cast: interstitial nephritis', 'Epithelial cast: tubular damage'] },
+        { t: 'Specific tests', chips: ['Glomerulonephritis: ANCA, ANA, anti-GBM, C3 C4, biopsy', 'Interstitial nephritis: eosinophilia, eosinophiluria, biopsy', 'TTP: CBC, fragmented red cells, reticulocytes, haptoglobin, bilirubin', 'Rhabdomyolysis: CK, myoglobin', 'Sepsis: blood and urine culture, inflammatory markers'] }
+      ] },
+    { h: 'Resuscitation',
+      p: ['The perfusion pressure is the mean arterial pressure, and it is corrected when the central venous pressure or the intra-abdominal pressure is high.'],
+      groups: [
+        { t: 'Pressure targets', chips: ['MAP 65 mmHg or more', 'High CVP: MAP minus CVP, 65 or more', 'High IAP: MAP minus 2 times IAP, 65 or more', 'IAP above 15 mmHg: MAP 80 to 85 desirable'] },
+        { t: 'Suspect high IAP', chips: ['Major trauma or burn', 'Abdominal surgery with tight closure', 'Hemoperitoneum', 'Ascites', 'Massive transfusion', 'Ileus'] },
+        { t: 'The four combinations', chips: ['MAP below 65, no hypervolemia: fluid boluses', 'MAP below 65, hypervolemia: norepinephrine', 'MAP 65 or more, no hypervolemia: boluses by pulse pressure, up 10% means responsive', 'MAP 65 or more, hypervolemia: diuretics or ultrafiltration'] },
+        { t: 'Fluid', chips: ['Sepsis: 30 ml/kg', 'No sepsis: 250 to 500 ml over 20 to 30 min', 'No maintenance in persistent oliguria', 'Balanced crystalloid over saline', 'Albumin 5% for a large anticipated volume', 'No starch, gelatin or dextran'] },
+        { t: 'Perfusion', chips: ['Capillary refill and pulse pressure', 'Narrow pulse pressure below 25% of systolic means low stroke volume', 'Echocardiography when perfusion is poor', 'Dobutamine for poor cardiac function with poor perfusion'] }
+      ] },
+    { h: 'The furosemide stress test', flow: [
+        'Use it in a patient who is adequately resuscitated and still oliguric',
+        'Give 1 mg/kg of furosemide, or 1.5 mg/kg if the patient is already on furosemide',
+        'Above 200 ml of urine over two hours is a pass',
+        'Below 200 ml means significant intrinsic renal failure, and urine output can no longer measure perfusion'
+      ] },
+    { h: 'Diuretics and creatinine',
+      groups: [
+        { t: 'Dose', chips: ['On long-term loop: 2.5 times the home dose', '40 mg oral twice daily becomes 100 mg IV twice daily', 'Naive: 40 to 80 mg IV twice daily', 'Give at least twice daily, because of sodium retention'] },
+        { t: 'Adjust', chips: ['Response expected within 2 h', 'Below 150 ml/h: no need to wait, double the dose', 'Repeat up to 300 mg of furosemide equivalent', 'Bolus 20 to 40 mg over 5 min, 60 to 120 over 20 min, 160 to 200 over 40 to 50 min'] },
+        { t: 'Resistance', chips: ['Stepped infusion protocol, Table 16-4', 'Below 3 L/day on the current dose: move up a step', 'Add a thiazide, or spironolactone second line', 'No response: dialysis or ultrafiltration', 'No role for low dose dopamine'] },
+        { t: 'Creatinine rise', chips: ['Up to 0.5 mg/dl during diuresis is common', 'It does not always mean stopping the diuretic, especially with congestion'] }
+      ] },
+    { h: 'Renal replacement therapy',
+      groups: [
+        { t: 'Indications', chips: ['Refractory volume overload or pulmonary edema', 'Refractory hyperkalemia above 6.5 mmol/L', 'Metabolic acidosis with pH below 7.1', 'Severe azotemia or uremic symptoms, encephalopathy or pericarditis'] },
+        { t: 'Potential', chips: ['Grade III KDIGO', 'Rapidly worsening AKI', 'Refractory fluid overload', 'Refractory septic shock', 'Acute liver failure', 'Severe electrolyte disturbance', 'Timing'] },
+        { t: 'Type and dose', chips: ['No superiority of continuous over intermittent', 'Intermittent: three times weekly, Kt/V 1.2 or more', 'Continuous: hemofiltration plus dialysate 20 ml/kg/h or more'] }
+      ] },
+    { h: 'Contrast induced nephropathy',
+      groups: [
+        { t: 'Risk', chips: ['Sepsis and acute hypotension', 'eGFR below 60 with albuminuria above 300 mg/day', 'eGFR below 60 with diabetes, heart failure, liver failure, myeloma', 'eGFR below 30 is highest risk', 'Nephrotoxic drugs', 'Interventional rather than diagnostic, arterial rather than venous'] },
+        { t: 'Prevention', chips: ['Stop NSAID 24 to 48 h before', 'Normal saline 0.9% at 1 ml/kg/h, 6 h before and 6 h after', 'No sodium bicarbonate', 'No prophylactic dialysis or hemofiltration', 'Iodixanol or low-osmolar, not iohexol', 'Do not delay an urgent study'] },
+        { t: 'Drugs not recommended', chips: ['N-acetylcysteine, loop diuretics, mannitol', 'Low dose dopamine, fenoldopam, levosimendan', 'High dose selenium, natriuretic peptides, erythropoietin', 'Sodium bicarbonate, theophylline, aminophylline, vitamin C'] },
+        { t: 'The one recommended', chips: ['Short-term atorvastatin or rosuvastatin in high-risk coronary angiography'] }
+      ] },
+    { h: 'Rhabdomyolysis and the cardio-renal syndrome',
+      groups: [
+        { t: 'Rhabdomyolysis', chips: ['Muscle injury with myoglobinuria, often AKI', 'Risk: large muscle injury, vascular injury or ischemia, extreme exertion, toxins', 'May be asymptomatic, or weakness, pain, tenderness, swelling', 'CK above 5 times normal or above 1000 IU/L, high myoglobin, LDH, K, creatinine, AST'] },
+        { t: 'McMahon 6 or more', chips: ['High incidence of RRT', 'Needs high-volume fluid resuscitation', 'Ringer or saline 0.9% at 400 ml/h', 'Urine goal 1 to 3 ml/kg/h, up to 300 ml/h', 'No diuretics or bicarbonate, except loop diuretics with overload'] },
+        { t: 'Cardio-renal syndrome', chips: ['AKI or chronic kidney disease with worsening cardiovascular disease', '47% of decompensated heart failure', '20% of those with AKI secondary to it need dialysis', 'Figure 16-3 runs diuretic, then double, then 300 mg, then thiazide, then vasoactive, then hypertonic saline, then dialysis'] }
+      ] }
+  ]
 }
 };
