@@ -176,4 +176,6 @@ window.CONTENT = {
        merged: { defs: [309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324], recall: [309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324], mcqs: [309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324] } },
   39: { status: "built", defs: "CH39TP_DEFS", recall: "CH39TP_RECALL", mcqs: "CH39TP_MCQS", case: "CH39TP_CASE",
        merged: { defs: [328, 329, 330, 331, 332, 333, 334, 335], recall: [328, 329, 330, 331, 332, 333, 334, 335], mcqs: [328, 329, 330, 331, 332, 333, 334, 335] } },
+  40: { status: "built", defs: "CH40CG_DEFS", recall: "CH40CG_RECALL", mcqs: "CH40CG_MCQS", case: "CH40CG_CASE",
+       merged: { defs: [337, 338, 339], recall: [337, 338, 339], mcqs: [337, 338, 339] } },
 };

@@ -4785,6 +4785,20 @@ window.SUMMARIES = {
 {"h":"The order of the workup","flow":["Film first: clumping or schistocytes","Screen second: PT, PTT, fibrinogen, D-dimer","Heparin history next","Marrow only at the end"]},
 {"h":"The drugs to use instead of heparin","flow":["Fondaparinux by weight","Argatroban by liver function","Bivalirudin by clearance, then by PTT"]}
 ]},
+"40": {"style":"flow","map":{"c":"Coagulopathy in critically ill","b":[
+{"t":"What this chapter is","l":["One word for a system that has lost its balance","It can bleed, it can clot, and often it does both","Two phenotypes, four causes, two scores, and one treatment column"]},
+{"t":"The definition","l":["Coagulopathy: any alteration or disturbance of hemostasis due to multiple causes resulting in bleeding, clotting, or both","Classified by the dominant clinical phenotype: hemorrhagic and thrombotic"]},
+{"t":"The hemorrhagic side","l":["Non-malignant: trauma and peripartum, where bleeding at the site gives a hypocoagulable state with activated fibrinolysis","Worsened by uncontrolled bleeding and hemodilution","Malignant: leukemia and pancreatic cancer, tumor tissue factor with hyperfibrinolysis overwhelming it"]},
+{"t":"The thrombotic side","l":["Sepsis-induced: fibrin formation, microangiopathic thrombosis, depletion of factors and platelets","Progresses from sepsis-induced coagulopathy, the non-overt stage, to overt DIC","Solid cancer: minimal symptoms, mild or chronic consumption"]},
+{"t":"The workup","l":["History of systemic conditions linked to coagulation disorders","CBC, PT, PTT, INR, fibrinogen, FDP, D-dimer, renal and liver function","Commonest abnormality: thrombocytopenia, then high FDPs, long PT, long PTT, low fibrinogen"]},
+{"t":"Table 40-1, the two scores","l":["Platelets: 2 points under 100 and under 50","D-dimer: 3 points above 4000, 2 points from 400 to 4000","INR: 2 points above 1.4 and above 1.7","Fibrinogen 1 point, SOFA 2 and 1 points","4 or more for sepsis-induced coagulopathy, 5 or more for overt DIC"]},
+{"t":"Table 40-2, reading the screen","l":["Long PT, normal aPTT: factor VII, mild vitamin K deficiency, mild liver insufficiency, low dose vitamin K antagonist","Normal PT, long aPTT: factor VIII, IX or XI, unfractionated heparin, antiphospholipid antibody","Both long: factor X, V, II or fibrinogen, severe vitamin K deficiency, vitamin K antagonists, global deficiency from liver failure, massive hemorrhage or consumption"]},
+{"t":"Figure 40-1, the treatment column","l":["Treat the cause; transfuse for bleeding, not for numbers","Normothermia, normocapnia, normal pH","Tranexamic acid within 3 hours of trauma, 1 g then 1 g over 8 hours","Platelets under 50,000: 6 to 12 units","Fibrinogen under 1.5 g: concentrate 25 to 50 mg per kilogram or 8 to 10 units of cryoprecipitate","INR above 1.7: fresh frozen plasma if hypovolemic, prothrombin complex concentrate if on a new oral anticoagulant or refractory","Heparin only for clot prophylaxis; thrombomodulin and sivelestat under trial"]}
+]},"blocks":[
+{"h":"The numbers to carry","flow":["4 or more for sepsis-induced coagulopathy, 5 or more for overt DIC","D-dimer 4000 and 400 nanograms per millilitre","Platelets 50,000 for transfusion","Fibrinogen 1.5 g","INR 1.7","Tranexamic acid within 3 hours, 1 g and 1 g"]},
+{"h":"The one rule to remember","flow":["Treat the cause first","Laboratory numbers alone do not transfuse","Bleeding transfuses"]},
+{"h":"The two phenotypes on one line each","flow":["Hemorrhagic: trauma, peripartum, leukemia, pancreatic cancer","Thrombotic: sepsis-induced and solid cancer"]}
+]},
 };
 
 window.SUMMARIES[37].map.b.push({ t: "Figure 37-1, the algorithm", l: [
