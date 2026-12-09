@@ -4833,3 +4833,5 @@ window.SUMMARIES[37].blocks.push({ h: "The algorithm in five questions", flow: [
   "Is the patient above 100 kg or a BMI above 40, which changes the dose",
   "What is the creatinine clearance, which chooses the agent",
   "How long, which the population also decides"] });
+window.SUMMARIES[41].map.b.push({t:"TRALI and TACO", l:["TRALI: new acute lung injury during or within six hours of transfusion, not explained by another risk factor","Type I: no ARDS risk factors, P/F 300 or less or SpO2 under 90%, bilateral edema, no left atrial hypertension","Type II: ARDS risk factors or mild ARDS, worse on transfusion, stable 12 hours before","Figure 41-4: every overload marker yes in TACO, no in TRALI"]});
+window.SUMMARIES[41].blocks.push({h:"Telling TRALI from TACO", flow:["Timing does not decide it; the overload markers do","BNP above 250, wedge above 18, E/e' above 14, pedicle above 65 mm, effusions, positive balance, response to diuretic","TRALI: all of those are no"]});

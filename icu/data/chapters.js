@@ -182,5 +182,5 @@ window.CONTENT = {
        voice: "media/ch40b.mp3", dur: "8:13",
        merged: { defs: [337, 338, 339], recall: [337, 338, 339], mcqs: [337, 338, 339] } },
   41: { status: "built", defs: "CH41ANE_DEFS", recall: "CH41ANE_RECALL", mcqs: "CH41ANE_MCQS", case: "CH41ANE_CASE",
-       merged: { defs: [341, 342, 343, 344], recall: [341, 342, 343, 344], mcqs: [341, 342, 343, 344] } },
+       merged: { defs: [341, 342, 343, 344, 345, 346], recall: [341, 342, 343, 344, 345, 346], mcqs: [341, 342, 343, 344, 345, 346] } },
 };

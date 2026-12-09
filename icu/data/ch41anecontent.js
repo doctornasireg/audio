@@ -243,3 +243,70 @@ window.CH41ANE_CASE = {
       ]}
   ]
 };
+
+/* Later pages of the same chapter: transfusion-related acute lung injury, pages 345 and 346. */
+window.CH41ANE_DEFS.push(
+  { term: "TRALI, the definition", page: "p345",
+    text: "TRALI is defined as new acute lung injury (ALI) that occurs during or within six hours of transfusion, not explained by another ALI risk factor" },
+  { term: "Its two types", page: "p345",
+    text: "TRALI is subdivided into TRALI type I and TRALI type II" },
+  { term: "TRALI versus TACO", page: "p345",
+    text: "TRALI should be differentiated from transfusion-associated circulatory overload TACO. Clinical definition of TACO is similar to TRALI but may include evidence of positive fluid balance or cardiogenic involvement" },
+  { term: "Table 41-1, TRALI type I", page: "p345",
+    text: "TRALI Type I: patients who have no risk factors for ARDS and meet the following criteria: acute onset; hypoxemia (P/F ≤ 300 or SpO2 < 90% on room air); clear evidence of bilateral pulmonary edema on imaging; no evidence of left atrial hypertension (LAH) or, if LAH is present, it is judged to not be the main contributor to the hypoxemia; onset during or within 6 hr of transfusion; no temporal relationship to an alternative risk factor for ARDS" },
+  { term: "Table 41-1, TRALI type II", page: "p345",
+    text: "TRALI Type II: patients who have risk factors for ARDS (but who have not been diagnosed with ARDS) or who have existing mild ARDS (P/F of 200-300), but whose respiratory status worsens and is judged to be due to transfusion based on findings as described in categories a and b of TRALI Type I, and stable respiratory status in the 12 hr before transfusion" },
+  { term: "Figure 41-4, the fluid markers", page: "p346",
+    text: "TRALI versus TACO, evidence of circulatory overload: BNP > 250 pg/ml and pro-BNP > 1000 pg/ml, pulmonary artery wedge pressure > 18 mmHg, E/e' > 14 by tissue Doppler at the lateral annulus, vascular pedicle width > 65 mm, bilateral pleural effusion, positive fluid balance, and rapid response to diuretic" },
+  { term: "Figure 41-4, how the markers split", page: "p346",
+    text: "In TRALI the answers to the fluid markers are no, except an increase in ventricular filling which is yes or no; in TACO every one of those markers answers yes" }
+);
+window.CH41ANE_RECALL.push(
+  { q: "Define TRALI and name its two types.",
+    a: "New acute lung injury that occurs during or within six hours of transfusion, not explained by another acute lung injury risk factor; it is subdivided into type I and type II." },
+  { q: "How is TRALI type I defined?",
+    a: "No risk factors for ARDS, with acute onset, hypoxemia at a P/F of 300 or less or SpO2 under 90% on room air, clear bilateral pulmonary edema on imaging, no left atrial hypertension or a judged non-contributing one, onset during or within 6 hours of transfusion, and no temporal relationship to another ARDS risk factor." },
+  { q: "How is TRALI type II defined?",
+    a: "ARDS risk factors without a diagnosis of ARDS, or existing mild ARDS with a P/F of 200 to 300, whose respiratory status worsens and is judged due to transfusion on the type I findings, with a stable respiratory status in the 12 hours before transfusion." },
+  { q: "How does Figure 41-4 separate TRALI from TACO?",
+    a: "Every marker of circulatory overload answers yes in TACO and no in TRALI: BNP above 250 and pro-BNP above 1000 pg/ml, wedge pressure above 18 mmHg, E/e' above 14 at the lateral annulus, vascular pedicle width above 65 mm, bilateral pleural effusion, positive fluid balance and rapid response to a diuretic. Only increased ventricular filling can be yes or no in TRALI." }
+);
+window.CH41ANE_MCQS.push(
+  { q: "Within what time of transfusion does TRALI occur?",
+    o: ["Within six hours", "Within 24 hours", "Within 48 hours", "Within one hour"], a: 0,
+    why: "The definition says during or within six hours of transfusion." },
+  { q: "What is TRALI not explained by?",
+    o: ["Another acute lung injury risk factor", "The transfusion volume", "The patient's age", "The storage time of the units"], a: 0,
+    why: "That exclusion is part of the definition." },
+  { q: "What oxygen criterion defines hypoxemia in TRALI type I?",
+    o: ["P/F of 300 or less, or SpO2 under 90% on room air", "P/F of 200 or less only", "SpO2 under 80%", "Any oxygen requirement"], a: 0,
+    why: "The 200 to 300 range belongs to the type II definition." },
+  { q: "What separates TRALI type II from type I?",
+    o: ["ARDS risk factors or existing mild ARDS, with a stable respiratory status in the 12 hours before transfusion", "A longer time window after transfusion", "The absence of bilateral edema", "A normal chest radiograph"], a: 0,
+    why: "Type II still needs the type I findings, plus that stability." },
+  { q: "Which marker points to TACO rather than TRALI?",
+    o: ["A positive fluid balance with a rapid response to a diuretic", "Bilateral pulmonary edema on imaging", "Hypoxemia on room air", "Onset within six hours"], a: 0,
+    why: "Circulatory overload markers answer yes in TACO and no in TRALI." },
+  { q: "What BNP level supports TACO in Figure 41-4?",
+    o: ["Above 250 pg/ml", "Above 100 pg/ml", "Above 500 pg/ml", "Any detectable level"], a: 0,
+    why: "Pro-BNP above 1000 pg/ml is the paired marker." },
+  { q: "What vascular pedicle width supports TACO?",
+    o: ["Above 65 mm", "Above 45 mm", "Above 55 mm", "Above 75 mm"], a: 0,
+    why: "That is the printed cut-off in the figure." }
+);
+window.CH41ANE_CASE.steps.push(
+  { q: "Step 7. A different patient develops breathlessness two hours after two units of plasma. His SpO2 is 86% on room air, his film shows bilateral infiltrates, his BNP is 90 pg/ml, his wedge pressure is 12 mmHg and he has a negative fluid balance. What is this?",
+    o: [
+      {"t": "TRALI type I, because onset is within six hours with hypoxemia, bilateral edema and no evidence of left atrial hypertension or overload", "ok": true, "why": "Correct. Every criterion of Table 41-1 type I is met, and the overload markers of Figure 41-4 are all no."},
+      {"t": "TACO, because he received plasma", "why": "Wrong. TACO needs the overload markers, and his BNP, wedge pressure and fluid balance all argue against it."},
+      {"t": "TRALI type II, because he has ARDS risk factors", "why": "Wrong. Type II needs existing ARDS risk factors or mild ARDS with a stable 12 hours before transfusion, which is not the picture described."},
+      {"t": "Cardiogenic pulmonary edema", "why": "Wrong. There is no evidence of left atrial hypertension here."}
+    ]},
+  { q: "Step 8. The same patient instead had a BNP of 700 pg/ml, a wedge pressure of 22 mmHg, bilateral effusions and a positive balance, with a rapid response to furosemide. Now what is it?",
+    o: [
+      {"t": "TACO, because every marker of circulatory overload is present", "ok": true, "why": "Correct. Figure 41-4 answers yes across that column in TACO and no in TRALI."},
+      {"t": "TRALI, because the onset was still within six hours", "why": "Wrong. Timing alone does not decide it; the overload markers do."},
+      {"t": "Both cannot be told apart", "why": "Wrong. The figure exists precisely to separate them."},
+      {"t": "Transfusion-transmitted infection", "why": "Wrong. There is no fever or sepsis picture described."}
+    ]}
+);
