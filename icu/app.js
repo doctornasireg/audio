@@ -16,6 +16,40 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
     });
   }
+
+  // Options are shown in a shuffled order, but the order is seeded from the question
+  // itself, so a question looks the same on every reload. The shuffle never touches the
+  // stored data: the buttons are drawn in the shuffled order and scoring still follows
+  // the option's own identity (its original index), not where it happens to sit.
+  function hashSeed(str) {
+    var h = 2166136261;
+    var t = String(str);
+    for (var i = 0; i < t.length; i++) {
+      h ^= t.charCodeAt(i);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    h ^= h >>> 16; h = Math.imul(h, 2246822507) >>> 0;
+    h ^= h >>> 13; h = Math.imul(h, 3266489909) >>> 0;
+    h ^= h >>> 16;
+    return h >>> 0;
+  }
+  function seededOrder(n, seedStr) {
+    var order = [], i, j, r, tmp;
+    for (i = 0; i < n; i++) order.push(i);
+    var a = hashSeed(seedStr) >>> 0;
+    function rnd() {
+      a = (a + 0x6D2B79F5) >>> 0;
+      var t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    }
+    for (j = n - 1; j > 0; j--) {
+      r = Math.floor(rnd() * (j + 1));
+      tmp = order[j]; order[j] = order[r]; order[r] = tmp;
+    }
+    return order;
+  }
   // A part is starred when it carries additional material, with the pages it comes from.
   // rec.merged = { voice: [pages], defs: [...], recall: [...], mcqs: [...], case: [...] }
   function mergedPages(rec, part) {
@@ -257,7 +291,7 @@
     return c;
   }
 
-  function caseCard(rec) {
+  function caseCard(rec, num) {
     var c = el('div', 'card');
     c.appendChild(el('h2', null, 'Patient-decision case'));
     var cs = rec.case && window[rec.case];
@@ -271,7 +305,8 @@
       b.appendChild(el('div', 'rq', esc(st.q)));
       var note = el('div', 'why', '');
       note.style.display = 'none';
-      st.o.forEach(function (opt) {
+      seededOrder(st.o.length, 'case|' + num + '|' + st.q).forEach(function (oi) {
+        var opt = st.o[oi];
         var o = el('button', 'opt', esc(opt.t));
         o.type = 'button';
         o.addEventListener('click', function () {
@@ -340,7 +375,7 @@
     return c;
   }
 
-  function mcqsCard(rec) {
+  function mcqsCard(rec, num) {
     var c = el('div', 'card');
     c.appendChild(el('h2', null, 'MCQs'));
     var items = rec.mcqs && window[rec.mcqs];
@@ -350,7 +385,8 @@
       b.appendChild(el('div', 'rq', (i + 1) + '. ' + esc(m.q)));
       var why = el('div', 'why', esc(m.why || ''));
       why.style.display = 'none';
-      m.o.forEach(function (opt, k) {
+      seededOrder(m.o.length, 'mcq|' + num + '|' + m.q).forEach(function (k) {
+        var opt = m.o[k];
         var o = el('button', 'opt', esc(opt));
         o.type = 'button';
         o.addEventListener('click', function () {
@@ -359,11 +395,12 @@
           var kids = b.querySelectorAll('.opt');
           for (var n = 0; n < kids.length; n++) {
             kids[n].disabled = true;
-            if (n === m.a) kids[n].classList.add('ok');
+            if (kids[n].getAttribute('data-oi') === String(m.a)) kids[n].classList.add('ok');
           }
           if (k !== m.a) o.classList.add('no');
           why.style.display = 'block';
         });
+        o.setAttribute('data-oi', String(k));
         b.appendChild(o);
       });
       b.appendChild(why);
@@ -622,8 +659,8 @@
     if (part === 'voice') app.appendChild(voiceCard(rec, num));
     else if (part === 'defs') app.appendChild(defsCard(rec));
     else if (part === 'recall') app.appendChild(recallCard(rec));
-    else if (part === 'mcqs') app.appendChild(mcqsCard(rec));
-    else app.appendChild(caseCard(rec));
+    else if (part === 'mcqs') app.appendChild(mcqsCard(rec, num));
+    else app.appendChild(caseCard(rec, num));
   }
 
   function route() {
