@@ -5073,3 +5073,19 @@ window.SUMMARIES[55] = {"style": "flow", "map": {"c": "Intracerebral hemorrhage"
 {"h": "Reversal at a glance", "flow": ["Warfarin: vitamin K and PCC", "Dabigatran: idarucizumab", "Xa inhibitors: andexanet alfa", "Heparin: protamine"]},
 {"h": "The numbers", "flow": ["Systolic 140 or less", "Volume 30 mL, age 80, GCS 3-4", "Score 4 = 94%, 5-6 = 100%", "Vitamin K 10 mg, protamine max 50 mg"]}
 ]};
+
+
+window.SUMMARIES[56] = {"style": "flow", "map": {"c": "Status epilepticus", "b": [
+{"t": "Definitions", "l": ["2012: 5 minutes continuous, or recurrent without recovery", "2021 EEG terminology: 10 minutes continuous, or 20% of 60 minutes", "Figure 56-1 draws the whole pathway"]},
+{"t": "Causes", "l": ["Acute: metabolic, infection, CNS infection, stroke, trauma, drug toxicity or withdrawal, non compliance, hypoxia, cardiac arrest", "Chronic: pre-existing epilepsy, withdrawal, alcoholism, CNS tumor, organ failure", "Threshold-lowering drugs: theophylline, carbapenems, cefepime, fluoroquinolones, isoniazid, antidepressants, lithium, cyclosporin"]},
+{"t": "Complications", "l": ["Hyperthermia, lactic acidosis, neurogenic pulmonary edema", "Rhabdomyolysis and AKI, hyperkalemia, aspiration, hypertension, glucose swings", "Cardiac, respiratory, neuronal damage and cerebral edema with raised ICP"]},
+{"t": "Workup", "l": ["All: CT brain, CBC, calcium, magnesium, glucose, EEG monitor", "Selected: MRI, lumbar puncture, toxicology, liver function, troponin, drug level"]},
+{"t": "Critical care", "l": ["Intubation and ventilation, vital signs, IV access", "Vasopressors for hypotension, finger stick glucose", "Thiamine before dextrose"]},
+{"t": "Emergent benzodiazepines", "l": ["Lorazepam 0.1 mg/kg up to 4 mg, repeat once after 5-10 min", "Midazolam 10 mg IM above 40 kg, 5 mg at 13-40 kg", "Diazepam 0.15-0.2 mg/kg up to 10 mg, repeat once after 5 min"]},
+{"t": "Urgent control", "l": ["Fosphenytoin or phenytoin 20 mg/kg up to 1500 mg", "Valproic acid 40 mg/kg up to 3000 mg", "Levetiracetam 60 mg/kg up to 4500 mg", "Phenobarbital 15 mg/kg; lacosamide 200-400 mg", "Midazolam 0.2 mg/kg then 0.05-2 mg/kg/h"]},
+{"t": "Refractory and superrefractory", "l": ["Midazolam, propofol, pentobarbital infusions", "Wean after 24-48 hours of seizure freedom", "Ketamine and trial alternatives: ketogenic diet, resection, steroids, plasmapheresis or IVIG, VNS or DBS"]},
+{"t": "Drug cautions", "l": ["Propofol above 80 mcg/kg/min over 48 h risks infusion syndrome", "Phenytoin only in saline, purple glove syndrome", "Valproate: hyperammonemia, pancreatitis, hepatotoxicity, caution in head injury", "Midazolam causes tachyphylaxis; topiramate has no IV form"]}
+]}, "blocks": [
+{"h": "The four phases of Figure 56-1", "flow": ["ABCDE", "Emergent: benzodiazepine", "Urgent: antiseizure drug", "Refractory: continuous infusion", "Superrefractory: ketamine and alternatives"]},
+{"h": "The numbers", "flow": ["5 minutes and 10 minutes define status", "Lorazepam 0.1 mg/kg max 4 mg", "Fosphenytoin 20, valproate 40, levetiracetam 60 mg/kg", "Wean after 24-48 hours of seizure freedom"]}
+]};

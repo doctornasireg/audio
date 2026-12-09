@@ -220,4 +220,6 @@ window.CONTENT = {
   54: { voice: "media/ch54b.mp3", dur: "8:52", status: "built", defs: "CH54SAH_DEFS", recall: "CH54SAH_RECALL", mcqs: "CH54SAH_MCQS", case: "CH54SAH_CASE",
        merged: { defs: [471, 472, 473, 474, 475, 476, 477], recall: [471, 472, 473, 474, 475, 476, 477, 478], mcqs: [471, 472, 473, 474, 475, 476, 477] } },
   55: { status: "built", defs: "CH55ICH_DEFS", recall: "CH55ICH_RECALL", mcqs: "CH55ICH_MCQS", case: "CH55ICH_CASE",
-       merged: { defs: [480, 481, 482, 483, 484, 485], recall: [480, 481, 482, 483, 484, 485], mcqs: [480, 481, 482, 483, 484, 485] } }};
+       merged: { defs: [480, 481, 482, 483, 484, 485], recall: [480, 481, 482, 483, 484, 485], mcqs: [480, 481, 482, 483, 484, 485] } },
+  56: { status: "built", defs: "CH56SE_DEFS", recall: "CH56SE_RECALL", mcqs: "CH56SE_MCQS", case: "CH56SE_CASE",
+       merged: { defs: [487, 488, 489, 490, 491, 492], recall: [487, 488, 489, 490, 491, 492], mcqs: [487, 488, 489, 490, 491, 492] } }};
