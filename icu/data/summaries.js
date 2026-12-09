@@ -3153,7 +3153,155 @@ window.SUMMARIES = {
     { t: "Breath types", l: ["Controlled: machine or time triggered and cycled", "Assisted: patient triggered, machine or time cycled", "Spontaneous: patient triggered and flow cycled"] },
     { t: "The five modes", l: ["Volume controlled: volume guaranteed, watch peak and plateau", "Pressure controlled: pressure guaranteed, watch the tidal volume", "Pressure support: spontaneous, flow cycled", "SIMV volume plus support", "SIMV pressure plus support"] },
     { t: "APRV", l: ["CPAP with pressure high and pressure low", "T high 3 to 8 seconds, T low 0.2 to 0.8 restrictive, 0.8 to 1.5 obstructive", "Frequency: 60 divided by T high plus T low", "Oxygenation: pressure high up, T high up, T low down, FiO2 up", "CO2: T high down, driving pressure up", "Weaning: stretch and drop to CPAP of 15"] }
-  ] }
+  ] },
+  blocks: [
+   {
+    "h": "A balloon on the end of a straw",
+    "p": [
+     "Ventilation here is one physical idea repeated. Gas moves because a pressure gradient pushes it down the tube, and the balloon at the end fills to whatever pressure is left in it. Every number in the chapter comes from Table 12-1, so the chapter can be read as that table explained.",
+     "Everything else follows. Which pressure you watch depends on whether the problem is resistance or compliance, which volume you set depends on predicted body weight, and how long you leave for expiration depends on the time constant."
+    ]
+   },
+   {
+    "h": "Five pressures, and what each one tells you",
+    "li": [
+     "Peak pressure is the total pressure that pushes the gas in, and it rises when resistance rises",
+     "Plateau is read at the end of inspiration with no flow, so it reflects alveolar pressure, and it rises when compliance falls",
+     "PEEP is applied at the end of every breath and adjusted for the best oxygenation",
+     "Driving pressure is plateau minus PEEP, and the target is below 15 cm H2O",
+     "Mean airway pressure is the average pressure in the airway over the cycle"
+    ],
+    "callouts": [
+     {
+      "t": "Which pressure to read",
+      "d": "A high peak with a normal plateau is a resistance problem. A high plateau is a compliance problem."
+     }
+    ]
+   },
+   {
+    "h": "Volumes and flows",
+    "stats": [
+     {
+      "n": "4 to 8 mL/kg",
+      "l": "tidal volume, of predicted body weight"
+     },
+     {
+      "n": "2 mL/kg",
+      "l": "dead space"
+     },
+     {
+      "n": "tidal volume x rate",
+      "l": "minute volume"
+     },
+     {
+      "n": "rate x (tidal volume - dead space)",
+      "l": "alveolar ventilation"
+     }
+    ],
+    "p": [
+     "Flow is volume over time. Minute volume is what the machine delivers; alveolar ventilation is what reaches the alveoli after the dead space is subtracted, and it is the one that clears carbon dioxide."
+    ]
+   },
+   {
+    "h": "Resistance and the two compliances",
+    "stats": [
+     {
+      "n": "below 5",
+      "l": "resistance, peak minus plateau divided by flow"
+     },
+     {
+      "n": "30 to 40",
+      "l": "dynamic compliance, tidal volume over peak minus PEEP"
+     },
+     {
+      "n": "50 to 100",
+      "l": "static compliance, tidal volume over plateau minus PEEP"
+     }
+    ],
+    "p": [
+     "The two compliances differ only in which pressure is subtracted. Dynamic compliance uses the peak, so it carries the resistance inside it; static compliance uses the plateau, so it describes the lung alone."
+    ]
+   },
+   {
+    "h": "The time constant sets expiratory time",
+    "p": [
+     "Resistance multiplied by compliance gives the time constant, normally 0.5 to 0.7 seconds. It says how fast the lung empties, and the fraction emptied is the same at every time constant."
+    ],
+    "flow": [
+     "One time constant: 63% of the change is done",
+     "Two time constants: 86.5%",
+     "Three time constants: 95%",
+     "An expiratory time of at least three time constants avoids autoPEEP"
+    ]
+   },
+   {
+    "h": "Trigger, limit, cycle",
+    "groups": [
+     {
+      "t": "How inspiration starts",
+      "chips": [
+       "Time trigger, the machine decides",
+       "Pressure trigger",
+       "Flow trigger",
+       "Neural trigger from an esophageal electrode"
+      ]
+     },
+     {
+      "t": "Breath types",
+      "chips": [
+       "Controlled: machine or time triggered and cycled",
+       "Assisted: patient triggered, machine or time cycled",
+       "Spontaneous: patient triggered and flow cycled"
+      ]
+     }
+    ],
+    "p": [
+     "Flow cycling belongs to pressure support. It defaults to 25% of peak flow and is adjusted with the expiratory trigger sensitivity."
+    ]
+   },
+   {
+    "h": "The five modes, and what to watch in each",
+    "li": [
+     "Volume controlled: the volume is guaranteed, so watch peak and plateau",
+     "Pressure controlled: the pressure is guaranteed, so watch the tidal volume",
+     "Pressure support: spontaneous and flow cycled",
+     "SIMV volume plus support",
+     "SIMV pressure plus support"
+    ],
+    "callouts": [
+     {
+      "t": "The rule that covers all five",
+      "d": "Whatever the mode guarantees is what you stop watching, and whatever it leaves open is what you watch."
+     }
+    ]
+   },
+   {
+    "h": "APRV",
+    "stats": [
+     {
+      "n": "3 to 8 seconds",
+      "l": "T high"
+     },
+     {
+      "n": "0.2 to 0.8 seconds",
+      "l": "T low in restrictive disease"
+     },
+     {
+      "n": "0.8 to 1.5 seconds",
+      "l": "T low in obstructive disease"
+     },
+     {
+      "n": "60 / (T high + T low)",
+      "l": "frequency"
+     }
+    ],
+    "flow": [
+     "Oxygenation: pressure high up, T high up, T low down, FiO2 up",
+     "Carbon dioxide: T high down, driving pressure up",
+     "Weaning: stretch and drop to CPAP of 15"
+    ]
+   }
+  ]
 },
 13: {
   style: "flow",
@@ -3170,7 +3318,131 @@ window.SUMMARIES = {
     { t: "Prone position", l: ["Indicated at P/F below 150 on PEEP 5 or more", "Start within 24 to 48 hours, at least 12 consecutive hours", "Stop when P/F 150 or more with PEEP 10 or less and FiO2 0.6 or less, in supine 4 hours after the session", "Absolute: spinal instability, unmonitored high intracranial pressure", "Relative: open abdomen, unstable fractures, pregnancy, shock, airway and access dependency"] },
     { t: "Drugs and fluids", l: ["Cisatracurium or atracurium, early, P/F below 150", "Methylprednisolone 80 mg bolus, then 1 mg/kg/day to day 14, taper to day 28", "COVID: dexamethasone 6 mg for 10 days", "Conservative fluids with or without furosemide, avoid hypovolemia"] },
     { t: "ECMO", l: ["EOLIA: P/F below 80 for 3 to 6 hours optimized", "Or pH below 7.25 with PaCO2 above 60 for 6 hours at rate 35", "No if ventilated over 7 days, CNS catastrophe, multiple organ failure, age over 70"] }
-  ] }
+  ] },
+  blocks: [
+   {
+    "h": "Four rows make the diagnosis",
+    "flow": [
+     "Timing: within one week of a known clinical insult",
+     "Imaging: bilateral opacities not explained by pleural effusion or lung collapse",
+     "Origin of the edema: not cardiac failure or fluid overload, echocardiography to exclude it",
+     "Hypoxemia: the PaO2/FiO2 ratio measured on PEEP of 5 or more"
+    ]
+   },
+   {
+    "h": "Three grades, all on PEEP of 5 or more",
+    "stats": [
+     {
+      "n": "201 to 300",
+      "l": "mild, on NIV or CPAP PEEP 5 or more, or high flow above 30 L/min"
+     },
+     {
+      "n": "101 to 200",
+      "l": "moderate"
+     },
+     {
+      "n": "100 or less",
+      "l": "severe"
+     },
+     {
+      "n": "315 or less",
+      "l": "SpO2/FiO2 when SpO2 is 97% or less"
+     }
+    ],
+    "p": [
+     "The ratio is the whole grade. Nothing else in the definition changes between mild and severe, so a patient can move grade in a shift without any new imaging."
+    ]
+   },
+   {
+    "h": "Weight first, then the settings",
+    "p": [
+     "Start in assist control with those settings and adjust FiO2 as needed."
+    ],
+    "stats": [
+     {
+      "n": "6 mL/kg",
+      "l": "tidal volume of that calculated weight"
+     },
+     {
+      "n": "20 to 30",
+      "l": "rate"
+     },
+     {
+      "n": "0.8 to 1.2 s",
+      "l": "inspiratory time"
+     },
+     {
+      "n": "PEEP 8",
+      "l": "starting PEEP"
+     },
+     {
+      "n": "55 to 80 mm Hg",
+      "l": "PaO2 target, SpO2 88 to 95%"
+     },
+     {
+      "n": "30 or less",
+      "l": "plateau target, pH 7.3 to 7.45"
+     }
+    ]
+   },
+   {
+    "h": "Three ways to set PEEP",
+    "li": [
+     "Highest compliance: start at 5 and go up in steps of 2 cm H2O",
+     "The PEEP/FiO2 table: 0.3 with 5, 0.5 with 8 to 10, 0.7 with 10 to 14, 1.0 with 18 to 24",
+     "The stress index: 1 is linear, below 1 raise PEEP, above 1 lower it"
+    ]
+   },
+   {
+    "h": "When the plateau or the pH does not allow it",
+    "flow": [
+     "Plateau above 30: tidal volume down 1 mL/kg to 5, then to 4",
+     "Plateau below 25 with a volume under 6: tidal volume up 1 mL/kg",
+     "Breath stacking or severe dyspnea: 7 or 8 mL/kg if the plateau stays 30 or less",
+     "pH 7.15 to 7.3: rate up, to a maximum of 35",
+     "pH below 7.15: rate up and volume up, and the plateau goal may be exceeded"
+    ]
+   },
+   {
+    "h": "Rescue, by the PaO2/FiO2 ratio",
+    "flow": [
+     "Below 200: a high PEEP trial above 12",
+     "Below 150: prone for at least 16 hours plus a neuromuscular blocker",
+     "Below 80: veno-venous ECMO"
+    ],
+    "callouts": [
+     {
+      "t": "Before you keep the PEEP high",
+      "d": "Only if oxygenation improves, the hemodynamics stay stable, compliance holds and the plateau stays below 30."
+     }
+    ]
+   },
+   {
+    "h": "Prone position",
+    "li": [
+     "Indicated at a ratio below 150 on PEEP of 5 or more",
+     "Start within 24 to 48 hours, and keep at least 12 consecutive hours",
+     "Stop when the ratio is 150 or more with PEEP 10 or less and FiO2 0.6 or less, in supine 4 hours after the session",
+     "Absolute contraindications: spinal instability and unmonitored high intracranial pressure",
+     "Relative: open abdomen, unstable fractures, pregnancy, shock, airway and access dependency"
+    ]
+   },
+   {
+    "h": "Drugs, fluids and ECMO",
+    "li": [
+     "Cisatracurium or atracurium early when the ratio is below 150",
+     "Methylprednisolone 80 mg bolus, then 1 mg/kg per day to day 14, tapered to day 28",
+     "In COVID, dexamethasone 6 mg for 10 days",
+     "Conservative fluids with or without furosemide, without letting the patient become hypovolemic"
+    ],
+    "callouts": [
+     {
+      "t": "ECMO, the EOLIA rule",
+      "d": "A ratio below 80 for 3 to 6 hours after optimization, or a pH below 7.25 with PaCO2 above 60 for 6 hours at a rate of 35. Not offered after 7 days of ventilation, with a CNS catastrophe, with multiple organ failure, or above 70 years."
+     }
+    ]
+   }
+  ]
 },
 14: {
   style: "flow",
@@ -3184,7 +3456,138 @@ window.SUMMARIES = {
     { t: "Early phase, passive", l: ["Objective: prevent dynamic hyperinflation", "Do not normalize the blood gases", "Tidal volume 6 to 8 mL/kg", "Rate 12, constant flow 60 to 90 L/min", "I:E 1:4 to 1:6", "Plateau 28 cmH2O or less", "PEEP 5 cmH2O or less", "AutoPEEP by inspiratory or expiratory hold"] },
     { t: "Late phase, active", l: ["Objective: least work of breathing, limit ineffective triggering", "Switch to pressure support", "PEEP about 80% of intrinsic PEEP", "Ineffective triggering: support down to tidal volume about 6 mL/kg", "Raise expiratory sensitivity to shorten inspiration"] },
     { t: "Weaning", l: ["Facilitative NIV: after repeated failed breathing trials", "Preventive NIV: immediately after extubation", "High flow nasal oxygen between NIV sessions", "Figure 14-2: trial, then preventive or facilitative, monitor, failure means intubate"] }
-  ] }
+  ] },
+  blocks: [
+   {
+    "h": "What an exacerbation is",
+    "li": [
+     "An acute change in one or more of the cardinal symptoms",
+     "Cough more frequent and more severe",
+     "Sputum larger in volume, or different in character",
+     "Dyspnea worse than the patient's usual state"
+    ]
+   },
+   {
+    "h": "The tests, and what each one is for",
+    "li": [
+     "Continuous pulse oximetry, and an arterial blood gas in every severe exacerbation",
+     "A portable chest radiograph for pneumonia, heart failure and pneumothorax",
+     "Full blood count, electrolytes with bicarbonate, blood urea nitrogen and creatinine",
+     "Troponin and BNP or NT-proBNP when the diagnosis is uncertain",
+     "An ECG for arrhythmia, ischemia and cor pulmonale"
+    ]
+   },
+   {
+    "h": "Who needs intensive care",
+    "li": [
+     "A high-risk comorbidity: pneumonia, arrhythmia, heart failure, diabetes, renal or liver failure",
+     "Hemodynamic instability",
+     "A need for frequent nebulizers or for monitoring"
+    ]
+   },
+   {
+    "h": "Oxygen is a target, not a maximum",
+    "stats": [
+     {
+      "n": "88 to 92%",
+      "l": "target saturation"
+     },
+     {
+      "n": "60 to 70 mm Hg",
+      "l": "target PaO2"
+     }
+    ],
+    "li": [
+     "Titrate with a Venturi mask so the FiO2 is known",
+     "A high FiO2 is not needed"
+    ],
+    "callouts": [
+     {
+      "t": "Not corrected on 4 litres or 35%",
+      "d": "Think of embolism, ARDS, pulmonary edema or severe pneumonia before you turn the oxygen up.",
+      "d2": ""
+     },
+     {
+      "t": "The other rule",
+      "d": "Oxygenation is adequate even if the carbon dioxide rises."
+     }
+    ]
+   },
+   {
+    "h": "Drugs and doses",
+    "stats": [
+     {
+      "n": "2.5 mg in 3 mL",
+      "l": "albuterol, or 4 to 8 inhalations"
+     },
+     {
+      "n": "500 micrograms",
+      "l": "ipratropium, or 4 to 8 inhalations, every four hours"
+     },
+     {
+      "n": "60 to 125 mg",
+      "l": "methylprednisolone IV every 6 to 12 hours"
+     },
+     {
+      "n": "5 to 14 days",
+      "l": "steroids, stopped rather than tapered when recovered"
+     }
+    ],
+    "callouts": [
+     {
+      "t": "No benefit",
+      "d": "N-acetylcysteine, aminophylline and theophylline, and nebulized magnesium."
+     }
+    ]
+   },
+   {
+    "h": "Non-invasive ventilation",
+    "li": [
+     "Contraindicated with severely impaired consciousness, inability to clear secretions or protect the airway, and a high aspiration risk",
+     "Bilevel when pH is 7.35 or less, PaCO2 above 45, and rate above 20 to 24 despite therapy",
+     "Start at 8 inspiratory and 3 expiratory, and go up to 15 inspiratory",
+     "Blood gas after two hours: worse, or a pH below 7.25, means intubate"
+    ]
+   },
+   {
+    "h": "Two phases of ventilation, with opposite objectives",
+    "groups": [
+     {
+      "t": "Early, passive",
+      "chips": [
+       "Objective: prevent dynamic hyperinflation",
+       "Do not normalize the blood gases",
+       "Tidal volume 6 to 8 mL/kg",
+       "Rate 12",
+       "Constant flow 60 to 90 L/min",
+       "I:E 1:4 to 1:6",
+       "Plateau 28 cmH2O or less",
+       "PEEP 5 cmH2O or less",
+       "AutoPEEP by inspiratory or expiratory hold"
+      ]
+     },
+     {
+      "t": "Late, active",
+      "chips": [
+       "Objective: least work of breathing, fewest ineffective triggers",
+       "Switch to pressure support",
+       "PEEP about 80% of the intrinsic PEEP",
+       "Support down to a tidal volume of about 6 mL/kg",
+       "Raise the expiratory sensitivity to shorten inspiration"
+      ]
+     }
+    ]
+   },
+   {
+    "h": "Weaning",
+    "flow": [
+     "Preventive non-invasive ventilation immediately after extubation",
+     "Facilitative non-invasive ventilation after repeated failed breathing trials",
+     "High flow nasal oxygen between sessions",
+     "Figure 14-2: trial, then preventive or facilitative, then monitor, and failure means intubate"
+    ]
+   }
+  ]
 },
 15: {
   style: 'flow',
