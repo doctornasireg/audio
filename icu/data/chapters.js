@@ -173,6 +173,7 @@ window.CONTENT = {
   37: { status: "built", voice: "media/ch37b.mp3", dur: "16:45", defs: "CH37VTE_DEFS", recall: "CH37VTE_RECALL", mcqs: "CH37VTE_MCQS", case: "CH37VTE_CASE",
     merged: { defs: [300,301,302,303,304,305,306,307], recall: [300,301,302,303,304,305,306,307], mcqs: [300,301,302,303,304,305,306,307] } },
   38: { status: "built", defs: "CH38DVT_DEFS", recall: "CH38DVT_RECALL", mcqs: "CH38DVT_MCQS", case: "CH38DVT_CASE",
+       voice: "media/ch38b.mp3", dur: "19:17",
        merged: { defs: [309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324], recall: [309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324], mcqs: [309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324] } },
   39: { status: "built", defs: "CH39TP_DEFS", recall: "CH39TP_RECALL", mcqs: "CH39TP_MCQS", case: "CH39TP_CASE",
        merged: { defs: [328, 329, 330, 331, 332, 333, 334, 335], recall: [328, 329, 330, 331, 332, 333, 334, 335], mcqs: [328, 329, 330, 331, 332, 333, 334, 335] } },
