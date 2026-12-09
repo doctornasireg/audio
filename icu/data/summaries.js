@@ -5026,3 +5026,20 @@ window.SUMMARIES[52] = {"style": "flow", "map": {"c": "Acute spinal cord injury"
 {"h": "The numbers", "flow": ["Systolic under 90 is treated; MAP above 85-90 for 7 days", "Motor 100, sensory 112", "At least 8 weeks of thromboprophylaxis", "PPI 20 mg every 12 hours"]},
 {"h": "The three controversies", "flow": ["Steroids: no level one evidence, routine use highly controversial", "Inferior vena cava filters: not routine", "Phenylephrine above T6: avoided"]}
 ]};
+
+
+window.SUMMARIES[53] = {"style": "flow", "map": {"c": "Acute ischemic stroke and transient ischemic attack", "b": [
+{"t": "Recognise and protect", "l": ["Sudden deficit or altered consciousness: consider stroke", "Goal: preserve the ischemic penumbra", "Oxygen only to keep saturation above 94%; no hyperbaric oxygen except air embolism"]},
+{"t": "History and scores", "l": ["Time of onset, medications, atrial fibrillation", "Anticoagulant type and last dose", "NIHSS and Glasgow Coma Score"]},
+{"t": "Pressure before alteplase", "l": ["Below 185/110 before, below 180/105 for 24 hours", "Labetalol 10 mg then 2-8 mg/min", "Nicardipine 5 mg/h, +2.5 every 5-15 min, max 15", "Clevidipine 1-2 mg/h, doubled every 2-5 min, max 21", "Nitroprusside if uncontrolled or diastolic above 140"]},
+{"t": "Tests and imaging", "l": ["Only glucose must precede alteplase", "ECG, troponin, CBC, coagulation, creatinine, beta-HCG must not delay it", "Non-contrast CT in all", "CT or MRI angiography under 6 h; with perfusion at 6-24 h"]},
+{"t": "Alteplase", "l": ["Age 18 or more, disabling deficit, 3-4.5 h or wake-up with DWI-FLAIR mismatch", "0.9 mg/kg, max 90 mg; 10% bolus over 1 min, rest over 1 h", "Excluded: recent stroke, trauma, surgery, bleeding, pressure above 185/110, glucose under 50, platelets under 100,000, INR above 1.7"]},
+{"t": "Complications", "l": ["Hemorrhage: stop, labs, cryoprecipitate 10 units, tranexamic acid 1000 mg or aminocaproic acid", "Angioedema: stop, oxygen, airway, methylprednisolone 125 mg, diphenhydramine 50 mg, H2 blocker, epinephrine 0.3 mL subcutaneous if worse", "No catheters 4 h; no antithrombotics 24 h; repeat CT at 24 h"]},
+{"t": "Thrombectomy", "l": ["0-6 h: stent retriever, mRS 0-1, ICA or M1, age 18 or more, NIHSS 6 or more, ASPECTS 6 or more", "6-24 h: anterior large vessel occlusion meeting DAWN or DEFUSE 3", "Over 24 h: standard care by etiology"]},
+{"t": "In hospital", "l": ["Water swallow test; abnormal means nil by mouth and a nasogastric tube", "No urgent anticoagulation; pneumatic compression with aspirin", "Pressure 220/120 or more without reperfusion: lower 15% in 24 h", "Statin to LDL under 70, ezetimibe; glucose 140-180; enteral feeding within 7 days"]},
+{"t": "Transient ischemic attack", "l": ["ECG and carotid imaging", "ABCD2: age over 60, BP 140/90, speech 1 or weakness 2, duration 10-59 min 1 or 60+ 2, diabetes", "Under 4 single antiplatelet; 4 or more dual for 90 days then single"]}
+]}, "blocks": [
+{"h": "Time decides the branch", "flow": ["Under 6 h: alteplase if under 4.5 h, then angiography and thrombectomy", "6-24 h: angiography with perfusion, DAWN or DEFUSE 3", "Over 24 h: standard care by etiology"]},
+{"h": "The numbers", "flow": ["185/110 before, 180/105 after", "0.9 mg/kg, max 90 mg", "4 h no catheters; 24 h no antithrombotics", "Glucose 140-180; LDL under 70"]},
+{"h": "Secondary prevention, Figure 53-3", "flow": ["Non-cardioembolic: dual antiplatelet for 90 days if NIHSS 3 or less within 24 h or ABCD2 4 or more, else single", "Atrial fibrillation: warfarin for moderate-severe mitral stenosis or mechanical valve, otherwise a direct oral anticoagulant", "Sinus rhythm: antiplatelet, warfarin for a mechanical valve", "Left ventricular or atrial thrombus: warfarin; antiphospholipid syndrome and congenital heart disease: warfarin", "Carotid stenosis 50% or more: consider endarterectomy"]}
+]};

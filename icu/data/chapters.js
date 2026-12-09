@@ -214,4 +214,6 @@ window.CONTENT = {
   51: { voice: "media/ch51b.mp3", dur: "12:29", status: "built", defs: "CH51TBI_DEFS", recall: "CH51TBI_RECALL", mcqs: "CH51TBI_MCQS", case: "CH51TBI_CASE",
        merged: { defs: [446, 447, 449, 450, 451, 452, 453, 454], recall: [446, 447, 449, 450, 451, 452, 453, 454], mcqs: [446, 447, 449, 450, 451, 452, 453, 454] } },
   52: { voice: "media/ch52b.mp3", dur: "6:33", status: "built", defs: "CH52SCI_DEFS", recall: "CH52SCI_RECALL", mcqs: "CH52SCI_MCQS", case: "CH52SCI_CASE",
-       merged: { defs: [456, 457, 458], recall: [456, 457, 458], mcqs: [456, 457, 458] } }};
+       merged: { defs: [456, 457, 458], recall: [456, 457, 458], mcqs: [456, 457, 458] } },
+  53: { status: "built", defs: "CH53ISC_DEFS", recall: "CH53ISC_RECALL", mcqs: "CH53ISC_MCQS", case: "CH53ISC_CASE",
+       merged: { defs: [460, 461, 463, 464, 466, 467, 469], recall: [460, 461, 462, 463, 464, 466, 467, 468, 469], mcqs: [460, 461, 463, 464, 466, 467, 469] } }};
