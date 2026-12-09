@@ -3139,5 +3139,20 @@ window.SUMMARIES = {
    ]
   }
  ]
+},
+12: {
+  style: "flow",
+  map: { c: "Invasive mechanical ventilation", b: [
+    { t: "Blowing air down a straw", l: ["Air flows down the pressure gradient and fills the balloon", "Every number below comes from Table 12-1"] },
+    { t: "Pressures", l: ["Peak: total pressure to push the gas in, high with high resistance", "Plateau: end of inspiration, no flow, reflects alveolar pressure, high with low compliance", "PEEP: applied at the end of each breath, adjusted for best oxygenation", "Driving pressure: plateau minus PEEP, target below 15 cm H2O", "Mean airway pressure: the average pressure in the airway"] },
+    { t: "Volumes and flows", l: ["Tidal volume 4 to 8 mL/kg predicted body weight", "Dead space 2 mL/kg", "Minute volume: tidal volume times rate", "Alveolar ventilation: rate times tidal volume minus dead space", "Flow: volume over time"] },
+    { t: "Resistance and compliance", l: ["Resistance: peak minus plateau divided by flow, normal below 5", "Dynamic compliance: tidal volume divided by peak minus PEEP, 30 to 40", "Static compliance: tidal volume divided by plateau minus PEEP, 50 to 100"] },
+    { t: "Time constant", l: ["Resistance times compliance, normal 0.5 to 0.7 seconds", "One time constant: 63% of the change done", "Two: 86.5%", "Three: 95%", "Expiratory time of at least three time constants avoids autoPEEP"] },
+    { t: "Three phases of a breath", l: ["Trigger: how inspiration starts", "Limit: when gas stops being pushed in", "Cycle: how inspiration ends"] },
+    { t: "Trigger and cycle", l: ["Time trigger: the machine decides, machine trigger", "Pressure trigger, flow trigger, neural trigger from an esophageal electrode", "Flow cycled only in pressure support, default 25% of peak flow, adjustable by expiratory trigger sensitivity"] },
+    { t: "Breath types", l: ["Controlled: machine or time triggered and cycled", "Assisted: patient triggered, machine or time cycled", "Spontaneous: patient triggered and flow cycled"] },
+    { t: "The five modes", l: ["Volume controlled: volume guaranteed, watch peak and plateau", "Pressure controlled: pressure guaranteed, watch the tidal volume", "Pressure support: spontaneous, flow cycled", "SIMV volume plus support", "SIMV pressure plus support"] },
+    { t: "APRV", l: ["CPAP with pressure high and pressure low", "T high 3 to 8 seconds, T low 0.2 to 0.8 restrictive, 0.8 to 1.5 obstructive", "Frequency: 60 divided by T high plus T low", "Oxygenation: pressure high up, T high up, T low down, FiO2 up", "CO2: T high down, driving pressure up", "Weaning: stretch and drop to CPAP of 15"] }
+  ] }
 }
 };
