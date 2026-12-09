@@ -3795,4 +3795,217 @@ window.SUMMARIES = {
       ] }
   ]
 },
+62: {
+  style: "flow",
+  map: {
+    c: "Critical care oncology",
+    b: [
+      { t: "The principle",
+        l: [
+          "Patients with cancer may need ICU care at some point in their illness",
+          "The commonest cancers here are leukemia, lymphoma and lung cancer",
+          "Every organ system can be the reason for admission"
+        ] },
+      { t: "The brain: altered mental status",
+        l: [
+          "The most common CNS presentation in the cancer patient",
+          "Five cause groups: mass lesion, metabolic, seizures, leukostasis, infection",
+          "Work through the groups before the scan"
+        ] },
+      { t: "Mass lesion and metabolic causes",
+        l: [
+          "Mass: primary CNS tumour, metastasis, cerebral hemorrhage, brain abscess",
+          "Metabolic: hypercalcemia, hyponatremia, hypomagnesemia, hypoglycemia, uremia",
+          "Also hyperglycemia such as hyperosmolar nonketotic acidosis, and Wernicke's encephalopathy"
+        ] },
+      { t: "Leukostasis in the brain",
+        l: [
+          "White cell count above 100,000 per cubic millimetre",
+          "Blurred vision, dizziness, ataxia, stupor or coma",
+          "Or an intracranial hemorrhage",
+          "A hematological emergency, not a neurological one alone"
+        ] },
+      { t: "Working up and treating the brain",
+        l: [
+          "Arterial blood gases, serum electrolytes, CT or MRI brain, lumbar puncture",
+          "Raised pressure: corticosteroids, hyperosmolar therapy, neurosurgery",
+          "Seizure: correct the metabolic cause or hypoxemia, anticonvulsant",
+          "Metastasis: corticosteroids, radiotherapy, surgical excision",
+          "Leukapheresis for symptomatic leukocytosis, and treat hydrocephalus"
+        ] },
+      { t: "The lung",
+        l: [
+          "Lungs involved commonly, 75 to 90 per cent of complications infective",
+          "Non-infectious: chemotherapy such as bleomycin, thoracic irradiation, resections",
+          "Ventilation for respiratory failure carries a 75 per cent mortality"
+        ] },
+      { t: "Reading the chest film",
+        l: [
+          "Localized infiltrates: bacterial infection",
+          "Diffuse bilateral: opportunistic infection, treatment-induced injury, lymphatic spread",
+          "Bilateral perihilar with rapid weight gain: fluid overload"
+        ] },
+      { t: "After bone marrow transplantation",
+        l: [
+          "Bacterial pneumonia",
+          "Cytomegalovirus pneumonia, the majority of interstitial pneumonitides",
+          "Bronchiolitis obliterans syndrome, graft versus host disease of the lung",
+          "Pulmonary hypertension and diffuse alveolar hemorrhage"
+        ] },
+      { t: "Drug-induced lung injury",
+        l: [
+          "Alkylating agents: cyclophosphamide, carmustine, chlorambucil, melphalan, busulfan",
+          "Antimetabolites: methotrexate, azathioprine",
+          "Antitumour antibiotics: bleomycin, mitomycin; alkaloids: vincristine",
+          "Forms: ARDS, chronic pneumonitis and fibrosis, hypersensitivity pneumonitis",
+          "Tests: blood count, gases, sputum and blood culture, PCR, CT chest"
+        ] },
+      { t: "Treating leukostasis",
+        l: [
+          "Myeloblasts above 50,000: reduce the total count to 20 to 60 per cent within hours",
+          "Leukapheresis",
+          "Daunorubicin, cytosine arabinoside or hydroxyurea",
+          "Hydration, allopurinol and urine alkalinization against urate nephropathy",
+          "Hemodynamic monitoring; in ARDS, volume, inotropes and oxygen"
+        ] },
+      { t: "The heart: tamponade and muscle",
+        l: [
+          "Tamponade: metastatic or primary pericardial tumour, postirradiation fibrosis, encasement",
+          "Anthracyclines: doxorubicin, daunorubicin",
+          "Mitoxantrone above 100 to 140 mg per square metre",
+          "Cyclophosphamide above 100 to 120 mg/kg over 2 days",
+          "Busulfan: endocardial fibrosis; mitomycin C and interferons also injure",
+          "Radiation: dose-dependent restrictive cardiomyopathy"
+        ] },
+      { t: "Dysrhythmias",
+        l: [
+          "Anthracyclines: unrelated to cumulative dose, hours or days later",
+          "Supraventricular tachycardia, complete heart block, ventricular tachycardia",
+          "Doxorubicin may prolong the QT interval",
+          "Amsacrine: ventricular dysrhythmias",
+          "Taxol: bradycardia, and ventricular tachycardia with cisplatin"
+        ] },
+      { t: "Superior vena cava syndrome",
+        l: [
+          "95 per cent extrinsic compression by mediastinal malignancy",
+          "Small cell bronchogenic carcinoma 48 per cent, lymphoma 21 per cent",
+          "Dyspnea worse supine or leaning forward, tachypnea, airway obstruction",
+          "Raised intracranial pressure signs, dysphagia, hoarseness",
+          "Neck vein distention, facial plethora, tortuous veins above the rib margin",
+          "Death from airway obstruction or intracranial hemorrhage; thrombosis in 30 per cent",
+          "ECG and echocardiography; radiotherapy is the mainstay"
+        ] },
+      { t: "Neutropenic enterocolitis",
+        l: [
+          "Ileocecal syndrome or typhlitis, in hematologic malignancy",
+          "Leukemia most common, incidence 10 to 40 per cent, on chemotherapy",
+          "Mucosal ulceration and necrosis of ileum, cecum or ascending colon",
+          "Distention, right-sided tenderness, watery diarrhea, fever, neutropenia",
+          "Plain film: ileus, distended cecum, pneumatosis coli; CT: thickened wall with air",
+          "Nutrition, nasogastric suction, broad-spectrum antibiotics",
+          "Surgery for perforation, bleeding, abscess, uncontrolled sepsis, no improvement in 2 to 3 days"
+        ] },
+      { t: "Hypercalcemia",
+        l: [
+          "The most common metabolic abnormality of cancer patients, 10 per cent",
+          "With or without bone metastases",
+          "From the malignancy 4 per cent, other causes 77 per cent",
+          "Vitamin D intoxication 16 per cent, coexistent hyperparathyroidism 2 per cent",
+          "Lethargy, confusion, stupor and coma above 13 mg/dL",
+          "Hallucinations, psychosis, weakness, decreased reflexes"
+        ] },
+      { t: "Tumour lysis syndrome",
+        l: [
+          "Rapid lysis of a large burden of an exquisitely chemosensitive tumour",
+          "Burkitt's and non-Hodgkin's lymphoma, acute leukemias, chronic myelogenous leukemia",
+          "Spontaneous or after chemotherapy, radiation, glucocorticoids, tamoxifen, interferon",
+          "Hyperkalemia, hypocalcemia, hyperuricemia",
+          "Hydration, diuretics or renal-dose dopamine, urine alkalinization, allopurinol",
+          "Dialysis at potassium 6, uric acid 10, phosphorus 10 or rising fast, or fluid overload"
+        ] },
+      { t: "SIADH and hypoglycemia",
+        l: [
+          "Inappropriate antidiuretic hormone in 1 to 2 per cent of cancer patients",
+          "Small cell lung carcinoma, prostatic, pancreatic, ureteral, bladder carcinoma",
+          "Hypoglycemia from insulinomas, benign insulin-secreting islet cell tumours",
+          "And from non-islet cell tumours: mesothelioma, fibrosarcoma, hepatoma, adrenocortical carcinoma",
+          "Also leukemia, lymphoma, pseudomyxoma and pheochromocytoma"
+        ] }
+    ]
+  },
+  blocks: [
+    { h: "The first hours in a cancer patient who has just deteriorated",
+      flow: [
+        "Look at the white cell count and the platelet count before anything else: they change the whole differential",
+        "If the patient is confused, walk the five CNS groups: mass, metabolic, seizure, leukostasis, infection",
+        "Send arterial blood gases, serum electrolytes, and CT or MRI brain; do a lumbar puncture when it is safe",
+        "If the white cell count is above 100,000, treat leukostasis: hydrate, allopurinol, alkalinize the urine, and call for leukapheresis and chemotherapy",
+        "If the calcium is above 13 mg/dL, treat the hypercalcemia and look for its cause",
+        "If the potassium is 6 or the uric acid 10 after chemotherapy, arrange haemodialysis for tumour lysis",
+        "Read the chest film by pattern, and culture everything before antibiotics",
+        "If the abdomen is tender on the right with fever and neutropenia, treat neutropenic enterocolitis and watch for the surgical indications"
+      ] },
+    { h: "Thresholds that decide an action",
+      groups: [
+        { t: "White cells", chips: [
+          "Leukostasis defined above 100,000/mm3",
+          "Myeloblasts above 50,000: treat promptly",
+          "Target 20 to 60 per cent of the count within hours"
+        ] },
+        { t: "Tumour lysis dialysis", chips: [
+          "Potassium 6 mEq/L or more",
+          "Uric acid 10 mg/dL or more",
+          "Phosphorus 10 mg/dL or more, or rising rapidly",
+          "Fluid overload"
+        ] },
+        { t: "Calcium", chips: [
+          "Stupor and coma above 13 mg/dL",
+          "The most common metabolic abnormality at 10 per cent",
+          "Due to the malignancy in only 4 per cent"
+        ] },
+        { t: "Cardiotoxic doses", chips: [
+          "Mitoxantrone above 100 to 140 mg per square metre",
+          "Cyclophosphamide above 100 to 120 mg/kg over 2 days",
+          "Busulfan in the conventional oral daily dose"
+        ] },
+        { t: "Mortality", chips: [
+          "75 to 90 per cent of pulmonary complications are infective",
+          "75 per cent mortality on mechanical ventilation",
+          "Small cell lung cancer 48 per cent of vena cava obstruction",
+          "Lymphoma 21 per cent"
+        ] }
+      ] },
+    { h: "Who gets which emergency",
+      groups: [
+        { t: "Leukemia", chips: [
+          "Leukostasis",
+          "Neutropenic enterocolitis, incidence 10 to 40 per cent",
+          "Tumour lysis after induction"
+        ] },
+        { t: "Lymphoma", chips: [
+          "Tumour lysis, classically Burkitt's",
+          "Mediastinal mass with vena cava obstruction"
+        ] },
+        { t: "Lung cancer", chips: [
+          "Small cell carcinoma and inappropriate antidiuretic hormone",
+          "Small cell carcinoma and vena cava obstruction",
+          "Post-obstructive pneumonia"
+        ] },
+        { t: "Any cancer on chemotherapy", chips: [
+          "Febrile neutropenia and bacterial pneumonia",
+          "Drug-induced lung injury",
+          "Anthracycline cardiomyopathy",
+          "Hypercalcemia"
+        ] }
+      ] },
+    { h: "Rules not to miss",
+      callouts: [
+        { t: "The white cell count is a vital sign here", d: "Above 100,000 means leukostasis, and above 50,000 myeloblasts means treat within hours, not tomorrow." },
+        { t: "A localized infiltrate is bacterial until proven otherwise", d: "Diffuse bilateral disease is the opportunistic and treatment-induced pattern, and perihilar disease with weight gain is fluid." },
+        { t: "Ventilation is not a neutral decision", d: "Respiratory failure needing mechanical ventilation carries a 75 per cent mortality in these patients." },
+        { t: "Right-sided abdominal pain with fever and neutropenia is typhlitis", d: "Treat it medically first, and operate for perforation, bleeding, abscess, uncontrolled sepsis, or no improvement after 2 to 3 days." },
+        { t: "Give the allopurinol before the chemotherapy, not after", d: "It decreases the formation of uric acid, so it cannot undo what is already there; the dialysis criteria are the safety net." }
+      ] }
+  ]
+}
 };

@@ -161,5 +161,7 @@ window.CONTENT = {
   60: { status: "built", defs: "CH35S_DEFS", recall: "CH35S_RECALL", mcqs: "CH35S_MCQS", case: "CH35S_CASE",
     merged: { defs: [508,509,512,514,517,519], recall: [508,509,510,512,513,514,515,516,517,518,519,520], mcqs: [508,509,512,513,514,515,516,517,518,519,520] } },
   61: { status: "built", defs: "CH61S_DEFS", recall: "CH61S_RECALL", mcqs: "CH61S_MCQS", case: "CH61S_CASE",
-    merged: { defs: [524,526,527,529,531,532], recall: [524,525,526,527,528,529,530,531,532,533,534], mcqs: [524,525,526,527,528,529,530,531,532,533,534] } }
+    merged: { defs: [524,526,527,529,531,532], recall: [524,525,526,527,528,529,530,531,532,533,534], mcqs: [524,525,526,527,528,529,530,531,532,533,534] } },
+  62: { status: "built", defs: "CH62S_DEFS", recall: "CH62S_RECALL", mcqs: "CH62S_MCQS", case: "CH62S_CASE",
+    merged: { defs: [538,539,541,543,544], recall: [538,539,540,541,542,543,544], mcqs: [538,539,540,541,542,543,544] } }
 };
