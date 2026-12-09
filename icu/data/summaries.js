@@ -3185,5 +3185,71 @@ window.SUMMARIES = {
     { t: "Late phase, active", l: ["Objective: least work of breathing, limit ineffective triggering", "Switch to pressure support", "PEEP about 80% of intrinsic PEEP", "Ineffective triggering: support down to tidal volume about 6 mL/kg", "Raise expiratory sensitivity to shorten inspiration"] },
     { t: "Weaning", l: ["Facilitative NIV: after repeated failed breathing trials", "Preventive NIV: immediately after extubation", "High flow nasal oxygen between NIV sessions", "Figure 14-2: trial, then preventive or facilitative, monitor, failure means intubate"] }
   ] }
+},
+15: {
+  style: 'flow',
+  map: { c: 'Weaning from mechanical ventilation', b: [
+    { t: 'The trial', l: ['Spontaneous breathing trial: are the respiratory mechanics favorable enough to liberate', 'Duration 30 to 120 min', 'By ventilator or by T-piece'] },
+    { t: 'The screen', l: ['No agitation', 'SpO2 more than 88%', 'FiO2 0.5 or less', 'PEEP 8 or less', 'No or minimal vasopressor'] },
+    { t: 'Pressure support method', l: ['PS 5 to 7 cmH2O + PEEP 5', 'Patient stays connected', 'Tidal volume and rate monitored'] },
+    { t: 'T-piece method', l: ['Oxygen enriched gas at high flow', 'Through the horizontal arm of the T-shaped circuit'] },
+    { t: 'Failure criteria', l: ['Objective: gases, rate, heart rate, blood pressure, arrhythmia', 'Subjective: mental status, agitation, diaphoresis, dyspnea, cyanosis, accessory muscles'] },
+    { t: 'After failure', l: ['Back to the tolerated level or higher', 'Wait 24 hours', 'PS down by 2 cmH2O to 10', 'Repeat the trial'] },
+    { t: 'Two risks before extubation', l: ['Laryngeal edema and stridor', 'Post-extubation respiratory failure'] },
+    { t: 'Cough leak test', l: ['Volume control, cuff deflated, 6 breaths, lowest 3', 'Below 110 mL or below 12 to 24% means no leak', 'No leak: methylprednisolone 60 mg, extubate 4 to 6 hours later'] },
+    { t: 'Stridor after extubation', l: ['Nebulized epinephrine', 'Intravenous methylprednisolone', 'CPAP or HFNO'] },
+    { t: 'ABCDE', l: ['Airway and lung', 'Brain', 'Cardiac', 'Diaphragm', 'Endocrine'] }
+  ] },
+  blocks: [
+    { h: 'The trial and the screen',
+      p: ['A spontaneous breathing trial assesses whether the respiratory mechanics are favorable enough to consider liberation from ventilation. It lasts 30 to 120 minutes.'],
+      groups: [
+        { t: 'The screen', chips: ['No agitation', 'SpO2 more than 88%', 'FiO2 0.5 or less', 'PEEP 8 or less', 'No or minimal vasopressor'] }
+      ] },
+    { h: 'The two ways to run it',
+      p: ['The trial can be conducted either by ventilator or by T-piece.'],
+      groups: [
+        { t: 'Pressure support', chips: ['PS 5 to 7 cmH2O', 'Low PEEP of 5 cmH2O', 'Patient not disconnected, so tidal volume and rate are monitored'] },
+        { t: 'T-piece', chips: ['Oxygen enriched gas at a high flow rate', 'Through the horizontal arm of the T-shaped circuit'] }
+      ] },
+    { h: 'When the trial fails',
+      groups: [
+        { t: 'Objective', chips: ['PaO2 below 60 mm Hg on FiO2 0.5 or more', 'PaCO2 above 50, or up 8 from baseline', 'Rate above 35, or up 50%', 'Heart rate above 140, or up 20%', 'Systolic below 90 or above 180, or a change of 20%', 'Cardiac arrhythmia'] },
+        { t: 'Subjective', chips: ['Change in mental status', 'Agitation and anxiety', 'Diaphoresis, dyspnea or cyanosis', 'Increased accessory muscle activity'] }
+      ] },
+    { h: 'After a failed trial', flow: [
+        'Return the ventilator to the previously tolerated level, or higher if needed, until the patient is stable',
+        'Wait 24 hours to repeat the trial',
+        'Wean with pressure support, reducing it by 2 cmH2O',
+        'Once PS is 10 cmH2O, repeat the trial until the patient can be extubated'
+      ] },
+    { h: 'The two risks assessed before extubation',
+      groups: [
+        { t: 'Laryngeal edema and stridor', chips: ['Intubation more than 6 days', 'Female gender', 'Traumatic intubation', 'Re-intubation'] },
+        { t: 'Post-extubation respiratory failure', chips: ['Age above 65', 'Co-existing COPD', 'Congestive heart failure', 'Hypercapnia during the trial'] }
+      ] },
+    { h: 'The cough leak test', flow: [
+        'Change to volume-controlled mode and deflate the cuff',
+        'Measure the difference between inspired and expired tidal volume over 6 breaths',
+        'Average the lowest 3 tidal volumes and subtract expired from inspired',
+        'Below 110 mL, or below 12 to 24% of delivered tidal volume, is the threshold of absence of leak'
+      ],
+      callouts: [
+        { t: 'No leak means steroid', d: 'Methylprednisolone 60 mg, and extubation 4 to 6 hours after the steroid. Figure 15-1 places the steroid 4 to 6 hours before extubation.' },
+        { t: 'High risk of failure means support', d: 'NIV or HFNO is recommended for a patient at high risk of post-extubation weaning failure.' }
+      ] },
+    { h: 'Stridor after the tube is out',
+      groups: [
+        { t: 'Treatment', chips: ['Nebulized epinephrine', 'Intravenous methylprednisolone', 'CPAP or HFNO'] }
+      ] },
+    { h: 'ABCDE: why weaning fails',
+      groups: [
+        { t: 'A, airway and lung', chips: ['Increased resistance: sputum plug, tracheomalacia or stenosis, asthma or COPD', 'Chest wall: pleural fluid, ascites, obesity', 'Lung: auto-PEEP, alveolar filling, alveolar collapse', 'Peak to plateau above 5 to 10 cmH2O means resistance', 'High peak and plateau mean low compliance', 'Chest X-ray, lung ultrasound, bronchoscope'] },
+        { t: 'B, brain', chips: ['Delirium and depression', 'CAM-ICU 3 or more means delirium', 'PHQ-2 3 or more means depression'] },
+        { t: 'C, cardiac', chips: ['LV systolic dysfunction, reduced ejection fraction', 'LV diastolic dysfunction grade II or III', 'Increased LV filling pressure', 'E/e\' above 14', 'B lines mean pulmonary edema', 'ScvO2 below 5% after the trial means low output'] },
+        { t: 'D, diaphragm', chips: ['P0.1 above 3.5 means high respiratory drive', 'Excursion below 1 cm means weakness', 'Thickening below 30% means weakness'] },
+        { t: 'E, endocrine', chips: ['Low phosphate and magnesium', 'Hypothyroidism', 'Acid base disturbance', 'Sepsis', 'T4, TSH, blood gases, CRP procalcitonin'] }
+      ] }
+  ]
 }
 };
