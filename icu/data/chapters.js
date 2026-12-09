@@ -162,7 +162,7 @@ window.CONTENT = {
     merged: { defs: [508,509,512,514,517,519], recall: [508,509,510,512,513,514,515,516,517,518,519,520], mcqs: [508,509,512,513,514,515,516,517,518,519,520] } },
   61: { status: "built", voice: "media/ch61b.mp3", dur: "19:40", defs: "CH61S_DEFS", recall: "CH61S_RECALL", mcqs: "CH61S_MCQS", case: "CH61S_CASE",
     merged: { defs: [524,526,527,529,531,532], recall: [524,525,526,527,528,529,530,531,532,533,534], mcqs: [524,525,526,527,528,529,530,531,532,533,534] } },
-  62: { status: "built", defs: "CH62S_DEFS", recall: "CH62S_RECALL", mcqs: "CH62S_MCQS", case: "CH62S_CASE",
+  62: { status: "built", voice: "media/ch62b.mp3", dur: "13:10", defs: "CH62S_DEFS", recall: "CH62S_RECALL", mcqs: "CH62S_MCQS", case: "CH62S_CASE",
     merged: { defs: [538,539,541,543,544], recall: [538,539,540,541,542,543,544], mcqs: [538,539,540,541,542,543,544] } },
   63: { status: "built", defs: "CH63S_DEFS", recall: "CH63S_RECALL", mcqs: "CH63S_MCQS", case: "CH63S_CASE",
     merged: { defs: [549,550,551,552], recall: [549,550,551,552,553,555], mcqs: [549,550,551,552,553,555] } },
