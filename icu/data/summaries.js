@@ -3390,5 +3390,65 @@ window.SUMMARIES = {
         { t: 'Chronic respiratory alkalosis', chips: ['HCO3 down 2 mEq/L per 10 mmHg', 'Same formula times 5'] }
       ] }
   ]
+},
+18: {
+  style: 'flow',
+  map: { c: 'Acute liver failure', b: [
+    { t: 'The definition', l: ['Rapid decline of a previously healthy liver', 'Massive hepatic necrosis', 'Encephalopathy and coagulopathy within 26 weeks of jaundice', 'No pre-existing liver disease'] },
+    { t: 'The three steps', l: ['Assess the etiology', 'Assess severity and need for transplantation', 'Assess the complications'] },
+    { t: 'The three classes', l: ['Hyperacute: 7 days or less from jaundice to encephalopathy', 'Acute: 8 to 28 days', 'Subacute: more than 28 days'] },
+    { t: 'Table 18-1 across the classes', l: ['Coagulopathy worst in hyperacute, mildest in subacute', 'Jaundice mildest in hyperacute, worst in subacute', 'Intracranial hemorrhage most likely in hyperacute', 'Survival without transplant: good, moderate, poor', 'Causes: acetaminophen with hepatitis A and E, hepatitis B, non-acetaminophen drug toxicity'] },
+    { t: 'Drugs and toxins', l: ['Acetaminophen: level, ethanol, urine ethyl glucuronide, urine drug screen', 'NAC for up to 72 hours', 'Ipecac and charcoal only for a single ingestion within 12 hours', 'Drug induced injury: stop the agent, NAC considered'] },
+    { t: 'Viral', l: ['Hepatitis B: HBsAg, anti-HBc IgM, HBV DNA, anti-HDV', 'Tenofovir, entecavir or tenofovir alafenamide', 'Hepatitis A, C, D, E, EBV, CMV, HSV', 'HSV: intravenous acyclovir 5 to 10 mg/kg every 8 hours'] },
+    { t: 'Vascular', l: ['Ischemic hepatitis from shock liver', 'Budd-Chiari: Doppler ultrasound, contrast imaging, thrombophilia screen', 'Continuous heparin infusion or other anticoagulants'] },
+    { t: 'Other causes', l: ['Autoimmune: ANA, smooth muscle antibody, immunoglobulins, transjugular biopsy', 'Methylprednisolone 20 mg intravenously every 8 hours', 'Pregnancy related: expedited delivery', 'Wilson: alkaline phosphatase to bilirubin below 4, AST to ALT above 2.2, chelators and plasmapheresis, never penicillamine'] },
+    { t: 'Severity and transplantation', l: ['ALFSG prognostic index through the app', 'Transplant free survival below 80 percent means transfer', 'King\u2019s College criteria for acetaminophen', 'King\u2019s College criteria for non-acetaminophen'] },
+    { t: 'N-acetylcysteine', l: ['Oral: 140 mg/kg then 70 mg/kg every 4 hours for 72 hours', 'Intravenous preferred with ileus, pregnancy, short gut or oral intolerance', 'Intravenous: 150, 50, 125, then 150 mg/kg over 24 hours twice', 'Contraindicated with a known sulfa allergy'] },
+    { t: 'Complications and general measures', l: ['Cerebral edema, hypoglycemia, infection, coagulopathy, multiorgan dysfunction', 'Arterial line, ammonia every 12 hours, glucose every 2 hours', 'Infection surveillance at admission and every 2 to 3 days', 'Pre-emptive antibiotics avoiding aminoglycosides'] },
+    { t: 'High intracranial tension', l: ['For grade III or IV encephalopathy', 'CT brain to exclude central causes', 'Mannitol 0.5 to 1 g/kg or hypertonic saline', 'Intracranial pressure monitoring considered', 'Renal replacement if ammonia above 150 micromol/L', 'Keep mean arterial pressure above 65 mmHg'] }
+  ] },
+  blocks: [
+    { h: 'The order to work in',
+      flow: [
+        'Confirm the definition: encephalopathy and coagulopathy within 26 weeks of jaundice, no chronic liver disease',
+        'Place the patient in a class by the interval from jaundice to encephalopathy',
+        'Identify the etiology and start its specific treatment at once',
+        'Give N-acetylcysteine where the etiology calls for it, by the route the patient can take',
+        'Score severity with the ALFSG index and the King\u2019s College criteria, and transfer if transplant free survival is below 80 percent',
+        'Look for the five complications, and treat raised intracranial tension by the figure\u2019s steps',
+        'Keep the general measures running: arterial line, ammonia, glucose, infection surveillance, prophylaxis'
+      ] },
+    { h: 'The etiology and its specific treatment',
+      groups: [
+        { t: 'Acetaminophen', chips: ['Serum level, ethanol, ethyl glucuronide, drug screen', 'NAC up to 72 hours', 'Ipecac and charcoal within 12 hours of a single ingestion'] },
+        { t: 'Drug induced', chips: ['History over the past 6 months, including herbal and dietary supplements', 'Stop the agent', 'NAC considered'] },
+        { t: 'Hepatitis B', chips: ['HBsAg, anti-HBc IgM, HBV DNA, anti-HDV', 'Tenofovir, entecavir, tenofovir alafenamide'] },
+        { t: 'Autoimmune', chips: ['ANA, smooth muscle antibody, IgG, IgM, IgA', 'Transjugular biopsy required', 'Methylprednisolone 20 mg every 8 hours'] },
+        { t: 'Wilson', chips: ['Alkaline phosphatase to bilirubin below 4', 'AST to ALT above 2.2', 'Coombs negative hemolytic anemia', 'Zinc and trientine, plasmapheresis', 'Avoid penicillamine'] },
+        { t: 'Pregnancy related', chips: ['Fatty liver of pregnancy', 'HELLP syndrome', 'Preeclampsia and eclampsia', 'Expedited delivery'] },
+        { t: 'Budd-Chiari', chips: ['Doppler ultrasound, then contrast imaging', 'Thrombophilia evaluation', 'Heparin infusion or other anticoagulants'] },
+        { t: 'Other viral', chips: ['Hepatitis A, C, D, E, EBV, CMV', 'HSV: intravenous acyclovir without delay'] }
+      ] },
+    { h: 'The King\u2019s College criteria, side by side',
+      groups: [
+        { t: 'Acetaminophen', chips: ['Arterial pH below 7.3', 'Or all three: PT above 100 sec with INR above 6.5', 'Creatinine above 3.4 mg/dl', 'Grade 3 or 4 encephalopathy'] },
+        { t: 'Non-acetaminophen', chips: ['PT above 100 sec with INR above 6.5', 'Or any three of the five minor criteria', 'Non-A non-B hepatitis or drug toxicity', 'Jaundice to encephalopathy under 7 days', 'Age under 10 or over 40 years', 'PT above 50 sec with INR above 3.5', 'Bilirubin above 17.4 mg/dl'] }
+      ] },
+    { h: 'N-acetylcysteine, the two routes',
+      p: ['The oral route is for a known or suspected paracetamol overdose, and is considered in selected non-paracetamol patients with grade 1 to 2 encephalopathy. The intravenous route is preferred when the patient cannot take or keep the oral form.'],
+      groups: [
+        { t: 'Oral', chips: ['Loading 140 mg/kg', 'Then 70 mg/kg every 4 hours', 'Up to 72 hours', 'Antiemetic cover for nausea or vomiting'] },
+        { t: 'Intravenous', chips: ['150 mg/kg in 200 ml over 1 hour', '50 mg/kg in 500 ml over 4 hours', '125 mg/kg in 1000 ml over 19 hours', '150 mg/kg in 1000 ml over 24 hours, twice', 'Contraindicated with a known sulfa allergy'] }
+      ] },
+    { h: 'What goes wrong, and what is done about it',
+      groups: [
+        { t: 'Cerebral edema', chips: ['CT brain to exclude central causes', 'Mannitol 0.5 to 1 g/kg or hypertonic saline', 'Intracranial pressure monitoring considered', 'Keep mean arterial pressure above 65 mmHg'] },
+        { t: 'Hypoglycemia', chips: ['Glucose fingerstick every 2 hours', 'Dextrose infusion', 'Glucose infusion 10 to 20 percent, target 140 mg/dl or less'] },
+        { t: 'Infection', chips: ['Surveillance at admission and every 2 to 3 days', 'Blood, urine, chest x-ray', 'Pre-emptive broad-spectrum antibiotics, avoiding aminoglycosides', 'Antifungal if unexplained hypotension or worsening status'] },
+        { t: 'Coagulopathy', chips: ['Restrict clotting factors unless active bleeding', 'Parenteral vitamin K', 'Intermittent leg compression devices'] },
+        { t: 'Multiorgan dysfunction', chips: ['Renal replacement if ammonia above 150 micromol/L', 'Sodium kept between 140 and 150 mmol/L', 'Stress ulcer prophylaxis', 'Fever prevented and minimised'] }
+      ] }
+  ]
 }
+
 };
