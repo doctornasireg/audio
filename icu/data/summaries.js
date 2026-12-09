@@ -4199,5 +4199,187 @@ window.SUMMARIES = {
         { t: "Two different distensibility numbers live in this chapter", d: "12 per cent is the responsiveness cut off in Figure 63-2, and 18 per cent is the box in the fluid algorithm of Figure 63-3; keep them apart." }
       ] }
   ]
+},
+35: {
+ "style": "flow",
+ "map": {
+  "c": "Management of diabetic keto-acidosis (DKA) and hyperosmolar hyperglycemic state (HHS)",
+  "b": [
+   {
+    "t": "What this chapter is",
+    "l": [
+     "Two hyperglycemic emergencies on one spine",
+     "DKA is defined by ketones and acid, HHS by glucose and osmolality",
+     "The chapter is carried by Figure 35-1, the DKA management protocol",
+     "One figure for each state, plus one paragraph of special groups"
+    ]
+   },
+   {
+    "t": "Diagnosis of DKA",
+    "l": [
+     "Ketonemia above 3.0 mmol/L, or urine ketones more than 2+",
+     "Blood glucose above 200 mg/dL, or known diabetes mellitus",
+     "Bicarbonate below 15.0 mmol/L and/or venous pH below 7.3",
+     "All the protocol's criteria must be present"
+    ]
+   },
+   {
+    "t": "Severity of DKA",
+    "l": [
+     "One or more finding is enough to call it severe",
+     "Ketones above 6, bicarbonate below 5, pH below 7.0",
+     "Potassium under 3.5 on admission",
+     "Glasgow coma scale below 12 or abnormal AVPU",
+     "Systolic below 90, pulse above 100 or below 60, anion gap above 12"
+    ]
+   },
+   {
+    "t": "Laboratory investigation",
+    "l": [
+     "Blood ketones and capillary blood glucose",
+     "Creatinine and urea, electrolytes, venous blood gases",
+     "Full blood count, blood cultures, ECG, continuous cardiac monitoring",
+     "Chest radiograph if clinically indicated",
+     "Urinalysis and culture"
+    ]
+   },
+   {
+    "t": "Who goes to the ICU",
+    "l": [
+     "Younger, elderly or pregnant people",
+     "Heart, lung or liver failure",
+     "Severe DKA: pH below 7.1, bicarbonate below 5, ketones above 6",
+     "Potassium below 3.5, anion gap above 16, coma scale below 12"
+    ]
+   },
+   {
+    "t": "Fluid resuscitation",
+    "l": [
+     "0 to 60 min: 500 cc of 0.9% NaCl stat until systolic above 90",
+     "Then 1000 ml of 0.9% NaCl over 1 hour",
+     "1 to 6 hrs: 500 ml/hr twice, then 250 ml/hr for 4 hrs",
+     "6 to 12 hrs: 250 ml/hr for 4 hrs, then 125 ml/hr for 6 hrs",
+     "Consult if the DKA persists beyond 12 hrs"
+    ]
+   },
+   {
+    "t": "Insulin therapy",
+    "l": [
+     "Weight based, from the table",
+     "0.1 unit/hr while glucose is above 250",
+     "0.05 unit/hr once glucose is below 250",
+     "60 to 69 kg gives 6 or 3 units/hr, above 150 kg gives 15 or 7.5"
+    ]
+   },
+   {
+    "t": "Potassium",
+    "l": [
+     "Above 5.5: no replacement",
+     "3.5 to 5.5: 20 to 30 mmol/L/hr",
+     "Below 3.5: 40 mmol/L/hr"
+    ]
+   },
+   {
+    "t": "Sodium and glucose",
+    "l": [
+     "Corrected sodium equals current Na plus 0.016 times glucose minus 100",
+     "Consider 0.45% NaCl after initial resuscitation if corrected Na is above 140",
+     "Below 250 mg/dL start D10% at 125 ml/hr and cut insulin to 0.05 unit/hr"
+    ]
+   },
+   {
+    "t": "Inadequate response",
+    "l": [
+     "Bicarbonate not rising by 3 mmol/L",
+     "Glucose not falling by 50 mg/dL",
+     "Capillary ketones not falling by 0.5 mmol/hr",
+     "Check the infusion pump, then add 1 unit/hr until the target"
+    ]
+   },
+   {
+    "t": "Resolution and handover",
+    "l": [
+     "Ketones below 0.3 mmol/L and venous pH above 7.3",
+     "Do not rely on urinary ketone clearance",
+     "Eating and drinking: subcutaneous insulin, keep the drip 30 minutes after it",
+     "Not eating: variable rate intravenous insulin as per local guideline"
+    ]
+   },
+   {
+    "t": "Special groups",
+    "l": [
+     "Hemodialysis: insulin, fluid and potassium needs all lower",
+     "Heart failure: less fluid, ultrasound may guide it",
+     "Young patient: brain edema risk, avoid flooding and avoid a glucose fall above 70 mg/dL"
+    ]
+   },
+   {
+    "t": "Diagnosis of HHS",
+    "l": [
+     "Hypovolemia",
+     "Glucose 500 mg/dL or more",
+     "Ketones under 3, urine 2+ or less, pH above 7.3, bicarbonate above 15",
+     "Osmolality usually 320 mosmol/kg or more"
+    ]
+   },
+   {
+    "t": "Severe HHS",
+    "l": [
+     "Osmolality above 350, sodium above 160",
+     "pH below 7.1, potassium under 3.5 or above 6",
+     "Coma scale below 12, systolic below 90, pulse above 100 or below 60",
+     "Anion gap above 12, creatinine above 2 mg/dL"
+    ]
+   },
+   {
+    "t": "Treating HHS",
+    "l": [
+     "Resuscitation as in DKA, with one change",
+     "Insulin started at a fixed 0.05 unit/hr",
+     "Higher volume may be needed",
+     "Glucose must not fall faster than 70 mg/dL, because of cerebral edema"
+    ]
+   }
+  ]
+ },
+ "blocks": [
+  {
+   "h": "The numbers to carry",
+   "flow": [
+    "Ketones 3 to diagnose, 6 to call it severe",
+    "Bicarbonate 15 to diagnose, 5 to call it severe",
+    "pH 7.3 to diagnose, 7.0 to call it severe",
+    "Potassium 3.5 is both a severity finding and a 40 mmol/hr replacement trigger",
+    "Glucose 250 mg/dL is where insulin halves and D10% starts",
+    "30 minutes is the overlap before the drip comes down"
+   ]
+  },
+  {
+   "h": "DKA against HHS, side by side",
+   "flow": [
+    "DKA: ketones high, pH low, glucose above 200",
+    "HHS: ketones low, pH normal, glucose 500 or more, osmolality 320 or more",
+    "DKA insulin is weight based, HHS insulin is a fixed 0.05 unit/hr",
+    "HHS needs more fluid and a slower glucose fall"
+   ]
+  },
+  {
+   "h": "What goes wrong",
+   "flow": [
+    "Not checking the pump before raising the insulin",
+    "Stopping the drip without the 30 minute overlap",
+    "Trusting urine ketones for resolution",
+    "Cooling the glucose faster than 70 mg/dL in HHS",
+    "Flooding the young patient, who is at risk of brain edema"
+   ]
+  },
+  {
+   "h": "One line on each figure",
+   "flow": [
+    "Figure 35-1 is the whole protocol: diagnosis, ICU, fluids, insulin, potassium, sodium, response, resolution, special groups",
+    "Table 36-1 and Figure 36-2 belong to the thyroid chapter that follows, not here"
+   ]
+  }
+ ]
 }
 };
