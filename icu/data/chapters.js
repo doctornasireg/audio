@@ -243,5 +243,5 @@ window.CONTENT = {
        voice: "media/ch58c.mp3", dur: "4:51",
        merged: { defs: [497, 498, 499], recall: [497, 498, 499], mcqs: [497, 498, 499] } },
   59: { status: "built", defs: "CH59PR_DEFS", recall: "CH59PR_RECALL", mcqs: "CH59PR_MCQS", case: "CH59PR_CASE",
-       voice: "media/ch59b.mp3", dur: "6:52",
+       voice: "media/ch59c.mp3", dur: "4:29",
        merged: { defs: [501, 502, 504, 505], recall: [501, 502, 504, 505], mcqs: [501, 502, 504, 505] } }};
