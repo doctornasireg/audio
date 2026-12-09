@@ -3741,4 +3741,58 @@ window.SUMMARIES = {
       ] }
   ]
 },
+61: {
+  style: 'flow',
+  map: { c: 'Pain, agitation, and delirium', b: [
+    { t: 'Why it matters', l: ['Critically ill adults have moderate to severe pain at rest and in procedures', 'Pain and anxiety in up to 70 per cent of ICU patients', 'Routine assessment guides every decision'] },
+    { t: 'Risk factors', l: ['Postoperative pain', 'Procedural pain: line insertion, blood draw, femoral sheet removal', 'Respiratory exercises, mouth care, eye care, mobilization', 'Nasogastric tube, nursing care, extubation'] },
+    { t: 'Choosing the pain tool', l: ['Awake: Numerical Rating Scale, Faces Pain Scale, Verbal Descriptor Scale', 'Sedated or ventilated: Behavior Pain Scale, non-intubated version, CPOT', 'Vital signs never alone'] },
+    { t: 'Figure 61-2, the algorithm', l: ['Ask if the patient is comfortable', 'Then rate 0 to 10, with a visually enlarged scale if needed', 'No answer: behavior score, or interrupt the blocker if paralyzed', 'Reassess at 1 hour, then 1-2, 6-8 or 2-4 hourly by situation'] },
+    { t: 'Opioids', l: ['The drug of choice', 'Infusion or scheduled doses beat on-demand dosing', 'PCA for the patient who can use it', 'Fentanyl and remifentanil for rapid control', 'Fentanyl, hydromorphone or remifentanil in instability or renal failure'] },
+    { t: 'Non-opioids', l: ['Acetaminophen, nefopam, ketamine, lidocaine, neuropathic agents', 'As adjuvants, never as the whole plan', 'No routine NSAID: renal toxicity and wound bleeding'] },
+    { t: 'Multimodal and epidural', l: ['Paracetamol with ketoprofen, plus a titrated opioid', 'Epidural for thoracic, upper and lower abdominal surgery', 'Bupivacaine or ropivacaine with fentanyl or sufentanil', '4 to 8 ml per hour, 8 to 15 in lower abdominal surgery'] },
+    { t: 'Sedation order', l: ['Pain first, then sedation', 'Analgosedation: analgesia first or instead', 'Richmond score after pain control, start sedation above plus 1', 'Targeted light sedation, reassessed daily'] },
+    { t: 'Sedative drugs', l: ['Propofol for rapid and frequent awakening', 'Midazolam only for short periods', 'Propofol or dexmedetomidine over benzodiazepines', 'Benzodiazepines for alcohol withdrawal', 'Triglycerides from day 2 of propofol'] },
+    { t: 'Richmond scale', l: ['Plus 4 to plus 1 by observation', '0 to minus 3 by voice', 'Minus 4 and minus 5 by touch', 'Bispectral index when the scale cannot be used'] },
+    { t: 'Delirium', l: ['Disturbance of consciousness with inattention, fluctuating', 'CAM-ICU and ICDSC are the tools', 'CAM-ICU at least twice daily', 'Not possible at minus 4 or minus 5'] },
+    { t: 'Delirium treatment', l: ['No drug prevents it', 'No routine haloperidol, antipsychotic, statin or dexmedetomidine', 'Drugs only if the symptoms may harm the patient', 'The ABCDEF bundle is what is recommended', 'Fix sleep: earplugs, eye-shades, fewer examinations'] },
+    { t: 'The antipsychotic table', l: ['Haloperidol 0.5 to 25 mg, high extrapyramidal risk', 'Quetiapine 12.5 to 50 mg, most sedating, least extrapyramidal', 'Olanzapine 2.5 to 20 mg, risperidone 0.5 to 3 mg, ziprasidone 5 to 40 mg'] },
+    { t: 'ABCDEF', l: ['A: assess, prevent and manage pain', 'B: both awakening and breathing trials', 'C: choice of sedation', 'D: delirium monitoring and management', 'E: early mobility and exercise', 'F: family engagement and empowerment'] }
+  ] },
+  blocks: [
+    { h: 'The order to work in',
+      flow: [
+        'Assess pain with the right tool for whether the patient can self-report',
+        'Treat the pain first: opioid by infusion or schedule, with non-opioid adjuvants and no routine NSAID',
+        'Then score sedation with the Richmond scale, and start a sedative only above plus 1',
+        'Aim at the target score, and reduce the dose daily rather than deepen it',
+        'Screen for delirium with the CAM-ICU at least twice daily',
+        'Treat delirium without drugs: the ABCDEF bundle, early mobility, family, and sleep',
+        'Use an antipsychotic only when the symptoms may harm the patient'
+      ] },
+    { h: 'Tools and thresholds',
+      groups: [
+        { t: 'Self-report', chips: ['Numerical Rating Scale', 'Faces Pain Scale', 'Verbal Descriptor Scale', '0 to 10, with a visually enlarged scale if needed'] },
+        { t: 'Behavior tools', chips: ['Behavior Pain Scale for intubated', 'Behavior Pain Scale for non-intubated', 'Critical-Care Pain Observation Tool', 'Treat at 5 or more, and 3 or more'] },
+        { t: 'Sedation', chips: ['Richmond Agitation-Sedation Scale', 'Start sedation above plus 1', 'Target light sedation', 'Bispectral index if the scale cannot be used'] },
+        { t: 'Delirium', chips: ['CAM-ICU at least twice daily', 'ICDSC as the alternative', 'Stop at minus 4 or minus 5', 'Feature 1 onset, 2 inattention, 3 consciousness, 4 thinking'] },
+        { t: 'Pain thresholds in Figure 61-4', chips: ['Behavior score 5 or more', 'CPOT 3 or more', 'Visual analogue 3 or more', 'Numerical rating 4 or more'] }
+      ] },
+    { h: 'Doses to keep in mind',
+      groups: [
+        { t: 'Fentanyl', chips: ['Bolus 50 to 200 micrograms', 'Infusion 0.05 to 0.08 micrograms/kg/min', 'PCA bolus 20 to 50 micrograms', 'Lockout 5 to 10 minutes'] },
+        { t: 'Morphine', chips: ['Bolus 2.5 to 10 mg', 'Infusion 0.8 to 2.5 mg per hour', 'PCA bolus 0.5 to 2.5 mg', 'Lockout 15 minutes'] },
+        { t: 'Paracetamol', chips: ['650 mg every 4 hours to 1 g every 6 hours', 'Maximum 4 g a day', 'With ketoprofen 50 to 100 mg every 12 hours'] },
+        { t: 'Propofol', chips: ['Bolus 0.2 to 2 mg/kg', 'Infusion 50 to 200 micrograms/kg/min', 'Triglycerides from day 2', 'Count the fat calories'] },
+        { t: 'Dexmedetomidine', chips: ['1 microgram/kg over 10 minutes', '0.2 to 0.7 micrograms/kg/hour', 'No accumulation'] }
+      ] },
+    { h: 'Rules not to miss',
+      callouts: [
+        { t: 'Vital signs are not a pain scale', d: 'Neither are observational scales built on vital signs; use them never alone.' },
+        { t: 'Pain before sedation, always', d: 'An agitated patient may simply be in pain, and deepening sedation hides it.' },
+        { t: 'No routine NSAID in the critically ill', d: 'Renal toxicity and surgical wound bleeding are the reasons given.' },
+        { t: 'No drug prevents delirium', d: 'The ABCDEF bundle is the recommended strategy, with sleep control as part of it.' }
+      ] }
+  ]
+},
 };
