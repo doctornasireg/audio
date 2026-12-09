@@ -32,7 +32,7 @@ window.CH49HE_DEFS = [
   { term: "Table 49-1, nicardipine", page: "p433",
     text: "5 mg/h continuous i.v. infusion, increase the dose by 2.5 mg/h every 15 min to a maximum dose of 15 mg/h. A calcium channel blocker, an arterial dilator. Side effects: dizziness, flushing, reflex tachycardia. Contraindicated in liver failure." },
   { term: "Table 49-1, clevidipine", page: "p433",
-    text: "1 to 2 mg/h i.v. infusion, increased every 2 min, with the printed 2 mg/h i.v. bolus or 15 to 30 mg/min continuous i.v. infusion. A calcium channel blocker, an arterial dilator. Side effects: systemic hypotension, reflex tachycardia. Contraindicated in allergies to soybeans, soy products, eggs or egg products, defective lipid metabolism, and severe aortic stenosis." },
+    text: "1 to 2 mg/h i.v. infusion, increased every 2 min. A calcium channel blocker, an arterial dilator. Side effects: systemic hypotension, reflex tachycardia. Contraindicated in allergies to soybeans, soy products, eggs or egg products, defective lipid metabolism, and severe aortic stenosis." },
   { term: "Table 49-1, nitroglycerine", page: "p433",
     text: "5 to 200 micrograms/min continuous i.v. infusion, increase by 5 micrograms/min every 5 min. A nitric oxide donor, a venous dilator. Side effects: headache, reflex tachycardia, vomiting, flushing, methemoglobinemia. Contraindicated in severe anemia, right sided myocardial infarction, and concurrent use with phosphodiesterase-5 inhibitors." },
   { term: "Table 49-1, nitroprusside", page: "p433",
