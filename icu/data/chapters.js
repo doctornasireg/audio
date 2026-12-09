@@ -194,4 +194,5 @@ window.CONTENT = {
        voice: "media/ch44b.mp3", dur: "12:21",
        merged: { defs: [371, 372, 373, 374, 375, 376], recall: [371, 372, 373, 374, 375, 376], mcqs: [371, 372, 373, 374, 375, 376] } },
   45: { status: "built", defs: "CH45NU_DEFS", recall: "CH45NU_RECALL", mcqs: "CH45NU_MCQS", case: "CH45NU_CASE",
+       voice: "media/ch45b.mp3", dur: "19:56",
        merged: { defs: [378, 379, 380, 381, 382, 383, 384, 385, 386, 387, 388, 389], recall: [378, 379, 380, 381, 382, 383, 384, 385, 386, 387, 388, 389], mcqs: [378, 379, 380, 381, 382, 383, 384, 385, 386, 387, 388, 389] } }};
