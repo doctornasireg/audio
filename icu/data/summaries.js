@@ -3449,6 +3449,63 @@ window.SUMMARIES = {
         { t: 'Multiorgan dysfunction', chips: ['Renal replacement if ammonia above 150 micromol/L', 'Sodium kept between 140 and 150 mmol/L', 'Stress ulcer prophylaxis', 'Fever prevented and minimised'] }
       ] }
   ]
+},
+19: {
+  style: 'flow',
+  map: { c: 'Chronic liver decompensation', b: [
+    { t: 'Decompensation', l: ['Acute development or worsening of ascites, overt encephalopathy, GI hemorrhage, non-obstructive jaundice', 'Distinguished from ACLF'] },
+    { t: 'ACLF', l: ['Acute hepatic decompensation with one or more extrahepatic organ failure', 'Scored by the CLIF-C-OF score'] },
+    { t: 'Table 19-1, the six organs', l: ['Liver: bilirubin 6, then 12 mg/dl', 'Kidney: creatinine 1.5 to 1.9, 2 to under 3.5, then 3.5 or RRT', 'Brain: West Haven 0, then I to II, then III to IV', 'Coagulation: INR under 2, 2 to under 2.5, then 2.5 or more', 'Circulation: mean arterial pressure 70 or more, under 70, then vasopressors', 'Respiration: PaO2 to FiO2 above 300, 300 to 200, then 200 or less'] },
+    { t: 'The three grades', l: ['ACLF-1: single kidney failure, or non-renal organ failure with creatinine 1.5 to 1.9 and/or grade 1 to 2 encephalopathy', 'ACLF-2: two organ failures', 'ACLF-3: three or more organ failures'] },
+    { t: 'The CLIF-C ACLF score', l: ['10 times (0.33 x CLIF-C OF + 0.04 x age + 0.63 x ln white cells - 2)', 'Runs from 0 to 100', '45 to 64: 28 day mortality 20 to 70 percent', '65 or more: 28 day mortality 90 percent'] },
+    { t: 'The shunt problem', l: ['Splanchnic vasodilatation steals blood into the splanchnic bed', 'Effective blood volume falls', 'Total blood volume rises', 'Target mean arterial pressure 60 to 65 mmHg'] },
+    { t: 'Volume first, Figure 19-1', l: ['Hypovolemia: vomiting, diarrhea, GI bleeding, so crystalloid with or without blood', 'Equivocal: assess fluid responsiveness, challenge the responders', 'Hypervolemia: edema, high JVP, congestion, so diuresis with vasoconstrictors', 'Follow up once the pressure is 65 or above with adequate perfusion'] },
+    { t: 'The vasoconstrictors', l: ['Vasopressin, terlipressin, norepinephrine', 'Norepinephrine 0.2 to 0.7 microgram/kg/min if the pressure is below target', 'Hydrocortisone 200 to 300 mg/day if still below target', 'Albumin 25 percent, diuretics'] },
+    { t: 'Encephalopathy grades', l: ['I: mild confusion, euphoria or depression', 'II: disorientation to time, slurred speech, impaired handwriting', 'III: marked confusion, lethargic but arousable, nystagmus', 'IV: coma, dilated pupil, loss of reflexes, herniation'] },
+    { t: 'Encephalopathy treatment', l: ['Lactulose 15 ml every 1 to 2 hours to two soft stools, then 2 to 3 a day', 'Rifaximin 550 mg twice daily', 'L-ornithine L-aspartate 20 g in 250 cc over 4 hours, not with creatinine above 2 mg/dl', 'Exclude hypoglycemia, hypercarbia, seizures, stroke, sedatives', 'Persistent: sepsis, GI bleeding, hypothyroidism, EEG, stop diuretics'] },
+    { t: 'Spontaneous bacterial peritonitis', l: ['Diagnostic tap with total and differential cell count', 'Neutrophils above 250 /m3 diagnoses it', 'Third generation cephalosporin if MDR risk is low, piperacillin with tazobactam or carbapenem if high', 'Albumin 1.5 g/kg on day 1 and 1 g/kg on day 3', 'At least 5 to 7 days of antibiotics'] },
+    { t: 'Acute kidney injury, Table 19-2', l: ['Creatinine up 0.3 mg/dl in 48 hours, or 50 percent up in 7 days', 'Stage I: 1.5 to 2 fold, stage II: 2 to 3 fold, stage III: over 3 fold or 4 mg/dl or RRT', 'Baseline is the value closest to admission within 3 months', 'HRS-AKI is HRS type 1, HRS-CKD is HRS type 2'] },
+    { t: 'AKI management', l: ['Tense ascites: tap with albumin even for a small volume', 'Dehydration: crystalloid or albumin 5 percent', 'No obvious depletion: albumin 20 to 25 percent at 1 g/kg a day, maximum 100 g, for 2 days', 'Then diuresis for overload, or vasoconstrictor plus albumin for HRS-AKI', 'Terlipressin 0.5 to 1 mg every 6 hours, or norepinephrine 8 to 50 microgram/min', 'Stop below 1.5 mg/dl, maximum 14 days'] }
+  ] },
+  blocks: [
+    { h: 'The order to work in',
+      flow: [
+        'Decide whether this is decompensation alone or decompensation with organ failure, and grade the ACLF',
+        'Score the organs with the CLIF-C-OF table, then the CLIF-C ACLF score for prognosis',
+        'Assess the volume state before any vasoactive drug: hypovolemic, equivocal or hypervolemic',
+        'Give the fluid the state calls for, and a fluid challenge only to the responder',
+        'Add a splanchnic vasoconstrictor and hydrocortisone if the pressure is still below target',
+        'Grade the encephalopathy, look for its precipitant, and treat it',
+        'Tap the ascites for infection, and treat SBP with antibiotics and albumin',
+        'Stage the kidney injury, remove the precipitating drug, then albumin, then a vasoconstrictor'
+      ] },
+    { h: 'Encephalopathy: what to exclude, what to give',
+      groups: [
+        { t: 'Exclude', chips: ['Hypoglycemia', 'Hypercarbia', 'Non-convulsive seizures', 'Stroke', 'Effect of sedatives', 'Thiamine in alcohol abuse', 'Flumazenil if benzodiazepine overdose'] },
+        { t: 'Treat', chips: ['Lactulose 15 ml every 1 to 2 hours, then 2 to 3 soft stools a day', 'Rifaximin 550 mg twice a day', 'L-ornithine L-aspartate 20 g in 250 cc over 4 hours', 'Not if creatinine is above 2 mg/dl'] },
+        { t: 'If it persists', chips: ['Rule out sepsis', 'Rule out ongoing GI bleeding', 'Rule out hypothyroidism', 'EEG for non-convulsive seizures', 'Stop the diuretics', 'Start intravenous antibiotics'] }
+      ] },
+    { h: 'Acute kidney injury: the three causes',
+      groups: [
+        { t: 'Renal hypoperfusion, most common', chips: ['Hypovolemia: vomiting, diarrhea, collapsed inferior vena cava', 'Equivocal volume: 25 percent albumin 1 g/kg up to 100 g a day', 'Creatinine measured after 24 hours'] },
+        { t: 'Intrinsic renal disease', chips: ['Acute tubular necrosis: sepsis, intravenous contrast', 'Acute interstitial nephritis: NSAIDs, proton pump inhibitor', 'Glomerular disease: cryoglobulinemia', 'Renal ultrasound and urine test'] },
+        { t: 'Urinary obstruction, least common', chips: ['Renal ultrasound', 'Urethral obstruction', 'Urethral stricture'] }
+      ] },
+    { h: 'The vasoconstrictor pathway, Figure 19-4',
+      groups: [
+        { t: 'Terlipressin', chips: ['FDA label: 1 mg every 6 hours as an intravenous bolus', 'EASL: 1 mg every 4 to 6 hours, or infusion starting at 2 mg a day', 'Creatinine on day 4 by FDA, day 3 by EASL'] },
+        { t: 'Norepinephrine', chips: ['When terlipressin is contraindicated or unavailable', '8 to 50 microgram/min, titrated to raise the mean arterial pressure by more than 10 mmHg'] },
+        { t: 'Stop and assess for RRT', chips: ['Creatinine at or above baseline', 'Ischemic complication', 'Respiratory failure', 'Volume overload'] },
+        { t: 'Escalate', chips: ['Fall of less than 30 percent: increase to 2 mg every 6 hours', 'Fall of less than 25 percent: stepwise up to 12 mg a day', 'Stop below 1.5 mg/dl', 'Maximum 14 days'] }
+      ] },
+    { h: 'SBP and its albumin',
+      p: ['A diagnostic paracentesis is warranted in every patient with ascites, and spontaneous bacterial pleuritis with empyema is managed similar to SBP.'],
+      groups: [
+        { t: 'Diagnosis', chips: ['Total and differential cell count', 'Neutrophils above 250 /m3', 'Ascitic sample on blood culture media to identify the organism'] },
+        { t: 'Antibiotics', chips: ['Low MDR risk: third generation cephalosporin', 'High MDR risk: piperacillin with tazobactam or a carbapenem', 'At least 5 to 7 days', 'Adjust once the organism is known'] },
+        { t: 'Albumin', chips: ['1.5 g/kg at diagnosis', '1 g/kg on day 3'] }
+      ] }
+  ]
 }
 
 };
