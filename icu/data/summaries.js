@@ -5010,3 +5010,19 @@ window.SUMMARIES[51] = {"style": "flow", "map": {"c": "Traumatic brain injury", 
 {"h": "The pressure ladder", "flow": ["Tier 0: head up, sedation, sodium 135-140", "Tier 1: CSF drainage, osmotherapy to 145-150", "Tier 2 at 60 minutes: repeat CT, sodium 155-160, deep sedation, paralysis, CPP above 70", "Tier 3: craniectomy, hypothermia 35-36, barbiturate coma"]},
 {"h": "The supportive bundle", "flow": ["Feed enterally within 24 hours, basal calories by day 5 to 7", "Propranolol for sympathetic storms, mechanical prophylaxis by Berne-Norwood", "Tracheostomy within 7 days when VISAGE is 3 or more", "No high dose steroid, and no elective surgery until the brain is stable"]}
 ]};
+
+
+window.SUMMARIES[52] = {"style": "flow", "map": {"c": "Acute spinal cord injury", "b": [
+{"t": "Airway", "l": ["ABCDE first", "Emergency: rapid sequence induction with a videolaryngoscope; succinylcholine usable within the first 48 hours", "Non-emergency: fiberoptic scope if the mouth opens under 2.5 cm"]},
+{"t": "The ASIA scores", "l": ["Motor 100 points from 10 key muscles, C5-T1 and L2-S1", "Sensory 112 points from 28 dermatomes"]},
+{"t": "NEXUS, when not to image", "l": ["Age under 60 and all five", "No posterior midline tenderness, no deficit, alertness with a score of 15", "No intoxication, no distracting injury"]},
+{"t": "Imaging", "l": ["High-quality CT of the cervical spine first", "3-view series if CT is unavailable: anteroposterior, lateral, odontoid", "MRI within 48 hours when feasible"]},
+{"t": "The MAP push", "l": ["Treat a systolic under 90", "Mean arterial pressure above 85-90 for 7 days", "Stop early if no improvement after 72 hours, or if the transection is complete", "Volume 1-2 L, dopamine or norepinephrine, atropine 0.5-1.0 mg for bradycardia, and no phenylephrine above T6"]},
+{"t": "Respiratory", "l": ["Diaphragm C3-C5, so pulmonary complications are common", "Bundle: abdominal belt, mechanical-assisted insufflation, beta-2 agonist with anticholinergic", "Tracheostomy C2-C5, or C6-C7 after a failed extubation", "Influenza and pneumococcal vaccination"]},
+{"t": "Gut, vein and kidney", "l": ["High cervical: reflux and delayed emptying; gallbladder disease above T10; ileus and lost sphincter control", "Fluid and fiber, then rectal stimulation, suppositories, enemas; PPI 20 mg every 12 hours", "Heparin within 72 hours with compression, at least 8 weeks, no routine IVC filter", "Catheter early, then intermittent catheterization, void trial if sensation remains"]},
+{"t": "Drugs and pain", "l": ["Methylprednisolone is highly debated, three trials, no level one evidence", "Multimodal analgesia with ketamine and an opioid during surgery", "Neuropathic pain: gabapentinoid and tricyclic antidepressant for 6 months"]}
+]}, "blocks": [
+{"h": "The order at the door", "flow": ["ABCDE, with the airway planned for the cervical spine", "ASIA score, then NEXUS to decide on imaging", "CT first, MRI within 48 hours", "Then the pressure, the lungs, the gut, the veins and the bladder"]},
+{"h": "The numbers", "flow": ["Systolic under 90 is treated; MAP above 85-90 for 7 days", "Motor 100, sensory 112", "At least 8 weeks of thromboprophylaxis", "PPI 20 mg every 12 hours"]},
+{"h": "The three controversies", "flow": ["Steroids: no level one evidence, routine use highly controversial", "Inferior vena cava filters: not routine", "Phenylephrine above T6: avoided"]}
+]};
