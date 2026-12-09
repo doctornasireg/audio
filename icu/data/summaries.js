@@ -3637,5 +3637,52 @@ window.SUMMARIES = {
         { t: 'Neurogenic fever is a diagnosis by exclusion', d: 'It follows subarachnoid hemorrhage, intraventricular extension or traumatic brain injury, and it responds poorly to an antipyretic.' }
       ] }
   ]
+},
+23: {
+  style: 'flow',
+  map: { c: 'Bacterial classification and antibacterial drugs', b: [
+    { t: 'The Gram stain', l: ['The most fundamental difference between bacteria', 'Crystal violet stains the Gram-positive cell wall', 'The Gram-negative outer membrane of lipopolysaccharide blocks the stain', 'Atypical bacteria lack a cell wall and stay colorless'] },
+    { t: 'Gram positive', l: ['Cocci in clusters: Staphylococcus', 'Cocci in chains or pairs: Streptococcus, Enterococcus', 'Anaerobic bacilli: Clostridium'] },
+    { t: 'Gram negative', l: ['Aerobic diplococci: Neisseria', 'Anaerobic bacilli: Bacteroides', 'Aerobic bacilli and coccobacilli', 'Enterobacterales: E. coli, Klebsiella', 'Pseudomonas, Acinetobacter'] },
+    { t: 'The wall, side by side', l: ['Gram positive: thick peptidoglycan over the cell membrane', 'Gram negative: thin peptidoglycan, cell membrane inside, outer membrane outside', 'Porin channels sit in the outer membrane', 'Atypical: no cell wall, no Gram staining'] },
+    { t: 'Pharmacokinetics', l: ['How the drug enters and gets out of the body', 'Three phases: absorption, distribution, metabolism and excretion', 'ADME', 'Concentration on the Y axis, time on the X axis', 'The area under that curve is the AUC'] },
+    { t: 'MIC and pharmacodynamics', l: ['MIC: the minimum concentration that inhibits growth', 'Pharmacodynamics: how the drug interacts with the organism', 'Kill the organism or inhibit its growth', 'High dose at once, or lower for longer'] },
+    { t: 'PK/PD classification', l: ['Time-dependent: efficacy depends on how long above the MIC', 'Give it as an extended infusion', 'Concentration-dependent: efficacy depends on the peak above the MIC', 'Give it once or twice daily'] },
+    { t: 'The PK/PD grid, Figure 23-2', l: ['Bactericidal, time-dependent: beta-lactams, vancomycin, sulfamethoxazole', 'Bactericidal, concentration-dependent: vancomycin, aminoglycosides, daptomycin, quinolones, metronidazole', 'Bacteriostatic, time-dependent: tetracycline, macrolide, glycylcyclines, linezolid', 'Bacteriostatic, concentration-dependent: azithromycin', 'Vancomycin and azithromycin have both properties'] },
+    { t: 'Site of action, four classes', l: ['Cell wall: beta-lactams, glycopeptides', 'Cell membrane: daptomycin, polymyxin colistin', 'Protein synthesis: 30S and 50S ribosome', 'Nucleic acid: quinolones, metronidazole, antifolates', 'Figure 23-2 adds enzymatic inhibition: sulfonamides, trimethoprim'] },
+    { t: 'The classes, Figure 23-3', l: ['Penicillins: natural, penicillinase-resistant, aminopenicillins, extended spectrum', 'Cephalosporins: first to fifth generation', 'Carbapenems: ertapenem, imipenem, meropenem, doripenem', 'Monobactam: aztreonam', 'Glycopeptides: vancomycin, teicoplanin', 'Glycolipopeptides: dalbavancin, telavancin'] },
+    { t: 'Ribosome and nucleic acid agents', l: ['30S: amikacin, gentamicin, tobramycin, plazomicin', '30S: tetracycline, doxycycline, minocycline, tigecycline', '50S: erythromycin, clarithromycin, azithromycin', '50S: linezolid, tedizolid, clindamycin, chloramphenicol', 'Quinolones: nalidixic acid, ciprofloxacin, levofloxacin, moxifloxacin', 'Metronidazole, sulfonamide, sulfamethoxazole, trimethoprim'] },
+    { t: 'Spectrum, Figure 23-4', l: ['MRSA: tigecycline, linezolid, vancomycin, daptomycin', 'Pseudomonas: piperacillin-tazobactam, ceftazidime, cefepime', 'Pseudomonas: carbapenems except ertapenem, aztreonam, ciprofloxacin, levofloxacin, aminoglycosides, colistin', 'Anaerobes: piperacillin-tazobactam, carbapenems, tigecycline, clindamycin, linezolid, vancomycin, daptomycin, metronidazole', 'Ertapenem spares Pseudomonas'] },
+    { t: 'Dosing in MDR, Table 23-1', l: ['Polymyxin B: no renal adjustment, no CRRT adjustment', 'Meropenem 1 to 2 g every 8 hours, stepped down by clearance', 'Imipenem 0.5 to 1 g every 6 hours over 3 hours', 'Ertapenem 1 g every 24 hours', 'Piperacillin-tazobactam 4.5 g every 6 hours', 'Aminoglycosides by weight and clearance', 'Cefiderocol by the effluent flow rate on CRRT', 'After the dialysis session on a dialysis day'] },
+    { t: 'Colistin, the calculation', l: ['Dose written in colistin based activity, CBA', '1 mg CBA is 30,000 IU of colistimethate', '1 mg CBA is 2.4 mg of colistimethate', 'Loading 4 times actual body weight, no renal adjustment', 'Maintenance 12 hours later, in 2 to 3 doses, by kidney function', '80 kg, clearance 80: 320 mg CBA, 9.6 million IU, 768 mg', 'Then 300 mg CBA a day, 4.5 million IU every 12 hours'] },
+    { t: 'Colistin outside the blood, and the gram positives', l: ['Intrathecal 125,000 to 250,000 IU once daily for MDR meningitis', 'Intrapleural 0.5 million units in 50 ml every 12 hours, drain clamped 2 hours', 'Inhalational 1.5 to 2 million IU every 8 to 12 hours for VAP', 'Vancomycin intermittent: 20 to 30 mg/kg loading, 15 to 20 mg/kg q8-12h', 'Vancomycin continuous: 30 to 40 mg/kg over 24 hours', 'Teicoplanin by filtration rate: 6, 5 or 3 mg/kg from day 4'] }
+  ] },
+  blocks: [
+    { h: 'The order to work in',
+      flow: [
+        'Start with the Gram stain: positive, negative or atypical, and the shape and the arrangement',
+        'Read the wall with it: thick peptidoglycan, or an outer membrane with porins, or no wall at all',
+        'Then the pharmacokinetics: absorption, distribution, metabolism and excretion, and the area under the curve',
+        'Then the MIC, and the pharmacodynamics: does it kill or inhibit, and how high or how long',
+        'Place the drug on the PK/PD grid: time-dependent goes in as an extended infusion, concentration-dependent once or twice daily',
+        'Place it again by site of action: wall, membrane, ribosome or nucleic acid',
+        'Read its spectrum in Figure 23-4, column by column, before you choose it',
+        'Then write the dose from Table 23-1, and adjust it to the kidney, to dialysis or to CRRT'
+      ] },
+    { h: 'The grid, at a glance',
+      groups: [
+        { t: 'Bactericidal, time-dependent', chips: ['Beta-lactams', 'Vancomycin', 'Sulfamethoxazole'] },
+        { t: 'Bactericidal, concentration-dependent', chips: ['Vancomycin', 'Aminoglycosides', 'Daptomycin', 'Quinolones', 'Metronidazole'] },
+        { t: 'Bacteriostatic, time-dependent', chips: ['Tetracycline', 'Macrolide', 'Glycylcyclines', 'Linezolid'] },
+        { t: 'Bacteriostatic, concentration-dependent', chips: ['Azithromycin'] },
+        { t: 'Both properties', chips: ['Vancomycin', 'Azithromycin'] }
+      ] },
+    { h: 'Rules not to miss',
+      callouts: [
+        { t: 'The loading dose of colistin is never reduced for the kidney', d: 'It is 4 times the actual body weight in colistin based activity; only the maintenance dose follows the creatinine clearance bands.' },
+        { t: 'Polymyxin B needs no adjustment at all', d: 'No dose adjustment for renal function and none for continuous renal replacement therapy.' },
+        { t: 'Ertapenem is the carbapenem that spares Pseudomonas', d: 'In Figure 23-4 every other carbapenem reaches Pseudomonas, ertapenem does not.' }
+      ] }
+  ]
 }
 };
