@@ -4381,5 +4381,178 @@ window.SUMMARIES = {
    ]
   }
  ]
+},
+"36": {
+ "style": "flow",
+ "map": {
+  "c": "Management of Thyroid dysfunction",
+  "b": [
+   {
+    "t": "What this chapter is",
+    "l": [
+     "One axis, then two emergencies",
+     "The axis: hypothalamus, pituitary, thyroid, peripheral tissue",
+     "Hyperthyroidism and hypothyroidism are read off TSH and T4",
+     "Two emergencies: myxedema coma and thyroid storm",
+     "Carried by Figure 36-1, Table 36-1 and Figure 36-2"
+    ]
+   },
+   {
+    "t": "General principles",
+    "l": [
+     "TRH from the hypothalamus stimulates the anterior pituitary",
+     "The pituitary releases TSH",
+     "TSH makes the thyroid release T4 and T3",
+     "T4 becomes the active T3 in the peripheral tissues"
+    ]
+   },
+   {
+    "t": "Diagnosing the two directions",
+    "l": [
+     "Hyperthyroidism: low TSH and high T4",
+     "Palpitations, nervousness, insomnia, diarrhea, heat intolerance, exophthalmos, hair loss, itching",
+     "Hypothyroidism: high TSH and low T4",
+     "Lethargy, memory loss, weight gain, cold intolerance, depression"
+    ]
+   },
+   {
+    "t": "Non-thyroidal illness syndrome",
+    "l": [
+     "Decreased T3 and T4, with TSH normal to slightly decreased",
+     "Also called euthyroid syndrome or low T3 syndrome",
+     "It is the illness, not the gland",
+     "It is why the sick patient's numbers can mislead"
+    ]
+   },
+   {
+    "t": "Decreased TSH branch, Figure 36-1",
+    "l": [
+     "Free T4 low: central hypothyroidism or NTIS",
+     "Free T4 normal, T3 normal: subclinical hyperthyroidism or NTIS",
+     "Free T4 normal, T3 elevated: T3 toxicosis",
+     "Free T4 elevated: hyperthyroidism"
+    ]
+   },
+   {
+    "t": "Increased TSH branch, Figure 36-1",
+    "l": [
+     "Free T4 low: primary hypothyroidism",
+     "Free T4 normal: subclinical hypothyroidism",
+     "Free T4 elevated: TSH secreting tumor"
+    ]
+   },
+   {
+    "t": "Myxedema coma, the diagnosis",
+    "l": [
+     "A clinical diagnosis",
+     "Low total and free T4 with high TSH",
+     "Dilutional hyponatremia",
+     "High total CK with normal MB fraction, high LDH"
+    ]
+   },
+   {
+    "t": "The features printed with it",
+    "l": [
+     "Hypotension, coarse dry skin, myxedema facies",
+     "Hypoglycemia",
+     "Atonic gastrointestinal tract, atonic bladder",
+     "Pleural, pericardial and peritoneal effusions"
+    ]
+   },
+   {
+    "t": "Where and how it is treated",
+    "l": [
+     "A medical emergency, managed in an ICU setting",
+     "Supportive care with ventilatory and hemodynamic support",
+     "Rewarming, correction of hyponatremia and hypoglycemia",
+     "Treat the precipitating incident",
+     "Give thyroid hormone"
+    ]
+   },
+   {
+    "t": "Table 36-1, supportive care",
+    "l": [
+     "Assisted ventilation and hemodynamic support",
+     "Passive rewarming, avoid active heating",
+     "Intravenous glucose; water restriction or hypertonic saline",
+     "Hydrocortisone IV 100 mg every 8 hours",
+     "Treat the precipitant, avoid all CNS-acting medications"
+    ]
+   },
+   {
+    "t": "Table 36-1, the hormone",
+    "l": [
+     "T4 200 to 300 mg loading IV",
+     "Up to 500 mg IV in the first 24 hours",
+     "And or T3 12.5 mg IV every 6 hours"
+    ]
+   },
+   {
+    "t": "Figure 36-2, blocking the storm",
+    "l": [
+     "Block synthesis: carbimazole, or PTU 600 to 1000 mg then 200 to 250 mg every 4 hours",
+     "Block release: Lugol, potassium iodide, IV ipodate",
+     "Block the circulating hormone: bile acid sequestration, cholestyramine up to 4 g every 6 hours",
+     "Block conversion: hydrocortisone 100 mg then three times a day, or dexamethasone 2 mg every 6 hours"
+    ]
+   },
+   {
+    "t": "Figure 36-2, support and control",
+    "l": [
+     "Oxygen and a cardiac monitor, IV saline with dextrose if the sugar is low",
+     "External cooling, paracetamol 650 mg every 6 to 8 hours",
+     "Avoid aspirin, it releases thyroxine from protein binding sites"
+    ]
+   },
+   {
+    "t": "Figure 36-2, the beta blocker",
+    "l": [
+     "Propranolol 60 to 80 mg every 4 hours orally",
+     "Propranolol 1 to 2 mg slow IV boluses, repeated every 10 to 15 minutes",
+     "Esmolol 500 micrograms per kilogram bolus, then 50 to 200 per minute"
+    ]
+   }
+  ]
+ },
+ "blocks": [
+  {
+   "h": "The axis in one line",
+   "flow": [
+    "Hypothalamus makes TRH",
+    "Anterior pituitary makes TSH",
+    "Thyroid makes T4 and T3",
+    "Peripheral tissue turns T4 into T3",
+    "TSH moves opposite to the thyroid's own output, except in the pituitary tumor"
+   ]
+  },
+  {
+   "h": "The two emergencies against each other",
+   "flow": [
+    "Myxedema coma: cold, slow, hypotensive, hyponatremic, hypothermic",
+    "Thyroid storm: hot, fast, agitated, tachycardic, in failure",
+    "Myxedema coma replaces hormone, thyroid storm blocks it",
+    "Myxedema coma warms passively, thyroid storm cools actively",
+    "Myxedema coma avoids sedation, thyroid storm sedates nothing either, both watch the airway"
+   ]
+  },
+  {
+   "h": "What goes wrong",
+   "flow": [
+    "Actively heating the myxedema patient",
+    "Giving free water for a dilutional hyponatremia",
+    "Reading a low T3 in a sick patient as hypothyroidism",
+    "Using aspirin to bring the temperature down in a storm",
+    "Forgetting the precipitant in either emergency"
+   ]
+  },
+  {
+   "h": "One line on each figure and table",
+   "flow": [
+    "Figure 36-1: start at TSH, then free T4, then T3 only when the free T4 is normal and the TSH is low",
+    "Table 36-1: supportive box first, hormone box second",
+    "Figure 36-2: four blocks on the right, symptom panels on the left"
+   ]
+  }
+ ]
 }
 };

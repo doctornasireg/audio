@@ -167,5 +167,7 @@ window.CONTENT = {
   63: { status: "built", defs: "CH63S_DEFS", recall: "CH63S_RECALL", mcqs: "CH63S_MCQS", case: "CH63S_CASE",
     merged: { defs: [549,550,551,552], recall: [549,550,551,552,553,555], mcqs: [549,550,551,552,553,555] } },
   35: { status: "built", defs: "CH35DK_DEFS", recall: "CH35DK_RECALL", mcqs: "CH35DK_MCQS", case: "CH35DK_CASE",
-    merged: { defs: [289,291,292], recall: [289,291,292], mcqs: [289,291,292] } }
+    merged: { defs: [289,291,292], recall: [289,291,292], mcqs: [289,291,292] } },
+  36: { status: "built", defs: "CH36TH_DEFS", recall: "CH36TH_RECALL", mcqs: "CH36TH_MCQS", case: "CH36TH_CASE",
+    merged: { defs: [294,296,297], recall: [294,296,297], mcqs: [294,296,297] } }
 };
