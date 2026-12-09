@@ -5089,3 +5089,19 @@ window.SUMMARIES[56] = {"style": "flow", "map": {"c": "Status epilepticus", "b":
 {"h": "The four phases of Figure 56-1", "flow": ["ABCDE", "Emergent: benzodiazepine", "Urgent: antiseizure drug", "Refractory: continuous infusion", "Superrefractory: ketamine and alternatives"]},
 {"h": "The numbers", "flow": ["5 minutes and 10 minutes define status", "Lorazepam 0.1 mg/kg max 4 mg", "Fosphenytoin 20, valproate 40, levetiracetam 60 mg/kg", "Wean after 24-48 hours of seizure freedom"]}
 ]};
+
+
+window.SUMMARIES[57] = {"style": "flow", "map": {"c": "Paroxysmal sympathetic activity", "b": [
+{"t": "What it is", "l": ["A syndrome after acquired brain injury", "Transient, paroxysmal, simultaneous sympathetic surge", "One third of patients with traumatic brain injury", "Starts within 24 hours to weeks"]},
+{"t": "The episodes", "l": ["1 to 10 times per day", "Each 1 to 10 hours", "Syndrome lasts 1 to 2 weeks to several months"]},
+{"t": "Symptoms", "l": ["Fever above 38.5 C", "Heart rate above 120, or above 100 on a beta blocker", "Respiratory rate above 20", "Systolic pressure above 160", "Diaphoresis, posturing, severe dystonia, rigidity"]},
+{"t": "Differential", "l": ["Sepsis", "Encephalitis", "Seizures", "Hydrocephalus", "Drug withdrawal"]},
+{"t": "Goals", "l": ["Shorten the episodes", "Lessen the intensity", "Inhibit central sympathetic outflow", "Inhibit afferent sensory blocking", "Block the end organ response"]},
+{"t": "Opioid and beta blockers", "l": ["Morphine 2 to 8 mg from onset, then 1 to 2 mg every 1 to 2 hours", "Propranolol 20 to 60 mg every 4 to 6 hours, maximum 240 mg per day", "Labetalol 10 to 20 mg every hour, maximum 300 mg per day", "Goal systolic below 160; hold if heart rate below 60"]},
+{"t": "GABA agents", "l": ["Benzodiazepines: midazolam 1 to 2 mg, lorazepam 2 to 4 mg, diazepam 5 to 10 mg", "Baclofen 5 mg three times a day, maximum 80 mg per day", "Gabapentin 300 to 900 mg per day up to 4800"]},
+{"t": "Alpha agonists and dantrolene", "l": ["Clonidine 0.2 to 0.6 mg per day, maximum 2.4 mg", "Dexmedetomidine 0.2 to 0.7 micrograms per kg per hour", "Used instead of propranolol in bronchial asthma", "Dantrolene 0.25 to 2 mg per kg every 6 to 12 hours, maximum 10 mg per kg per day"]},
+{"t": "Dopamine antagonists", "l": ["Haloperidol, chlorpromazine, atypical antipsychotics", "Metoclopramide is not recommended"]}
+]}, "blocks": [
+{"h": "The numbers to remember", "flow": ["38.5 C, 120 beats, 20 breaths, 160 systolic", "Propranolol 240 mg, labetalol 300 mg per day", "Baclofen 80 mg, gabapentin 4800 mg per day", "Dantrolene 10 mg per kg per day"]},
+{"h": "One line", "flow": ["Brain injury", "Sympathetic surge", "Exclude the differential", "Opioid, beta blocker, GABA agent", "Alpha agonist in asthma"]}
+]};
