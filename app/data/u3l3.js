@@ -8,7 +8,7 @@ window.U3L3 = {
   title: 'تضاريس أرضنا الجميلة',
   short: 'التضاريس',
   hasMap: true,
-  ready: false,
+  ready: true,
   video: 'media/u3l3_p0.mp4',
   videoParts: [],
   sections: [
