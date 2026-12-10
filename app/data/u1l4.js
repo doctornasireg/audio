@@ -7,7 +7,7 @@ window.U1L4 = {
   hasMap: false,
   ready: true,
   video: 'media/u1l4_p0b.mp4',
-  videoParts: ['media/u1l4_p0b.mp4', 'media/u1l4_p1.mp4'],
+  videoParts: ['media/u1l4_p0b.mp4', 'media/u1l4_p1b.mp4'],
   sections: [
     { id: 'r1', name: 'المصادر الأولية' },
     { id: 'r2', name: 'المصادر الثانوية والتمييز بينهما' },
