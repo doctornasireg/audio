@@ -49,7 +49,7 @@ const SUBJECTS = [
     { id: 'social-u2l5', n: 5, unit: 'u2', title: 'أين تقع محافظتي؟', ready: true },
     { id: 'social-u3l1', n: 1, unit: 'u3', title: 'عِلْم وطننا مصر', ready: true },
     { id: 'social-u3l2', n: 2, unit: 'u3', title: 'مصر على خريطة العالم', ready: true },
-    { id: 'social-3', n: 3, unit: 'u3', title: 'تضاريس أرضنا الجميلة', ready: true },
+    { id: 'social-u3l3', n: 3, unit: 'u3', title: 'تضاريس أرضنا الجميلة', ready: false },
     { id: 'social-4', n: 4, unit: 'u3', title: 'ثروات مصر الطبيعية والبشرية', ready: true },
     { id: 'social-u3l5', n: 5, unit: 'u3', title: 'المعالم التاريخية في مصر', ready: true },
   ] },
