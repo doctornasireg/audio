@@ -423,33 +423,50 @@ function micSupported() { return !!(window.SpeechRecognition || window.webkitSpe
 function recognize(opts) {
   const o = opts || {};
   const R = window.SpeechRecognition || window.webkitSpeechRecognition;
-  const ctl = { stop: () => { try { if (cur) cur.stop(); } catch (e) {} } };
-  let cur = null;
+  let cur = null, userStopped = false;
+  const ctl = { stop: () => { userStopped = true; try { if (cur) cur.stop(); } catch (e) {} } };
   if (!R) return { promise: Promise.resolve({ err: 'unsupported', text: '' }), ctl };
   const once = (lang) => new Promise(res => {
     let r;
     try { r = new R(); } catch (e) { return res({ err: 'unsupported', text: '' }); }
     cur = r;
-    r.lang = lang; r.interimResults = true; r.continuous = false; r.maxAlternatives = 3;
-    let fin = false, sess = '';
+    r.lang = lang; r.interimResults = true; r.continuous = HOLD; r.maxAlternatives = 3;
+    let fin = false, sess = '', base = '', restarts = 0;
+    const HOLD = !!o.hold;
+    const all = () => (base + ' ' + sess).replace(/\s+/g, ' ').trim();
     const done = (o2) => {
       if (fin) return; fin = true; clearTimeout(to);
       try { r.onend = null; r.onerror = null; r.stop(); } catch (e) {}
       res(o2);
     };
-    const to = setTimeout(() => {
+    const to = (o.ms > 0) ? setTimeout(() => {
       try { r.stop(); } catch (e) {}
-      setTimeout(() => done({ text: sess.trim(), alts: [sess.trim()] }), 1200);
-    }, o.ms || 9000);
+      setTimeout(() => done({ text: all(), alts: [all()] }), 1200);
+    }, o.ms) : null;
     r.onresult = (e) => {
       let cur = '';
       const rs = e.results || [];
       for (let i = 0; i < rs.length; i++) { const x = rs[i]; if (x && x[0] && x[0].transcript) cur += ' ' + x[0].transcript; }
       sess = cur.replace(/\s+/g, ' ').trim();
-      if (o.onInterim) { try { o.onInterim(sess); } catch (e) {} }
+      if (o.onInterim) { try { o.onInterim(all()); } catch (e) {} }
     };
-    r.onerror = (e) => done({ err: e.error, text: sess.trim(), alts: [sess.trim()] });
-    r.onend = () => done({ text: sess.trim(), alts: [sess.trim()] });
+    r.onerror = (e) => {
+      const code = e && e.error;
+      if (HOLD && !userStopped && (code === 'no-speech' || code === 'aborted') && restarts < 80) {
+        restarts++; base = all(); sess = '';
+        setTimeout(() => { try { r.start(); } catch (x) { done({ err: code, text: all(), alts: [all()] }); } }, 250);
+        return;
+      }
+      done({ err: code, text: all(), alts: [all()] });
+    };
+    r.onend = () => {
+      if (HOLD && !userStopped && restarts < 80) {
+        restarts++; base = all(); sess = '';
+        setTimeout(() => { try { r.start(); } catch (x) { done({ text: all(), alts: [all()] }); } }, 220);
+        return;
+      }
+      done({ text: all(), alts: [all()] });
+    };
     try { r.start(); } catch (e) { done({ err: 'start', text: '' }); }
   });
   // لغة التعرّف بتيجي من الدرس: العلوم إنجليزي، والدراسات عربي.
@@ -1349,6 +1366,7 @@ function micCheckpoint(seg) {
     document.getElementById('mic').onclick = () => startListening();
   };
 
+  // مفيش تسليم غير بزر: بعد ما تدوس «خلصت» بنعرض اللي اتسمع، وهي تدوس «ابعت الإجابة»
   const handle = (r) => {
     tries++;
     const raw = String(r.text || '').replace(/\s+/g, ' ').trim();
@@ -1358,14 +1376,32 @@ function micCheckpoint(seg) {
     if (r.err === 'language-not-supported') return errBox('lang');
     if (r.err === 'audio-capture') return errBox('NotReadableError');
     if (r.err === 'unsupported') { S.rec.mic = 'off'; return errBox('unsupported'); }
-    if (r.err === 'no-speech' || r.err === 'aborted' || !raw) {
-      if (tries < 2) { area.innerHTML = `<p class="micstate">مسمعتش حاجة… جرب تاني</p>`; return setTimeout(startListening, 600); }
+    if (!raw) {
       S.rec.speechErr = r.err || 'no-speech';
-      return recordFallback('مش عارف أسمع كلامك بالتحويل. خلّينا نسمع صوتك انت.');
+      area.innerHTML = `<p class="micstate">مسمعتش حاجة… جرب تاني</p>
+        <div class="row" style="justify-content:center">
+          <button class="btn" id="again2">${IC.mic(24)} جرب تاني</button>
+          <button class="btn alt" id="bytap2">أجاوب بالضغط</button>
+        </div>`;
+      document.getElementById('again2').onclick = () => startListening();
+      document.getElementById('bytap2').onclick = () => tapOptions('');
+      return;
     }
+    area.innerHTML = `<p class="note">دي إجابتك بصوتك:</p>
+      <p class="micstate">«${esc(raw)}»</p>
+      <div class="row" style="justify-content:center">
+        <button class="btn" id="sendans">${IC.mic(24)} ابعت الإجابة</button>
+        <button class="btn alt" id="again3">جرب تاني</button>
+        <button class="btn alt" id="bytap3">أجاوب بالضغط</button>
+      </div>`;
+    document.getElementById('sendans').onclick = () => judge(raw);
+    document.getElementById('again3').onclick = () => startListening();
+    document.getElementById('bytap3').onclick = () => tapOptions('');
+  };
+
+  const judge = (raw) => {
     const t = norm(raw);
     const res = t ? def.judge(t) : 'unclear';
-    if (res === 'unclear' && tries < 2) { area.innerHTML = `<p class="micstate">مش واضح… جرب تاني</p>`; return setTimeout(startListening, 600); }
     if (res === 'unclear') { S.rec.speechErr = 'unclear'; return recordFallback('مش عارف أفهم الكلمة. خلّينا نسمع صوتك انت.'); }
     if (res === 'open' && def.open) {
       record({ id: seg.id, type: 'mic', via: 'voice', prompt: def.say, answer: raw, correct: null, solved: true, right: def.options[def.right], open: true, sec: def.sec });
@@ -1384,7 +1420,7 @@ function micCheckpoint(seg) {
       <div class="lvl anim" id="lvl"><i></i></div>
       <p class="live" id="live">بسمعك… اتكلم</p>
       <div class="row" style="justify-content:center"><button class="btn small" id="stopme">خلصت ✔</button></div>`;
-    const rec = recognize({ lang: isEnPrimary() ? 'en-US' : 'ar-EG', ms: def.open ? 15000 : 9000, onInterim: (t) => { const l = document.getElementById('live'); if (l) l.textContent = t ? ('بسمعك: ' + t) : 'بسمعك… اتكلم'; } });
+    const rec = recognize({ lang: isEnPrimary() ? 'en-US' : 'ar-EG', hold: true, ms: 60000, onInterim: (t) => { const l = document.getElementById('live'); if (l) l.textContent = t ? ('بسمعك: ' + t) : 'بسمعك… اتكلم'; } });
     const st = document.getElementById('stopme'); if (st) st.onclick = () => rec.ctl.stop();
     rec.promise.then(handle);
   };
