@@ -6,8 +6,8 @@ window.U1L2 = {
   short: 'الدرس ٢',
   hasMap: false,
   ready: true,
-  video: 'media/u1l2.mp4',
-  videoParts: ['media/u1l2.mp4'],
+  video: 'media/u1l2b.mp4',
+  videoParts: ['media/u1l2b.mp4'],
   sections: [
     { id: 'r1', name: 'المخطط والخريطة', img: 'img/u2_r1.svg' },
     { id: 'r2', name: 'عناصر الخريطة', img: 'img/u2_r2.svg' },
