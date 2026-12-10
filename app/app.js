@@ -1567,6 +1567,7 @@ function finish() {
 }
 
 function endSession(abandon) {
+  document.body.classList.remove('vidmode');
   clearInterval(PLAYTICK); stopAway(); stopSpeak();
   if (PLAY && PLAY.stop) PLAY.stop();
   Attention.setCounting(false); Attention.stop(); $cam.classList.remove('show', 'warn');
@@ -2635,6 +2636,7 @@ function sciPlay() {
     <div class="pctl" id="pctl"><div class="pctlrow">${[0.75, 1, 1.25, 1.5, 2].map(x => `<button class="pbtn spd" data-spd="${x}">${spdLabel(x)}</button>`).join('')}</div><button class="pbtn" id="fsbtn">ملء الشاشة ⛶</button></div>
   </div>
   <p class="note" id="pt">الجزء ١ من ${AR(parts.length)}</p>`);
+  document.body.classList.add('vidmode');
   const v = document.getElementById('lv');
   const spdSaved = Number(localStorage.getItem('teacher.speed') || 1) || 1;
   const applySpd = (x) => { try { v.playbackRate = x; v.defaultPlaybackRate = x; } catch (e) {} localStorage.setItem('teacher.speed', String(x)); document.querySelectorAll('.spd').forEach(b => b.classList.toggle('on', Number(b.dataset.spd) === x)); };
@@ -2643,8 +2645,12 @@ function sciPlay() {
   applySpd(spdSaved);
   const goLandscape = async () => {
     try {
-      const w = document.querySelector('.sciwrap');
-      if (!document.fullscreenElement && w && w.requestFullscreen) await w.requestFullscreen();
+      if (!document.fullscreenElement) {
+        const el = document.getElementById('lv');
+        if (el && el.requestFullscreen) await el.requestFullscreen();
+        else if (el && el.webkitEnterFullscreen) el.webkitEnterFullscreen();
+        else { const w = document.querySelector('.sciwrap'); if (w && w.requestFullscreen) await w.requestFullscreen(); }
+      }
       if (screen.orientation && screen.orientation.lock) await screen.orientation.lock('landscape');
     } catch (e) {}
   };
@@ -2712,6 +2718,7 @@ async function playSectionAt(lessonId, secId, vp, tbl) {
   NEXTOFF = null;
 }
 function partsPlay(title, parts, lessonId, backFn, startIdx, startAt) {
+  document.body.classList.add('vidmode');
   if (!parts || !parts.length) return;
   endSession(true); stopSpeak();
   const st = store();
@@ -2724,6 +2731,7 @@ function partsPlay(title, parts, lessonId, backFn, startIdx, startAt) {
     <div class="pctl" id="pctl"><div class="pctlrow">${[0.75, 1, 1.25, 1.5, 2].map(x => `<button class="pbtn spd" data-spd="${x}">${spdLabel(x)}</button>`).join('')}</div><button class="pbtn" id="fsbtn">ملء الشاشة ⛶</button></div>
   </div>
   <p class="note" id="pt">الجزء ١ من ${AR(parts.length)}</p>`);
+  document.body.classList.add('vidmode');
   const v = document.getElementById('lv');
   const spdSaved = Number(localStorage.getItem('teacher.speed') || 1) || 1;
   const applySpd = (x) => { try { v.playbackRate = x; v.defaultPlaybackRate = x; } catch (e) {} localStorage.setItem('teacher.speed', String(x)); document.querySelectorAll('.spd').forEach(b => b.classList.toggle('on', Number(b.dataset.spd) === x)); };
@@ -2732,8 +2740,12 @@ function partsPlay(title, parts, lessonId, backFn, startIdx, startAt) {
   applySpd(spdSaved);
   const goLandscape = async () => {
     try {
-      const w = document.querySelector('.sciwrap');
-      if (!document.fullscreenElement && w && w.requestFullscreen) await w.requestFullscreen();
+      if (!document.fullscreenElement) {
+        const el = document.getElementById('lv');
+        if (el && el.requestFullscreen) await el.requestFullscreen();
+        else if (el && el.webkitEnterFullscreen) el.webkitEnterFullscreen();
+        else { const w = document.querySelector('.sciwrap'); if (w && w.requestFullscreen) await w.requestFullscreen(); }
+      }
       if (screen.orientation && screen.orientation.lock) await screen.orientation.lock('landscape');
     } catch (e) {}
   };
@@ -2780,6 +2792,10 @@ function partsPlay(title, parts, lessonId, backFn, startIdx, startAt) {
     });
   });
 }
+
+document.addEventListener('fullscreenchange', () => {
+  document.documentElement.classList.toggle('fs', !!document.fullscreenElement);
+});
 
 /* ---------- الخريطة الصماء ---------- */
 function mapHome() {

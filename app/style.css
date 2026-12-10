@@ -164,7 +164,7 @@ textarea{width:100%;font-family:inherit;font-size:22px;line-height:1.6;padding:1
 textarea:focus{outline:3px solid var(--g)}
 
 .sciwrap{position:relative;width:100%;background:#000;border-radius:16px;overflow:hidden}
-.sciwrap #lv{display:block;width:100%;max-height:66vh;background:#000}
+.sciwrap #lv{display:block;width:100%;height:auto;max-height:none;background:#000;object-fit:contain}
 .pctl{position:absolute;inset-inline-start:8px;bottom:8px;display:inline-flex;align-items:center;gap:4px;flex-wrap:nowrap;max-width:calc(100% - 16px);padding:4px 5px;border-radius:12px;background:rgba(12,32,28,.72);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .22s;z-index:5}
 .pctl.on{opacity:1;pointer-events:auto}
 .pbtn{border:0;border-radius:8px;padding:4px 7px;font:inherit;font-size:13px;font-weight:700;white-space:nowrap;color:#f3f7f6;background:rgba(255,255,255,.14);cursor:pointer}
@@ -213,7 +213,18 @@ textarea:focus{outline:3px solid var(--g)}
 .spdrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
 .spdrow .spd.on{background:#1f6f5c;color:#fff}
 .sciwrap:fullscreen{background:#000;display:flex;align-items:center;justify-content:center}
-.sciwrap:fullscreen video{width:100%;height:100%;max-height:100vh}
+.sciwrap:fullscreen video{width:100%;height:100%;max-height:none;object-fit:contain;background:#000}
+#lv:fullscreen{width:100%;height:100%;object-fit:contain;background:#000}
+html.fs{overflow:hidden;background:#000}
+/* المشغّل: في العرض الفيديو ياخد الشاشة كلها، وفي الطول ياخد العرض كامل. الصورة فيها نص فوق وتحت فبنعرضها كاملة من غير قص. */
+@media (orientation:landscape){
+  body.vidmode{overflow:hidden;overscroll-behavior:none}
+  body.vidmode #app{padding-bottom:0;min-height:0}
+  body.vidmode .top,body.vidmode #pt,body.vidmode .note{display:none}
+  body.vidmode .sciwrap{position:fixed;inset:0;width:100%;height:100%;border-radius:0;z-index:60}
+  body.vidmode .sciwrap #lv{width:100%;height:100%;object-fit:contain}
+  body.vidmode .pctl{bottom:14px;inset-inline-start:14px}
+}
 
 /* خلاصة آخر الدرس: الحاجات اللي لسه محتاجة مراجعة تتكتب كبيرة */
 .revrow p{font-size:1.15em;font-weight:700;line-height:1.6}
