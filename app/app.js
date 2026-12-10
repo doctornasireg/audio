@@ -1632,7 +1632,8 @@ const Meter = {
 
 // تعرّف كلام طويل: بيكتب اللي بتقوله وهو بيتكلم، وما بيقفلش غير لما تسكت
 // بيدوّر على العربي بأكتر من صيغة (ar-EG بعدين ar)، ولو أندرويد قفل التعرّف لوحده بيرجع يسمع تاني
-function listenLong(ms, ctl, onText, onState) {
+function listenLong(ms, ctl, onText, onState, opts) {
+  const SIL = (opts && typeof opts.silenceMs === 'number') ? opts.silenceMs : 3200;
   return new Promise(res => {
     const R = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!R) return res({ err: 'unsupported', text: '', lang: '' });
@@ -1653,7 +1654,8 @@ function listenLong(ms, ctl, onText, onState) {
     const stopIt = () => { stopping = true; try { if (r) r.stop(); } catch (e) {} setTimeout(() => finish(''), 900); };
     const armSilence = () => {
       clearTimeout(sil);
-      sil = setTimeout(() => { if (!fin) { state('silence'); stopIt(); } }, 3200);
+      if (!SIL) return;   // مفيش إيقاف تلقائي بالسكوت: التسجيل بيقف بزرار «خلصت» بس
+      sil = setTimeout(() => { if (!fin) { state('silence'); stopIt(); } }, SIL);
     };
     const start = () => {
       if (fin) return;
@@ -1697,7 +1699,7 @@ function listenLong(ms, ctl, onText, onState) {
       };
       try { r.start(); } catch (e) { return finish('start'); }
       clearTimeout(capTo);
-      capTo = setTimeout(() => { if (!fin) { state('timeout'); stopIt(); } }, ms);
+      if (ms > 0) capTo = setTimeout(() => { if (!fin) { state('timeout'); stopIt(); } }, ms);
     };
     if (ctl) ctl.stop = stopIt;
     state('start');
@@ -2098,7 +2100,7 @@ function defCard(k) {
     const live = q('#live'); if (live) live.remove();
     const box = q('#dres');
     if (!box) return defCompare(k, 'voice', raw);
-    box.innerHTML = diffCard(raw, d.def, d.defEn) + `<div class="row"><button class="btn" id="cont">كمّل ◀</button><button class="btn alt small" id="retry">أعيديها</button></div>`;
+    box.innerHTML = diffCard(raw, d.def, d.defEn) + `<div class="row"><button class="btn" id="cont">كمّل ◀</button><button class="btn alt small" id="retry">أعيد</button></div>`;
     try { const sp = box.querySelector('.say'); if (sp) speakFb(sp.getAttribute('data-say')); } catch (e) {}
     q('#cont').onclick = () => { Meter.stop(); defCompare(k, 'voice', raw); };
     q('#retry').onclick = () => { q('#dres').innerHTML = ''; q('#dm').click(); };
@@ -2113,7 +2115,7 @@ function defCard(k) {
       <p class="said">${raw ? esc(raw) : 'ولا كلمة'}</p>
       ${why ? `<p class="note">${esc(why)}</p>` : '<p class="note">المايك فتح، بس مفيش كلام اتكتب.</p>'}
       <p class="note">مش مشكلة: اكتب اللي كنت هتقوله، وأنا أقارنه بالتعريف.</p>
-      <textarea id="typein" rows="3" placeholder="اكتب اللي كنت هتقولها…"></textarea>
+      <textarea id="typein" rows="3" placeholder="اكتب اللي كنت هتقوله…"></textarea>
       <div class="row"><button class="btn" id="typecmp">قارني كلامي</button>
         <button class="btn alt small" id="retry2">جرب المايك تاني</button></div>
     </div>`;
@@ -2143,11 +2145,11 @@ function defCard(k) {
     setTimeout(() => { const l = q('#live'); if (l) { try { l.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {} } }, 200);
     const ctl = {};
     window.__recLang = DEF_LANG;
-    const pr = listenLong(45000, ctl, (txt) => {
+    const pr = listenLong(0, ctl, (txt) => {
       const l = q('#live'); if (l) l.textContent = txt || 'بسمعك… اتكلم';
       const hn = q('#lhint');
-      if (hn) hn.textContent = txt ? 'لسه بسمعك… لو خلصت اسكت ثانية، أو اضغط "خلصت".' : 'هكتب اللي بتقوليه هنا وهو بيتكلم.';
-    }, (st) => { const hn = q('#lhint'); if (hn && st === 'again') hn.textContent = 'بسمعك تاني…'; });
+      if (hn) hn.textContent = txt ? 'لسه بسمعك… لما تخلص اضغط "خلصت".' : 'هكتب اللي بتقوله هنا وهو بيتكلم.';
+    }, (st) => { const hn = q('#lhint'); if (hn && st === 'again') hn.textContent = 'بسمعك تاني…'; }, { silenceMs: 0 });
     q('#done2').onclick = () => { try { ctl.stop(); } catch (e) {} };
     const r = await pr;
     window.__recLang = '';
@@ -2179,7 +2181,7 @@ function defCompare(k, mode, said) {
       </div>
     </div>
     <p class="note">قارن كلامك بالكلمات الأساسية في تعريف الكتاب.</p>
-    <div class="row"><button class="btn" id="nxt">تعريف تاني ◀</button><button class="btn alt" id="again">أعيديها بصوتك</button>
+    <div class="row"><button class="btn" id="nxt">تعريف تاني ◀</button><button class="btn alt" id="again">أعدها بصوتك</button>
       <button class="btn alt small" id="cldef">إرجاع التعريف ده من الأول</button></div>`);
   document.getElementById('hear2').onclick = () => speak(defSay(d));
   document.getElementById('again').onclick = () => defCard(k);
