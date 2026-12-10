@@ -6,3 +6,6 @@ Object.assign(window.VOICE||(window.VOICE={}), {"vrkqj6h": [4, 0, 1], "v13qwsp7"
 
 /* U3 L1/L2 book pass: lines rewritten with يعني إيه glosses and printed exercise items added (25 مقاطع) */
 Object.assign(window.VOICE||(window.VOICE={}), {"vp3rt3i": [4, 0, 1], "v1pbrrau": [4, 0, 1], "v12s4ln5": [4, 0, 1], "v1q8rfas": [4, 0, 1], "vapge9v": [4, 0, 1], "v7ep9gb": [4, 0, 1], "v134a8z7": [4, 0, 1], "vj5hkna": [4, 0, 1], "v1h6gyzu": [4, 0, 1], "vphntqk": [4, 0, 1], "vlqveo5": [4, 0, 1], "vb8q79v": [4, 0, 1], "vg2mres": [4, 0, 1], "vzqu2b": [4, 0, 1], "v62q4ck": [4, 0, 1], "v1qrfb39": [4, 0, 1], "vb8twen": [4, 0, 1], "vb9rlfv": [4, 0, 1], "v1w3ux3y": [4, 0, 1], "v13sfglb": [4, 0, 1], "vwxkxr7": [4, 0, 1], "vb1mds3": [4, 0, 1], "vggwrxd": [4, 0, 1], "v1tu02en": [4, 0, 1], "vxq3gex": [4, 0, 1]});
+
+/* تعريف الموقع الجغرافي: التطبيق بينطق الاسم قبل التعريف (hear2) فالمفتاح على النص الكامل */
+Object.assign(window.VOICE||(window.VOICE={}), {"v12n7g3k": [4, 0, 1]});
