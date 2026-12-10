@@ -805,6 +805,7 @@ function lessonParts(id) {
   if (id === 'social-u2l5') { const u = window.U2L5 || {}; return [u.sections, u.segments, u.quiz, u.defs, u.book && u.book.groups]; }
   if (id === 'social-u3l1') { const u = window.U3L1 || {}; return [u.sections, u.segments, u.quiz, u.defs, u.book && u.book.groups]; }
   if (id === 'social-u3l5') { const u = window.U3L5 || {}; return [u.sections, u.segments, u.quiz, u.defs, u.book && u.book.groups]; }
+  if (id === 'social-u3l3') { const u = window.U3L3 || {}; return [u.sections, u.segments, u.quiz, u.defs, u.book && u.book.groups]; }
   if (id === 'social-4') { const l4 = window.L4 || {}; return [l4.sections, l4.segments, l4.quiz, l4.defs, l4.book && l4.book.groups]; }
   if (id === 'arabic-u3l3') { const a = window.AR1 || {}; const ex = window.AR1BOOK || {}; return [a.sections, a.segments, a.quiz, a.defs, (a.book && a.book.groups) || ex.groups || ['-']]; }
   if (id === 'science-1') { const s = window.SCIENCE || {}; return [s.sections, s.segments, s.quiz, s.defs, s.book && s.book.groups]; }
@@ -938,6 +939,7 @@ const VIDEO_DATA = {
   'social-u1l1': () => window.U1L1, 'social-u1l2': () => window.U1L2, 'social-u1l3': () => window.U1L3, 'social-u1l4': () => window.U1L4,
   'social-u2l1': () => window.U2L1, 'social-u2l2': () => window.U2L2, 'social-u2l3': () => window.U2L3, 'social-u2l4': () => window.U2L4, 'social-u2l5': () => window.U2L5,
   'social-u3l1': () => window.U3L1, 'social-u3l2': () => window.U3L2, 'social-u3l5': () => window.U3L5,
+  'social-u3l3': () => window.U3L3,
   'arabic-u3l3': () => window.AR1, 'science-1': () => window.SCIENCE
 };
 function videoPartsOf(lessonId) {
@@ -2386,6 +2388,22 @@ function useLesson(id) {
     CUR = { id: 'social-u3l2', subject: 'social', title: u32.title, short: u32.short, hasMap: true };
     return;
   }
+  const u33 = window.U3L3 || {};
+  if (id === 'social-u3l3' && u33.quiz && u33.quiz.length) {
+    Q = Object.fromEntries(u33.quiz.map(q => [q.id, q]));
+    QLIST = u33.quiz.slice();
+    DEFS = (u33.defs || []).slice();
+    BOOK = u33.book || { groups: [], maps: [] };
+    SECTIONS = u33.sections.slice();
+    SEC = Object.fromEntries(SECTIONS.map(s => [s.id, s]));
+    QSEC = u33.qsec || {};
+    SEGMENTS = u33.segments.slice();
+    MIC = u33.mic || {};
+    PARTS = [];
+    CARDS = u33.cards || {};
+    CUR = { id: 'social-u3l3', subject: 'social', title: u33.title, short: u33.short, hasMap: true };
+    return;
+  }
   const u35 = window.U3L5 || {};
   if (id === 'social-u3l5' && u35.quiz && u35.quiz.length) {
     Q = Object.fromEntries(u35.quiz.map(q => [q.id, q]));
@@ -2446,7 +2464,7 @@ function useLesson(id) {
     CUR = { id: TERRAIN.id, subject: TERRAIN.subject, title: TERRAIN.title, short: TERRAIN.short, hasMap: true };
   }
 }
-function defsOf(id) { const sci = window.SCIENCE || {}; if (id === 'science-1') return sci.defs || []; const u = { 'social-u3l5': window.U3L5 }[id]; return (u && u.defs) || (L3.defs || []); }
+function defsOf(id) { const sci = window.SCIENCE || {}; if (id === 'science-1') return sci.defs || []; const u = { 'social-u3l5': window.U3L5, 'social-u3l3': window.U3L3 }[id]; return (u && u.defs) || (L3.defs || []); }
 function saveTest(t) { const s = store(); if (!s.tests) s.tests = []; s.tests.push(t); s.tests = s.tests.slice(-12); saveStore(); }
 function removeTest(i) {
   const s = store();
@@ -3089,6 +3107,7 @@ function sectionsOf(lid) {
   if (lid === 'social-u3l1' && window.U3L1) return window.U3L1.sections || [];
   if (lid === 'social-u3l2' && window.U3L2) return window.U3L2.sections || [];
   if (lid === 'social-u3l5' && window.U3L5) return window.U3L5.sections || [];
+  if (lid === 'social-u3l3' && window.U3L3) return window.U3L3.sections || [];
   if (lid === 'social-4' && window.L4) return window.L4.sections || [];
   if (lid === 'science-1' && window.SCIENCE) return window.SCIENCE.sections || [];
   if (window.TERRAIN && window.TERRAIN.sections) return window.TERRAIN.sections || [];
