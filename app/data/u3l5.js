@@ -10,13 +10,13 @@ window.U3L5 = {
   hasMap: true,
   ready: false,
   video: 'media/u3l5_p0.mp4',
-  videoParts: [],
+  videoParts: ['media/u3l5_s1.mp4', 'media/u3l5_s2.mp4', 'media/u3l5_s3.mp4', 'media/u3l5_s4.mp4', 'media/u3l5_s5.mp4'],
   sections: [
-    { id: 'r1', name: 'المعالم التاريخية في مصر', page: 181 },
-    { id: 'r2', name: 'نماذج من معالمنا', page: 182 },
-    { id: 'r3', name: 'أهمية المعالم التاريخية', page: 183 },
-    { id: 'r4', name: 'الحفاظ على معالمنا التاريخية', page: 183 },
-    { id: 'r5', name: 'التكنولوجيا ومعالم الدول', page: 184 }
+    { id: 'r1', name: 'المعالم التاريخية في مصر', page: 181 , img: 'img/u3l5_c1.jpg' },
+    { id: 'r2', name: 'نماذج من معالمنا', page: 182 , img: 'img/u3l5_c4.jpg' },
+    { id: 'r3', name: 'أهمية المعالم التاريخية', page: 183 , img: 'img/u3l5_c7.jpg' },
+    { id: 'r4', name: 'الحفاظ على معالمنا التاريخية', page: 183 , img: 'img/u3l5_c8.jpg' },
+    { id: 'r5', name: 'التكنولوجيا ومعالم الدول', page: 184 , img: 'img/u3l5_c9.jpg' }
   ],
   cards: {
     c1: {
