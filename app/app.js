@@ -899,7 +899,6 @@ function intro(lessonId) {
     <div class="row"><button class="btn" id="go">يلا نبدأ ◀</button></div>
   </div>
   <div class="grid">
-    <button class="tile" data-o="video"><h3>شرح الدرس بالفيديو</h3><p>${vids.length ? AR(vids.length) + ' أجزاء فيديو ورا بعض' : 'الفيديو لسه مش جاهز'}</p></button>
     <button class="tile" data-o="defs"><h3>التعريفات بصوتك</h3><p>${AR(DEFS.length)} تعريف تحفظهم بالتسميع</p></button>
     <button class="tile" data-o="sections"><h3>ابدأ من جزء معيّن</h3><p>تختار الجزء اللي عايز تراجعه</p></button>
     <button class="tile" data-o="quick"><h3>اختبار سريع</h3><p>${AR(8)} أسئلة عشوائية من الدرس</p></button>
