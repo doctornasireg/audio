@@ -804,6 +804,7 @@ function lessonParts(id) {
   if (id === 'social-u2l4') { const u = window.U2L4 || {}; return [u.sections, u.segments, u.quiz, u.defs, u.book && u.book.groups]; }
   if (id === 'social-u2l5') { const u = window.U2L5 || {}; return [u.sections, u.segments, u.quiz, u.defs, u.book && u.book.groups]; }
   if (id === 'social-u3l1') { const u = window.U3L1 || {}; return [u.sections, u.segments, u.quiz, u.defs, u.book && u.book.groups]; }
+  if (id === 'social-u3l5') { const u = window.U3L5 || {}; return [u.sections, u.segments, u.quiz, u.defs, u.book && u.book.groups]; }
   if (id === 'social-4') { const l4 = window.L4 || {}; return [l4.sections, l4.segments, l4.quiz, l4.defs, l4.book && l4.book.groups]; }
   if (id === 'arabic-u3l3') { const a = window.AR1 || {}; const ex = window.AR1BOOK || {}; return [a.sections, a.segments, a.quiz, a.defs, (a.book && a.book.groups) || ex.groups || ['-']]; }
   if (id === 'science-1') { const s = window.SCIENCE || {}; return [s.sections, s.segments, s.quiz, s.defs, s.book && s.book.groups]; }
