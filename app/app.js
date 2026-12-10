@@ -1273,11 +1273,20 @@ function checkpoint(seg) {
   else quizCheckpoint(seg);
 }
 
+// التغذية الراجعة بتتنطق بصوت مسجّل بس. مفيش تسجيل = بتتكتب على الشاشة وخلاص،
+// عشان ما نسمعش صوت الجهاز بالفصحى في أي تمرين.
+function speakFb(t) {
+  const txt = String(t == null ? '' : t).trim();
+  if (!txt) return { ok: false, reason: 'empty' };
+  if (hasClip(txt)) return speak(txt);
+  stopSpeak();
+  return { ok: false, reason: 'noclip' };
+}
 function feedback(p, text) {
   p.insertAdjacentHTML('beforeend', `<div class="fb">${teacherSays(esc(text))}<div class="row" style="margin-top:12px"><button class="btn" id="nx">كمّل ◀</button></div></div>`);
   document.getElementById('nx').onclick = () => { stopSpeak(); next(); };
   document.getElementById('nx').scrollIntoView({ block: 'end', behavior: 'smooth' });
-  speak(text);
+  speakFb(text);
 }
 
 /* ---------- الميكروفون ----------
@@ -1490,7 +1499,7 @@ function runQuestion(q, qa, fb, done) {
     if (answered) return; answered = true;
     const why = qReason(q);
     fb.innerHTML = `<div>${teacherSays((ok ? 'برافو! ' : 'مفيش مشكلة، خلّينا نفهمها سوا. ') + esc(why))}</div>`;
-    speak(((ok ? 'برافو! ' : 'مفيش مشكلة. ') + why));
+    speakFb(((ok ? 'برافو! ' : 'مفيش مشكلة. ') + why));
     fb.scrollIntoView({ block: 'center', behavior: 'smooth' });
     done({ correct: ok && attempts === 0, solved: ok, answer: answerText, rightText, wrong });
   };
@@ -1563,7 +1572,7 @@ function finish() {
   document.getElementById('defs2').onclick = () => defsHome();
   document.getElementById('tests').onclick = () => testsHome();
   document.getElementById('rev2').onclick = () => reviewPage();
-  speak('برافو! خلّصت الدرس.');
+  speakFb('برافو! خلّصت الدرس.');
 }
 
 function endSession(abandon) {
@@ -1809,10 +1818,24 @@ function arNorm(t) {
     .replace(/[^\u0621-\u064Aa-z0-9\s]/g, ' ')
     .replace(/\s+/g, ' ').trim();
 }
-function arStem(w) {
+// بنشيل السوابق اللي بتتعلق بالكلمة (و، ف، ب، ك، ل، ال) بأي ترتيب، عشان
+// «والشرق» تتطابق مع «الشرق» ومع «شرق»، و«بالشمال» مع «شمال».
+function arStrip(w) {
   let x = w;
-  if (x.length > 4 && x.startsWith('ال')) x = x.slice(2);
-  if (x.length > 3 && x.startsWith('و')) x = x.slice(1);
+  for (let n = 0; n < 3; n++) {
+    let y = x;
+    if (x.length > 4 && /^(و|ف)ال/.test(x)) y = x.slice(1);
+    else if (x.length > 4 && /^(ب|ك|ل)ال/.test(x)) y = x.slice(1);
+    else if (x.length > 4 && x.startsWith('لل')) y = x.slice(2);
+    else if (x.length > 3 && x.startsWith('ال')) y = x.slice(2);
+    else if (x.length >= 5 && /^(و|ف)/.test(x)) y = x.slice(1);
+    if (y === x) break;
+    x = y;
+  }
+  return x;
+}
+function arStem(w) {
+  let x = arStrip(w);
   if (x.length > 4 && (x.endsWith('ها') || x.endsWith('هم'))) x = x.slice(0, -2);
   if (x.length > 4 && x.endsWith('ات')) x = x.slice(0, -1);
   if (x.length > 3 && x.endsWith('ه')) x = x.slice(0, -1);
@@ -1856,7 +1879,7 @@ function isOpp(a, b) {
   return false;
 }
 function wordsOf(t) {
-  return arNorm(t).split(' ').filter(Boolean).map((w) => { const b2 = (w.length > 3 && w.startsWith('ال')) ? w.slice(2) : w; return AR_NUM[w] || AR_NUM[b2] || w; });
+  return arNorm(t).split(' ').filter(Boolean).map((w) => { const b2 = arStrip(w); return AR_NUM[w] || AR_NUM[b2] || w; });
 }
 // بنطلع «الأفكار الأساسية» من التعريف: كلمة معناه، من غير حشو، ومن غير تكرار
 function defIdeas(refTxt) {
@@ -2009,7 +2032,7 @@ function diffCard(saidTxt, refTxt, refEn) {
   const chips = d.ideas.map((i) => `<span class="idea ${i.covered ? 'ok' : i.opposed ? 'bad' : 'miss'}">${i.covered ? '✔ ' : i.opposed ? '✕ ' : '• '}${esc(i.label)}</span>`).join(' ');
   const hasOpp = d.ideas.some((i) => i.opposed);
   const verdict = d.pass ? 'تمام ✔ المعنى وصل' : hasOpp ? 'قربت… بس في حتة مقلوبة' : d.partial ? 'قربت… ناقصك شوية' : 'خلّينا نبنيها مع بعض';
-  const spoken = d.pass ? 'برافو! المعنى وصل.' : (miss.length ? 'قربت. ناقصك: ' + miss.slice(0, 4).join('، ') + '.' : 'خلينا نعيدها مع بعض.');
+  const spoken = d.pass ? 'برافو! المعنى وصل.' : hasOpp ? 'قربت. بس في حتة مقلوبة، راجعها في التعريف.' : (miss.length ? 'قربت. بص على الكلمات اللي لسه ناقصة تحت.' : 'خلينا نعيدها مع بعض.');
   return `<div class="diff ${d.pass ? 'good' : 'mid'}">
     <p class="verdict">${verdict}</p>
     <div class="ideas">${chips}</div>
@@ -2077,7 +2100,7 @@ function defCard(k) {
     const box = q('#dres');
     if (!box) return defCompare(k, 'voice', raw);
     box.innerHTML = diffCard(raw, d.def, d.defEn) + `<div class="row"><button class="btn" id="cont">كمّل ◀</button><button class="btn alt small" id="retry">أعيديها</button></div>`;
-    try { const sp = box.querySelector('.say'); if (sp) speak(sp.getAttribute('data-say')); } catch (e) {}
+    try { const sp = box.querySelector('.say'); if (sp) speakFb(sp.getAttribute('data-say')); } catch (e) {}
     q('#cont').onclick = () => { Meter.stop(); defCompare(k, 'voice', raw); };
     q('#retry').onclick = () => { q('#dres').innerHTML = ''; q('#dm').click(); };
     try { box.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {}
@@ -2835,7 +2858,7 @@ function mapRun(m) {
       <div class="opts">${opts.map((o, i) => `<button class="opt" data-k="${i}">${esc(o)}</button>`).join('')}</div>
       <div id="fb"></div></div>`);
     document.getElementById('back').onclick = mapHome;
-    speak('المكان المعلّم على الخريطة معناه إيه؟');
+    speakFb('المكان المعلّم على الخريطة معناه إيه؟');
     const btns = [...document.querySelectorAll('.opt')];
     btns.forEach(b => b.onclick = () => {
       const i = Number(b.dataset.k); const ok = opts[i] === right;
@@ -2874,7 +2897,7 @@ function examAll(n, pool, label) {
     document.getElementById('back').onclick = testsHome;
     document.getElementById('back2').onclick = testsHome;
     document.getElementById('again').onclick = () => examAll();
-    speak((solved === qs.length ? 'برافو! كل الإجابات صح.' : 'خلصنا. نشوف اللي محتاج مراجعة سوا.'));
+    speakFb((solved === qs.length ? 'برافو! كل الإجابات صح.' : 'خلصنا. نشوف اللي محتاج مراجعة سوا.'));
   };
 
   const navHTML = (done) => `<div class="row" style="margin-top:14px;justify-content:space-between">
