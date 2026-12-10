@@ -131,7 +131,7 @@
       var hasWritten = !!(rec.defs || rec.recall || rec.mcqs || rec.case || (window.SUMMARIES && window.SUMMARIES[c.num]));
       var sub = rec.voice ? 'Voice explanation ready' : (hasWritten ? 'Written side ready' : 'Not built yet');
       var card = pickCard(c.num, c.title, sub, '#/c/' + c.num);
-      if (mergedParts(rec).length) card.querySelector('h3').appendChild(starEl(null));
+      if (rec.star) card.querySelector('h3').appendChild(starEl(null));
       pick.appendChild(card);
     });
     app.appendChild(pick);
@@ -635,7 +635,7 @@
     var pick = el('div', 'pick');
     var list = parts(rec, num);
     list.forEach(function (p) {
-      pick.appendChild(menuBtn(PART_TITLES[p[0]], p[1], '#/c/' + num + '/' + p[0], mergedPages(rec, p[0])));
+      pick.appendChild(menuBtn(PART_TITLES[p[0]], p[1], '#/c/' + num + '/' + p[0], rec.star ? mergedPages(rec, p[0]) : null));
     });
     if (!list.length) pick.appendChild(el('p', 'note', 'Nothing is built for this chapter yet.'));
     app.appendChild(pick);
