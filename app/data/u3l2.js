@@ -8,9 +8,9 @@ window.U3L2 = {
   video: 'media/u3l2_p0.mp4',
   videoParts: ['media/u3l2_p0.mp4', 'media/u3l2_p1.mp4'],
   sections: [
-    { id: 'r1', name: 'توزيع اليابس والماء على الكرة الأرضية', page: 144 },
+    { id: 'r1', name: 'توزيع اليابس والماء على الكرة الأرضية', page: 144, img: 'img/u3l2_c1.jpg' },
     { id: 'r2', name: 'قارات العالم والمحيطات', page: 145 },
-    { id: 'r3', name: 'موقع مصر الجغرافي وأهميته', page: 146 },
+    { id: 'r3', name: 'موقع مصر الجغرافي وأهميته', page: 146, img: 'img/u3l2_c7.jpg' },
     { id: 'r4', name: 'حدود مصر والجيش المصري', page: 147 }
   ],
   cards: {

@@ -8,10 +8,10 @@ window.U3L1 = {
   video: 'media/u3l1_p0.mp4',
   videoParts: ['media/u3l1_p0.mp4', 'media/u3l1_p1.mp4'],
   sections: [
-    { id: 'r1', name: 'علم مصر وألوانه', page: 134 },
+    { id: 'r1', name: 'علم مصر وألوانه', page: 134, img: 'img/u3l1_c1.jpg' },
     { id: 'r2', name: 'أماكن وجود العلم وواجبنا نحوه', page: 134 },
     { id: 'r3', name: 'النشيد الوطني', page: 135 },
-    { id: 'r4', name: 'تطور شكل العلم عبر الزمن', page: 137 }
+    { id: 'r4', name: 'تطور شكل العلم عبر الزمن', page: 137, img: 'img/u3l1_c8.png' }
   ],
   cards: {
     c1: {
