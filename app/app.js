@@ -51,7 +51,7 @@ const SUBJECTS = [
     { id: 'social-u3l2', n: 2, unit: 'u3', title: 'مصر على خريطة العالم', ready: true },
     { id: 'social-3', n: 3, unit: 'u3', title: 'تضاريس أرضنا الجميلة', ready: true },
     { id: 'social-4', n: 4, unit: 'u3', title: 'ثروات مصر الطبيعية والبشرية', ready: true },
-    { id: 'social-u3l5', n: 5, unit: 'u3', title: 'المعالم التاريخية في مصر' },
+    { id: 'social-u3l5', n: 5, unit: 'u3', title: 'المعالم التاريخية في مصر', ready: true },
   ] },
   { id: 'arabic', name: 'اللغة العربية', icon: IC.book(72), units: [{ id: 'u3', name: 'الوحدة الثالثة: القراءة' }], lessons: [
     { id: 'arabic-u3l3', n: 3, unit: 'u3', title: 'أفعال صغيرة وتأثيرات كبيرة', ready: true },
