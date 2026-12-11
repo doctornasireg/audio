@@ -1,20 +1,20 @@
-/* Chapter 1 - Admission and discharge protocol, built from the book pages 13 to 17.
+/* Chapter 1 - Admission and discharge protocol, built from the book pages 11 to 16, PDF numbering.
    Definitions are the book's own sentences, word for word, with the page they come from. */
 
 window.CH1S_DEFS = [
-  { term: "Admission to intermediate care after head injury", page: "p13",
+  { term: "Admission to intermediate care after head injury", page: "p12",
     text: "Acute traumatic brain injury patients who have a Glasgow Coma Scale above 9 but require frequent monitoring for signs of neurologic deterioration" },
-  { term: "Discharge criterion 1", page: "p16",
+  { term: "Discharge criterion 1", page: "p15",
     text: "Patient not on any support or intervention (or unlikely to need them in the next 24 hours) that cannot be provided in the ward. This includes equipment and nurse staffing issues." },
-  { term: "Discharge criterion 2", page: "p16",
+  { term: "Discharge criterion 2", page: "p15",
     text: "Low likelihood of deterioration in the next 24 hours. For long-stay patients and those with low systemic reserve, the duration should be extended to 48 hours or more." },
-  { term: "Discharge criterion 3", page: "p16",
+  { term: "Discharge criterion 3", page: "p15",
     text: "Supplemental inspired oxygen concentration <50%" },
-  { term: "Discharge criterion 4", page: "p16",
+  { term: "Discharge criterion 4", page: "p15",
     text: "Hemodynamically stable; any fluid losses should be at a rate manageable in the ward environment" },
-  { term: "Discharge criterion 6", page: "p16",
+  { term: "Discharge criterion 6", page: "p15",
     text: "The admission etiological factor is under control or not significant any more" },
-  { term: "Discharge with treatment withdrawn", page: "p16",
+  { term: "Discharge with treatment withdrawn", page: "p15",
     text: "Patients in whom treatment has been withdrawn and only need basic nursing care and drugs for comfort" }
 ];
 
