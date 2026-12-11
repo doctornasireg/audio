@@ -2617,11 +2617,38 @@ function bookGroup(g, startK) {
   endSession(true); stopSpeak();
   const results = [];
   let k = Math.max(0, Number(startK) || 0);
+  // سؤال مالوش بدائل من نفس النوع: بنعرض السؤال بس، والإجابة تبان بزر «أظهر الإجابة»
+  const drawReveal = () => {
+    const item = g.items[k];
+    h(`<div class="top"><h3>${esc(g.title)}</h3><button class="btn alt small" id="back">رجوع ↩</button></div>
+    <div class="bar"><i style="width:${Math.round(k * 100 / g.items.length)}%"></i></div>
+    <div class="cp">
+      <span class="tag">${AR(k + 1)} من ${AR(g.items.length)}</span>
+      ${qlineHTML({ text: item.en ? item.q : (isLatin(item.q) ? '' : item.q), en: item.en || (isLatin(item.q) ? item.q : '') })}
+      <div id="rev" style="margin-top:14px"></div>
+      <div class="row" style="justify-content:center;margin-top:14px"><button class="btn" id="show">أظهر الإجابة</button></div>
+    </div>`);
+    document.getElementById('back').onclick = bookHome;
+    speak(bookSay(item));
+    document.getElementById('show').onclick = () => {
+      const rev = document.getElementById('rev');
+      const sb = document.getElementById('show');
+      if (sb) { sb.disabled = true; sb.style.display = 'none'; }
+      results.push({ q: item.q, answer: '', right: item.a, ok: true });
+      rev.innerHTML = `<div class="card"><p>${esc(item.a || '')}</p></div>
+        <div class="fb">${teacherSays(esc(item.w || item.a))}<div class="row" style="margin-top:12px"><button class="btn" id="nx">${k + 1 >= g.items.length ? 'خلصنا' : 'التالي ◀'}</button></div></div>`;
+      document.getElementById('nx').onclick = () => { k++; draw(); };
+      document.getElementById('nx').scrollIntoView({ block: 'end', behavior: 'smooth' });
+      speak(item.sayA || item.w || item.a);
+    };
+  };
   const draw = () => {
     if (k >= g.items.length) return bookSummary(g, results);
     remember('bookGroup', [g.id, k]);
     const item = g.items[k];
     const { options, right, optionsEn: optsEn } = bookChoices(g, item);
+    // «ما المقصود بـ؟» مش تمرين اختيار: السؤال بس، والإجابة تبان بزر «أظهر الإجابة»
+    if (/المقصود/.test(g.title || '') || options.length < 2) return drawReveal();
     const multi = options.length > 4;
     h(`<div class="top"><h3>${esc(g.title)}</h3><button class="btn alt small" id="back">رجوع ↩</button></div>
     <div class="bar"><i style="width:${Math.round(k * 100 / g.items.length)}%"></i></div>
