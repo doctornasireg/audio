@@ -182,3 +182,9 @@ window.CH17S_CASE = {
       ]}
   ]
 };
+
+/* The same thresholds as the book's own Figure 17-2 on printed page 158, kept beside the
+   text on page 155 rather than merged into it. */
+window.CH17S_DEFS.push(
+  { term: "The thresholds in Figure 17-2", page: "p158, Figure 17-2",
+    text: "Acidemia pH < 7.35. PCO2 >45 mmHg. HCO3 <22 mmol/L. Alkalemia pH > 7.45. PCO2 <36 mmHg. HCO3 >26 mmol/L. Serum anion gap=Na-(Cl+HCO3)=12. Anion gap \u2264 12. Anion gap > 12." });
