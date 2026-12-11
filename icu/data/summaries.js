@@ -3306,7 +3306,7 @@ window.SUMMARIES = {
 13: {
   style: "flow",
   map: { c: "Acute Respiratory Distress Syndrome", b: [
-    { t: "The definition, in four rows", l: ["Timing: within one week of a known clinical insult", "Imaging: bilateral effusion not explained by pleural effusion or lung collapse", "Origin of edema: not cardiac failure or fluid overload, echocardiography to exclude it", "Hypoxemia: the PaO2/FiO2 ratio on PEEP of 5 or more"] },
+    { t: "The definition, in four rows", l: ["Timing: within one week of a known clinical insult", "Imaging: bilateral opacities not explained by effusions, lobar or lung collapse, or nodules", "Origin of edema: not cardiac failure or fluid overload, echocardiography to exclude it", "Hypoxemia: the PaO2/FiO2 ratio on PEEP of 5 or more"] },
     { t: "Three grades", l: ["Mild 201 to 300, NIV or CPAP PEEP 5 or more, or HFNO above 30 L/min", "Moderate 101 to 200 with PEEP 5 or more", "Severe 100 or less with PEEP 5 or more", "SpO2/FiO2 315 or less with SpO2 97% or less"] },
     { t: "Two halves of management", l: ["Ventilatory and non-ventilatory", "The guideline is Figure 13-2", "No mode has a survival benefit; the goal matters, not the mode"] },
     { t: "Body weight first", l: ["Ideal: male 50 + 0.91 [height - 152.4], female 45.5 + 0.91 [height - 152.4]", "Predicted: male height - 100, female height - 105", "Tidal volume 6 mL/kg of that weight, never the actual weight"] },

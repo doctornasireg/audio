@@ -25,6 +25,10 @@ window.SPINE_V3 = {
     { num: 13, id: "ards", title: "Acute Respiratory Distress Syndrome (ARDS)", page: 118 },
     { num: 14, id: "copd", title: "COPD management", page: 128 },
     { num: 15, id: "weaning", title: "Weaning/liberation from mechanical ventilation", page: 134 },
+    /* Two topics the printed respiratory chapter carries and this spine had no home for.
+       page is the printed page of the pages they were built from, kept as provenance only. */
+    { num: 70, id: "asthma", title: "Acute severe asthma", page: 138 },
+    { num: 71, id: "bronchopleural-fistula", title: "Bronchopleural fistula", page: 141 },
   ] },
   { n: 4, title: "Acute kidney injury and acid base balance", page: 141, chapters: [
     { num: 16, id: "aki", title: "Acute kidney injury protocol", page: 142 },

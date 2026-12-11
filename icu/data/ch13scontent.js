@@ -5,7 +5,7 @@ window.CH13S_DEFS = [
   { term: "ARDS, timing", page: "p118",
     text: "Within one week of known clinical insult" },
   { term: "ARDS, chest imaging", page: "p118",
-    text: "Bilateral effusion not fully explained by pleural effusion or lung collapse" },
+    text: "Bilateral opacities, not fully explained by effusions, lobar or lung collapse, or nodules" },
   { term: "ARDS, origin of edema", page: "p118",
     text: "Respiratory failure not explained by cardiac failure or fluid overload. Need objective assessment: echocardiography to exclude cardiogenic causes" },
   { term: "Mild ARDS", page: "p118",
@@ -26,7 +26,7 @@ window.CH13S_DEFS = [
 
 window.CH13S_RECALL = [
   { q: "What are the four rows of the ARDS definition in Table 13-1?",
-    a: "Timing, chest imaging, origin of edema, and hypoxemia. Timing is within one week of known clinical insult. Chest imaging is bilateral effusion not fully explained by pleural effusion or lung collapse. Origin of edema is respiratory failure not explained by cardiac failure or fluid overload, with a need for objective assessment by echocardiography to exclude cardiogenic causes. Hypoxemia is graded by the PaO2/FiO2 ratio, and there is a second row for the SpO2/FiO2 ratio." },
+    a: "Timing, chest imaging, origin of edema, and hypoxemia. Timing is within one week of known clinical insult. Chest imaging is bilateral opacities, not fully explained by effusions, lobar or lung collapse, or nodules. Origin of edema is respiratory failure not explained by cardiac failure or fluid overload, with a need for objective assessment by echocardiography to exclude cardiogenic causes. Hypoxemia is graded by the PaO2/FiO2 ratio, and there is a second row for the SpO2/FiO2 ratio." },
   { q: "What are the three grades of hypoxemia and their numbers?",
     a: "Mild is 201 to 300 with NIV or CPAP PEEP of 5 cmH2O or more, or HFNO more than 30 L per minute. Moderate is 101 to 200 with PEEP 5 cmH2O or more. Severe is 100 or less with PEEP 5 cmH2O or more. The SpO2/FiO2 row is 315 or less with SpO2 97% or less." },
   { q: "How is the management of ARDS divided, and what illustrates it?",
