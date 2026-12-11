@@ -3453,9 +3453,9 @@ window.SUMMARIES = {
     { t: "Oxygen", l: ["Target saturation 88 to 92% or PaO2 60 to 70 mm Hg", "Venturi mask for titrating FiO2", "A high FiO2 is not needed", "Not corrected on 4 L or 35%: think embolism, ARDS, edema, severe pneumonia", "Adequate oxygenation even if the CO2 rises"] },
     { t: "Drugs", l: ["Albuterol 2.5 mg in 3 mL or 4 to 8 inhalations", "Ipratropium 500 micrograms or 4 to 8 inhalations every four hours", "Methylprednisolone 60 to 125 mg IV every 6 to 12 hours", "Steroids 5 to 14 days, stopped not tapered if recovered", "No benefit: N-acetylcysteine, aminophylline and theophylline, nebulized magnesium"] },
     { t: "NIV", l: ["Contraindicated: severe impaired consciousness, cannot clear secretions or protect the airway, high aspiration risk", "Bilevel when pH 7.35 or less, PaCO2 above 45, rate above 20 to 24 despite therapy", "Start 8 inspiratory and 3 expiratory, up to 15 inspiratory", "Gas after two hours: worse or pH below 7.25 means intubate"] },
-    { t: "Early phase, passive", l: ["Objective: prevent dynamic hyperinflation", "Do not normalize the blood gases", "Tidal volume 6 to 8 mL/kg", "Rate 8 to 15, flow around 60 L/min", "Inspiratory time 0.6 to 1.0 sec", "Plateau 30 or less (Figure 44)", "PEEP 5 to 10 cmH2O to counterbalance auto-PEEP", "AutoPEEP by inspiratory or expiratory hold"] },
+    { t: "Early phase, passive", l: ["Objective: prevent dynamic hyperinflation", "Do not normalize the blood gases", "Tidal volume 6 to 8 mL/kg", "Rate 12, constant flow 60 to 90 L/min", "I:E 1:4 to 1:6", "Plateau 28 cmH2O or less", "PEEP 5 cmH2O or less", "AutoPEEP by inspiratory or expiratory hold"] },
     { t: "Late phase, active", l: ["Objective: least work of breathing, limit ineffective triggering", "Switch to pressure support", "PEEP about 80% of intrinsic PEEP", "Ineffective triggering: support down to tidal volume about 6 mL/kg", "Raise expiratory sensitivity to shorten inspiration"] },
-    { t: "Weaning", l: ["Facilitative NIV: after repeated failed breathing trials", "Preventive NIV: immediately after extubation", "High flow nasal oxygen between NIV sessions", "Figure 47: trial, then preventive or facilitative, monitor, failure means intubate"] }
+    { t: "Weaning", l: ["Facilitative NIV: after repeated failed breathing trials", "Preventive NIV: immediately after extubation", "High flow nasal oxygen between NIV sessions", "Figure 14-2: trial, then preventive or facilitative, monitor, failure means intubate"] }
   ] },
   blocks: [
    {
@@ -3562,7 +3562,7 @@ window.SUMMARIES = {
        "Constant flow 60 to 90 L/min",
        "I:E 1:4 to 1:6",
        "Plateau 28 cmH2O or less",
-       "PEEP 5 to 10 cmH2O to counterbalance auto-PEEP",
+       "PEEP 5 cmH2O or less",
        "AutoPEEP by inspiratory or expiratory hold"
       ]
      },
@@ -3584,7 +3584,7 @@ window.SUMMARIES = {
      "Preventive non-invasive ventilation immediately after extubation",
      "Facilitative non-invasive ventilation after repeated failed breathing trials",
      "High flow nasal oxygen between sessions",
-     "Figure 47: trial, then preventive or facilitative, then monitor, and failure means intubate"
+     "Figure 14-2: trial, then preventive or facilitative, then monitor, and failure means intubate"
     ]
    }
   ]
