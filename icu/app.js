@@ -64,7 +64,7 @@
   }
   function starEl(pages) {
     var s = el('span', 'star', '\u2605');
-    s.title = pages && pages.length ? 'Additional material, page ' + pages.join(', ') : 'Additional material';
+    s.title = pages && pages.length ? 'Additional material, printed page ' + pages.join(', ') : 'Additional material';
     return s;
   }
 
@@ -587,7 +587,7 @@
     var h = el('h3', null, esc(label));
     if (pages) h.appendChild(starEl(pages));
     body.appendChild(h);
-    if (sub) body.appendChild(el('span', 'sub', sub + (pages ? ' \u00B7 p. ' + pages.join(', ') : '')));
+    if (sub) body.appendChild(el('span', 'sub', sub + (pages ? ' \u00B7 printed p. ' + pages.join(', ') : '')));
     b.appendChild(body);
     b.appendChild(el('span', 'chev', '\u203A'));
     b.addEventListener('click', function () { location.hash = href; });
