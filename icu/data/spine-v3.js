@@ -1,7 +1,9 @@
-/* ICU for Study, 3rd edition spine, read from the book's own table of contents (front matter pages 6 to 9).
+/* ICU for Study book spine, read from the book's own table of contents (front matter pages 6 to 9).
    16 sections, 63 chapters, chapter numbers and start pages exactly as the book prints them,
    plus section 17, added by his ruling: the six topics this edition does not print, kept as they are and starred as old only.
-   This is the spine the app is being rebuilt on. Nothing live reads it yet: it is switched on with SPINE_V3_ON.
+   This is the spine the app runs on: window.SPINE_V3_ON at the foot of this file is true, and
+   app.js reads these sections instead of window.SECTIONS. Chapter titles, numbers and start pages
+   on screen come from here; the written content for each chapter still comes from window.CONTENT.
    id is permanent: content, audio and stars hang off it, never off the chapter number. */
 window.SPINE_V3 = {
   sections: [
@@ -114,4 +116,4 @@ window.SPINE_V3 = {
   ] },
   ]
 };
-window.SPINE_V3_ON = true;    // flipped on the parent's confirmation: the app now runs on the 3rd edition numbering
+window.SPINE_V3_ON = true;    // flipped on: the app now runs on the book's own chapter numbering
