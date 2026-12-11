@@ -1,15 +1,14 @@
-/* Chapter 9 - Anaphylactic shock, built from the photographed pages 105 to 107.
-   Definitions are the book's own sentences, word for word, with the page they come from.
-   Pages 103 and 104 were not photographed and the rest of the chapter is still to come. */
+/* Chapter 9 - Anaphylactic shock, built from the book pages 86 to 88 (printed page numbers).
+   The definition and Table 9-1 criteria are on page 86; Figure 9-1 is on page 87; page 88 is the reference list. */
 
 window.CH9_DEFS = [
-  { term: "When anaphylaxis is highly likely", page: "p106",
+  { term: "When anaphylaxis is highly likely", page: "p86",
     text: "Anaphylaxis is highly likely when any one of the following three criteria is fulfilled" },
-  { term: "First criterion", page: "p106",
+  { term: "First criterion", page: "p86",
     text: "Acute onset of an illness (minutes to several hours) with involvement of the skin, mucosal tissue, or both (e.g., generalized urticaria, itching or flushing, swollen lips/tongue/uvula) and at least one of the following: a) Respiratory compromise (e.g., dyspnea, wheeze/bronchospasm, stridor, reduced PEF, hypoxemia) b) Reduced blood pressure or associated symptoms of end-organ dysfunction (e.g. hypotonia, collapse, syncope, incontinence)" },
-  { term: "Second criterion", page: "p106",
+  { term: "Second criterion", page: "p86",
     text: "Two or more of the following that occur rapidly after exposure to a likely allergen for that patient (minutes to several hours): a) Involvement of the skin-mucosal tissue (e.g., generalized urticaria, itch/flush, swollen lips/tongue/uvula) b) Respiratory compromise (e.g., dyspnea, wheeze/bronchospasm, stridor, reduced PEF, hypoxemia) c) Reduced blood pressure or associated symptoms (e.g., hypotonia collapse, syncope, incontinence) d) Persistent gastrointestinal symptoms (e.g., crampy abdominal pain, vomiting)" },
-  { term: "Third criterion", page: "p106",
+  { term: "Third criterion", page: "p86",
     text: "Reduced blood pressure after exposure to known allergen for that patient (minutes to several hours) a) Infants and children: low systolic blood pressure (age-specific) or >30% decrease in systolic blood pressure b) Adults: systolic blood pressure of <90 mm Hg or >30% decrease from that person's baseline" }
 ];
 
