@@ -15,9 +15,9 @@ window.CH10S_DEFS = [
   { term: "The P/F ratio", page: "p91",
     text: "Ratio of PaO2 to FiO2" },
   { term: "Type I respiratory failure", page: "p98",
-    text: "Type I respiratory failure PaO2<60 mmHg" },
+    text: "Type I respiratory failure PaO2<60 mmHg (Figure 10-5)" },
   { term: "Type II respiratory failure", page: "p98",
-    text: "Type II respiratory failure PaCO2>50 mmHg" }
+    text: "Type II respiratory failure PaCO2>50 mmHg (Figure 10-5)" }
 ];
 
 window.CH10S_RECALL = [
