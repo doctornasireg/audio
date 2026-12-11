@@ -1,18 +1,18 @@
-/* Chapter 4 - Fluid resuscitation, the fluid responsiveness part, built from the photographed pages 66 to 71.
+/* Chapter 4 - Fluid resuscitation, the fluid responsiveness part, built from the PDF pages 35 to 50. Two definitions carry no page number because the sentence could not be found on the pages the PDF has: page 36 is missing from the scan.
    Definitions are the book's own sentences, word for word, with the page they come from. */
 
 window.CH4S_DEFS = [
-  { term: "Fluid responsiveness", page: "p66",
+  { term: "Fluid responsiveness", page: "",
     text: "Fluid responsiveness (FR) is defined as the ability of the left ventricle to increase its stroke volume (SV) in response to fluid administration" },
-  { term: "Dynamic resuscitation markers", page: "p66",
+  { term: "Dynamic resuscitation markers", page: "p35",
     text: "Dynamic resuscitation markers induce a change in cardiac preload and observe the resulting effect on stroke volume or cardiac output." },
-  { term: "Pulse pressure variation", page: "p66",
+  { term: "Pulse pressure variation", page: "p35",
     text: "Pulse pressure variation (PPV) refers to the difference between the maximum (PPmax) and minimum (PPmin) pulse pressure divided by their means over a single mechanical breath." },
-  { term: "Stroke volume variation", page: "p66",
+  { term: "Stroke volume variation", page: "p35",
     text: "Stroke volume variation (SVV) refers to the difference between the maximum (SVmax) and minimum (SVmin) stroke volume divided by their means volume over a single mechanical breath." },
-  { term: "Fluid challenge tests", page: "p67",
+  { term: "Fluid challenge tests", page: "p39",
     text: "Fluid challenge tests are procedures that allow the clinician to test whether the patient has a preload reserve that can be used to increase the SV with further fluids." },
-  { term: "Central venous pressure as a safety limit", page: "p68",
+  { term: "Central venous pressure as a safety limit", page: "",
     text: "CVP can be used during fluid challenge as a safety limit not to predict fluid responsiveness" }
 ];
 
