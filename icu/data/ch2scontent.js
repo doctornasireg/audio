@@ -1,22 +1,22 @@
-/* Chapter 2 - Hemodynamic determinants of tissue oxygenation, built from the book pages 21 to 23.
+/* Chapter 2 - Hemodynamic determinants of tissue oxygenation, built from the book pages 19 to 21, PDF numbering.
    Definitions are the book's own sentences, word for word, with the page they come from. */
 
 window.CH2S_DEFS = [
-  { term: "Oxygen delivery", page: "p21",
+  { term: "Oxygen delivery", page: "p20",
     text: "Oxygen delivery (DO2)=Cardiac output (CO) X arterial oxygen content (CaO2)" },
-  { term: "Arterial oxygen content", page: "p21",
+  { term: "Arterial oxygen content", page: "p20",
     text: "CaO2=(SaO2XHemoglobinX1.38)" },
-  { term: "Venous oxygen content", page: "p21",
+  { term: "Venous oxygen content", page: "p20",
     text: "Venous oxygen content (CvO2)=(SvO2 X Hb X 1.38)" },
-  { term: "Oxygen consumption", page: "p21",
+  { term: "Oxygen consumption", page: "p20",
     text: "Oxygen consumption (VO2)=COX(CaO2-CvO2)=COXHBX1.38X(SaO2-SvO2)" },
-  { term: "Mixed venous oxygen saturation", page: "p21",
+  { term: "Mixed venous oxygen saturation", page: "p20",
     text: "SvO2 is represent hemoglobin saturation in the pulmonary artery" },
-  { term: "Central venous oxygen saturation", page: "p21",
+  { term: "Central venous oxygen saturation", page: "p20",
     text: "Central venous oxygen saturation ScvO2 represents Hb saturation from central venous line and can be used as a surrogate to SVO2" },
-  { term: "The CO2 gap", page: "p22",
+  { term: "The CO2 gap", page: "p20",
     text: "PCO2 gap is the difference between venous and arterial partial pressures of CO2" },
-  { term: "Lactate", page: "p22",
+  { term: "Lactate", page: "p20",
     text: "When critical oxygen delivery is met cellular metabolism becomes anaerobic with the subsequent production of lactate. Lactate is considered to be marker of anaerobic metabolism" }
 ];
 
