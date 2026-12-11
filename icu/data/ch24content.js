@@ -1,51 +1,64 @@
-/* Chapter 24 - Bacterial resistance: mechanism and management. The written side is built from the
-   photographed pages 43 to 51 of this topic: definitions and the CRE principles on p44, the CRE and
-   Pseudomonas tables on p45 and p46, the Acinetobacter regimen and its doses on p46 and p47, the
-   algorithm on p48 and the renal dose table on p49 and p50. Every part carries its page reference. */
+/* Chapter 24 - Bacterial resistance: mechanism and management, book pages 212 to 225.
+   The chapter's own definitions are the five "Important definitions" printed on page 219, word for word.
+   Below them sits a supplementary block of four standard definitions that are not printed anywhere on
+   pages 212 to 225; they carry no page number and are labelled as not from this chapter's pages.
+   Page numbers are the PDF's printed footers. */
 
 window.CH24_DEFS = [
-  { term: "Multidrug resistant gram negative bacteria (MDR-GNB)", page: "p44",
+  { term: "Difficult to treat resistance (DTR)", page: "p219",
+    text: "Resistance to all beta-lactams, including carbapenems, beta-lactamase inhibitor combinations and fluoroquinolones." },
+  { term: "Severe infection", page: "p219",
+    text: "Patient with sepsis or septic shock" },
+  { term: "Low risk of mortality", page: "p219",
+    text: "Infections originating from urinary tract source or biliary infection" },
+  { term: "High risk of mortality", page: "p219",
+    text: "Any infections other than urinary or biliary infections" },
+  { term: "Uncomplicated urinary tract infection", page: "p219",
+    text: "Infection causing local bladder signs and symptoms without fever, other signs of systemic infection, or findings suggestive of kidney involvement." },
+  { term: "Supplementary, not from this chapter's pages", page: "",
+    text: "The four definitions below are not printed on pages 212 to 225 of the book; they are kept here as a supplementary block." },
+  { term: "Multidrug resistant gram negative bacteria (MDR-GNB)", page: "",
     text: "Multidrug resistance gram negative bacteria (MDR-GNB) is defined as an isolate that is non-susceptible to at least one agent in at least three antimicrobial categories, which are potentially active against the respective GNB." },
-  { term: "Extensively drug resistance (XDR)", page: "p44",
+  { term: "Extensively drug resistance (XDR)", page: "",
     text: "Extensively drug resistance (XDR) is defined as isolate that is non-susceptible to at least one agent in all but two or fewer antimicrobial categories, which are potentially active against the respective GNB." },
-  { term: "Pandrug resistance (PDR)", page: "p44",
+  { term: "Pandrug resistance (PDR)", page: "",
     text: "Pandrug-resistance (PDR) is defined as isolate that is non-susceptible to all agents in all antimicrobial categories for this isolate." },
-  { term: "Combination therapy", page: "p44",
+  { term: "Combination therapy", page: "",
     text: "Combination therapy is the mainstay of treatment of XDR and PDR gram negative bacteria, and it works through maximizing bacterial killing, minimizing emergence of resistance, enabling a shorter therapy duration and improving the clinical and microbiological outcome." }
 ];
 
 window.CH24_RECALL = [
-  { q: "How does the chapter define multidrug resistant gram negative bacteria?", page: "p44",
+  { q: "How does the chapter define multidrug resistant gram negative bacteria?", page: "",
     a: "An isolate that is non-susceptible to at least one agent in at least three antimicrobial categories that are potentially active against the respective gram negative bacilli." },
-  { q: "How does the chapter define extensively drug resistant bacteria?", page: "p44",
+  { q: "How does the chapter define extensively drug resistant bacteria?", page: "",
     a: "An isolate that is non-susceptible to at least one agent in all but two or fewer antimicrobial categories that are potentially active against the respective gram negative bacilli." },
-  { q: "How does the chapter define pandrug resistant bacteria?", page: "p44",
+  { q: "How does the chapter define pandrug resistant bacteria?", page: "",
     a: "An isolate that is non-susceptible to all agents in all antimicrobial categories for this isolate." },
-  { q: "Why is combination therapy the mainstay in XDR and PDR gram negative infection?", page: "p44",
+  { q: "Why is combination therapy the mainstay in XDR and PDR gram negative infection?", page: "",
     a: "For four aims: maximizing bacterial killing, minimizing the emergence of resistance, enabling a shorter therapy duration, and improving the clinical and microbiological outcome." },
-  { q: "What does the chapter say about adjusting beta-lactam antibiotics in the first 48 hours of therapy?", page: "p44",
+  { q: "What does the chapter say about adjusting beta-lactam antibiotics in the first 48 hours of therapy?", page: "",
     a: "Do not adjust beta-lactam antibiotics in the first 48 hours of therapy, even in the presence of acute kidney injury." },
-  { q: "Which organisms are the bacterial pathogens of carbapenem-resistant Enterobacteriaceae?", page: "p44",
+  { q: "Which organisms are the bacterial pathogens of carbapenem-resistant Enterobacteriaceae?", page: "p218",
     a: "Escherichia coli, Klebsiella pneumoniae, Enterobacter, Citrobacter and Proteus." },
-  { q: "Which findings are risk factors for acquiring a carbapenem-resistant Enterobacteriaceae infection?", page: "p45",
+  { q: "Which findings are risk factors for acquiring a carbapenem-resistant Enterobacteriaceae infection?", page: "p222",
     a: "A known colonization or a prior infection by CRE, or a prevalence of CRE and ESBL-producing Enterobacteriaceae above 20 to 25 per cent. Add any of: prior use of a carbapenem or colistin, ICU admission or a long admission in the ward, septic shock, immunosuppression, and multiple comorbidities." },
-  { q: "What does the definitive side of CRE management require?", page: "p45",
+  { q: "What does the definitive side of CRE management require?", page: "",
     a: "Identification and susceptibility of the organism, detection of the resistance mechanism such as KPC, OXA, MBL, NDM or VIM, and determination of the MIC for carbapenem, colistin, fosfomycin, aminoglycoside and the new antibiotics ceftazidime-avibactam or meropenem-vaborbactam." },
-  { q: "Which findings put a patient at risk of a multidrug resistant Pseudomonas aeruginosa?", page: "p46",
+  { q: "Which findings put a patient at risk of a multidrug resistant Pseudomonas aeruginosa?", page: "p222",
     a: "Underlying comorbidities such as neutropenia, severe immunosuppression, structural lung disease or a solid tumour; previous colonization by MDR Pseudomonas; previous therapy within three months with an anti-pseudomonal beta-lactam; and a hospital setting with a prevalence of MDR P. aeruginosa above 15 to 20 per cent." },
-  { q: "Which first anti-pseudomonal agents are listed for MDR Pseudomonas, and which second agent is added?", page: "p46",
+  { q: "Which first anti-pseudomonal agents are listed for MDR Pseudomonas, and which second agent is added?", page: "",
     a: "First agent: meropenem, imipenem-cilastatin, piperacillin-tazobactam, cefepime, ceftolozane-tazobactam or meropenem-vaborbactam. Plus one second agent from colistin, amikacin, ciprofloxacin or levofloxacin, with or without rifampicin." },
-  { q: "When does the chapter advise adding inhaled colistin or an inhaled aminoglycoside?", page: "p46",
+  { q: "When does the chapter advise adding inhaled colistin or an inhaled aminoglycoside?", page: "",
     a: "In combination with intravenous therapy in hospital-acquired pneumonia or ventilator-associated pneumonia." },
-  { q: "Which regimen does the chapter give for Acinetobacter baumannii?", page: "p46",
+  { q: "Which regimen does the chapter give for Acinetobacter baumannii?", page: "",
     a: "Colistin plus imipenem or meropenem, or tigecycline plus sulbactam, plus or minus rifampicin." },
-  { q: "What does the chapter say about the sulbactam component in Acinetobacter infection?", page: "p46",
+  { q: "What does the chapter say about the sulbactam component in Acinetobacter infection?", page: "",
     a: "Give 9 to 12 g per day of the sulbactam component every 6 to 8 hours, infused over 3 to 4 hours. A high-dose extended infusion of sulbactam may also be considered against organisms with an MIC of 16 mg per litre." },
-  { q: "How is colistin given when the infection is outside the blood?", page: "p47",
+  { q: "How is colistin given when the infection is outside the blood?", page: "",
     a: "Intrathecal colistin for MDR meningitis at 125,000 to 250,000 IU once daily; intrapleural colistin for infected pleural fluid at 0.5 million units in 50 mL of 0.9 per cent sodium chloride every 12 hours through the intercostal drain, clamped for 2 hours before drainage resumes; and inhalational colistin for VAP at 2 million IU every 8 to 12 hours. Every one of these routes is combined with intravenous colistin at the recommended dose." },
-  { q: "What is the first step of the multidrug resistant gram negative algorithm, before any regimen is chosen?", page: "p48",
+  { q: "What is the first step of the multidrug resistant gram negative algorithm, before any regimen is chosen?", page: "p222",
     a: "Susceptibility testing, with detection of the resistance mechanism, KPC, OXA, MBL such as NDM or VIM, and determination of the MIC for carbapenems, colistin, aminoglycosides and the new antibiotics. Only then does the organism split into CRE, MDR Pseudomonas aeruginosa or MDR Acinetobacter baumannii." },
-  { q: "Which risk factors does the algorithm list for acquiring a multidrug resistant gram negative organism?", page: "p48",
+  { q: "Which risk factors does the algorithm list for acquiring a multidrug resistant gram negative organism?", page: "p222",
     a: "Known colonization or prior infection by MDR-GNB, a hospital setting with more than 20 per cent prevalence of MDR-GNB, prior use of an anti-pseudomonal beta-lactam, ICU admission or a long admission in the ward, neutropenia, structural lung disease, immunosuppression and septic shock." }
 ];
 
