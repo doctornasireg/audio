@@ -1,4 +1,4 @@
-/* Chapter 20 - Gastro-intestinal hemorrhage protocol, built from the book pages 182 and 183.
+/* Chapter 20 - Gastro-intestinal hemorrhage protocol, built from the book pages 182 to 184.
    Definitions are the book's own sentences. */
 
 window.CH20S_DEFS = [
