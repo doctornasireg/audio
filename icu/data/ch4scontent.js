@@ -4,6 +4,8 @@
 window.CH4S_DEFS = [
   { term: "Fluid responsiveness", page: "",
     text: "Fluid responsiveness (FR) is defined as the ability of the left ventricle to increase its stroke volume (SV) in response to fluid administration" },
+  { term: "Fluid-responsive patients", page: "p35",
+    text: "Fluid-responsive patients will increase stroke volume >10-15% after receiving a fluid bolus" },
   { term: "Dynamic resuscitation markers", page: "p35",
     text: "Dynamic resuscitation markers induce a change in cardiac preload and observe the resulting effect on stroke volume or cardiac output." },
   { term: "Pulse pressure variation", page: "p35",

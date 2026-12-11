@@ -1,22 +1,22 @@
-/* Chapter 5 - Sepsis management, built from the photographed pages 74 to 84.
+/* Chapter 5 - Sepsis management, built from the PDF pages 51 to 62.
    Definitions are the book's own sentences, word for word, with the page they come from. */
 
 window.CH5S_DEFS = [
-  { term: "Sepsis", page: "p74",
+  { term: "Sepsis", page: "p51",
     text: "Sepsis is defined as life-threatening organ dysfunction caused by a dysregulated host response to infection" },
-  { term: "Septic shock", page: "p74",
+  { term: "Septic shock", page: "p51",
     text: "Septic shock is a subset of sepsis in which profound circulatory, cellular and metabolic abnormalities are associated with a greater risk of mortality than with sepsis alone." },
-  { term: "Septic shock, the criteria", page: "p74",
+  { term: "Septic shock, the criteria", page: "p51",
     text: "A clinical construct of sepsis with persisting hypotension requiring vasopressors to maintain an MAP ≥65 mm Hg and having a serum lactate level ≥2 mmol/L despite adequate volume resuscitation." },
-  { term: "The SOFA baseline", page: "p74",
+  { term: "The SOFA baseline", page: "p51",
     text: "Presume a baseline SOFA of 0 unless the patient has known (acute or chronic) organ dysfunction before the onset of infection" },
-  { term: "Capillary refill time", page: "p77",
+  { term: "Capillary refill time", page: "p54",
     text: "The capillary refill time (CRT) measures the amount of time necessary for the skin to return to baseline color after applying a pressure on a soft tissue" },
-  { term: "Prolonged capillary refill time", page: "p77",
+  { term: "Prolonged capillary refill time", page: "p54",
     text: "CRT > 3 sec on index finger and > 5 sec on knee will be considered prolonged" },
-  { term: "Mottling score", page: "p77",
+  { term: "Mottling score", page: "p54",
     text: "Mottling score is discolouration of skin in the form of purple patches that extends from patella to periphery. The higher the score the higher the mortality" },
-  { term: "Peripheral perfusion index", page: "p77",
+  { term: "Peripheral perfusion index", page: "",
     text: "Perfusion index below 0.7 indicates hypoperfusion" }
 ];
 
