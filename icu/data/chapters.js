@@ -5,35 +5,35 @@
 window.SECTIONS = [
   { n: 1, title: "Infections", chapters: [
     { num: 1, title: "Admission and discharge protocol" },
-    { num: 2, title: "Nosocomial infection" },
-    { num: 3, title: "Community Acquired Pneumonia" },
-    { num: 4, title: "Aspiration pneumonia" },
-    { num: 5, title: "Hospital acquired and ventilator associated pneumonia" },
-    { num: 6, title: "Catheter Related Blood Stream Infection" },
-    { num: 7, title: "Abdominal infection" },
-    { num: 8, title: "MDR-GNB" },
-    { num: 9, title: "Invasive Candidiasis" },
-    { num: 10, title: "Specific Types of Infections" }
+    { num: 2, title: "Hemodynamic determinants of tissue oxygenation" },
+    { num: 3, title: "Shock causes and management" },
+    { num: 4, title: "Fluid resuscitation" },
+    { num: 5, title: "Sepsis management" },
+    { num: 6, title: "Acute pulmonary embolism protocol" },
+    { num: 7, title: "Cardiogenic shock" },
+    { num: 8, title: "Resuscitation protocol in traumatic hemorrhagic shock" },
+    { num: 9, title: "Anaphylactic shock" },
+    { num: 10, title: "Acute dyspnea and hypoxemia" }
   ]},
   { n: 2, title: "Shock and fluids", chapters: [
-    { num: 11, title: "Fluid responsiveness" },
-    { num: 12, title: "Sepsis Management Protocol" },
-    { num: 13, title: "Shock" },
-    { num: 14, title: "Resuscitation in traumatic haemorrhagic shock" },
-    { num: 15, title: "Cardiogenic shock" },
-    { num: 16, title: "Anaphylactic shock" },
+    { num: 11, title: "Acute respiratory failure management" },
+    { num: 12, title: "Invasive mechanical ventilation" },
+    { num: 13, title: "Acute Respiratory Distress Syndrome (ARDS)" },
+    { num: 14, title: "COPD management" },
+    { num: 15, title: "Weaning/liberation from mechanical ventilation" },
+    { num: 16, title: "Acute kidney injury protocol" },
     { num: 33, title: "Fluid therapy and electrolyte replacement protocol" }
   ]},
   { n: 3, title: "Respiratory", chapters: [
-    { num: 17, title: "Respiratory critical care" }
+    { num: 17, title: "Acid-base disturbance" }
   ]},
   { n: 4, title: "GI, liver and nutrition", chapters: [
-    { num: 18, title: "Stress Ulcer Prophylaxis" },
-    { num: 19, title: "Acute kidney injury" },
-    { num: 20, title: "Acute and acute on chronic liver decompensation" },
-    { num: 21, title: "Gastro-intestinal hemorrhage" },
-    { num: 22, title: "Perioperative management of patient with diabetes" },
-    { num: 23, title: "Acute pancreatitis" },
+    { num: 18, title: "Acute liver failure" },
+    { num: 19, title: "Chronic liver decompensation management" },
+    { num: 20, title: "Gastro-intestinal hemorrhage protocol" },
+    { num: 21, title: "Acute pancreatitis" },
+    { num: 22, title: "Fever in critically ill patients" },
+    { num: 23, title: "Bacterial classification and antibacterial drugs" },
     { num: 24, title: "Intra-abdominal hypertension" },
     { num: 25, title: "Nutrition protocol" }
   ]},
@@ -67,7 +67,7 @@ window.SECTIONS = [
     { num: 45, title: "Post-ROSC" },
     { num: 46, title: "Dysrhythmias" },
     { num: 47, title: "Atrial fibrillation" },
-    { num: 48, title: "Acute Myocardial Injury and Acute Myocardial Ischemia" }
+    { num: 48, title: "Acute coronary syndrome" }
   ]},
   { n: 10, title: "Pain, agitation and delirium", chapters: [
     { num: 49, title: "Pain, agitation and delirium" }
