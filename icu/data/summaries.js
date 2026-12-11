@@ -3314,7 +3314,7 @@ window.SUMMARIES = {
     { t: "Targets", l: ["PaO2 55 to 80 mm Hg, SpO2 88 to 95%", "Plateau 30 cmH2O or less", "pH 7.3 to 7.45"] },
     { t: "Three PEEP approaches", l: ["Highest compliance: start 5, up in 2 cmH2O steps", "PEEP/FiO2 table: 0.3 to 5, 0.5 to 8 to 10, 0.7 to 10 to 14, 1.0 to 18 to 24", "Stress index: 1 linear, below 1 raise PEEP, above 1 lower it"] },
     { t: "Plateau and pH rules", l: ["Plateau above 30: tidal volume down 1 mL/kg to 5, then 4", "Plateau below 25 with volume under 6: up 1 mL/kg", "Breath stacking or severe dyspnea: 7 or 8 mL/kg if plateau 30 or less", "pH 7.15 to 7.3: rate up, maximum 35", "pH below 7.15: rate up and volume up, plateau goal may be exceeded"] },
-    { t: "Rescue by P/F", l: ["Below 200: high PEEP test above 12", "Below 150: prone at least 16 hours plus a neuromuscular blocker", "Below 80: veno-venous ECMO", "High PEEP only if oxygenation improves, hemodynamics stable, compliance holds, plateau below 30"] },
+    { t: "Rescue by P/F", l: ["Below 200: high PEEP test above 12", "Below 150: prone at least 16 hours per Figure 13-2 plus a neuromuscular blocker (text: at least 12 consecutive hours)", "Below 80: veno-venous ECMO", "High PEEP only if oxygenation improves, hemodynamics stable, compliance holds, plateau below 30"] },
     { t: "Prone position", l: ["Indicated at P/F below 150 on PEEP 5 or more", "Start within 24 to 48 hours, at least 12 consecutive hours", "Stop when P/F 150 or more with PEEP 10 or less and FiO2 0.6 or less, in supine 4 hours after the session", "Absolute: spinal instability, unmonitored high intracranial pressure", "Relative: open abdomen, unstable fractures, pregnancy, shock, airway and access dependency"] },
     { t: "Drugs and fluids", l: ["Cisatracurium or atracurium, early, P/F below 150", "Methylprednisolone 80 mg bolus, then 1 mg/kg/day to day 14, taper to day 28", "COVID: dexamethasone 6 mg for 10 days", "Conservative fluids with or without furosemide, avoid hypovolemia"] },
     { t: "ECMO", l: ["EOLIA: P/F below 80 for 3 to 6 hours optimized", "Or pH below 7.25 with PaCO2 above 60 for 6 hours at rate 35", "No if ventilated over 7 days, CNS catastrophe, multiple organ failure, age over 70"] }
@@ -3407,7 +3407,7 @@ window.SUMMARIES = {
     "h": "Rescue, by the PaO2/FiO2 ratio",
     "flow": [
      "Below 200: a high PEEP trial above 12",
-     "Below 150: prone for at least 16 hours plus a neuromuscular blocker",
+     "Below 150: prone for at least 16 hours per Figure 13-2 plus a neuromuscular blocker (text: at least 12 consecutive hours)",
      "Below 80: veno-venous ECMO"
     ],
     "callouts": [
@@ -3453,7 +3453,7 @@ window.SUMMARIES = {
     { t: "Oxygen", l: ["Target saturation 88 to 92% or PaO2 60 to 70 mm Hg", "Venturi mask for titrating FiO2", "A high FiO2 is not needed", "Not corrected on 4 L or 35%: think embolism, ARDS, edema, severe pneumonia", "Adequate oxygenation even if the CO2 rises"] },
     { t: "Drugs", l: ["Albuterol 2.5 mg in 3 mL or 4 to 8 inhalations", "Ipratropium 500 micrograms or 4 to 8 inhalations every four hours", "Methylprednisolone 60 to 125 mg IV every 6 to 12 hours", "Steroids 5 to 14 days, stopped not tapered if recovered", "No benefit: N-acetylcysteine, aminophylline and theophylline, nebulized magnesium"] },
     { t: "NIV", l: ["Contraindicated: severe impaired consciousness, cannot clear secretions or protect the airway, high aspiration risk", "Bilevel when pH 7.35 or less, PaCO2 above 45, rate above 20 to 24 despite therapy", "Start 8 inspiratory and 3 expiratory, up to 15 inspiratory", "Gas after two hours: worse or pH below 7.25 means intubate"] },
-    { t: "Early phase, passive", l: ["Objective: prevent dynamic hyperinflation", "Do not normalize the blood gases", "Tidal volume 6 to 8 mL/kg", "Rate 12, constant flow 60 to 90 L/min", "I:E 1:4 to 1:6", "Plateau 28 cmH2O or less", "PEEP 5 cmH2O or less", "AutoPEEP by inspiratory or expiratory hold"] },
+    { t: "Early phase, passive", l: ["Objective: prevent dynamic hyperinflation", "Do not normalize the blood gases", "Tidal volume 6 to 8 mL/kg", "Rate 12, constant flow 60 to 90 L/min", "I:E 1:4 to 1:6", "Plateau 28 cmH2O or less", "PEEP 5 to 10 cmH2O to counterbalance auto-PEEP", "AutoPEEP by inspiratory or expiratory hold"] },
     { t: "Late phase, active", l: ["Objective: least work of breathing, limit ineffective triggering", "Switch to pressure support", "PEEP about 80% of intrinsic PEEP", "Ineffective triggering: support down to tidal volume about 6 mL/kg", "Raise expiratory sensitivity to shorten inspiration"] },
     { t: "Weaning", l: ["Facilitative NIV: after repeated failed breathing trials", "Preventive NIV: immediately after extubation", "High flow nasal oxygen between NIV sessions", "Figure 14-2: trial, then preventive or facilitative, monitor, failure means intubate"] }
   ] },
@@ -3562,7 +3562,7 @@ window.SUMMARIES = {
        "Constant flow 60 to 90 L/min",
        "I:E 1:4 to 1:6",
        "Plateau 28 cmH2O or less",
-       "PEEP 5 cmH2O or less",
+       "PEEP 5 to 10 cmH2O to counterbalance auto-PEEP",
        "AutoPEEP by inspiratory or expiratory hold"
       ]
      },

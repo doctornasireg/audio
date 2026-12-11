@@ -52,7 +52,7 @@ window.CH13S_RECALL = [
   { q: "What is the PEEP/FiO2 table?",
     a: "Table 13-3 pairs each FiO2 with a PEEP: FiO2 0.3 with PEEP 5, FiO2 0.4 with PEEP 5 to 8, FiO2 0.5 with PEEP 8 to 10, FiO2 0.6 with PEEP 10, FiO2 0.7 with PEEP 10 to 14, FiO2 0.8 with PEEP 14, FiO2 0.9 with PEEP 14 to 18, and FiO2 1 with PEEP 18 to 24." },
   { q: "Walk through Figure 13-2 from the initial setting to the P/F checks.",
-    a: "Initial setting is tidal volume 6 mL per kg, respiratory rate 20 to 30, inspiratory time 0.8 to 1.2 seconds, PEEP 5 and FiO2 adjusted. Then PEEP adjustment by best compliance, the PEEP/FiO2 table or the stress index. Then check the plateau pressure: above 30, decrease tidal volume by 1 mL per kg predicted body weight to 5 and if necessary to 4; below 25 with tidal volume under 6, increase by 1 mL per kg; severe dyspnea or autoPEEP, increase to 7 or 8 mL per kg. Then check pH: above 7.45 decrease the rate, below 7.3 increase the rate to a maximum of 35, below 7.15 increase the rate and the tidal volume and consider bicarbonate. Then check P/F: below 200 a high PEEP test above 12 cmH2O, below 150 prone position for at least 16 hours and a neuromuscular blocker, below 80 veno-venous ECMO." },
+    a: "Initial setting is tidal volume 6 mL per kg, respiratory rate 20 to 30, inspiratory time 0.8 to 1.2 seconds, PEEP 5 and FiO2 adjusted. Then PEEP adjustment by best compliance, the PEEP/FiO2 table or the stress index. Then check the plateau pressure: above 30, decrease tidal volume by 1 mL per kg predicted body weight to 5 and if necessary to 4; below 25 with tidal volume under 6, increase by 1 mL per kg; severe dyspnea or autoPEEP, increase to 7 or 8 mL per kg. Then check pH: above 7.45 decrease the rate, below 7.3 increase the rate to a maximum of 35, below 7.15 increase the rate and the tidal volume and consider bicarbonate. Then check P/F: below 200 a high PEEP test above 12 cmH2O, below 150 prone position for at least 16 hours (Figure 13-2; the text itself says at least 12 consecutive hours) and a neuromuscular blocker, below 80 veno-venous ECMO." },
   { q: "When should high PEEP be used, according to Figure 13-2?",
     a: "Use high PEEP if there is oxygenation improvement, no hemodynamic instability, no decrease in lung compliance, and plateau pressure below 30 cmH2O." },
   { q: "What is the indication for prone position, and when should it start?",
@@ -127,7 +127,7 @@ window.CH13S_MCQS = [
     why: "FiO2 1 goes with PEEP 18 to 24; FiO2 0.9 goes with 14 to 18." },
   { q: "At what P/F does Figure 13-2 move to prone position?",
     o: ["Below 150", "Below 200", "Below 80", "Below 300"], a: 0,
-    why: "P/F below 200 is a high PEEP test above 12; below 150 is prone for at least 16 hours plus a neuromuscular blocker; below 80 is veno-venous ECMO." },
+    why: "P/F below 200 is a high PEEP test above 12; below 150 is prone for at least 16 hours per Figure 13-2 plus a neuromuscular blocker (the written text asks for at least 12 consecutive hours); below 80 is veno-venous ECMO." },
   { q: "When is high PEEP used according to Figure 13-2?",
     o: ["Oxygenation improvement, no hemodynamic instability, no fall in lung compliance, plateau below 30", "Whenever the P/F is below 300", "When the plateau is above 30", "Only with ECMO"], a: 0,
     why: "All four conditions must hold: oxygenation improvement, stable hemodynamics, no decrease in lung compliance, plateau pressure below 30 cmH2O." },
@@ -211,7 +211,7 @@ window.CH13S_CASE = {
       ]},
     { q: "Step 6. With a P/F of 90, what does Figure 13-2 add next, and for how long?",
       o: [
-        {"t": "Prone position for at least 16 hours plus a neuromuscular blocker started early, and veno-venous ECMO is considered below 80", "ok": true, "why": "Correct. Below 150 is prone for at least 16 hours with a neuromuscular blocker, and below 80 is VV-ECMO."},
+        {"t": "Prone position for at least 16 hours per Figure 13-2 plus a neuromuscular blocker started early, and veno-venous ECMO is considered below 80", "ok": true, "why": "Correct. Below 150 is prone for at least 16 hours with a neuromuscular blocker, and below 80 is VV-ECMO."},
         {"t": "Prone position for 4 hours only", "why": "Wrong. The book asks for at least 12 consecutive hours, and Figure 13-2 for at least 16."},
         {"t": "ECMO straight away because the ratio is 90", "why": "Wrong. The ECMO box is below 80, and the EOLIA criteria also require persistence over 3 to 6 hours of optimized ventilation."},
         {"t": "Extubation and non-invasive ventilation", "why": "Wrong. He is severely hypoxemic on invasive ventilation."}
