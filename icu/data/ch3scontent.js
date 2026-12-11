@@ -2,15 +2,15 @@
    Definitions are the book's own sentences, word for word, with the page they come from. */
 
 window.CH3S_DEFS = [
-  { term: "Circulatory shock", page: "p24",
+  { term: "Circulatory shock", page: "p25",
     text: "Circulatory shock is defined as an acute clinical life-threatening and generalized syndrome of acute circulatory failure associated with inadequate oxygen utilization by the cells." },
-  { term: "Hypovolemic shock", page: "p26",
+  { term: "Hypovolemic shock", page: "p27",
     text: "Hypovolemic shock is a condition of inadequate organ perfusion caused by loss of intravascular volume, usually acute." },
-  { term: "Distributive shock", page: "p26",
+  { term: "Distributive shock", page: "p27",
     text: "Distributive shock is a state of relative hypovolemia resulting from pathological redistribution of the absolute intravascular volume and is the most frequent form of shock." },
-  { term: "Cardiogenic shock", page: "p26",
+  { term: "Cardiogenic shock", page: "p27",
     text: "Cardiogenic shock is primarily a disorder of cardiac function in the form of a critical reduction of the heart's pumping capacity, caused by systolic or diastolic dysfunction leading to a reduced ejection fraction or impaired ventricular filling." },
-  { term: "Obstructive shock", page: "p27",
+  { term: "Obstructive shock", page: "p28",
     text: "Obstructive shock is a condition caused by the obstruction of the great vessels or the heart itself." }
 ];
 
