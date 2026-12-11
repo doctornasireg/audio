@@ -1,14 +1,14 @@
-/* Chapter 16 - Acute kidney injury protocol, built from the book pages 142 to 153.
+/* Chapter 16 - Acute kidney injury protocol, built from the book pages 142 to 154.
    Definitions are the book's own sentences and tables. */
 
 window.CH16S_DEFS = [
-  { term: "Acute kidney injury", page: "p144, Figure 16-1",
+  { term: "Acute kidney injury", page: "p142, Table 16-1",
     text: "KDIGO criteria for AKI: increase in serum creatinine 1.5 times baseline within 7 days; increase in serum creatinine 0.3 mg/dl within 48 h; urine output less than 0.5 ml/kg/h for 6 h" },
-  { term: "Stage I AKI", page: "p144, Figure 16-1",
+  { term: "Stage I AKI", page: "p142, Table 16-1",
     text: "Increase in serum creatinine 1.5 to 1.9 times baseline; increase in serum creatinine 0.3 mg/dl within 48 h; urine output less than 0.5 ml/kg/h for 6 to 12 h" },
-  { term: "Stage II AKI", page: "p144, Figure 16-1",
+  { term: "Stage II AKI", page: "p142, Table 16-1",
     text: "Increase in serum creatinine 2.0 to 2.9 times baseline; urine output less than 0.5 ml/kg/h for 12 h or more" },
-  { term: "Stage III AKI", page: "p144, Figure 16-1",
+  { term: "Stage III AKI", page: "p142, Table 16-1",
     text: "Increase in serum creatinine 3.0 times baseline; increase in serum creatinine to 4.0 mg/dl or more; urine output less than 0.3 ml/kg/h for 24 h or more; anuria for 12 h or more; need for initiation of renal replacement therapy" },
   { term: "Perfusion pressure", page: "p145",
     text: "In the presence of high CVP, perfusion pressure will be equal to MAP minus CVP and should be kept 65 mmHg or more. In the presence of high intra-abdominal pressure, perfusion pressure will be equal to MAP minus 2 times IAP and should be kept 65 mmHg or more" },
