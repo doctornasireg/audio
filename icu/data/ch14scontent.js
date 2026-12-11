@@ -1,24 +1,26 @@
-/* Chapter 14 - COPD management, built from the book pages 128 to 132.
+/* Chapter 14 - COPD management, built from the book pages 135 to 137 (printed page numbers).
+   The ventilator settings are the book's, page 136; the plateau of 30 or less comes from Figure 44.
+   Facilitative and preventive NIV belong to the weaning chapter, page 147.
    Definitions are the book's own sentences, with the page they come from. */
 
 window.CH14S_DEFS = [
-  { term: "Acute exacerbation of COPD", page: "p128",
+  { term: "Acute exacerbation of COPD", page: "p135",
     text: "This generally includes an acute change in one or more of the following cardinal symptoms: Cough increases in frequency and severity; Sputum production increases in volume and/or changes character; Dyspnea increases" },
-  { term: "Oxygen target", page: "p128",
+  { term: "Oxygen target", page: "p135",
     text: "Provide supplemental oxygen to target a pulse oxygen saturation of 88 to 92% or PaO2 of 60 to 70 mmHg" },
-  { term: "When bilevel NIV is considered", page: "p129",
+  { term: "When bilevel NIV is considered", page: "p136",
     text: "Bilevel NIV should be considered when the pH is 7.35 or less, PaCO2 is more than 45 mmHg and the respiratory rate is more than 20 to 24 breaths per minute, despite standard medical therapy" },
-  { term: "Initial bilevel NIV settings", page: "p129",
+  { term: "Initial bilevel NIV settings", page: "p136",
     text: "Initial settings for bilevel NIV: 8 cm H2O inspiratory pressure (may increase up to 15 cm H2O if needed to aid ventilation); 3 cm H2O expiratory pressure" },
-  { term: "NIV failure", page: "p129",
+  { term: "NIV failure", page: "p136",
     text: "Obtain ABG after two hours of NIV and compare with baseline: Worsening or unimproved gas exchange and pH below 7.25 are indications for invasive ventilation" },
-  { term: "Early phase of invasive ventilation", page: "p129",
+  { term: "Early phase of invasive ventilation", page: "p136",
     text: "The objective of invasive ventilation in early phase when the patient is passive is to prevent dynamic hyperinflation" },
-  { term: "Late phase of invasive ventilation", page: "p130",
+  { term: "Late phase of invasive ventilation", page: "p136",
     text: "The objective in this phase when the patient started to take spontaneous breath, is to minimize work of breathing and limit ineffective triggering" },
-  { term: "Facilitative NIV", page: "p132",
+  { term: "Facilitative NIV", page: "p147",
     text: "Non-invasive ventilation can be used in patient who repeatedly failed spontaneous breathing trial and this is called (facilitative NIV)" },
-  { term: "Preventive NIV", page: "p132",
+  { term: "Preventive NIV", page: "p147",
     text: "Non-invasive ventilation can be used immediately post extubation to prevent the occurrence of respiratory failure and this is called (Preventive NIV)" }
 ];
 
@@ -46,15 +48,15 @@ window.CH14S_RECALL = [
   { q: "What is the objective in the early phase of invasive ventilation, and what must not be done?",
     a: "The objective, when the patient is passive, is to prevent dynamic hyperinflation, and the book says do not attempt to normalize blood gases at an early stage." },
   { q: "What are the initial ventilator settings in the early phase?",
-    a: "Tidal volume of around 6 to 8 mL per kg, respiratory rate 12 breaths per minute, constant inspiratory flow 60 to 90 L per minute, I:E from 1:4 to 1:6, plateau pressure 28 cmH2O or less, and PEEP 5 to 10 cmH2O to counterbalance auto-PEEP. Monitor autoPEEP using an inspiratory or expiratory hold." },
+    a: "Assist controlled ventilation, volume or pressure, is the preferred initial mode. Tidal volume of around 6 to 8 mL per kg, ventilator rate 8 to 15 breaths per minute, inspiratory flow around 60 L per minute, inspiratory time 0.6 to 1.0 second, PEEP 5 to 10 cmH2O to counterbalance auto-PEEP, and a plateau pressure of 30 cmH2O or less as Figure 44 states. Monitor autoPEEP using an inspiratory or expiratory hold." },
   { q: "What is the objective in the late phase and how are the settings changed?",
     a: "When the patient starts to take spontaneous breaths, the objective is to minimize work of breathing and limit ineffective triggering. Switch the patient to pressure support mode and apply moderate PEEP, which is about 80% of the intrinsic PEEP. In a patient with ineffective triggering, minimize the pressure support so the tidal volume falls to about 6 mL per kg, and increase expiratory sensitivity to shorten the inspiratory time and prolong expiration." },
-  { q: "Walk through Figure 14-1, the ventilation of the COPD patient.",
-    a: "Acute respiratory failure: if NIV is contraindicated or NIV fails, start invasive ventilation. Volume controlled ventilation, avoiding dynamic hyperinflation and not attempting to normalize blood gases, with low tidal volume, prolonged expiratory time, low PEEP and a measured plateau: tidal volume 6 mL/kg, rate 10 to 12, I:E 1:4 to 1:6, PEEP 5 to 10 cmH2O to counterbalance auto-PEEP, pause 0.2 to 0.5 seconds. Monitor expiratory flow to detect hyperinflation, since expiratory flow does not return to zero, and use an inspiratory hold to measure intrinsic PEEP. Then pressure support or assisted control ventilation with a moderate level of PEEP, monitoring ineffective triggering, daily assessment of readiness to wean and consideration of NIV to facilitate weaning, then weaning." },
+  { q: "Walk through Figure 44, the ventilation of the COPD patient.",
+    a: "Acute respiratory failure: if NIV is contraindicated or NIV fails, start invasive ventilation. Volume controlled ventilation, avoiding dynamic hyperinflation and not attempting to normalize blood gases, with a measured plateau: tidal volume 6 to 8 mL/kg, rate 8 to 15, inspiratory time 0.6 to 1.0 second, PEEP 5 to 10 cmH2O, plateau 30 or less (Figure 44). Monitor expiratory flow to detect hyperinflation, since expiratory flow does not return to zero, and use an inspiratory hold to measure intrinsic PEEP. Then pressure support or assisted control ventilation with a moderate level of PEEP, monitoring ineffective triggering, daily assessment of readiness to wean and consideration of NIV to facilitate weaning, then weaning." },
   { q: "What is the difference between facilitative and preventive NIV?",
     a: "Facilitative NIV is non-invasive ventilation used in a patient who repeatedly failed a spontaneous breathing trial. Preventive NIV is non-invasive ventilation used immediately after extubation to prevent the occurrence of respiratory failure." },
-  { q: "What else does the chapter add about weaning, and what does Figure 14-2 show?",
-    a: "High flow nasal oxygen can be used between NIV sessions. Figure 14-2 runs from a spontaneous breathing trial: if it is successful, NIV as a preventive strategy; if not, NIV as a facilitative strategy; then close monitoring of clinical signs and blood gas analysis; if acute respiratory failure develops and the patient was on NIV, intubate, and if he was not on NIV, use therapeutic NIV and intubate on persistent failure." }
+  { q: "What else does the chapter add about weaning, and what does Figure 47 show?",
+    a: "High flow nasal oxygen can be used between NIV sessions. Figure 47 runs from a spontaneous breathing trial: if it is successful, NIV as a preventive strategy; if not, NIV as a facilitative strategy; then close monitoring of clinical signs and blood gas analysis; if acute respiratory failure develops and the patient was on NIV, intubate, and if he was not on NIV, use therapeutic NIV and intubate on persistent failure." }
 ];
 
 window.CH14S_MCQS = [
@@ -98,8 +100,8 @@ window.CH14S_MCQS = [
     o: ["Prevent dynamic hyperinflation", "Normalize the blood gases", "Achieve a PaCO2 of 40", "Use the highest possible PEEP"], a: 0,
     why: "Prevent dynamic hyperinflation, and do not attempt to normalize blood gases at an early stage." },
   { q: "Which initial setting matches the book for COPD?",
-    o: ["Tidal volume 6 to 8 mL/kg, rate 12, I:E 1:4 to 1:6, PEEP 5 to 10, plateau 28 or less", "Tidal volume 10 mL/kg, rate 20, PEEP 10", "Tidal volume 4 mL/kg, rate 30, PEEP 15", "Pressure support 20 with PEEP 12"], a: 0,
-    why: "Tidal volume around 6 to 8 mL/kg, rate 12, constant flow 60 to 90 L/min, I:E 1:4 to 1:6, plateau 28 cmH2O or less and PEEP 5 to 10 to counterbalance auto-PEEP." },
+    o: ["Tidal volume 6 to 8 mL/kg, rate 8 to 15, inspiratory time 0.6 to 1.0 sec, PEEP 5 to 10, plateau 30 or less", "Tidal volume 10 mL/kg, rate 20, PEEP 10", "Tidal volume 4 mL/kg, rate 30, PEEP 15", "Pressure support 20 with PEEP 12"], a: 0,
+    why: "Tidal volume around 6 to 8 mL/kg, rate 8 to 15, flow around 60 L/min, inspiratory time 0.6 to 1.0 sec, PEEP 5 to 10 to counterbalance auto-PEEP, and a plateau of 30 or less, which is what Figure 44 states." },
   { q: "How is autoPEEP monitored?",
     o: ["With an inspiratory or expiratory hold", "With the peak pressure alone", "With the saturation", "With a chest radiograph"], a: 0,
     why: "The book asks for an inspiratory or expiratory hold, and Figure 14-1 shows expiratory flow that does not return to zero." },
@@ -161,10 +163,10 @@ window.CH14S_CASE = {
       ]},
     { q: "Step 6. On the ventilator in the early passive phase, which settings and which rule?",
       o: [
-        {"t": "Tidal volume 6 to 8 mL/kg, rate 12, I:E 1:4 to 1:6, PEEP 5 to 10, plateau 28 or less, and do not chase a normal blood gas", "ok": true, "why": "Correct. The objective is to prevent dynamic hyperinflation, not to normalize the gases, and autoPEEP is watched with a hold."},
+        {"t": "Tidal volume 6 to 8 mL/kg, rate 8 to 15, inspiratory time 0.6 to 1.0 sec, PEEP 5 to 10, plateau 30 or less, and do not chase a normal blood gas", "ok": true, "why": "Correct. The objective is to prevent dynamic hyperinflation, not to normalize the gases, and autoPEEP is watched with a hold."},
         {"t": "Tidal volume 10 mL/kg and a rate of 20 to bring the CO2 down fast", "why": "Wrong. That risks dynamic hyperinflation, which is the thing the chapter tells you to prevent."},
         {"t": "PEEP 12 to recruit the lung", "why": "Wrong. The book asks for PEEP of 5 to 10 cmH2O to counterbalance auto-PEEP, and does not normalize the gases."},
-        {"t": "Shorten the expiratory time to fit more breaths", "why": "Wrong. The expiratory time is prolonged, I:E 1:4 to 1:6, so the lung can empty."}
+        {"t": "Shorten the expiratory time to fit more breaths", "why": "Wrong. The expiratory time is prolonged, with a long inspiratory time of 0.6 to 1.0 sec at a rate of 8 to 15, so the lung can empty."}
       ]},
     { q: "Step 7. He starts triggering and the team switches to pressure support. What do you watch, and what does the book do about ineffective triggering?",
       o: [
