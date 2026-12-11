@@ -1,4 +1,4 @@
-/* Chapter 17 - Acid base disturbance, built from the book pages 155 to 158.
+/* Chapter 17 - Acid base disturbance, built from the book pages 155 to 159.
    Definitions are the book's own sentences and tables. */
 
 window.CH17S_DEFS = [

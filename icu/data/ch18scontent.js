@@ -1,4 +1,4 @@
-/* Chapter 18 - Acute liver failure, built from the book pages 162 to 165 and Figure 18-1.
+/* Chapter 18 - Acute liver failure, built from the book pages 162 to 169, including Figure 18-1 on page 168.
    Definitions are the book's own sentences. */
 
 window.CH18S_DEFS = [

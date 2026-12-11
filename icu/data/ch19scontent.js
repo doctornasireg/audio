@@ -1,4 +1,4 @@
-/* Chapter 19 - Chronic liver decompensation management, built from the book pages 170 to 180.
+/* Chapter 19 - Chronic liver decompensation management, built from the book pages 170 to 181.
    Definitions are the book's own sentences. */
 
 window.CH19S_DEFS = [
