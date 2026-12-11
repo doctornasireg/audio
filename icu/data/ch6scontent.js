@@ -1,4 +1,6 @@
-/* Chapter 6 - Acute pulmonary embolism protocol, built from the book pages 63 to 75.
+/* Chapter 6 - Acute pulmonary embolism protocol, built from the book pages 63 to 75 (printed page numbers).
+   Pages 72 and 74 are absent from the scanned PDF and are not filled in by inference; the page list skips them.
+   The chapter runs 63 to 71, then 73, then 75, and the scan is not in page order in places.
    Definitions are the book's own sentences, word for word, with the page they come from. */
 
 window.CH6S_DEFS = [

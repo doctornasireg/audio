@@ -1,16 +1,17 @@
-/* Chapter 7 - Cardiogenic shock, built from the photographed pages 100 to 102.
+/* Chapter 7 - Cardiogenic shock, built from the book pages 76 to 80 (printed page numbers).
+   The definition and the volume-status lines are on page 76; VTI is on page 78; Figures 7-1 and 7-2 on 77 and 79.
    Definitions are the book's own sentences, word for word, with the page they come from. */
 
 window.CH7S_DEFS = [
-  { term: "Cardiogenic shock", page: "p100",
-    text: "low-cardiac-output state resulting in life-threatening end-organ hypoperfusion and hypoxia" },
-  { term: "Classic cardiogenic shock", page: "p100",
+  { term: "Cardiogenic shock", page: "p76",
+    text: "Cardiogenic shock can be defined as SBP < 90 mm Hg for >= 30 min OR Support to maintain SBP >= 90 mmHg PLUS End-organ hypoperfusion: altered mental status, cold/clammy skin extremities, urine output < 30 mL/h or lactate > 2.0 mmol/L" },
+  { term: "Classic cardiogenic shock", page: "p76",
     text: "Patient is congested (wet) with cold extremities" },
-  { term: "Euvolemic cardiogenic shock", page: "p100",
+  { term: "Euvolemic cardiogenic shock", page: "p76",
     text: "Patient is not congested with cold extremities" },
-  { term: "Vasodilatory cardiogenic or mixed shock", page: "p100",
+  { term: "Vasodilatory cardiogenic or mixed shock", page: "p76",
     text: "Patient is congested with warm extremities" },
-  { term: "Low cardiac output on echocardiography", page: "p101",
+  { term: "Low cardiac output on echocardiography", page: "p78",
     text: "VTI < 15 cm denotes low cardiac output" }
 ];
 
