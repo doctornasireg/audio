@@ -97,7 +97,7 @@ window.CONTENT = {
      merged.* lists the old-book pages a part carries, and puts the star on that part. */
   8: { status: "built", defs: "CH8S_DEFS", recall: "CH8S_RECALL", mcqs: "CH8S_MCQS", case: "CH8S_CASE",
        voice: "media/ch08b.mp3", dur: "4:23",
-       merged: { recall: [94, 95, 96, 97], mcqs: [94, 95, 96, 97] } },
+       merged: { recall: [81, 82, 83, 84, 85], mcqs: [81, 82, 83, 84, 85] } },
   1: { status: "built", defs: "CH1S_DEFS", recall: "CH1S_RECALL", mcqs: "CH1S_MCQS", case: "CH1S_CASE",
        voice: "media/ch01b.mp3", dur: "5:09",
        merged: { recall: [12, 13, 14, 15], mcqs: [12, 13, 14, 15] } },

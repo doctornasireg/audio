@@ -1,18 +1,19 @@
-/* Chapter 8 - Resuscitation protocol in traumatic hemorrhagic shock, built from the photographed pages 94 to 97.
+/* Chapter 8 - Resuscitation protocol in traumatic hemorrhagic shock, built from the book pages 81 to 85 (printed page numbers).
+   Identification and coagulation lines are on page 81, the haemodynamic management on 82, and Figure 8-1 on 83.
    Definitions are the book's own sentences, word for word, with the page they come from. */
 
 window.CH8S_DEFS = [
-  { term: "Shock index", page: "p94",
+  { term: "Shock index", page: "p81",
     text: "Shock index (HR/SBP) >1.0 or delta SI > 0.1" },
-  { term: "Tranexamic acid", page: "p94",
+  { term: "Tranexamic acid", page: "p81",
     text: "routine administration of tranexamic acid (loading dose of 1 g over 10 min, then infusion of 1g over 8 hr) in patients with hemorrhagic shock was associated with a decreased mortality rate. Tranexamic acid should be administered to the bleeding trauma patient within 3 h after injury" },
-  { term: "Fresh frozen plasma", page: "p95",
+  { term: "Fresh frozen plasma", page: "p81",
     text: "in all patients FFP should be considered when PT or PTT ≥ 1.5 times normal value" },
-  { term: "Fibrinogen target", page: "p95",
+  { term: "Fibrinogen target", page: "p81",
     text: "In all patients, fibrinogen level should be maintained ≥ 150-200mg/dL" },
-  { term: "Ionized calcium target", page: "p95",
+  { term: "Ionized calcium target", page: "p82",
     text: "Ionized calcium level should be maintained between 1.1-1.3mmol/L" },
-  { term: "First-line resuscitation fluid", page: "p96",
+  { term: "First-line resuscitation fluid", page: "p82",
     text: "Lactated Ringer's solution is recommended as first-line resuscitation fluid in trauma patients" }
 ];
 
