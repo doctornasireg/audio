@@ -71,6 +71,9 @@
   // ---- who is studying: one code per user, progress recorded under that code ----
   var CODE_KEY = 'icu.code', DEV_KEY = 'icu.devid', DEVS_KEY = 'icu.devlog';
   function userCode() { try { return String(localStorage.getItem(CODE_KEY) || '').trim().toUpperCase(); } catch (e) { return ''; } }
+  var NOC_KEY = 'icu.nocode';
+  function codeSkipped() { try { return localStorage.getItem(NOC_KEY) === '1'; } catch (e) { return false; } }
+  function setCodeSkipped(v) { try { if (v) localStorage.setItem(NOC_KEY, '1'); else localStorage.removeItem(NOC_KEY); } catch (e) {} }
   function setUserCode(c) {
     var v = String(c || '').trim().toUpperCase();
     try { if (v) localStorage.setItem(CODE_KEY, v); else localStorage.removeItem(CODE_KEY); } catch (e) {}
@@ -794,6 +797,16 @@
     go.style.marginTop = '10px';
     c.appendChild(go);
     c.appendChild(msg);
+    var skip = el('button', 'btn', 'Continue without a code');
+    skip.type = 'button';
+    skip.style.marginTop = '10px';
+    skip.style.marginLeft = '8px';
+    skip.style.background = 'transparent';
+    skip.style.color = '#0b4a6f';
+    skip.style.border = '1px solid #c9d6de';
+    skip.addEventListener('click', function () { setCodeSkipped(true); route(); });
+    c.appendChild(skip);
+    c.appendChild(el('p', 'note', 'Without a code nothing is saved and no record is kept. You can add a code later from My progress.'));
     app.appendChild(c);
     function submit() {
       var v = String(inp.value || '').trim().toUpperCase().replace(/\s+/g, '');
@@ -825,6 +838,20 @@
     var p = prog();
     var nums = Object.keys(p.chapters).map(Number).sort(function (a, b) { return a - b; });
     var c0 = el('div', 'card');
+    if (!userCode()) {
+      c0.appendChild(el('h2', null, 'No code on this device'));
+      c0.appendChild(el('p', null, 'Progress is only saved under a code. Enter yours to keep a record.'));
+      var addc = el('button', 'btn', 'Enter a code');
+      addc.type = 'button';
+      addc.addEventListener('click', function () { setCodeSkipped(false); location.hash = '#/'; route(); });
+      c0.appendChild(addc);
+      app.appendChild(c0);
+      var dv0 = el('div', 'card');
+      dv0.appendChild(el('h2', null, 'Devices that opened this code'));
+      dv0.appendChild(el('p', null, 'Nothing to show without a code.'));
+      app.appendChild(dv0);
+      return;
+    }
     c0.appendChild(el('h2', null, 'Code: ' + esc(userCode())));
     c0.appendChild(el('p', null, nums.length
       ? nums.length + ' chapter' + (nums.length === 1 ? '' : 's') + ' opened. The record below is saved under this code.'
@@ -865,7 +892,7 @@
     var h = location.hash || '#/';
     if (h === '#/about') return about();
     if (h === '#/me') return progressPage();
-    if (!userCode()) return codeScreen();
+    if (!userCode() && !codeSkipped()) return codeScreen();
     touchDevice();
     var m = h.match(/^#\/s\/(\d+)$/);
     if (m) return section(Number(m[1]));

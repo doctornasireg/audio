@@ -80,6 +80,9 @@ function setStudentCode(c) {
     const legacy = localStorage.getItem(KEY);
     if (fresh && legacy) localStorage.setItem(KEY + '.' + v, legacy);
   } catch (e) {}
+
+function codeSkipped() { try { return localStorage.getItem('teacher.nocode') === '1'; } catch (e) { return false; } }
+function setCodeSkipped(v) { try { if (v) localStorage.setItem('teacher.nocode','1'); else localStorage.removeItem('teacher.nocode'); } catch (e) {} }
   try { if (v) localStorage.setItem(CODE_KEY, v); else localStorage.removeItem(CODE_KEY); } catch (e) {}
   memStore = null;
 }
@@ -117,6 +120,8 @@ function codeGate() {
     <p class="note">الكود بيجي من المعلم. كل طالب ليه كود خاص بيه، والتقدم كله بيتسجل على الكود ده. الأهل لما يفتحوا بنفس الكود بيشوفوا نفس السجل.</p>
     <p><input id="scode" class="pinbox" style="width:320px;letter-spacing:4px;font-size:26px;text-align:center" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="الكود"></p>
     <p><button class="btn" id="sgo">دخول</button></p>
+    <p><button class="btn" id="sskip" style="background:#fff;color:#0b4a6f;border:1px solid #c9d6de">الدخول من غير كود</button></p>
+    <p class="note">من غير كود مفيش سجل للطالب، والدروس بتفتح زي الأول بالظبط. تقدر تحط الكود بعدين من صفحة الأهل.</p>
     <p class="note" id="smsg" style="display:none"></p>
   </div>`);
   const inp = document.getElementById('scode');
@@ -129,12 +134,14 @@ function codeGate() {
       return;
     }
     setStudentCode(v);
+    setCodeSkipped(false);
     logDevice();
     setSyncCode(v);
     syncPush();
     home();
   };
   document.getElementById('sgo').onclick = go;
+  document.getElementById('sskip').onclick = () => { setCodeSkipped(true); home(); };
   inp.onkeydown = (e) => { if (e.key === 'Enter') go(); };
   try { inp.focus(); } catch (e) {}
 }
@@ -3549,5 +3556,5 @@ parentsGate = wrapScreen('parentsGate', parentsGate);
 parentView = wrapScreen('parentView', parentView);
 mapHome = wrapScreen('mapHome', mapHome);
 forgetNav();
-if (studentCode()) { logDevice(); setSyncCode(studentCode()); home(); } else { codeGate(); }
+if (studentCode()) { logDevice(); setSyncCode(studentCode()); home(); } else if (codeSkipped()) { home(); } else { codeGate(); }
 })();
