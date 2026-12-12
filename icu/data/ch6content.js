@@ -5,9 +5,9 @@
    read from the printed pages. */
 
 window.CH6_DEFS = [
-  { term: "Catheter-related blood stream infection (CRBSI)", page: "p243",
+  { term: "Catheter-related blood stream infection (CRBSI)", page: "p244",
     text: "Intravenous catheter is the source of blood stream infection. Positive blood culture with same organism isolated from IV line. CRBSI definition requires microbiological data." },
-  { term: "Central line-associated infection (CLABSI)", page: "p243",
+  { term: "Central line-associated infection (CLABSI)", page: "p244",
     text: "Blood stream infection in patient with central line in situ > 48 hours not attributable to other sources of infection. The definition is used for surveillance. CLABSI definition doesn't require microbiological data." },
   { term: "Paired quantitative blood culture", page: "p244",
     text: "Both sets are +ve for the same organism. Colony counts central / peripheral 3:1." },
