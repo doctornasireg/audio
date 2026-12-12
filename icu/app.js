@@ -105,6 +105,7 @@
   // ---- one code belongs to one device: the code is claimed on the shared sheet ----
   var SYNC_URL = 'https://script.google.com/macros/s/AKfycbz8hGBfH70KlKemhFr4zO1UkG9nNvrcu1osCQwdzMLYXme6aMwTWYrSDK55iyu8MsMk/exec';
   var OWN_KEY = 'icu.ownerdev';
+  var isAdmin = false;
   function ownerDev() { try { return localStorage.getItem(OWN_KEY) || ''; } catch (e) { return ''; } }
   function setOwnerDev(v) { try { if (v) localStorage.setItem(OWN_KEY, v); else localStorage.removeItem(OWN_KEY); } catch (e) {} }
   function syncPost(body) {
@@ -114,25 +115,29 @@
         .then(function (r) { return !!r.ok; }).catch(function () { return false; });
     } catch (e) { return Promise.resolve(false); }
   }
-  function syncGetDevices(code) {
+  function syncState(code, wantAdmin) {
     if (!SYNC_URL) return Promise.resolve(null);
+    var url = SYNC_URL + '?app=icu&code=' + encodeURIComponent(code) + (wantAdmin ? '&admin=1' : '');
     try {
-      return fetch(SYNC_URL + '?app=icu&code=' + encodeURIComponent(code), { mode: 'cors' })
+      return fetch(url, { mode: 'cors' })
         .then(function (r) { return r.json(); })
-        .then(function (j) { return (j && j.ok && j.devices && j.devices.length !== undefined) ? j.devices : null; })
+        .then(function (j) { return (j && j.ok && j.devices && j.devices.length !== undefined) ? j : null; })
         .catch(function () { return null; });
     } catch (e) { return Promise.resolve(null); }
   }
   function registerDevice(code) {
     return syncPost({ app: 'icu', code: code, dev: deviceId(), at: Date.now(), ua: String(navigator.userAgent || '').slice(0, 120), rows: [] });
   }
-  // The code belongs to the first device that registered since the last release.
+  // One code belongs to one device: the first device that registered since the last release,
+  // unless the admin allowed that code to move between devices.
   function claimCode(code) {
-    return registerDevice(code).then(function () { return syncGetDevices(code); }).then(function (devs) {
-      if (!devs) return { ok: true, unchecked: true };
+    return registerDevice(code).then(function () { return syncState(code); }).then(function (st) {
+      if (!st) return { ok: true, unchecked: true };
+      isAdmin = !!st.admin;
+      if (st.admin || st.permit) { setOwnerDev(deviceId()); return { ok: true }; }
       var released = 0;
-      devs.forEach(function (d) { if (!d.id && Number(d.at) > released) released = Number(d.at); });
-      var active = devs.filter(function (d) { return d.id && Number(d.at) > released; })
+      (st.devices || []).forEach(function (d) { if (!d.id && Number(d.at) > released) released = Number(d.at); });
+      var active = (st.devices || []).filter(function (d) { return d.id && Number(d.at) > released; })
         .sort(function (a, b) { return Number(a.at) - Number(b.at); });
       var bound = active.length ? active[0].id : '';
       if (bound && bound !== deviceId()) return { ok: false, bound: bound };
@@ -140,8 +145,12 @@
       return { ok: true };
     }).catch(function () { return { ok: true, unchecked: true }; });
   }
+  function adminCall(action, target, allow) {
+    return syncPost({ app: 'icu', code: userCode(), dev: deviceId(), at: Date.now(), ua: String(navigator.userAgent || '').slice(0, 120), rows: [], admin: { action: action, target: target, allow: !!allow } });
+  }
 
-  function markChapter(num) {    var p = prog();
+  function markChapter(num) {
+    var p = prog();
     var c = p.chapters[num] || (p.chapters[num] = { first: nowISO(), opens: 0, parts: {}, mcq: null });
     c.last = nowISO(); c.opens = (c.opens || 0) + 1;
     saveProg(p);
@@ -949,6 +958,16 @@
       dv.appendChild(warn);
     }
     app.appendChild(dv);
+    if (isAdmin) {
+      var ad = el('div', 'card');
+      ad.appendChild(el('h2', null, 'Codes'));
+      ad.appendChild(el('p', null, 'Release a code from its device, or allow a code to move between devices.'));
+      var ab = el('button', 'btn', 'Open the codes list');
+      ab.type = 'button';
+      ad.appendChild(ab);
+      ab.addEventListener('click', function () { location.hash = '#/admin'; });
+      app.appendChild(ad);
+    }
   }
 
   var verifiedOnOpen = false;
@@ -960,10 +979,71 @@
     });
   }
 
+  function adminPanel() {
+    app.innerHTML = '';
+    var head = el('div', 'head');
+    var back = el('button', 'back', 'Home');
+    back.type = 'button';
+    back.addEventListener('click', function () { location.hash = '#/'; });
+    head.appendChild(back);
+    head.appendChild(el('h1', null, 'Codes'));
+    app.appendChild(head);
+    var wrap = el('div', 'card');
+    wrap.appendChild(el('p', null, 'Every code that opened the app, the device it is tied to, and whether it may move to another device.'));
+    var list = el('div', null, '');
+    wrap.appendChild(list);
+    app.appendChild(wrap);
+    function draw(codes) {
+      list.innerHTML = '';
+      if (!codes.length) { list.appendChild(el('p', 'note', 'No codes yet.')); return; }
+      codes.forEach(function (c) {
+        var row = el('div', null, '');
+        row.style.borderTop = '1px solid #e3ebf0';
+        row.style.padding = '10px 0';
+        row.appendChild(el('p', null, '<b>' + esc(c.code) + '</b>'));
+        row.appendChild(el('p', 'note', (c.bound ? 'Device ' + esc(c.bound) : 'No device tied') + (c.last ? ' · last opened ' + String(c.last).slice(0, 10) : '') + (c.permit ? ' · may move devices' : '')));
+        var rel = el('button', 'btn', 'Release the device');
+        rel.type = 'button';
+        var tog = el('button', 'btn', c.permit ? 'Stop allowing device moves' : 'Allow device moves');
+        tog.type = 'button';
+        tog.style.marginLeft = '8px';
+        var msg = el('p', 'note', '');
+        row.appendChild(rel);
+        row.appendChild(tog);
+        row.appendChild(msg);
+        rel.addEventListener('click', function () {
+          rel.disabled = true;
+          msg.textContent = 'Releasing…';
+          adminCall('release', c.code).then(function (ok) { msg.textContent = ok ? 'Released.' : 'Did not go through.'; load(); });
+        });
+        tog.addEventListener('click', function () {
+          tog.disabled = true;
+          msg.textContent = 'Saving…';
+          adminCall('permit', c.code, !c.permit).then(function (ok) { msg.textContent = ok ? 'Saved.' : 'Did not go through.'; load(); });
+        });
+        list.appendChild(row);
+      });
+    }
+    function load() {
+      list.innerHTML = '';
+      list.appendChild(el('p', 'note', 'Loading…'));
+      syncState(userCode(), true).then(function (st) {
+        if (!st || !st.admin || !st.codes) {
+          list.innerHTML = '';
+          list.appendChild(el('p', 'note', 'Could not load the list. Check the connection and try again.'));
+          return;
+        }
+        draw(st.codes);
+      });
+    }
+    load();
+  }
+
   function route() {
     var h = location.hash || '#/';
     if (h === '#/about') return about();
     if (h === '#/me') return progressPage();
+    if (h === '#/admin') { if (!isAdmin) return home(); return adminPanel(); }
     if (!userCode() && !codeSkipped()) return codeScreen();
     touchDevice();
     var m = h.match(/^#\/s\/(\d+)$/);
