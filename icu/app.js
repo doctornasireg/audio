@@ -832,6 +832,8 @@
     var inp = document.createElement('input');
     inp.className = 'codeinput';
     inp.type = 'text';
+    inp.inputMode = 'text';
+    inp.maxLength = 24;
     inp.autocomplete = 'off';
     inp.spellcheck = false;
     inp.placeholder = 'e.g. AHMED-2048';
@@ -857,9 +859,11 @@
     app.appendChild(c);
     function submit() {
       var v = String(inp.value || '').trim().toUpperCase().replace(/\s+/g, '');
-      if (!/^[A-Z0-9-]{4,20}$/.test(v)) {
+      if (!/^[A-Z0-9-]{4,24}$/.test(v)) {
         msg.style.display = 'block';
-        msg.textContent = 'The code is 4 to 20 letters or digits. Use the code exactly as you were given it.';
+        msg.textContent = v.length
+          ? 'The code is 4 to 24 letters or digits, and yours has ' + v.length + '. Use the code exactly as you were given it.'
+          : 'Type your code first. It is 4 to 24 letters or digits.';
         return;
       }
       setUserCode(v);
