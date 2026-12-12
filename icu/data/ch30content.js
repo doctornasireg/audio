@@ -13,13 +13,13 @@ window.CH8_DEFS = [
     text: "Molds include zygomycosis (mucor), Aspergillus and fusarium" },
   { term: "Dimorphic fungi", page: "p253",
     text: "Dimorphic fungi include histoplasma, blasmocytes, and coccidioides" },
-  { term: "Echinocandins", page: "p255",
+  { term: "Echinocandins", page: "p254",
     text: "Echinocandins act on cell wall inhibition: Caspofungin, Andulafungin, Micafungin, Rezafungin" },
-  { term: "Azoles", page: "p255",
+  { term: "Azoles", page: "p254",
     text: "Azoles act on ergosterols synthesis inhibition and inhibit cell membrane: Fluconazole, Voriconazole, Posaconazole, Isavuconazole" },
-  { term: "Polynes", page: "p255",
+  { term: "Polynes", page: "p254",
     text: "Polynes act on cell membrane inhibition: Amphotericin B, Liposomal amphotericin B" },
-  { term: "Flucytosine", page: "p255",
+  { term: "Flucytosine", page: "p254",
     text: "Flucytosine acts on nucleic acid synthesis inhibition" }
 ];
 
