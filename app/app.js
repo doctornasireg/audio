@@ -112,7 +112,7 @@ function codeGate() {
   <div class="card">
     <h3>اكتب كود الطالب</h3>
     <p class="note">الكود بيجي من المعلم. كل طالب ليه كود خاص بيه، والتقدم كله بيتسجل على الكود ده. الأهل لما يفتحوا بنفس الكود بيشوفوا نفس السجل.</p>
-    <p><input id="scode" class="pinbox" style="width:100%;max-width:340px;letter-spacing:2px;font-size:22px;text-align:center" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="الكود"></p>
+    <p><input id="scode" class="pinbox" style="width:320px;letter-spacing:4px;font-size:26px;text-align:center" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="الكود"></p>
     <p><button class="btn" id="sgo">دخول</button></p>
     <p><button class="btn" id="sskip" style="background:#fff;color:#0b4a6f;border:1px solid #c9d6de">الدخول من غير كود</button></p>
     <p class="note">من غير كود مفيش سجل للطالب، والدروس بتفتح زي الأول بالظبط. تقدر تحط الكود بعدين من صفحة الأهل.</p>
@@ -122,9 +122,9 @@ function codeGate() {
   const msg = document.getElementById('smsg');
   const go = () => {
     const v = String(inp.value || '').trim().toUpperCase().replace(/\s+/g, '');
-    if (!/^[A-Z0-9-]{4,24}$/.test(v)) {
+    if (!/^[A-Z0-9-]{4,20}$/.test(v)) {
       msg.style.display = 'block';
-      msg.textContent = v ? 'الكود لازم يكون من ٤ لـ ٢٤ حرف أو رقم، واللي كتبته ' + AR(v.length) + '. خده من المعلم زي ما هو.' : 'اكتب الكود الأول. الكود من ٤ لـ ٢٤ حرف أو رقم.';
+      msg.textContent = 'الكود لازم يكون من ٤ لـ ٢٠ حرف أو رقم. خده من المعلم زي ما هو.';
       return;
     }
     setStudentCode(v);
@@ -3323,13 +3323,13 @@ function renderSync() {
     box.innerHTML = '<p>المزامنة مقفولة على الجهاز ده.</p>' +
       '<p><button class="btn small" id="syncnew">إنشاء كود جديد</button></p>' +
       '<p class="note">أو اكتب الكود اللي عندك من جهاز تاني:</p>' +
-      '<p><input id="synccode" class="pinbox" style="width:100%;max-width:300px;letter-spacing:2px;font-size:20px" autocomplete="off" maxlength="24"></p>' +
+      '<p><input id="synccode" class="pinbox" style="width:260px;letter-spacing:3px;font-size:20px" autocomplete="off"></p>' +
       '<p><button class="btn alt small" id="syncjoin">ربط بالكود ده</button></p><p class="note" id="syncmsg" style="display:none"></p>';
     document.getElementById('syncnew').onclick = () => { setSyncCode(newSyncCode()); syncPush(); parentView(); };
     document.getElementById('syncjoin').onclick = () => {
       const v = (document.getElementById('synccode').value || '').trim().toUpperCase();
       const m = document.getElementById('syncmsg');
-      if (!/^[A-Z0-9]{4,24}$/.test(v)) { m.style.display = 'block'; m.textContent = 'الكود لازم يكون من ٤ لـ ٢٤ حرف أو رقم. خده من الجهاز التاني زي ما هو.'; return; }
+      if (!/^[A-Z0-9]{8,20}$/.test(v)) { m.style.display = 'block'; m.textContent = 'الكود مش صح. خده من الجهاز التاني زي ما هو.'; return; }
       setSyncCode(v); syncPush(); parentView();
     };
     return;

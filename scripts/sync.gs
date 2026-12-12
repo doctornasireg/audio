@@ -13,7 +13,7 @@
  * Deploy: Deploy > Manage deployments > edit (pencil) > Version: New version > Deploy.
  * The /exec URL stays the same. Execute as: me. Who has access: anyone.
  */
-var ADMIN_CODES = ['1001983'];
+var ADMIN_CODES = ['1983'];
 var ADMIN_KEY = 'XKQO0JFGKYGXSFYPVAO9';
 
 function doPost(e) {
