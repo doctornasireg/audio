@@ -3,9 +3,9 @@
    The photographed pages for this chapter are folded in on the parts marked with a star. */
 
 window.CH31_DEFS = [
-  { term: "Candidiasis in the intensive care unit", page: "p257",
+  { term: "Candidiasis in the intensive care unit", page: "p258 (page not in the scan)",
     text: "Candidiasis is the leading cause of fungal infections in Intensive Care Unit (ICU) patients, with C. albicans being the most common causative agent." },
-  { term: "The order of the pathogenic Candida species", page: "p257",
+  { term: "The order of the pathogenic Candida species", page: "p258 (page not in the scan)",
     text: "The most common pathogenic Candida spp is C.albicans followed by C. parapsilosis, C. glabrata and C.tropicalis." },
   { term: "Candida colonization", page: "p260",
     text: "Candida colonization is considered a pre-requisite for the development of IC" },
