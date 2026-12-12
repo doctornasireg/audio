@@ -105,12 +105,6 @@ function logDevice() {
   while (log.length > 8) log.shift();
   try { localStorage.setItem(DEVS_KEY, JSON.stringify(log)); } catch (e) {}
 }
-// كودين مختلفين على نفس الجهاز في نفس الوقت: علامة إن الكود مش بتاع الجهاز ده لوحده
-function deviceFlag() {
-  const c = studentCode(); const log = deviceLog();
-  const others = log.filter(x => x.code && x.code !== c && Date.now() - x.at < 12 * 3600 * 1000);
-  return others.length ? others : null;
-}
 
 /* ---------- شاشة الكود: أول ما التطبيق يتفتح ---------- */
 function codeGate() {
@@ -3341,14 +3335,12 @@ function renderSync() {
     return;
   }
   const devs = deviceLog().filter(d => d.code === code);
-  const flag = deviceFlag();
   const devTxt = devs.length
     ? devs.map(d => esc(d.id) + ' · ' + fmtDay(d.at) + ' ' + new Date(d.at).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }) + ' · ' + AR(d.n) + ' فتحة').join('<br>')
     : 'لسه ما اتسجلش جهاز.';
   box.innerHTML = '<p>كود الطالب: <b style="letter-spacing:2px">' + esc(code) + '</b></p>' +
-    '<p class="note">الكود ده هو اللي بيسجل عليه كل تقدم الطالب. الأهل بيفتحوا بنفس الكود من أي جهاز ويشوفوا نفس السجل. آخر مزامنة: ' + esc(lastTxt) + '</p>' +
-    (flag ? '<p class="note" style="background:#fff3cd;border-color:#e0c169">تنبيه: نفس الجهاز ده اتفتح عليه كود تاني (' + esc(flag[0].code) + ') خلال آخر ١٢ ساعة. لو ده مش مقصود، الكود بيتنقل بين أكتر من طالب.</p>' : '') +
-    '<h3 style="margin-top:14px">الأجهزة اللي فتحت بالكود ده</h3><p class="note">' + devTxt + '</p>' +
+    '<p class="note">الكود ده هو اللي بيسجل عليه كل تقدم الطالب. الأهل بيفتحوا بنفس الكود من أي جهاز ويشوفوا نفس السجل، والكود الواحد شغال على أكتر من جهاز عادي. آخر مزامنة: ' + esc(lastTxt) + '</p>' +
+    '<h3 style="margin-top:14px">الأجهزة اللي فتحت بالكود ده</h3><p class="note">ده مجرد سجل للعرض. الكود نفسه مش مربوط بجهاز، والطالب والأهل يفتحوا من أي جهاز.</p><p class="note">' + devTxt + '</p>' +
     '<p><button class="btn alt small" id="codechg">تغيير كود الطالب على الجهاز ده</button></p>' +
     '<p><button class="btn small" id="syncnow">زامن دلوقتي</button> <button class="btn alt small" id="syncoff">إيقاف المزامنة على الجهاز ده</button></p>' +
     '<p class="note" id="syncmsg" style="display:none"></p>' +

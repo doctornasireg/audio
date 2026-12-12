@@ -102,8 +102,49 @@
     if (p.devices.length > 8) p.devices = p.devices.slice(-8);
     saveProg(p);
   }
-  function markChapter(num) {
-    var p = prog();
+  // ---- one code belongs to one device: the code is claimed on the shared sheet ----
+  var SYNC_URL = 'https://script.google.com/macros/s/AKfycbz8hGBfH70KlKemhFr4zO1UkG9nNvrcu1osCQwdzMLYXme6aMwTWYrSDK55iyu8MsMk/exec';
+  var OWN_KEY = 'icu.ownerdev';
+  function ownerDev() { try { return localStorage.getItem(OWN_KEY) || ''; } catch (e) { return ''; } }
+  function setOwnerDev(v) { try { if (v) localStorage.setItem(OWN_KEY, v); else localStorage.removeItem(OWN_KEY); } catch (e) {} }
+  function syncPost(body) {
+    if (!SYNC_URL) return Promise.resolve(false);
+    try {
+      return fetch(SYNC_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body), mode: 'cors' })
+        .then(function (r) { return !!r.ok; }).catch(function () { return false; });
+    } catch (e) { return Promise.resolve(false); }
+  }
+  function syncGetDevices(code) {
+    if (!SYNC_URL) return Promise.resolve(null);
+    try {
+      return fetch(SYNC_URL + '?app=icu&code=' + encodeURIComponent(code), { mode: 'cors' })
+        .then(function (r) { return r.json(); })
+        .then(function (j) { return (j && j.ok && j.devices && j.devices.length !== undefined) ? j.devices : null; })
+        .catch(function () { return null; });
+    } catch (e) { return Promise.resolve(null); }
+  }
+  function registerDevice(code) {
+    return syncPost({ app: 'icu', code: code, dev: deviceId(), at: Date.now(), ua: String(navigator.userAgent || '').slice(0, 120), rows: [] });
+  }
+  function releaseCode(code) {
+    return syncPost({ app: 'icu', code: code, dev: '', at: Date.now(), ua: 'release', rows: [] });
+  }
+  // The code belongs to the first device that registered since the last release.
+  function claimCode(code) {
+    return registerDevice(code).then(function () { return syncGetDevices(code); }).then(function (devs) {
+      if (!devs) return { ok: true, unchecked: true };
+      var released = 0;
+      devs.forEach(function (d) { if (!d.id && Number(d.at) > released) released = Number(d.at); });
+      var active = devs.filter(function (d) { return d.id && Number(d.at) > released; })
+        .sort(function (a, b) { return Number(a.at) - Number(b.at); });
+      var bound = active.length ? active[0].id : '';
+      if (bound && bound !== deviceId()) return { ok: false, bound: bound };
+      setOwnerDev(deviceId());
+      return { ok: true };
+    }).catch(function () { return { ok: true, unchecked: true }; });
+  }
+
+  function markChapter(num) {    var p = prog();
     var c = p.chapters[num] || (p.chapters[num] = { first: nowISO(), opens: 0, parts: {}, mcq: null });
     c.last = nowISO(); c.opens = (c.opens || 0) + 1;
     saveProg(p);
@@ -817,12 +858,59 @@
       }
       setUserCode(v);
       touchDevice();
-      location.hash = '#/';
-      if (location.hash === '#/') route();
+      msg.style.display = 'block';
+      msg.textContent = 'Checking the code…';
+      go.disabled = true;
+      claimCode(v).then(function (r) {
+        go.disabled = false;
+        if (r && r.ok === false) { codeBusy(v, r.bound); return; }
+        setCodeSkipped(false);
+        msg.style.display = 'none';
+        location.hash = '#/';
+        if (location.hash === '#/') route();
+      });
     }
     go.addEventListener('click', submit);
     inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') submit(); });
     try { inp.focus(); } catch (e) {}
+  }
+
+  function codeBusy(code, boundDev) {
+    app.innerHTML = '';
+    app.appendChild(header('Code already in use'));
+    app.appendChild(authorBlock());
+    var c = el('div', 'card');
+    c.appendChild(el('h2', null, 'This code is already in use on another device'));
+    c.appendChild(el('p', null, 'The code ' + esc(code) + ' is open on another device' + (boundDev ? ' (' + esc(boundDev) + ')' : '') + ', and it keeps working there. One code belongs to one device. If this is you on a new device, move the code here; if you were given this code by someone else, ask Dr. Abdelnaser Elmasry for your own code.'));
+    var mv = el('button', 'btn', 'Move the code to this device');
+    mv.type = 'button';
+    c.appendChild(mv);
+    var back = el('button', 'btn', 'Enter a different code');
+    back.type = 'button';
+    back.style.marginTop = '10px';
+    back.style.marginLeft = '8px';
+    back.style.background = 'transparent';
+    back.style.color = '#0b4a6f';
+    back.style.border = '1px solid #c9d6de';
+    c.appendChild(back);
+    var msg = el('p', 'note', 'Moving the code releases it from the other device. Do that only when it is the same person on a new device.');
+    c.appendChild(msg);
+    app.appendChild(c);
+    back.addEventListener('click', function () { setUserCode(''); setOwnerDev(''); codeScreen(); });
+    mv.addEventListener('click', function () {
+      mv.disabled = true;
+      msg.textContent = 'Moving the code…';
+      releaseCode(code).then(function () { return claimCode(code); }).then(function (r) {
+        mv.disabled = false;
+        if (r && r.ok !== false) {
+          setCodeSkipped(false);
+          location.hash = '#/';
+          if (location.hash === '#/') route();
+          return;
+        }
+        msg.textContent = 'Could not move the code now. Check the connection and try again.';
+      });
+    });
   }
 
   function progressPage() {
@@ -856,6 +944,26 @@
     c0.appendChild(el('p', null, nums.length
       ? nums.length + ' chapter' + (nums.length === 1 ? '' : 's') + ' opened. The record below is saved under this code.'
       : 'Nothing recorded yet under this code. Open a chapter and it will show here.'));
+    c0.appendChild(el('p', null, 'This code is tied to this device. To use it on another phone or tablet, release it here first, then enter it there.'));
+    var rel = el('button', 'btn', 'Release the code from this device');
+    rel.type = 'button';
+    c0.appendChild(rel);
+    var relMsg = el('p', 'note', '');
+    relMsg.style.display = 'none';
+    c0.appendChild(relMsg);
+    rel.addEventListener('click', function () {
+      var code = userCode();
+      rel.disabled = true;
+      relMsg.style.display = 'block';
+      relMsg.textContent = 'Releasing…';
+      releaseCode(code).then(function () {
+        setUserCode('');
+        setOwnerDev('');
+        setCodeSkipped(false);
+        location.hash = '#/';
+        route();
+      });
+    });
     app.appendChild(c0);
 
     nums.forEach(function (n) {
@@ -888,6 +996,15 @@
     app.appendChild(dv);
   }
 
+  var verifiedOnOpen = false;
+  function verifyOnOpen() {
+    if (verifiedOnOpen || !userCode()) return;
+    verifiedOnOpen = true;
+    claimCode(userCode()).then(function (r) {
+      if (r && r.ok === false) codeBusy(userCode(), r.bound);
+    });
+  }
+
   function route() {
     var h = location.hash || '#/';
     if (h === '#/about') return about();
@@ -905,6 +1022,7 @@
 
   window.addEventListener('hashchange', route);
   route();
+  verifyOnOpen();
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
       navigator.serviceWorker.register('sw.js').then(function (r) { r.update(); }).catch(function () {});
