@@ -33,7 +33,19 @@ window.CH63S_DEFS = [
   { term: "Passive leg raising test", page: "p552",
     text: "Assesses the SV change in 60-90 sec, velocity time integral ≥10%" },
   { term: "Mini fluid challenge", page: "p552",
-    text: "Assess the SV changes after infusion 150 ml in 60 sec, velocity time integral ≥12%" }
+    text: "Assess the SV changes after infusion 150 ml in 60 sec, velocity time integral ≥12%" },
+  { term: "Inferior vena cava, collapsed", page: "p553",
+    text: "Collapsed: < 1.5 cm" },
+  { term: "Inferior vena cava, normal", page: "p553",
+    text: "Normal: 1.5-2.5 cm" },
+  { term: "Inferior vena cava, distended", page: "p553",
+    text: "Distended and no variation: > 2.5 cm, non-varying" },
+  { term: "The exception in the fluid algorithm", page: "p553",
+    text: "Exception: Tamponade, Pulmonary HTN (may still be fluid responder)" },
+  { term: "The lung decides whether fluid is safe", page: "p553",
+    text: "A lines: likely safe, give fluid. Consolidation: likely safe, give fluid. Some b lines: caution, consider fluid. Diffuse bilateral b lines: no, hold fluid" },
+  { term: "The five windows of the focused assessment sonography in trauma", page: "p555",
+    text: "Pericardium; Morison pouch and right costophrenic angle; perisplenic view and left costophrenic angle; Douglas pouch; pleura" }
 ];
 
 window.CH63S_RECALL = [
