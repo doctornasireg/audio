@@ -31,7 +31,13 @@ window.CH62S_DEFS = [
   { term: "Hypercalcemia", page: "p543",
     text: "It is the most common metabolic abnormality of cancer patients (10%)" },
   { term: "Tumor lysis syndrome", page: "p543",
-    text: "Tumor lysis syndrome is seen when cytotoxic chemotherapy induces rapid tumor cell lysis in patients with a large malignant cell burden of an exquisitely chemosensitive tumor" }
+    text: "Tumor lysis syndrome is seen when cytotoxic chemotherapy induces rapid tumor cell lysis in patients with a large malignant cell burden of an exquisitely chemosensitive tumor" },
+  { term: "SIADH in the cancer patient", page: "p544",
+    text: "Occurs in 1-2% of cancer patients. Common in small cell carcinoma of the lungs as well as prostatic, pancreatic, ureteral, and bladder carcinomas" },
+  { term: "Hypoglycemia in cancer", page: "p544",
+    text: "Insulinomas: Insulin-secreting, benign, islet cell tumors" },
+  { term: "The non-islet cell tumors", page: "p544",
+    text: "Non-islet cell tumors (i.e., mesothelioma, fibrosarcoma, hemangiopericytoma, hepatoma, adrenocortical carcinoma, leukemia and lymphoma, pseudomyxoma, pheochromocytoma)" }
 ];
 
 window.CH62S_RECALL = [

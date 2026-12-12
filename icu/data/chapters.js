@@ -184,6 +184,7 @@ window.CONTENT = {
     star: true,
     merged: { defs: [524,526,527,528,529,530,531,532,533], recall: [524,525,526,527,528,529,530,531,532,533,534], mcqs: [524,525,526,527,528,529,530,531,532,533,534] } },
   62: { status: "built", voice: "media/ch62c.mp3", dur: "5:52", defs: "CH62S_DEFS", recall: "CH62S_RECALL", mcqs: "CH62S_MCQS", case: "CH62S_CASE",
+    star: true,
     merged: { defs: [538,539,541,543,544], recall: [538,539,540,541,542,543,544], mcqs: [538,539,540,541,542,543,544] } },
   63: { status: "built", voice: "media/ch63c.mp3", dur: "5:16", defs: "CH63S_DEFS", recall: "CH63S_RECALL", mcqs: "CH63S_MCQS", case: "CH63S_CASE",
     merged: { defs: [549,550,551,552], recall: [549,550,551,552,553,555], mcqs: [549,550,551,552,553,555] } },
