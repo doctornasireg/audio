@@ -68,6 +68,60 @@
     return s;
   }
 
+  // ---- who is studying: one code per user, progress recorded under that code ----
+  var CODE_KEY = 'icu.code', DEV_KEY = 'icu.devid', DEVS_KEY = 'icu.devlog';
+  function userCode() { try { return String(localStorage.getItem(CODE_KEY) || '').trim().toUpperCase(); } catch (e) { return ''; } }
+  function setUserCode(c) {
+    var v = String(c || '').trim().toUpperCase();
+    try { if (v) localStorage.setItem(CODE_KEY, v); else localStorage.removeItem(CODE_KEY); } catch (e) {}
+  }
+  function progKey() { var c = userCode(); return 'icu.progress' + (c ? '.' + c : ''); }
+  function prog() {
+    try { return JSON.parse(localStorage.getItem(progKey())) || { chapters: {}, devices: [] }; }
+    catch (e) { return { chapters: {}, devices: [] }; }
+  }
+  function saveProg(p) { try { localStorage.setItem(progKey(), JSON.stringify(p)); } catch (e) {} }
+  function nowISO() { return new Date().toISOString(); }
+  function deviceId() {
+    var d = '';
+    try { d = localStorage.getItem(DEV_KEY) || ''; } catch (e) {}
+    if (!d) {
+      d = 'D' + Math.random().toString(36).slice(2, 7).toUpperCase() + Date.now().toString(36).slice(-4).toUpperCase();
+      try { localStorage.setItem(DEV_KEY, d); } catch (e) {}
+    }
+    return d;
+  }
+  function touchDevice() {
+    var p = prog(), id = deviceId(), hit = null;
+    for (var i = 0; i < p.devices.length; i++) if (p.devices[i].id === id) hit = p.devices[i];
+    if (hit) { hit.last = nowISO(); hit.opens = (hit.opens || 1) + 1; }
+    else p.devices.push({ id: id, first: nowISO(), last: nowISO(), opens: 1, ua: String(navigator.userAgent || '').slice(0, 70) });
+    if (p.devices.length > 8) p.devices = p.devices.slice(-8);
+    saveProg(p);
+  }
+  function markChapter(num) {
+    var p = prog();
+    var c = p.chapters[num] || (p.chapters[num] = { first: nowISO(), opens: 0, parts: {}, mcq: null });
+    c.last = nowISO(); c.opens = (c.opens || 0) + 1;
+    saveProg(p);
+  }
+  function markPart(num, part) {
+    var p = prog();
+    var c = p.chapters[num] || (p.chapters[num] = { first: nowISO(), opens: 0, parts: {}, mcq: null });
+    c.parts = c.parts || {};
+    c.parts[part] = (c.parts[part] || 0) + 1;
+    c.last = nowISO();
+    saveProg(p);
+  }
+  function markMCQ(num, right, total) {
+    var p = prog();
+    var c = p.chapters[num] || (p.chapters[num] = { first: nowISO(), opens: 0, parts: {}, mcq: null });
+    var m = c.mcq || (c.mcq = { right: 0, total: 0, rounds: 0 });
+    m.right += right; m.total += total; m.rounds += 1;
+    c.last = nowISO();
+    saveProg(p);
+  }
+
   function findChapter(num) {
     for (var i = 0; i < S.length; i++) {
       for (var j = 0; j < S[i].chapters.length; j++) {
@@ -111,10 +165,16 @@
       pick.appendChild(pickCard(s.n, s.title, s.chapters.length + (s.chapters.length === 1 ? ' chapter' : ' chapters'), '#/s/' + s.n));
     });
     app.appendChild(pick);
-    var ab = el('button', 'back aboutlink', 'About this app \u00B7 Contact');
+    var row = el('div', 'linkrow');
+    var me = el('button', 'back', 'My progress');
+    me.type = 'button';
+    me.addEventListener('click', function () { location.hash = '#/me'; });
+    var ab = el('button', 'back', 'About \u00B7 Contact');
     ab.type = 'button';
     ab.addEventListener('click', function () { location.hash = '#/about'; });
-    app.appendChild(ab);
+    row.appendChild(me);
+    row.appendChild(ab);
+    app.appendChild(row);
   }
 
   function authorBlock() {
@@ -424,6 +484,7 @@
     c.appendChild(el('h2', null, 'MCQs'));
     var items = rec.mcqs && window[rec.mcqs];
     if (!items || !items.length) { c.appendChild(el('p', null, 'Not built yet.')); return c; }
+    var answered = 0, correct = 0;
     items.forEach(function (m, i) {
       var b = el('div', 'mcq');
       b.appendChild(el('div', 'rq', (i + 1) + '. ' + esc(m.q)));
@@ -443,6 +504,8 @@
           }
           if (k !== m.a) o.classList.add('no');
           why.style.display = 'block';
+          answered++; if (k === m.a) correct++;
+          if (answered === items.length) markMCQ(num, correct, items.length);
         });
         o.setAttribute('data-oi', String(k));
         b.appendChild(o);
@@ -675,6 +738,7 @@
     t.appendChild(el('p', null, esc(f.section.title) + ' \u00B7 Chapter ' + num));
     app.appendChild(t);
 
+    markChapter(num);
     var rec = C[num] || {};
     var pick = el('div', 'pick');
     var list = parts(rec, num);
@@ -699,6 +763,7 @@
     head.appendChild(el('h1', null, PART_TITLES[part]));
     app.appendChild(head);
 
+    markPart(num, part);
     if (part === 'summary') { summaryCards(num).forEach(function (x) { app.appendChild(x); }); return; }
     if (part === 'voice') app.appendChild(voiceCard(rec, num));
     else if (part === 'defs') app.appendChild(defsCard(rec));
@@ -707,9 +772,101 @@
     else app.appendChild(caseCard(rec, num));
   }
 
+  function codeScreen() {
+    app.innerHTML = '';
+    app.appendChild(header('Enter your code to start'));
+    app.appendChild(authorBlock());
+    var c = el('div', 'card');
+    c.appendChild(el('h2', null, 'Your code'));
+    c.appendChild(el('p', null, 'You get one code from Dr. Abdelnaser Elmasry. Everything you study is saved under this code, and anyone who opens the app with the same code sees the same record.'));
+    var inp = document.createElement('input');
+    inp.className = 'codeinput';
+    inp.type = 'text';
+    inp.autocomplete = 'off';
+    inp.spellcheck = false;
+    inp.placeholder = 'e.g. AHMED-2048';
+    inp.setAttribute('autocapitalize', 'characters');
+    c.appendChild(inp);
+    var msg = el('p', 'note', '');
+    msg.style.display = 'none';
+    var go = el('button', 'btn', 'Continue');
+    go.type = 'button';
+    go.style.marginTop = '10px';
+    c.appendChild(go);
+    c.appendChild(msg);
+    app.appendChild(c);
+    function submit() {
+      var v = String(inp.value || '').trim().toUpperCase().replace(/\s+/g, '');
+      if (!/^[A-Z0-9-]{4,20}$/.test(v)) {
+        msg.style.display = 'block';
+        msg.textContent = 'The code is 4 to 20 letters or digits. Use the code exactly as you were given it.';
+        return;
+      }
+      setUserCode(v);
+      touchDevice();
+      location.hash = '#/';
+      if (location.hash === '#/') route();
+    }
+    go.addEventListener('click', submit);
+    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') submit(); });
+    try { inp.focus(); } catch (e) {}
+  }
+
+  function progressPage() {
+    app.innerHTML = '';
+    var head = el('div', 'head');
+    var back = el('button', 'back', 'Home');
+    back.type = 'button';
+    back.addEventListener('click', function () { location.hash = '#/'; });
+    head.appendChild(back);
+    head.appendChild(el('h1', null, 'My progress'));
+    app.appendChild(head);
+
+    var p = prog();
+    var nums = Object.keys(p.chapters).map(Number).sort(function (a, b) { return a - b; });
+    var c0 = el('div', 'card');
+    c0.appendChild(el('h2', null, 'Code: ' + esc(userCode())));
+    c0.appendChild(el('p', null, nums.length
+      ? nums.length + ' chapter' + (nums.length === 1 ? '' : 's') + ' opened. The record below is saved under this code.'
+      : 'Nothing recorded yet under this code. Open a chapter and it will show here.'));
+    app.appendChild(c0);
+
+    nums.forEach(function (n) {
+      var c = p.chapters[n];
+      var f = findChapter(n);
+      var card = el('div', 'card');
+      card.appendChild(el('h2', null, 'Chapter ' + n + (f ? ' · ' + esc(f.chapter.title) : '')));
+      var pts = Object.keys(c.parts || {});
+      var line = pts.length ? pts.map(function (k) { return (PART_TITLES[k] || k).toLowerCase() + ' × ' + c.parts[k]; }).join(' · ') : 'opened, nothing opened inside yet';
+      card.appendChild(el('p', null, line));
+      if (c.mcq && c.mcq.total) card.appendChild(el('p', null, 'MCQs: ' + c.mcq.right + ' right of ' + c.mcq.total + (c.mcq.rounds > 1 ? ' over ' + c.mcq.rounds + ' rounds' : '')));
+      card.appendChild(el('p', null, 'Last opened ' + String(c.last || c.first || '').slice(0, 10)));
+      app.appendChild(card);
+    });
+
+    var dv = el('div', 'card');
+    dv.appendChild(el('h2', null, 'Devices that opened this code'));
+    if (!p.devices.length) dv.appendChild(el('p', null, 'None recorded yet.'));
+    p.devices.forEach(function (d) {
+      dv.appendChild(el('p', null, esc(d.id) + ' · first ' + String(d.first || '').slice(0, 10) + ' · last ' + String(d.last || '').slice(0, 10) + ' · ' + (d.opens || 1) + ' opens'));
+    });
+    var recent = p.devices.filter(function (d) {
+      return d.last && (Date.now() - Date.parse(d.last)) < 12 * 3600 * 1000;
+    });
+    if (recent.length > 1) {
+      var warn = el('p', 'note', 'This code was used on ' + recent.length + ' devices in the last 12 hours. If that is not expected, the code is being shared.');
+      warn.style.background = '#fff3cd';
+      dv.appendChild(warn);
+    }
+    app.appendChild(dv);
+  }
+
   function route() {
     var h = location.hash || '#/';
     if (h === '#/about') return about();
+    if (h === '#/me') return progressPage();
+    if (!userCode()) return codeScreen();
+    touchDevice();
     var m = h.match(/^#\/s\/(\d+)$/);
     if (m) return section(Number(m[1]));
     m = h.match(/^#\/c\/(\d+)\/([a-z]+)$/);

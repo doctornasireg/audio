@@ -59,12 +59,85 @@ const SUBJECTS = [
   { id: 'science', name: 'العلوم', icon: IC.flask(72), lessons: [{ id: 'science-1', n: 1, title: 'كيف يتولد الصوت', ready: true }, { id: 'science-2', n: 2, title: null }] },
 ];
 
-/* ---------- التقدّم (على هذا الجهاز فقط) ---------- */
+/* ---------- التقدّم: محفوظ على الجهاز تحت كود الطالب ---------- */
 const KEY = 'teacher.progress.v1';
-function loadStore() { try { return JSON.parse(localStorage.getItem(KEY)) || { lessons: {} }; } catch (e) { return { lessons: {} }; } }
+const CODE_KEY = 'teacher.studentcode';
+const DEV_KEY = 'teacher.devid';
+const DEVS_KEY = 'teacher.devlog';
+function studentCode() { try { return String(localStorage.getItem(CODE_KEY) || '').trim().toUpperCase(); } catch (e) { return ''; } }
+function storeKey() { const c = studentCode(); return c ? KEY + '.' + c : KEY; }
+function loadStore() { try { return JSON.parse(localStorage.getItem(storeKey())) || { lessons: {} }; } catch (e) { return { lessons: {} }; } }
 let memStore = null;
 function store() { if (!memStore) memStore = loadStore(); return memStore; }
-function saveStore() { try { localStorage.setItem(KEY, JSON.stringify(memStore)); } catch (e) {} }
+function saveStore() { try { localStorage.setItem(storeKey(), JSON.stringify(memStore)); } catch (e) {} }
+function setStudentCode(c) {
+  const v = String(c || '').trim().toUpperCase();
+  const before = studentCode();
+  if (v === before) return;
+  // أول مرة يدخل كود: لو على الجهاز تقدّم قديم من غير كود، بينتقل تحت الكود الجديد
+  try {
+    const fresh = !localStorage.getItem(KEY + '.' + v);
+    const legacy = localStorage.getItem(KEY);
+    if (fresh && legacy) localStorage.setItem(KEY + '.' + v, legacy);
+  } catch (e) {}
+  try { if (v) localStorage.setItem(CODE_KEY, v); else localStorage.removeItem(CODE_KEY); } catch (e) {}
+  memStore = null;
+}
+function deviceId() {
+  let d = '';
+  try { d = localStorage.getItem(DEV_KEY) || ''; } catch (e) {}
+  if (!d) {
+    d = 'D' + Math.random().toString(36).slice(2, 7).toUpperCase() + Date.now().toString(36).slice(-4).toUpperCase();
+    try { localStorage.setItem(DEV_KEY, d); } catch (e) {}
+  }
+  return d;
+}
+function deviceLog() { try { return JSON.parse(localStorage.getItem(DEVS_KEY)) || []; } catch (e) { return []; } }
+function logDevice() {
+  const id = deviceId(); const log = deviceLog();
+  const ua = String(navigator.userAgent || '').slice(0, 80);
+  const hit = log.find(x => x.id === id);
+  if (hit) { hit.at = Date.now(); hit.n = (hit.n || 1) + 1; hit.code = studentCode(); }
+  else log.push({ id: id, at: Date.now(), n: 1, code: studentCode(), ua: ua });
+  while (log.length > 8) log.shift();
+  try { localStorage.setItem(DEVS_KEY, JSON.stringify(log)); } catch (e) {}
+}
+// كودين مختلفين على نفس الجهاز في نفس الوقت: علامة إن الكود مش بتاع الجهاز ده لوحده
+function deviceFlag() {
+  const c = studentCode(); const log = deviceLog();
+  const others = log.filter(x => x.code && x.code !== c && Date.now() - x.at < 12 * 3600 * 1000);
+  return others.length ? others : null;
+}
+
+/* ---------- شاشة الكود: أول ما التطبيق يتفتح ---------- */
+function codeGate() {
+  h(`<div class="top"><h1>أهلاً بيك</h1></div>
+  <div class="card">
+    <h3>اكتب كود الطالب</h3>
+    <p class="note">الكود بيجي من المعلم. كل طالب ليه كود خاص بيه، والتقدم كله بيتسجل على الكود ده. الأهل لما يفتحوا بنفس الكود بيشوفوا نفس السجل.</p>
+    <p><input id="scode" class="pinbox" style="width:320px;letter-spacing:4px;font-size:26px;text-align:center" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="الكود"></p>
+    <p><button class="btn" id="sgo">دخول</button></p>
+    <p class="note" id="smsg" style="display:none"></p>
+  </div>`);
+  const inp = document.getElementById('scode');
+  const msg = document.getElementById('smsg');
+  const go = () => {
+    const v = String(inp.value || '').trim().toUpperCase().replace(/\s+/g, '');
+    if (!/^[A-Z0-9-]{4,20}$/.test(v)) {
+      msg.style.display = 'block';
+      msg.textContent = 'الكود لازم يكون من ٤ لـ ٢٠ حرف أو رقم. خده من المعلم زي ما هو.';
+      return;
+    }
+    setStudentCode(v);
+    logDevice();
+    setSyncCode(v);
+    syncPush();
+    home();
+  };
+  document.getElementById('sgo').onclick = go;
+  inp.onkeydown = (e) => { if (e.key === 'Enter') go(); };
+  try { inp.focus(); } catch (e) {}
+}
 
 /* ---------- نص عربي ---------- */
 function norm(s) {
@@ -3149,7 +3222,7 @@ function syncPush() {
   const code = syncCode(); if (!code || !SYNC_URL) return;
   try {
     fetch(SYNC_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ code: code, rows: syncRows() }), mode: 'cors' })
+      body: JSON.stringify({ app: 'tutor', code: code, dev: deviceId(), at: Date.now(), rows: syncRows() }), mode: 'cors' })
       .then(() => { try { localStorage.setItem('teacher.synclast', String(Date.now())); } catch (e) {} })
       .catch(() => {});
   } catch (e) {}
@@ -3260,13 +3333,23 @@ function renderSync() {
     };
     return;
   }
-  box.innerHTML = '<p>الكود بتاعك: <b style="letter-spacing:2px">' + esc(code) + '</b></p>' +
-    '<p class="note">اكتبه في أي جهاز تاني عشان تشوف نفس الأرقام. آخر مزامنة: ' + esc(lastTxt) + '</p>' +
+  const devs = deviceLog().filter(d => d.code === code);
+  const flag = deviceFlag();
+  const devTxt = devs.length
+    ? devs.map(d => esc(d.id) + ' · ' + fmtDay(d.at) + ' ' + new Date(d.at).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }) + ' · ' + AR(d.n) + ' فتحة').join('<br>')
+    : 'لسه ما اتسجلش جهاز.';
+  box.innerHTML = '<p>كود الطالب: <b style="letter-spacing:2px">' + esc(code) + '</b></p>' +
+    '<p class="note">الكود ده هو اللي بيسجل عليه كل تقدم الطالب. الأهل بيفتحوا بنفس الكود من أي جهاز ويشوفوا نفس السجل. آخر مزامنة: ' + esc(lastTxt) + '</p>' +
+    (flag ? '<p class="note" style="background:#fff3cd;border-color:#e0c169">تنبيه: نفس الجهاز ده اتفتح عليه كود تاني (' + esc(flag[0].code) + ') خلال آخر ١٢ ساعة. لو ده مش مقصود، الكود بيتنقل بين أكتر من طالب.</p>' : '') +
+    '<h3 style="margin-top:14px">الأجهزة اللي فتحت بالكود ده</h3><p class="note">' + devTxt + '</p>' +
+    '<p><button class="btn alt small" id="codechg">تغيير كود الطالب على الجهاز ده</button></p>' +
     '<p><button class="btn small" id="syncnow">زامن دلوقتي</button> <button class="btn alt small" id="syncoff">إيقاف المزامنة على الجهاز ده</button></p>' +
     '<p class="note" id="syncmsg" style="display:none"></p>' +
     '<h3 style="margin-top:14px">من السحابة</h3><div id="cloudbox"><p class="note">بنجيب الأرقام…</p></div>';
   document.getElementById('syncnow').onclick = () => { syncPush(); const m = document.getElementById('syncmsg'); m.style.display = 'block'; m.textContent = 'اتزامنت.'; setTimeout(() => parentView(), 800); };
   document.getElementById('syncoff').onclick = () => { setSyncCode(''); parentView(); };
+  const chg = document.getElementById('codechg');
+  if (chg) chg.onclick = () => { setSyncCode(''); setStudentCode(''); codeGate(); };
 }
 
 function parentView() {
@@ -3466,5 +3549,5 @@ parentsGate = wrapScreen('parentsGate', parentsGate);
 parentView = wrapScreen('parentView', parentView);
 mapHome = wrapScreen('mapHome', mapHome);
 forgetNav();
-home();
+if (studentCode()) { logDevice(); setSyncCode(studentCode()); home(); } else { codeGate(); }
 })();

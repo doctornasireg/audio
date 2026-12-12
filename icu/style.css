@@ -192,3 +192,7 @@ ul.sl li { margin:4px 0; line-height:1.45; }
 .aboutcard p{margin:0 0 8px;color:var(--ink-2);font-size:.94rem;line-height:1.6}
 .aboutcard p:last-child{margin-bottom:0}
 .aboutlink{display:block;width:100%;text-align:center;margin:2px 0 8px}
+.codeinput{display:block;width:100%;margin-top:10px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;
+  font:inherit;font-size:1.1rem;letter-spacing:2px;text-transform:uppercase;background:#fff;color:var(--ink)}
+.codeinput:focus{outline:2px solid var(--ink-2);outline-offset:1px}
+.linkrow{display:flex;gap:10px;justify-content:center;margin:6px 0 10px;flex-wrap:wrap}
