@@ -105,11 +105,55 @@
   function home() {
     app.innerHTML = '';
     app.appendChild(header(S.length + ' sections \u00B7 ' + total + ' chapters'));
+    app.appendChild(authorBlock());
     var pick = el('div', 'pick');
     S.forEach(function (s) {
       pick.appendChild(pickCard(s.n, s.title, s.chapters.length + (s.chapters.length === 1 ? ' chapter' : ' chapters'), '#/s/' + s.n));
     });
     app.appendChild(pick);
+    var ab = el('button', 'back aboutlink', 'About this app \u00B7 Contact');
+    ab.type = 'button';
+    ab.addEventListener('click', function () { location.hash = '#/about'; });
+    app.appendChild(ab);
+  }
+
+  function authorBlock() {
+    var a = el('div', 'author');
+    a.appendChild(el('span', 'kicker', 'Designed by'));
+    a.appendChild(el('span', 'name', 'Dr. Abdelnaser Elmasry'));
+    a.appendChild(el('span', 'role', 'Critical care \u00B7 for study'));
+    return a;
+  }
+
+  function about() {
+    app.innerHTML = '';
+    var head = el('div', 'head');
+    var back = el('button', 'back', 'Home');
+    back.type = 'button';
+    back.addEventListener('click', function () { location.hash = '#/'; });
+    head.appendChild(back);
+    head.appendChild(el('h1', null, 'About'));
+    app.appendChild(head);
+    app.appendChild(authorBlock());
+
+    var c1 = el('div', 'card aboutcard');
+    c1.appendChild(el('h2', null, 'What this app is'));
+    c1.appendChild(el('p', null, 'A study app for critical care, built chapter by chapter: a recorded voice explanation, the definitions of the chapter, recall questions, multiple-choice questions and a step-by-step patient-decision case. Each part is written to be studied on its own, then revised without the book open.'));
+    c1.appendChild(el('p', null, 'Chapters marked with a star carry additional material, and the printed page each part comes from is shown with it.'));
+    app.appendChild(c1);
+
+    var c2 = el('div', 'card aboutcard');
+    c2.appendChild(el('h2', null, 'About the author'));
+    c2.appendChild(el('p', null, 'Dr. Abdelnaser Elmasry, critical care. The content, the questions and the cases in this app are his design and his teaching material.'));
+    app.appendChild(c2);
+
+    var c3 = el('div', 'card aboutcard');
+    c3.appendChild(el('h2', null, 'Contact'));
+    c3.appendChild(el('p', null, 'For anything about this material, contact Dr. Abdelnaser Elmasry.'));
+    app.appendChild(c3);
+
+    var foot = el('p', 'note', 'Designed by Dr. Abdelnaser Elmasry');
+    app.appendChild(foot);
   }
 
   function section(n) {
@@ -665,6 +709,7 @@
 
   function route() {
     var h = location.hash || '#/';
+    if (h === '#/about') return about();
     var m = h.match(/^#\/s\/(\d+)$/);
     if (m) return section(Number(m[1]));
     m = h.match(/^#\/c\/(\d+)\/([a-z]+)$/);

@@ -830,17 +830,34 @@ function lessonParts(id) {
 }
 function lessonReady(l) { return !!l.ready && lessonParts(l.id).every(x => x && x.length); }
 
+function about() {
+  remember('about');
+  h(`<div class="top"><h1>عن التطبيق</h1><button class="btn alt small" id="back">رجوع ↩</button></div>
+  <div class="card aboutbox">
+    <h3>التطبيق ده إيه؟</h3>
+    <p>دروس المنهج مشروحة بالفيديو وبالصوت، وكل درس فيه شرح وتدريبات وامتحان صغير، وبعد كل جزء بيتسجل تقدم الطالب عشان تقدر تشوفه من صفحة الأهل.</p>
+    <h3>مين اللي عمله؟</h3>
+    <p>التصميم والمحتوى من عمل <b>د. عبد الناصر المصري</b>.</p>
+    <h3>للتواصل</h3>
+    <p>لأي سؤال عن المحتوى، اتواصل مع د. عبد الناصر المصري.</p>
+  </div>`);
+  document.getElementById('back').onclick = home;
+}
+
 function home() {
   remember('home');
   endSession(true);
   h(`<div class="top"><h1>أهلاً بالطالب الشاطر </h1>
-    <span class="toprow"><button class="btn alt small" id="mon"></button><button class="btn alt small" id="par">${IC.family(26)} للأهل</button></span></div>
+    <span class="toprow"><button class="btn alt small" id="mon"></button><button class="btn alt small" id="about">عن التطبيق</button><button class="btn alt small" id="par">${IC.family(26)} للأهل</button></span></div>
+  <div class="author"><span>تصميم</span><b>د. عبد الناصر المصري</b></div>
   <p>اختار المادة اللي عايز تتعلمها النهارده:</p>
   <div class="grid">${SUBJECTS.map(s => {
     const rd = s.lessons.filter(l => lessonReady(l)).length;
     return `<button class="tile ${rd ? '' : 'off'}" data-s="${s.id}"><div class="big">${s.icon}</div><h2>${s.name}</h2><span class="tag">${rd ? AR(rd) + ' درس جاهز' : 'قريباً'}</span></button>`;
   }).join('')}</div>`);
   document.getElementById('par').onclick = parentsGate;
+  const ab = document.getElementById('about');
+  if (ab) ab.onclick = about;
   wireMonitorBtn(document.getElementById('mon'), home);
   document.querySelectorAll('[data-s]').forEach(b => b.onclick = () => subject(b.dataset.s));
 }

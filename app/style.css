@@ -230,3 +230,10 @@ html.fs{overflow:hidden;background:#000}
 .revrow p{font-size:1.15em;font-weight:700;line-height:1.6}
 .revrow p.ok{font-size:1.15em;font-weight:800}
 .ok{font-size:1.1em;font-weight:700}
+
+/* ---------- اسم المصمم ---------- */
+.byline{position:fixed;left:12px;bottom:8px;font-size:12px;line-height:1;color:#5b6a70;opacity:.5;pointer-events:none;z-index:5}
+.author{background:var(--g2);border:2px solid #cfe7df;border-radius:18px;padding:10px 16px;margin:0 0 14px;text-align:center}
+.author span{display:block;font-size:18px;color:#3f6b5e;letter-spacing:.5px}
+.author b{display:block;font-size:clamp(21px,2.3vw,26px);color:var(--g);margin-top:2px}
+.aboutbox p{font-size:.86em;line-height:1.7}
