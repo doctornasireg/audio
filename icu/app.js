@@ -126,9 +126,6 @@
   function registerDevice(code) {
     return syncPost({ app: 'icu', code: code, dev: deviceId(), at: Date.now(), ua: String(navigator.userAgent || '').slice(0, 120), rows: [] });
   }
-  function releaseCode(code) {
-    return syncPost({ app: 'icu', code: code, dev: '', at: Date.now(), ua: 'release', rows: [] });
-  }
   // The code belongs to the first device that registered since the last release.
   function claimCode(code) {
     return registerDevice(code).then(function () { return syncGetDevices(code); }).then(function (devs) {
@@ -881,36 +878,13 @@
     app.appendChild(authorBlock());
     var c = el('div', 'card');
     c.appendChild(el('h2', null, 'This code is already in use on another device'));
-    c.appendChild(el('p', null, 'The code ' + esc(code) + ' is open on another device' + (boundDev ? ' (' + esc(boundDev) + ')' : '') + ', and it keeps working there. One code belongs to one device. If this is you on a new device, move the code here; if you were given this code by someone else, ask Dr. Abdelnaser Elmasry for your own code.'));
-    var mv = el('button', 'btn', 'Move the code to this device');
-    mv.type = 'button';
-    c.appendChild(mv);
+    c.appendChild(el('p', null, 'The code ' + esc(code) + ' is open on another device' + (boundDev ? ' (' + esc(boundDev) + ')' : '') + ', and it keeps working there. One code belongs to one device.'));
+    c.appendChild(el('p', null, 'If this is your code and you are on a new phone or tablet, ask Dr. Abdelnaser Elmasry to release it from the other device. If you were given this code by someone else, ask him for your own code.'));
     var back = el('button', 'btn', 'Enter a different code');
     back.type = 'button';
-    back.style.marginTop = '10px';
-    back.style.marginLeft = '8px';
-    back.style.background = 'transparent';
-    back.style.color = '#0b4a6f';
-    back.style.border = '1px solid #c9d6de';
     c.appendChild(back);
-    var msg = el('p', 'note', 'Moving the code releases it from the other device. Do that only when it is the same person on a new device.');
-    c.appendChild(msg);
     app.appendChild(c);
     back.addEventListener('click', function () { setUserCode(''); setOwnerDev(''); codeScreen(); });
-    mv.addEventListener('click', function () {
-      mv.disabled = true;
-      msg.textContent = 'Moving the code…';
-      releaseCode(code).then(function () { return claimCode(code); }).then(function (r) {
-        mv.disabled = false;
-        if (r && r.ok !== false) {
-          setCodeSkipped(false);
-          location.hash = '#/';
-          if (location.hash === '#/') route();
-          return;
-        }
-        msg.textContent = 'Could not move the code now. Check the connection and try again.';
-      });
-    });
   }
 
   function progressPage() {
@@ -944,26 +918,7 @@
     c0.appendChild(el('p', null, nums.length
       ? nums.length + ' chapter' + (nums.length === 1 ? '' : 's') + ' opened. The record below is saved under this code.'
       : 'Nothing recorded yet under this code. Open a chapter and it will show here.'));
-    c0.appendChild(el('p', null, 'This code is tied to this device. To use it on another phone or tablet, release it here first, then enter it there.'));
-    var rel = el('button', 'btn', 'Release the code from this device');
-    rel.type = 'button';
-    c0.appendChild(rel);
-    var relMsg = el('p', 'note', '');
-    relMsg.style.display = 'none';
-    c0.appendChild(relMsg);
-    rel.addEventListener('click', function () {
-      var code = userCode();
-      rel.disabled = true;
-      relMsg.style.display = 'block';
-      relMsg.textContent = 'Releasing…';
-      releaseCode(code).then(function () {
-        setUserCode('');
-        setOwnerDev('');
-        setCodeSkipped(false);
-        location.hash = '#/';
-        route();
-      });
-    });
+    c0.appendChild(el('p', null, 'This code is tied to this device. To use it on another phone or tablet, ask Dr. Abdelnaser Elmasry to release it.'));
     app.appendChild(c0);
 
     nums.forEach(function (n) {

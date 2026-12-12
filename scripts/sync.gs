@@ -5,6 +5,9 @@
  * POST body: { app, code, dev, at, ua, rows: [ { lessonId, status, date, minutes, right, total, attempts } ] }
  *            dev = '' records a release: the code is free again for another device.
  * GET  ?app=icu&code=ABC123  ->  { ok:true, rows:[latest row per lessonId], devices:[{id,at}] }
+ * GET  ?action=release&app=icu&code=ABC123&key=ADMIN_KEY
+ *            -> frees the code from the device that holds it. Admin only: needs the key below.
+ *            Dr. Abdelnaser Elmasry uses this when he decides a code may move to a new device.
  *            devices includes the release marker as id '' with its time, so the app can
  *            work out which device holds the code: the first one registered after the
  *            last release.
@@ -12,6 +15,8 @@
  * Deploy: Deploy > Manage deployments > edit (pencil) > Version: New version > Deploy.
  * The /exec URL stays the same. Execute as: me. Who has access: anyone.
  */
+var ADMIN_KEY = 'XKQO0JFGKYGXSFYPVAO9';
+
 function doPost(e) {
   var lock = LockService.getScriptLock();
   lock.waitLock(20000);
@@ -43,6 +48,8 @@ function doPost(e) {
 
 function doGet(e) {
   try {
+    var q = (e && e.parameter) || {};
+    if (String(q.action || '') === 'release') return adminRelease(q);
     var app = String((e && e.parameter && e.parameter.app) || 'tutor');
     var code = String((e && e.parameter && e.parameter.code) || '').toUpperCase();
     if (!code) return out({ ok: false, error: 'code' });
@@ -70,6 +77,26 @@ function doGet(e) {
     return out({ ok: true, rows: rows, devices: devices });
   } catch (err) {
     return out({ ok: false, error: String(err) });
+  }
+}
+
+function adminRelease(q) {
+  var key = String(q.key || '');
+  if (!ADMIN_KEY || key !== ADMIN_KEY) return out({ ok: false, error: 'key' });
+  var code = String(q.code || '').toUpperCase();
+  if (!code) return out({ ok: false, error: 'code' });
+  var app = String(q.app || 'icu');
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    var ss = SpreadsheetApp.getActive();
+    var dev = tab(ss, 'devices', ['at', 'app', 'code', 'dev', 'ua']);
+    dev.appendRow([new Date(), app, code, '', 'admin release']);
+    return out({ ok: true, released: code, app: app });
+  } catch (err) {
+    return out({ ok: false, error: String(err) });
+  } finally {
+    try { lock.releaseLock(); } catch (e2) {}
   }
 }
 
