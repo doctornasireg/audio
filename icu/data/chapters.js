@@ -241,7 +241,7 @@ window.CONTENT = {
        merged: { defs: [435, 436, 437, 438, 439, 440, 441, 442, 443], recall: [435, 436, 437, 438, 439, 440, 441, 442, 443, 444], mcqs: [435, 436, 437, 438, 439, 440, 441, 442, 443, 444] } },
   51: { voice: "media/ch51c.mp3", dur: "5:20", status: "built", defs: "CH51TBI_DEFS", recall: "CH51TBI_RECALL", mcqs: "CH51TBI_MCQS", case: "CH51TBI_CASE",
        merged: { defs: [446, 447, 449, 450, 451, 452, 453, 454], recall: [446, 447, 449, 450, 451, 452, 453, 454, 455], mcqs: [446, 447, 449, 450, 451, 452, 453, 454, 455] } },
-  52: { voice: "media/ch52c.mp3", dur: "3:03", status: "built", defs: "CH52SCI_DEFS", recall: "CH52SCI_RECALL", mcqs: "CH52SCI_MCQS", case: "CH52SCI_CASE",
+  52: { voice: "media/ch52c.mp3", dur: "3:03", star: true, status: "built", defs: "CH52SCI_DEFS", recall: "CH52SCI_RECALL", mcqs: "CH52SCI_MCQS", case: "CH52SCI_CASE",
        merged: { defs: [456, 457, 458], recall: [456, 457, 458, 459], mcqs: [456, 457, 458, 459] } },
   53: { voice: "media/ch53c.mp3", dur: "4:21", status: "built", defs: "CH53ISC_DEFS", recall: "CH53ISC_RECALL", mcqs: "CH53ISC_MCQS", case: "CH53ISC_CASE",
        merged: { defs: [460, 461, 463, 464, 466, 467, 469], recall: [460, 461, 462, 463, 464, 466, 467, 468, 469], mcqs: [460, 461, 463, 464, 466, 467, 469] } },
