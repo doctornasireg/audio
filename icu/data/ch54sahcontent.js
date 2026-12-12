@@ -149,6 +149,11 @@ window.CH54SAH_DEFS = [
   "term": "The recovery stage",
   "page": "p477",
   "text": "Screening tools for anxiety include the Hospital Anxiety and Depression Scale and the Generalized Anxiety Disorder 7. Screening tools for depression include the Patient Health Questionnaire 2 and 9, and Beck's Depression Inventory. Patients diagnosed with depression should receive antidepressants, and fluoxetine is not effective to enhance poststroke functional status in patients without depression. Amantadine and modafinil can be used as neurostimulants in patients with coma."
+ },
+ {
+  "term": "The management at a glance",
+  "page": "p478",
+  "text": "Prevent early brain injury: keep the blood pressure below 160 to 180 mmHg and avoid a mean arterial pressure below 65 mmHg; reverse anticoagulation emergently; antifibrinolytics may decrease rebleeding but have no effect on functional outcome; decrease the intracranial pressure, with an external ventricular drain in symptomatic hydrocephalus; anticonvulsant prophylaxis in high risk for less than 7 days, and avoid phenytoin. Prevent delayed brain injury: nimodipine 60 mg every 4 hours and avoid a decrease in blood pressure; maintain euvolemia; avoid prophylactic hemodynamic augmentation; treat vasospasm by elevating the blood pressure with euvolemia, and by endovascular management with an intra-arterial vasodilator and angioplasty. Supportive care: venous thromboembolism prophylaxis is recommended when the aneurysm is secured; fludrocortisone for hyponatremia; maintain normothermia with antipyretic and glucose control, as hyperglycemia increases the risk of vasospasm; a multimodal approach to headache with acetaminophen, opioids, a non-steroidal anti-inflammatory drug after the aneurysm is controlled, and dexamethasone; and neurostimulants, as amantadine and modafinil may enhance conscious recovery."
  }
 ];
 window.CH54SAH_RECALL = [
@@ -199,6 +204,10 @@ window.CH54SAH_RECALL = [
  {
   "q": "What are the supportive and recovery points?",
   "a": "Hyponatremia from inappropriate antidiuretic hormone or cerebral salt wasting treated with fludrocortisone; heparin, low molecular weight heparin or fondaparinux 48 to 72 hours after securing the aneurysm; glucose and temperature control; screening for anxiety and depression; amantadine and modafinil for coma."
+ },
+ {
+  "q": "Walk Figure 54-3 from top to bottom.",
+  "a": "Prevent early brain injury. Rebleeding: blood pressure below 160 to 180 mmHg with a mean arterial pressure above 65, emergent reversal of anticoagulants, and antifibrinolytics that may decrease rebleeding without changing functional outcome. Hydrocephalus: decrease the intracranial pressure, with an external ventricular drain in symptomatic hydrocephalus. Seizures: anticonvulsant prophylaxis in high risk for less than 7 days, and avoid phenytoin. Prevent delayed brain injury. Nimodipine 60 mg every 4 hours avoiding a fall in blood pressure, euvolemia, and no prophylactic hemodynamic augmentation. Treat vasospasm by elevating the blood pressure with euvolemia, and by an intra-arterial vasodilator with or without angioplasty. Supportive care: venous thromboembolism prophylaxis once the aneurysm is secured, fludrocortisone for hyponatremia, normothermia with antipyretic and glucose control, a multimodal headache approach with acetaminophen, opioids, a non-steroidal anti-inflammatory drug after aneurysm control and dexamethasone, and amantadine or modafinil as neurostimulants."
  }
 ];
 window.CH54SAH_MCQS = [
