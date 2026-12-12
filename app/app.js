@@ -81,11 +81,11 @@ function setStudentCode(c) {
     if (fresh && legacy) localStorage.setItem(KEY + '.' + v, legacy);
   } catch (e) {}
 
-function codeSkipped() { try { return localStorage.getItem('teacher.nocode') === '1'; } catch (e) { return false; } }
-function setCodeSkipped(v) { try { if (v) localStorage.setItem('teacher.nocode','1'); else localStorage.removeItem('teacher.nocode'); } catch (e) {} }
   try { if (v) localStorage.setItem(CODE_KEY, v); else localStorage.removeItem(CODE_KEY); } catch (e) {}
   memStore = null;
 }
+function codeSkipped() { try { return localStorage.getItem('teacher.nocode') === '1'; } catch (e) { return false; } }
+function setCodeSkipped(v) { try { if (v) localStorage.setItem('teacher.nocode','1'); else localStorage.removeItem('teacher.nocode'); } catch (e) {} }
 function deviceId() {
   let d = '';
   try { d = localStorage.getItem(DEV_KEY) || ''; } catch (e) {}
