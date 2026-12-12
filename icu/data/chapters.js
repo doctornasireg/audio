@@ -263,6 +263,7 @@ window.CONTENT = {
        merged: { defs: [494, 495], recall: [494, 495], mcqs: [494, 495] } },
   58: { status: "built", defs: "CH58NM_DEFS", recall: "CH58NM_RECALL", mcqs: "CH58NM_MCQS", case: "CH58NM_CASE",
        voice: "media/ch58c.mp3", dur: "4:51",
+       star: true,
        merged: { defs: [497, 498, 499], recall: [497, 498, 499], mcqs: [497, 498, 499] } },
   59: { status: "built", defs: "CH59PR_DEFS", recall: "CH59PR_RECALL", mcqs: "CH59PR_MCQS", case: "CH59PR_CASE",
        voice: "media/ch59c.mp3", dur: "4:29",
