@@ -2809,18 +2809,24 @@ function sciPlay() {
   saveStore();
   h(`<div class="top"><h3>${esc(sci.title || 'العلوم')}</h3><button class="btn alt small" id="back">رجوع ↩</button></div>
   <div class="sciwrap">
-    <video id="lv" playsinline controls preload="auto"></video>
+    <video id="lv" playsinline preload="auto"></video>
     <div class="attnov" id="attnov"><div class="attnbox"><h2>بص على الشاشة</h2><p>الفيديو واقف، وهيكمل لوحده أول ما ترجع تبص.</p></div></div>
-    <div class="pctl" id="pctl"><div class="pctlrow">${[0.75, 1, 1.25, 1.5, 2].map(x => `<button class="pbtn spd" data-spd="${x}">${spdLabel(x)}</button>`).join('')}</div><button class="pbtn" id="fsbtn">ملء الشاشة ⛶</button></div>
+    <div class="icupl" id="icupl">
+      <div class="seek" id="seek"><div class="fill" id="fill"></div><div class="segs" id="segs"></div></div>
+      <div class="times"><span class="cur" id="cur">0:00</span><span class="tot" id="tot">0:00</span></div>
+      <div class="ctrls">
+        <button class="cbtn fs" id="fsbtn" aria-label="ملء الشاشة">⛶</button>
+        <button class="cbtn" id="b15" aria-label="رجوع ١٥ ثانية">↺ 15</button>
+        <button class="cbtn play" id="pp" aria-label="تشغيل">▶</button>
+        <button class="cbtn" id="f15" aria-label="تقدّم ١٥ ثانية">15 ↻</button>
+        <button class="cbtn spd" id="spd" aria-label="سرعة التشغيل">1x</button>
+      </div>
+    </div>
   </div>
   <p class="note" id="pt">الجزء ١ من ${AR(parts.length)}</p>`);
   document.body.classList.add('vidmode');
   const v = document.getElementById('lv');
-  const spdSaved = Number(localStorage.getItem('teacher.speed') || 1) || 1;
-  const applySpd = (x) => { try { v.playbackRate = x; v.defaultPlaybackRate = x; } catch (e) {} localStorage.setItem('teacher.speed', String(x)); document.querySelectorAll('.spd').forEach(b => b.classList.toggle('on', Number(b.dataset.spd) === x)); };
-  document.querySelectorAll('.spd').forEach(b => b.onclick = () => applySpd(Number(b.dataset.spd)));
-  v.addEventListener('loadedmetadata', () => applySpd(Number(localStorage.getItem('teacher.speed') || spdSaved)));
-  applySpd(spdSaved);
+  const icu = icuVideo(v, {});
   const goLandscape = async () => {
     try {
       if (!document.fullscreenElement) {
@@ -2833,13 +2839,6 @@ function sciPlay() {
     } catch (e) {}
   };
   document.getElementById('fsbtn').onclick = goLandscape;
-  const _wrap = document.querySelector('.sciwrap'), _ctl = document.getElementById('pctl');
-  let _ctlT = null;
-  const _showCtl = () => { if (!_ctl) return; _ctl.classList.add('on'); clearTimeout(_ctlT); _ctlT = setTimeout(() => _ctl.classList.remove('on'), 3200); };
-  if (_wrap && _ctl) {
-    _wrap.addEventListener('click', (e) => { if (e.target.closest('#pctl')) return; _showCtl(); });
-    _ctl.addEventListener('click', (e) => { if (e.target.closest('.spd')) _showCtl(); });
-  }
   v.addEventListener('play', () => { if (!document.fullscreenElement && window.innerHeight > window.innerWidth) goLandscape(); }, { once: true });
   const pt = document.getElementById('pt');
   const ov = document.getElementById('attnov');
@@ -2870,6 +2869,84 @@ function sciPlay() {
 
 /* ---------- مشغّل فيديو الدرس كامل (أجزاء ورا بعض) ---------- */
 let NEXTOFF = null;
+/* ---------- مشغّل الدرس على تصميم مشغّل الـ ICU ---------- */
+const ICU_SPEDS = [0.75, 1, 1.25, 1.5, 2];
+function icuFmt(t) { if (!isFinite(t) || t < 0) t = 0; const m = Math.floor(t / 60), s = Math.floor(t % 60); return m + ':' + (s < 10 ? '0' : '') + s; }
+function icuSpeed() { const x = Number(localStorage.getItem('teacher.speed') || 1); return ICU_SPEDS.indexOf(x) >= 0 ? x : 1; }
+function icuVideo(v, opts) {
+  const $ = (id) => document.getElementById(id);
+  const fill = $('fill'), cur = $('cur'), tot = $('tot'), seek = $('seek'), segsEl = $('segs'), pp = $('pp'), spd = $('spd'), b15 = $('b15'), f15 = $('f15');
+  let segList = [];
+  const dur = () => (isFinite(v.duration) && v.duration > 0) ? v.duration : 0;
+  function paint() {
+    const d = dur(), t = v.currentTime || 0;
+    if (fill) fill.style.width = (d ? Math.min(100, (t / d) * 100) : 0) + '%';
+    if (cur) cur.textContent = icuFmt(t);
+    if (tot) tot.textContent = icuFmt(d);
+    if (pp) pp.textContent = v.paused ? '\u25B6' : '\u275A\u275A';
+    let i = -1;
+    for (let k = 0; k < segList.length; k++) { if (t >= segList[k].start && t < segList[k].end) { i = k; break; } }
+    if (segsEl) Array.prototype.forEach.call(segsEl.children, (el, k) => { el.className = 'seg' + (k < i ? ' done' : '') + (k === i ? ' on' : ''); });
+  }
+  function applySpd(x) {
+    try { v.playbackRate = x; v.defaultPlaybackRate = x; } catch (e) {}
+    try { localStorage.setItem('teacher.speed', String(x)); } catch (e) {}
+    if (spd) spd.textContent = String(x) + 'x';
+  }
+  function seekTo(t) { const d = dur(); if (t < 0) t = 0; if (d && t > d) t = d; try { v.currentTime = t; } catch (e) {} paint(); }
+  function setSegs(list) {
+    segList = (list || []).slice();
+    if (segsEl) segsEl.innerHTML = segList.map(() => '<div class="seg"></div>').join('');
+    paint();
+  }
+  if (pp) pp.onclick = () => { if (v.paused) v.play().catch(() => {}); else v.pause(); };
+  if (b15) b15.onclick = () => seekTo((v.currentTime || 0) - 15);
+  if (f15) f15.onclick = () => seekTo((v.currentTime || 0) + 15);
+  if (spd) spd.onclick = () => { const i = ICU_SPEDS.indexOf(icuSpeed()); applySpd(ICU_SPEDS[(i + 1) % ICU_SPEDS.length]); };
+  if (seek) {
+    let dragging = false;
+    const at = (e) => { const r = seek.getBoundingClientRect(); const x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left; seekTo(Math.max(0, Math.min(1, x / r.width)) * dur()); };
+    seek.addEventListener('pointerdown', (e) => { dragging = true; try { seek.setPointerCapture(e.pointerId); } catch (err) {} at(e); });
+    seek.addEventListener('pointermove', (e) => { if (dragging) at(e); });
+    seek.addEventListener('pointerup', () => { dragging = false; });
+    seek.addEventListener('pointercancel', () => { dragging = false; });
+  }
+  ['timeupdate', 'loadedmetadata', 'play', 'pause', 'ended', 'seeking', 'ratechange', 'durationchange'].forEach((ev) => v.addEventListener(ev, paint));
+  v.addEventListener('loadedmetadata', () => applySpd(icuSpeed()));
+  applySpd(icuSpeed());
+  paint();
+  return { setSegs: setSegs, paint: paint };
+}
+const ICU_PARTDUR = {};
+function icuPartDur(src) {
+  if (ICU_PARTDUR[src] != null) return Promise.resolve(ICU_PARTDUR[src]);
+  return new Promise((res) => {
+    const tv = document.createElement('video'); tv.preload = 'metadata';
+    tv.onloadedmetadata = () => { ICU_PARTDUR[src] = tv.duration || 0; res(ICU_PARTDUR[src]); };
+    tv.onerror = () => { ICU_PARTDUR[src] = 0; res(0); };
+    tv.src = src;
+  });
+}
+async function segsForPart(lessonId, parts, idx) {
+  const tbl = (window.SECTIMES || {})[lessonId];
+  if (!tbl || !parts || !parts.length) return [];
+  let start = 0;
+  for (let k = 0; k < idx; k++) start += await icuPartDur(parts[k]);
+  const dur = await icuPartDur(parts[idx]);
+  if (!dur) return [];
+  const secs = (typeof SECTIONS !== 'undefined' ? SECTIONS : [])
+    .filter((s) => typeof tbl[s.id] === 'number')
+    .map((s) => ({ id: s.id, t: tbl[s.id] }))
+    .sort((a, b) => a.t - b.t);
+  const out = [];
+  secs.forEach((s, i) => {
+    const e = i + 1 < secs.length ? secs[i + 1].t : Infinity;
+    const a = Math.max(s.t, start), b = Math.min(e, start + dur);
+    if (b > a) out.push({ start: a - start, end: (isFinite(b) ? b : start + dur) - start });
+  });
+  return out;
+}
+
 // سرعة التشغيل بأرقام عربية: ٠٫٧٥× و ١٫٥× وهكذا
 function spdLabel(x) {
   if (x === 1) return 'عادي';
@@ -2904,18 +2981,24 @@ function partsPlay(title, parts, lessonId, backFn, startIdx, startAt) {
   saveStore();
   h(`<div class="top"><h3>${esc(title)}</h3><button class="btn alt small" id="back">رجوع ↩</button></div>
   <div class="sciwrap">
-    <video id="lv" playsinline controls preload="auto"></video>
+    <video id="lv" playsinline preload="auto"></video>
     <div class="attnov" id="attnov"><div class="attnbox"><h2>بص على الشاشة</h2><p>الفيديو واقف، وهيكمل لوحده أول ما ترجع تبص.</p></div></div>
-    <div class="pctl" id="pctl"><div class="pctlrow">${[0.75, 1, 1.25, 1.5, 2].map(x => `<button class="pbtn spd" data-spd="${x}">${spdLabel(x)}</button>`).join('')}</div><button class="pbtn" id="fsbtn">ملء الشاشة ⛶</button></div>
+    <div class="icupl" id="icupl">
+      <div class="seek" id="seek"><div class="fill" id="fill"></div><div class="segs" id="segs"></div></div>
+      <div class="times"><span class="cur" id="cur">0:00</span><span class="tot" id="tot">0:00</span></div>
+      <div class="ctrls">
+        <button class="cbtn fs" id="fsbtn" aria-label="ملء الشاشة">⛶</button>
+        <button class="cbtn" id="b15" aria-label="رجوع ١٥ ثانية">↺ 15</button>
+        <button class="cbtn play" id="pp" aria-label="تشغيل">▶</button>
+        <button class="cbtn" id="f15" aria-label="تقدّم ١٥ ثانية">15 ↻</button>
+        <button class="cbtn spd" id="spd" aria-label="سرعة التشغيل">1x</button>
+      </div>
+    </div>
   </div>
   <p class="note" id="pt">الجزء ١ من ${AR(parts.length)}</p>`);
   document.body.classList.add('vidmode');
   const v = document.getElementById('lv');
-  const spdSaved = Number(localStorage.getItem('teacher.speed') || 1) || 1;
-  const applySpd = (x) => { try { v.playbackRate = x; v.defaultPlaybackRate = x; } catch (e) {} localStorage.setItem('teacher.speed', String(x)); document.querySelectorAll('.spd').forEach(b => b.classList.toggle('on', Number(b.dataset.spd) === x)); };
-  document.querySelectorAll('.spd').forEach(b => b.onclick = () => applySpd(Number(b.dataset.spd)));
-  v.addEventListener('loadedmetadata', () => applySpd(Number(localStorage.getItem('teacher.speed') || spdSaved)));
-  applySpd(spdSaved);
+  const icu = icuVideo(v, {});
   const goLandscape = async () => {
     try {
       if (!document.fullscreenElement) {
@@ -2928,13 +3011,6 @@ function partsPlay(title, parts, lessonId, backFn, startIdx, startAt) {
     } catch (e) {}
   };
   document.getElementById('fsbtn').onclick = goLandscape;
-  const _wrap = document.querySelector('.sciwrap'), _ctl = document.getElementById('pctl');
-  let _ctlT = null;
-  const _showCtl = () => { if (!_ctl) return; _ctl.classList.add('on'); clearTimeout(_ctlT); _ctlT = setTimeout(() => _ctl.classList.remove('on'), 3200); };
-  if (_wrap && _ctl) {
-    _wrap.addEventListener('click', (e) => { if (e.target.closest('#pctl')) return; _showCtl(); });
-    _ctl.addEventListener('click', (e) => { if (e.target.closest('.spd')) _showCtl(); });
-  }
   v.addEventListener('play', () => { if (!document.fullscreenElement && window.innerHeight > window.innerWidth) goLandscape(); }, { once: true });
   const pt = document.getElementById('pt');
   const ov = document.getElementById('attnov');
@@ -2943,6 +3019,7 @@ function partsPlay(title, parts, lessonId, backFn, startIdx, startAt) {
     i = k; v.src = parts[i];
     pt.textContent = 'الجزء ' + AR(i + 1) + ' من ' + AR(parts.length);
     prefetchPart(parts[i + 1]);
+    segsForPart(lessonId, parts, i).then((list) => { try { icu.setSegs(list); } catch (e) {} });
   };
   const first = Math.max(0, Math.min(parts.length - 1, startIdx || 0));
   setPart(first);
