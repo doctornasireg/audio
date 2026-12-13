@@ -999,7 +999,8 @@ function intro(lessonId) {
   const hasVideo = vids.length > 0;
   // درس عنده فيديو في بياناته بس مش بيعرضه في المشغّل: نسيبه يوصله من نفس صفحة الدرس
   const _vf = VIDEO_DATA[CUR.id], _vl = _vf ? _vf() : null;
-  const lessonVideo = (!hasVideo && _vl && _vl.video) ? _vl.video : null;
+  const _lvsrc = LESSONVIDEO_OVERRIDE[CUR.id] || (_vl && _vl.video) || null;
+  const lessonVideo = (!hasVideo && _lvsrc) ? _lvsrc : null;
   const start = () => hasVideo
     ? partsPlay(CUR.title, vids, CUR.id, () => intro(CUR.id))
     : beginSession(lessonId, true, null);
@@ -1046,6 +1047,8 @@ function videoSrcs(lessonId) {
   return (PARTS || []).map(p => (typeof p === 'string' ? p : (p && p.src))).filter(Boolean);
 }
 
+// فيديو الشرح لدرس بعينه: الدرس ده بيفتح النسخة المصورة القديمة اللي كان عليها قبل إعادة البناء
+const LESSONVIDEO_OVERRIDE = { 'social-u3l3': 'media/lesson3.mp4' };
 // فيديو الدرس: أي درس فيه videoParts بيشتغل بيهم، والباقي زي ما كان
 const VIDEO_DATA = {
   'social-4': () => window.L4,
