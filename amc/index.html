@@ -33,7 +33,13 @@ main{padding:18px 16px 60px;max-width:900px;margin:0 auto}
 .row button{flex:1;background:var(--card);color:var(--txt);border:2px solid var(--line);border-radius:16px;padding:14px;font-size:20px;font-weight:700;font-family:inherit;cursor:pointer}
 .count{color:var(--muted);font-size:18px;margin:6px 0 2px}
 .ans{font-size:24px;margin-top:14px;padding-top:14px;border-top:2px dashed var(--line)}
-audio{width:100%;margin:8px 0 4px}
+audio{display:none}
+.aurow{display:flex;gap:8px;align-items:center;margin:10px 0 6px;flex-wrap:wrap;direction:ltr}
+.aubtn{background:var(--card);color:var(--txt);border:2px solid var(--line);border-radius:14px;padding:11px 16px;font:inherit;font-size:17px;font-weight:700;cursor:pointer}
+.aumain{background:var(--gold);color:#0f2537;border-color:var(--gold)}
+.ausel{background:var(--card);color:var(--txt);border:2px solid var(--line);border-radius:14px;padding:11px 12px;font:inherit;font-size:17px;font-weight:700}
+.auseek{width:100%;margin:8px 0 2px;accent-color:var(--gold);direction:ltr}
+.autime{color:var(--muted);font-size:15px;direction:ltr;text-align:start}
 .small{color:var(--muted);font-size:17px}
 .q,.ans,.why,.opt,.card h3,.card .sub,.btn,.big{unicode-bidi:plaintext;text-align:start}
 </style>
@@ -108,9 +114,29 @@ function render(screen,arg){const el=document.getElementById('app');window.scrol
    '<button class="btn" onclick="go(\'audio\',{title:\'Ophthalmology voice notes\',list:A.oph.audio})">Voice notes — '+e.audio.length+' parts</button>'+
    e.pdfs.map(x=>'<a class="btn" style="text-decoration:none" href="'+x[1]+'" target="_blank" rel="noopener">'+x[0]+' ↗</a>').join('');return}
  if(screen==='audio'){setBar(arg.title);let h='<div class="big">'+esc(arg.title)+'</div>';
-  arg.list.forEach(a=>{h+='<div class="card" style="cursor:default"><h3>'+esc(a.t)+'</h3><div class="sub">'+Math.floor(a.s/60)+':'+String(Math.round(a.s%60)).padStart(2,'0')+'</div><audio controls preload="metadata" src="audio/'+a.f+'"></audio></div>'});
+  const BIO=[{f:'2-bio-02-p1.mp3',t:'المقاييس: الحدوث والانتشار',s:70.7},{f:'3-bio-02-p2.mp3',t:'المخاطر المطلقة والنسبية، ARR وNNT',s:92.6},{f:'4-bio-02-p3.mp3',t:'تصميمات الدراسات',s:88.9},{f:'5-bio-02-p4.mp3',t:'المنحنى الطبيعي والانحراف المعياري والأخطاء',s:109.3},{f:'6-bio-02-p5.mp3',t:'الاختبارات التشخيصية',s:100.6},{f:'7-bio-02-p6.mp3',t:'التحيزات والأرقام المهمة',s:97.8},{f:'8-bio-02-p7.mp3',t:'أين يختلف مستنداك',s:70.6}];
+  const LIST=(arg.title==='Biostatistics voice notes')?BIO:arg.list;
+  LIST.forEach((a,i)=>{const id='au'+i;
+   h+='<div class="card" style="cursor:default"><h3>'+esc(a.t)+'</h3><div class="sub">'+Math.floor(a.s/60)+':'+String(Math.round(a.s%60)).padStart(2,'0')+'</div>'
+    +'<audio id="'+id+'" preload="metadata" src="audio/'+esc(a.f)+'" onplay="auSync(\''+id+'\')" onpause="auSync(\''+id+'\')" ontimeupdate="auSync(\''+id+'\')" onloadedmetadata="auSync(\''+id+'\')" onended="auSync(\''+id+'\')"></audio>'
+    +'<div class="aurow"><button class="aubtn" onclick="auSeek(\''+id+'\',-10)">-10s</button>'
+    +'<button class="aubtn aumain" id="'+id+'p" onclick="auToggle(\''+id+'\')">Play</button>'
+    +'<button class="aubtn" onclick="auSeek(\''+id+'\',10)">+10s</button>'
+    +'<select class="ausel" onchange="auRate(\''+id+'\',this.value)" aria-label="Speed"><option value="0.75">0.75x</option><option value="1" selected>1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2">2x</option></select></div>'
+    +'<input class="auseek" id="'+id+'s" type="range" min="0" max="0" step="0.1" value="0" oninput="auDrag(\''+id+'\',this.value)">'
+    +'<div class="autime" id="'+id+'t">0:00 / 0:00</div></div>'});
   el.innerHTML=h;return}
 }
+function auFmt(x){if(!isFinite(x)||x<0)x=0;return Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0')}
+function auEl(id){return document.getElementById(id)}
+function auToggle(id){const a=auEl(id);if(!a)return;if(a.paused){const p=a.play();if(p&&p.catch)p.catch(()=>{})}else a.pause()}
+function auSeek(id,d){const a=auEl(id);if(!a)return;const max=(a.duration||0);a.currentTime=Math.max(0,Math.min(max,a.currentTime+d));auSync(id)}
+function auRate(id,v){const a=auEl(id);if(a)a.playbackRate=parseFloat(v)}
+function auDrag(id,v){const a=auEl(id);if(a)a.currentTime=parseFloat(v)}
+function auSync(id){const a=auEl(id);if(!a)return;const b=auEl(id+'p'),sl=auEl(id+'s'),t=auEl(id+'t');
+ if(b)b.textContent=a.paused?'Play':'Pause';
+ if(sl&&a.duration){sl.max=a.duration;if(document.activeElement!==sl)sl.value=a.currentTime}
+ if(t)t.textContent=auFmt(a.currentTime)+' / '+auFmt(a.duration||0)}
 render('home');
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 </script>
