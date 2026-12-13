@@ -42,6 +42,13 @@ audio{display:none}
 .autime{color:var(--muted);font-size:15px;direction:ltr;text-align:start}
 .small{color:var(--muted);font-size:17px}
 .q,.ans,.why,.opt,.card h3,.card .sub,.btn,.big{unicode-bidi:plaintext;text-align:start}
+.pseek{position:relative;height:30px;background:rgba(255,255,255,.10);border-radius:9px;cursor:pointer;touch-action:none;overflow:hidden;margin:12px 0 0}
+.pfill{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,255,255,.30)}
+.ptimes{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:6px;font-variant-numeric:tabular-nums;direction:ltr}
+.prow{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:10px;position:relative;direction:ltr}
+.pbtn{border:2px solid var(--line);background:var(--card);color:var(--txt);border-radius:999px;padding:10px 16px;font:inherit;font-size:15px;font-weight:700;min-width:64px;cursor:pointer}
+.pplay{background:var(--gold);color:#12222e;border-color:var(--gold);min-width:74px}
+.pspd{position:absolute;right:0;top:50%;transform:translateY(-50%);min-width:0;padding:7px 11px;font-size:13px;font-weight:700;color:var(--muted);background:rgba(255,255,255,.06);border-color:var(--line);font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -119,15 +126,16 @@ function render(screen,arg){const el=document.getElementById('app');window.scrol
   const LIST=(arg.title==='Biostatistics voice notes')?BIO:arg.list;
   const V2={'ethics-01-p1.mp3':'2-ethics-01-p1-v2.mp3','ethics-01-p2.mp3':'3-ethics-01-p2-v2.mp3','ethics-01-p3.mp3':'4-ethics-01-p3-v2.mp3','psy-01-p1.mp3':'5-psy-01-p1-v2.mp3','psy-01-p2.mp3':'6-psy-01-p2-v2.mp3','psy-01-p4.mp3':'7-psy-01-p4-v2.mp3','psy-01-p5.mp3':'8-psy-01-p5-v2.mp3','psy-01-p6.mp3':'9-psy-01-p6-v2.mp3','psy-02-p1.mp3':'10-psy-02-p1-v2.mp3','psy-02-p2.mp3':'11-psy-02-p2-v2.mp3','psy-02-p3.mp3':'12-psy-02-p3-v2.mp3','psy-02-p4.mp3':'13-psy-02-p4-v2.mp3','psy-03-p1.mp3':'14-psy-03-p1-v2.mp3','psy-03-p2.mp3':'15-psy-03-p2-v2.mp3','psy-04-p1.mp3':'16-psy-04-p1-v2.mp3','psy-04-p2.mp3':'17-psy-04-p2-v2.mp3','psy-05-p1.mp3':'18-psy-05-p1-v2.mp3','psy-05-p2.mp3':'19-psy-05-p2-v2.mp3','psy-06-p1.mp3':'20-psy-06-p1-v2.mp3','psy-06-p2.mp3':'21-psy-06-p2-v2.mp3','psy-07-p1.mp3':'22-psy-07-p1-v2.mp3','psy-07-p2.mp3':'23-psy-07-p2-v2.mp3','psy-08-p1.mp3':'24-psy-08-p1-v2.mp3','psy-08-p2.mp3':'25-psy-08-p2-v2.mp3','psy-09-p1.mp3':'26-psy-09-p1-v2.mp3','psy-09-p2.mp3':'27-psy-09-p2-v2.mp3','psy-10-p1.mp3':'28-psy-10-p1-v2.mp3','psy-10-p2.mp3':'29-psy-10-p2-v2.mp3','psy-11-p1.mp3':'30-psy-11-p1-v2.mp3','psy-11-p2.mp3':'31-psy-11-p2-v2.mp3'};
   LIST.forEach((a,i)=>{const id='au'+i;
-   h+='<div class="card" style="cursor:default"><h3>'+esc(TITLES[a.f]||a.t)+'</h3><div class="sub">'+Math.floor(a.s/60)+':'+String(Math.round(a.s%60)).padStart(2,'0')+'</div>'
-    +'<audio id="'+id+'" preload="metadata" src="audio/'+esc(V2[a.f]||a.f)+'" onplay="auSync(\''+id+'\')" onpause="auSync(\''+id+'\')" ontimeupdate="auSync(\''+id+'\')" onloadedmetadata="auSync(\''+id+'\')" onended="auSync(\''+id+'\')"></audio>'
-    +'<div class="aurow"><button class="aubtn" onclick="auSeek(\''+id+'\',-10)">-10s</button>'
-    +'<button class="aubtn aumain" id="'+id+'p" onclick="auToggle(\''+id+'\')">Play</button>'
-    +'<button class="aubtn" onclick="auSeek(\''+id+'\',10)">+10s</button>'
-    +'<select class="ausel" onchange="auRate(\''+id+'\',this.value)" aria-label="Speed"><option value="0.75">0.75x</option><option value="1" selected>1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2">2x</option></select></div>'
-    +'<input class="auseek" id="'+id+'s" type="range" min="0" max="0" step="0.1" value="0" oninput="auDrag(\''+id+'\',this.value)">'
-    +'<div class="autime" id="'+id+'t">0:00 / 0:00</div></div>'});
-  el.innerHTML=h;return}
+   h+='<div class="card" style="cursor:default"><h3>'+esc(TITLES[a.f]||a.t)+'</h3>'
+    +'<audio id="'+id+'" preload="metadata" src="audio/'+esc(V2[a.f]||a.f)+'" style="display:none"></audio>'
+    +'<div class="pseek" id="'+id+'sk"><div class="pfill" id="'+id+'f"></div></div>'
+    +'<div class="ptimes"><span id="'+id+'c">0:00</span><span id="'+id+'d">0:00</span></div>'
+    +'<div class="prow">'
+    +'<button class="pbtn" type="button" aria-label="Back 15 seconds" onclick="pSeek(\''+id+'\',-15)">\u21BA 15</button>'
+    +'<button class="pbtn pplay" type="button" id="'+id+'b" onclick="pToggle(\''+id+'\')">\u25B6</button>'
+    +'<button class="pbtn" type="button" aria-label="Forward 15 seconds" onclick="pSeek(\''+id+'\',15)">15 \u21BB</button>'
+    +'<button class="pbtn pspd" type="button" id="'+id+'sp" onclick="pSpeed(\''+id+'\')">1x</button></div></div>'});
+  el.innerHTML=h;wireAudio(LIST);return}
 }
 function auFmt(x){if(!isFinite(x)||x<0)x=0;return Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0')}
 function auEl(id){return document.getElementById(id)}
@@ -141,6 +149,30 @@ function auSync(id){const a=auEl(id);if(!a)return;const b=auEl(id+'p'),sl=auEl(i
  if(t)t.textContent=auFmt(a.currentTime)+' / '+auFmt(a.duration||0)}
 render('home');
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+
+const PSPEEDS=[1,1.25,1.5,1.75,2];
+function pSpeedStored(){let v=1;try{v=parseFloat(localStorage.getItem('amc-speed')||'1')}catch(e){}return PSPEEDS.indexOf(v)>=0?v:1}
+function pFmt(t){if(!isFinite(t)||t<0)t=0;const m=Math.floor(t/60),s=Math.floor(t%60);return m+':'+(s<10?'0':'')+s}
+function pG(id,suf){return document.getElementById(id+(suf||''))}
+function pDur(a){return (isFinite(a.duration)&&a.duration>0)?a.duration:0}
+function pPaint(id){const a=pG(id);if(!a)return;const du=pDur(a),t=a.currentTime||0;const f=pG(id,'f'),c=pG(id,'c'),d=pG(id,'d'),b=pG(id,'b'),sp=pG(id,'sp');
+ if(f)f.style.width=(du?Math.min(100,(t/du)*100):0)+'%';
+ if(c)c.textContent=pFmt(t);
+ if(d)d.textContent=pFmt(du);
+ if(b)b.textContent=a.paused?'\u25B6':'\u275A\u275A';
+ if(sp)sp.textContent=String(a.playbackRate)+'x'}
+function pToggle(id){const a=pG(id);if(!a)return;if(a.paused){const p=a.play();if(p&&p.catch)p.catch(()=>{})}else a.pause();pPaint(id)}
+function pSeek(id,dt){const a=pG(id);if(!a)return;const du=pDur(a);let t=(a.currentTime||0)+dt;if(t<0)t=0;if(du&&t>du)t=du;try{a.currentTime=t}catch(e){}pPaint(id)}
+function pSpeed(id){const a=pG(id);if(!a)return;const i=PSPEEDS.indexOf(a.playbackRate);const n=PSPEEDS[(i+1)%PSPEEDS.length];try{localStorage.setItem('amc-speed',String(n))}catch(e){}try{a.playbackRate=n}catch(e){}pPaint(id)}
+function pDrag(id,e){const a=pG(id),sk=pG(id,'sk');if(!a||!sk)return;const r=sk.getBoundingClientRect();const x=(e.touches?e.touches[0].clientX:e.clientX)-r.left;const ratio=r.width?Math.min(1,Math.max(0,x/r.width)):0;const du=pDur(a);try{a.currentTime=ratio*du}catch(err){}pPaint(id)}
+function wireAudio(list){for(let i=0;i<list.length;i++){const id='au'+i;const a=pG(id);if(!a)continue;
+  ['loadedmetadata','timeupdate','play','pause','ended'].forEach(ev=>a.addEventListener(ev,()=>pPaint(id)));
+  try{a.playbackRate=pSpeedStored()}catch(e){}
+  const sk=pG(id,'sk');
+  if(sk){sk.addEventListener('pointerdown',e=>{sk._d=1;if(sk.setPointerCapture)sk.setPointerCapture(e.pointerId);pDrag(id,e)});
+   sk.addEventListener('pointermove',e=>{if(sk._d)pDrag(id,e)});
+   sk.addEventListener('pointerup',()=>{sk._d=0});sk.addEventListener('pointercancel',()=>{sk._d=0})}
+  pPaint(id)}}
 </script>
 </body>
 </html>
