@@ -997,6 +997,9 @@ function intro(lessonId) {
   remember('intro', [lessonId]);
   const vids = videoSrcs(CUR.id);
   const hasVideo = vids.length > 0;
+  // درس عنده فيديو في بياناته بس مش بيعرضه في المشغّل: نسيبه يوصله من نفس صفحة الدرس
+  const _vf = VIDEO_DATA[CUR.id], _vl = _vf ? _vf() : null;
+  const lessonVideo = (!hasVideo && _vl && _vl.video) ? _vl.video : null;
   const start = () => hasVideo
     ? partsPlay(CUR.title, vids, CUR.id, () => intro(CUR.id))
     : beginSession(lessonId, true, null);
@@ -1008,6 +1011,7 @@ function intro(lessonId) {
     <div class="row"><button class="btn" id="go">يلا نبدأ ◀</button></div>
   </div>
   <div class="grid">
+    ${lessonVideo ? `<button class="tile" data-o="lessonvideo"><h3>فيديو الشرح</h3><p>الشرح كامل بالصوت والصورة</p></button>` : ''}
     <button class="tile" data-o="defs"><h3>التعريفات بصوتك</h3><p>${AR(DEFS.length)} تعريف تحفظهم بالتسميع</p></button>
     <button class="tile" data-o="sections"><h3>ابدأ من جزء معيّن</h3><p>تختار الجزء اللي عايز تراجعه</p></button>
     <button class="tile" data-o="quick"><h3>اختبار سريع</h3><p>${AR(8)} أسئلة عشوائية من الدرس</p></button>
@@ -1022,6 +1026,7 @@ function intro(lessonId) {
   document.querySelectorAll('[data-o]').forEach(b => b.onclick = () => {
     const o = b.dataset.o;
     if (o === 'video') { if (vids.length) partsPlay(CUR.title, vids, lessonId, () => intro(lessonId)); else beginSession(lessonId, true, null); }
+    else if (o === 'lessonvideo') { const one = lessonVideo ? [lessonVideo] : []; if (one.length) partsPlay(CUR.title, one, lessonId, () => intro(lessonId)); }
     else if (o === 'session') beginSession(lessonId, true, null);
     else if (o === 'sections') sectionsPage(lessonId);
     else if (o === 'quick') examAll(8);
@@ -2963,12 +2968,16 @@ function icuPartDur(src) {
     tv.src = src;
   });
 }
-async function segsForPart(lessonId, parts, idx) {
+async function segsForPart(lessonId, parts, idx, liveDur) {
   const tbl = (window.SECTIMES || {})[lessonId];
   if (!tbl || !parts || !parts.length) return [];
   let start = 0;
-  for (let k = 0; k < idx; k++) start += await icuPartDur(parts[k]);
-  const dur = await icuPartDur(parts[idx]);
+  for (let k = 0; k < idx; k++) {
+    const d = await icuPartDur(parts[k]);
+    if (!(d > 0)) return [];
+    start += d;
+  }
+  const dur = (liveDur > 0) ? liveDur : await icuPartDur(parts[idx]);
   if (!dur) return [];
   const secs = (typeof SECTIONS !== 'undefined' ? SECTIONS : [])
     .filter((s) => typeof tbl[s.id] === 'number')
@@ -3056,7 +3065,7 @@ function partsPlay(title, parts, lessonId, backFn, startIdx, startAt) {
     prefetchPart(parts[i + 1]);
     segsForPart(lessonId, parts, i).then((list) => { try { icu.setSegs(list); } catch (e) {} });
   };
-  v.addEventListener('loadedmetadata', () => { segsForPart(lessonId, parts, i).then((list) => { try { icu.setSegs(list); } catch (e) {} }); });
+  v.addEventListener('loadedmetadata', () => { segsForPart(lessonId, parts, i, v.duration).then((list) => { try { icu.setSegs(list); } catch (e) {} }); });
   const first = Math.max(0, Math.min(parts.length - 1, startIdx || 0));
   setPart(first);
   const firstOff = (typeof NEXTOFF === 'number') ? NEXTOFF : (startAt != null && PARTS[first] && PARTS[first].start != null) ? Math.max(0, startAt - PARTS[first].start) : 0;
