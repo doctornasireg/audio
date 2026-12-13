@@ -2839,7 +2839,6 @@ function sciPlay() {
     } catch (e) {}
   };
   document.getElementById('fsbtn').onclick = goLandscape;
-  v.addEventListener('play', () => { if (!document.fullscreenElement && window.innerHeight > window.innerWidth) goLandscape(); }, { once: true });
   const pt = document.getElementById('pt');
   const ov = document.getElementById('attnov');
   let i = 0, pausedByAtt = false;
@@ -3011,7 +3010,6 @@ function partsPlay(title, parts, lessonId, backFn, startIdx, startAt) {
     } catch (e) {}
   };
   document.getElementById('fsbtn').onclick = goLandscape;
-  v.addEventListener('play', () => { if (!document.fullscreenElement && window.innerHeight > window.innerWidth) goLandscape(); }, { once: true });
   const pt = document.getElementById('pt');
   const ov = document.getElementById('attnov');
   let i = 0, pausedByAtt = false;
