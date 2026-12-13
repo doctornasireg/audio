@@ -747,6 +747,7 @@ function playRange(a, b, opts) {
       return finishRange();
     }
     if (o.onProgress) o.onProgress(t);
+    if (window.__icuSessionPaint) { try { window.__icuSessionPaint(); } catch (e) {} }
   }, 120);
   ctl.stop = () => { ctl.stopped = true; clearInterval(PLAYTICK); try { v.pause(); } catch (e) {} };
   ctl.pause = () => { ctl.paused = true; try { v.pause(); } catch (e) {} };
@@ -1152,14 +1153,23 @@ async function beginSession(lessonId, wantCam, startAt) {
 function buildSessionUI() {
   h(`<div class="player" id="player">
     <video id="lv" playsinline preload="auto"></video>
-    <div class="pbar">
-      <button class="pbtn" id="idx" aria-label="أجزاء الدرس">${IC.list(26)}<span>الأجزاء</span></button>
-      <button class="pbtn" id="pp" aria-label="توقّف">‖</button>
-      <button class="pbtn" id="rep" aria-label="أعد الجزء">↻</button>
-      <span class="pname" id="segname"></span>
-      <button class="pbtn" id="quit" aria-label="خروج">✕</button>
-    </div>
     <div class="dots" id="dots">${SEGMENTS.map(() => '<i></i>').join('')}</div>
+    <div class="icupl" id="icupl">
+      <div class="sprow">
+        <button class="cbtn" id="idx">الأجزاء</button>
+        <span class="pname" id="segname"></span>
+        <button class="cbtn" id="rep">أعد الجزء</button>
+      </div>
+      <div class="seek" id="seek"><div class="fill" id="fill"></div></div>
+      <div class="times"><span class="cur" id="cur">0:00</span><span class="tot" id="tot">0:00</span></div>
+      <div class="ctrls">
+        <button class="cbtn fs" id="quit" aria-label="خروج">✕</button>
+        <button class="cbtn" id="b15" aria-label="رجوع ١٥ ثانية">↺ 15</button>
+        <button class="cbtn play" id="pp" aria-label="توقّف">❚❚</button>
+        <button class="cbtn" id="f15" aria-label="تقدّم ١٥ ثانية">15 ↻</button>
+        <button class="cbtn spd" id="spd" aria-label="سرعة التشغيل">1x</button>
+      </div>
+    </div>
     <div class="rotatehint" id="rot">لفّي التابلت عشان الفيديو يبقى أكبر ↻</div>
     <div class="overlay" id="ov" style="display:none"></div>
   </div>
@@ -1170,6 +1180,33 @@ function buildSessionUI() {
   document.getElementById('pp').onclick = togglePause;
   document.getElementById('rep').onclick = () => { const seg = SEGMENTS[S.i]; if (seg && seg.t === 'explain') playExplain(seg, true); };
   document.getElementById('idx').onclick = sectionsOverlay;
+  // كارت المشغّل: سرعة، تقدّم/تأخير ١٥ ثانية، وشريط تمرير جوّه الجزء الحالي
+  const lvS = document.getElementById('lv');
+  const setSpdS = (x) => { try { lvS.playbackRate = x; lvS.defaultPlaybackRate = x; } catch (e) {} try { localStorage.setItem('teacher.speed', String(x)); } catch (e) {} const b = document.getElementById('spd'); if (b) b.textContent = String(x) + 'x'; };
+  setSpdS(icuSpeed());
+  document.getElementById('spd').onclick = () => { const i = ICU_SPEDS.indexOf(icuSpeed()); setSpdS(ICU_SPEDS[(i + 1) % ICU_SPEDS.length]); };
+  const segSpan = () => { const sg = SEGMENTS[S.i]; return (sg && typeof sg.a === 'number' && typeof sg.b === 'number' && sg.b > sg.a) ? sg : null; };
+  const jumpS = (dt) => { const sg = segSpan(); if (!sg || !PLAY || !PLAY.seekTo || !PLAY.now) return; const t = Math.max(sg.a, Math.min(sg.b - 0.2, PLAY.now() + dt)); PLAY.seekTo(t); if (window.__icuSessionPaint) window.__icuSessionPaint(); };
+  document.getElementById('b15').onclick = () => jumpS(-15);
+  document.getElementById('f15').onclick = () => jumpS(15);
+  const skS = document.getElementById('seek');
+  if (skS) {
+    let dragS = false;
+    const atS = (e) => { const sg = segSpan(); if (!sg || !PLAY || !PLAY.seekTo) return; const r = skS.getBoundingClientRect(); const x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left; const p = Math.max(0, Math.min(1, x / r.width)); PLAY.seekTo(sg.a + p * (sg.b - sg.a)); if (window.__icuSessionPaint) window.__icuSessionPaint(); };
+    skS.addEventListener('pointerdown', (e) => { dragS = true; try { skS.setPointerCapture(e.pointerId); } catch (err) {} atS(e); });
+    skS.addEventListener('pointermove', (e) => { if (dragS) atS(e); });
+    skS.addEventListener('pointerup', () => { dragS = false; });
+    skS.addEventListener('pointercancel', () => { dragS = false; });
+  }
+  window.__icuSessionPaint = () => {
+    const sg = segSpan(); if (!sg || !PLAY || !PLAY.now) return;
+    const span = Math.max(0.1, sg.b - sg.a), el = Math.max(0, Math.min(span, PLAY.now() - sg.a));
+    const f = document.getElementById('fill'); if (f) f.style.width = (el / span * 100) + '%';
+    const c = document.getElementById('cur'); if (c) c.textContent = icuFmt(el);
+    const tt = document.getElementById('tot'); if (tt) tt.textContent = icuFmt(span);
+    const pb = document.getElementById('pp'); if (pb) pb.textContent = S.manualPaused ? '\u25B6' : '\u275A\u275A';
+  };
+  window.__icuSessionPaint();
   const n = document.getElementById('notes');
   if (S.startNotes && S.startNotes.length) { n.className = 'notes'; n.innerHTML = S.startNotes.map(t => `<p class="note">${t}</p>`).join(''); setTimeout(() => { if (n) n.style.opacity = '0'; }, 6000); }
   const rot = document.getElementById('rot');
@@ -2921,8 +2958,8 @@ function icuPartDur(src) {
   if (ICU_PARTDUR[src] != null) return Promise.resolve(ICU_PARTDUR[src]);
   return new Promise((res) => {
     const tv = document.createElement('video'); tv.preload = 'metadata';
-    tv.onloadedmetadata = () => { ICU_PARTDUR[src] = tv.duration || 0; res(ICU_PARTDUR[src]); };
-    tv.onerror = () => { ICU_PARTDUR[src] = 0; res(0); };
+    tv.onloadedmetadata = () => { const d = tv.duration || 0; if (d > 0) ICU_PARTDUR[src] = d; res(d); };
+    tv.onerror = () => res(0);
     tv.src = src;
   });
 }
@@ -3019,6 +3056,7 @@ function partsPlay(title, parts, lessonId, backFn, startIdx, startAt) {
     prefetchPart(parts[i + 1]);
     segsForPart(lessonId, parts, i).then((list) => { try { icu.setSegs(list); } catch (e) {} });
   };
+  v.addEventListener('loadedmetadata', () => { segsForPart(lessonId, parts, i).then((list) => { try { icu.setSegs(list); } catch (e) {} }); });
   const first = Math.max(0, Math.min(parts.length - 1, startIdx || 0));
   setPart(first);
   const firstOff = (typeof NEXTOFF === 'number') ? NEXTOFF : (startAt != null && PARTS[first] && PARTS[first].start != null) ? Math.max(0, startAt - PARTS[first].start) : 0;

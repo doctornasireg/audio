@@ -256,3 +256,26 @@ html.fs{overflow:hidden;background:#000}
 body.vidmode .sciwrap{display:flex;flex-direction:column}
 body.vidmode .sciwrap #lv{flex:1 1 auto;min-height:0;width:100%;height:auto;object-fit:contain}
 body.vidmode .icupl{flex:0 0 auto;margin:8px 10px 12px}
+
+/* ---------- كارت المشغّل: خمس أزرار في صف واحد، مفيش تراكب على الموبايل ---------- */
+.icupl .ctrls{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;flex-wrap:nowrap}
+.icupl .cbtn{min-width:0;flex:0 1 auto;padding:10px 10px;white-space:nowrap;text-align:center}
+.icupl .cbtn.play{flex:0 0 auto;min-width:62px}
+.icupl .cbtn.spd,.icupl .cbtn.fs{position:static;transform:none;min-width:38px;padding:7px 9px;font-size:.8rem}
+.icupl .sprow{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.icupl .sprow .cbtn{padding:7px 12px;font-size:.8rem;font-weight:700;color:#123b4f;background:#f2f7f9;border-color:#dbe7ee}
+.icupl .sprow .pname{flex:1 1 auto;text-align:center;font-size:.86rem;font-weight:700;color:#123b4f;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:420px){
+  .icupl{padding:8px 9px;margin:8px}
+  .icupl .ctrls{gap:6px}
+  .icupl .cbtn{padding:9px 8px;font-size:.86rem}
+  .icupl .cbtn.play{min-width:56px}
+  .icupl .cbtn.spd,.icupl .cbtn.fs{min-width:34px;padding:6px 7px;font-size:.74rem}
+}
+
+/* ---------- مشغّل الحصة داخل الدرس: الفيديو فوق والكارت تحته ---------- */
+.player{display:flex;flex-direction:column}
+.player video#lv{flex:1 1 auto;min-height:0;width:100%;height:auto;object-fit:contain}
+.player .dots{position:static;flex:0 0 auto;padding:6px 10px 0;background:#000}
+.player .icupl{flex:0 0 auto;margin:8px 10px 12px;z-index:4}
+.player .notes{top:8px;bottom:auto}
