@@ -74,13 +74,7 @@ window.CH15S_MCQS.push(
     why: "The high risk of failure strategy extubates to non-invasive ventilation when the PaCO2 is above 45 mmHg." }
 );
 
-/* ---- the star rule: only a chapter whose own pages were sent as photos ---- */
-(function () {
-  var C = window.CONTENT;
-  var keep = { 4: 1, 10: 1, 11: 1, 13: 1, 14: 1, 15: 1, 70: 1, 71: 1 };
-  Object.keys(C).forEach(function (k) {
-    var n = Number(k);
-    if (keep[n]) C[k].star = true;
-    else delete C[k].star;
-  });
-})();
+/* ---- the star rule: only a chapter whose own pages were sent as photos ----
+   The list of starred chapters lives in data/chapters.js and is maintained by the star pass.
+   This file used to carry a hand-written short list that deleted every other star at load,
+   which hid the stars the data already had. Removed on 14 Dec 2026; the data is the source. */
