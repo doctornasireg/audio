@@ -241,3 +241,27 @@ window.CH46TB_CASE = {
       ]}
   ]
 };
+
+/* Additions read from printed page 401: the AF definitions, the evaluation, and the two scores. */
+window.CH46TB_RECALL.push(
+  { q: "How does the chapter define the types of atrial fibrillation?",
+    a: "First diagnosed AF is AF not diagnosed before, irrespective of its duration or the presence or severity of AF-related symptoms. Paroxysmal AF terminates spontaneously or with intervention within 7 days of onset. Persistent AF is continuous AF sustained more than 7 days. Long-standing persistent AF is continuous AF of more than 12 months. Permanent AF is the term used when the patient and clinician make a joint decision to stop further attempts to restore or maintain sinus rhythm." },
+  { q: "How is a patient with atrial fibrillation evaluated?",
+    a: "History and physical examination to define the onset of the first discovery of AF; ECG to confirm the rhythm and identify LVH, prior MI and preexcitation; transthoracic echocardiography for left and right atrial size, left and right ventricular size and function, right ventricular pressure, left atrial thrombus and pericardial disease; and blood tests for thyroid, renal and hepatic function." },
+  { q: "Which scores assess stroke and bleeding risk, and which values matter?",
+    a: "The CHA2DS2-VASc score assesses stroke risk, and a score of 1 or more in a man and 2 or more in a woman is high risk and needs anticoagulation. The HAS-BLED score identifies patients at high risk of bleeding, and 3 or more denotes high risk." }
+);
+window.CH46TB_MCQS.push(
+  { q: "Paroxysmal AF is AF that terminates spontaneously or with intervention within what period?",
+    o: ["7 days of onset", "24 hours of onset", "12 months of onset", "30 days of onset"],
+    a: 0,
+    why: "Paroxysmal AF terminates spontaneously or with intervention within 7 days of onset; persistent AF is sustained beyond 7 days." },
+  { q: "What CHA2DS2-VASc score is high risk in a man?",
+    o: ["1 or more", "2 or more", "3 or more", "4 or more"],
+    a: 0,
+    why: "A score of 1 or more in a man and 2 or more in a woman is high risk of stroke and needs anticoagulation." },
+  { q: "Which score is used to identify patients at high risk of bleeding, and at what value?",
+    o: ["HAS-BLED, 3 or more", "CHA2DS2-VASc, 3 or more", "HAS-BLED, 1 or more", "VISAGE, 3 or more"],
+    a: 0,
+    why: "HAS-BLED identifies high bleeding risk, and a value of 3 or more denotes high risk." }
+);

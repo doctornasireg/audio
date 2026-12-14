@@ -130,3 +130,27 @@ window.CH9_CASE = {
       ]}
   ]
 };
+
+/* Additions read from printed page 89: the A-a gradient and the P/F ratio. */
+window.CH9_RECALL.push(
+  { q: "How is the A-a gradient calculated, and what is the expected value?",
+    a: "Measure arterial oxygenation from the blood gases and the partial pressure of oxygen in the alveoli with the alveolar gas equation, PAO2 = FiO2 (Patm minus PH2O) minus PaCO2 divided by R, with Patm 760 mmHg, PH2O 47 mmHg and R 0.8. The A-a gradient is PAO2 minus PaO2, and the expected gradient is age divided by 4, plus 4, plus 7 mmHg per 10% rise of FiO2 above 21%." },
+  { q: "When is the A-a gradient elevated, and when is it normal?",
+    a: "It is elevated in V/Q mismatch, diffusion limitation and shunt. It is normal in hypoventilation and low FiO2." },
+  { q: "What is the P/F ratio, what is its normal range, and what can it not do?",
+    a: "It is the ratio of PaO2 to FiO2, and a normal P/F is 400 to 500. On its own it cannot distinguish hypoxemia due to alveolar hypoventilation with a high PaCO2 from other causes such as V/Q mismatch and shunt." }
+);
+window.CH9_MCQS.push(
+  { q: "What is a normal P/F ratio?",
+    o: ["400 to 500", "200 to 300", "300 to 400", "Above 500"],
+    a: 0,
+    why: "The chapter gives a normal P/F ratio of 400 to 500." },
+  { q: "An elevated A-a gradient points to which of the following?",
+    o: ["V/Q mismatch, diffusion limitation and shunt", "Hypoventilation and low FiO2", "A raised PaCO2 alone", "A normal chest radiograph"],
+    a: 0,
+    why: "The gradient is elevated in V/Q mismatch, diffusion limitation and shunt, and normal in hypoventilation and low FiO2." },
+  { q: "The P/F ratio on its own cannot separate hypoxemia from alveolar hypoventilation from which other causes?",
+    o: ["V/Q mismatch and shunt", "Low FiO2", "Reduced respiratory quotient", "A raised alveolar water vapour pressure"],
+    a: 0,
+    why: "The chapter states that the P/F ratio alone cannot distinguish hypoxemia due to alveolar hypoventilation from other causes such as V/Q mismatch and shunt." }
+);
