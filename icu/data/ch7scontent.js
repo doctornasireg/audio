@@ -140,3 +140,19 @@ window.CH7S_CASE = {
       ]}
   ]
 };
+
+/* Additions read from printed page 74: the five categories of cardiogenic shock. */
+window.CH7S_RECALL.push(
+  { q: "How does the chapter categorise cardiogenic shock?",
+    a: "Into five categories. A, at risk: the patient has no signs or symptoms of cardiogenic shock but is at risk of developing it. B, beginning: hypotension or tachycardia but no hypoperfusion. C, classic: hypoperfusion that requires intervention. D, deteriorating: the patient fails to respond to initial resuscitation, similar to category C but getting worse. E, extremis: cardiac arrest with ongoing CPR or ECMO." }
+);
+window.CH7S_MCQS.push(
+  { q: "A patient with cardiogenic shock is in cardiac arrest with ongoing CPR on ECMO. Which category is that?",
+    o: ["Extremis", "Deteriorating", "Classic", "Beginning"],
+    a: 0,
+    why: "Category E, extremis, is the patient experiencing cardiac arrest with ongoing CPR or ECMO." },
+  { q: "Which category has hypotension or tachycardia but no hypoperfusion?",
+    o: ["Beginning", "Classic", "At risk", "Deteriorating"],
+    a: 0,
+    why: "Category B, beginning, is hypotension or tachycardia without hypoperfusion." }
+);

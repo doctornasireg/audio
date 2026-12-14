@@ -332,3 +332,21 @@ window.CH35S_DEFS.push(
   {term: "The diagnosis of inhalational injury", page: "p520", text: "Assess the carboxyhemoglobin concentration using arterial blood gases for CO-oximetric measurement, or a pulse oximeter capable of multi wave length, such as Masimo SpO2. CT chest assesses bronchial wall thickness, measured 2 cm distal from the tracheal bifurcation, and a thickness above 3 mm predicts pneumonia, as shown in Figure 60-4."},
   {term: "The management of inhalational injury", page: "p520", text: "All patients should receive 100% oxygen by face mask to displace carbon monoxide. Intubate if there is stridor, use of accessory muscles of respiration, a deep burn to the face or neck, or edema of the oropharynx. In all intubated patients keep the fraction of inspired oxygen at 100% until clearance of carbon monoxide. Extubation needs a positive leak test in addition to the standard extubation criteria. Consider hyperbaric oxygen with a carbon monoxide level above 25%, above 20% if pregnant, loss of consciousness, severe metabolic acidosis with a pH below 7.1, or concern for end-organ ischemia with chest pain, ECG changes or altered mental status. Pneumonia care is bronchodilators if bronchospasm or wheezes develop, inhaled N-acetylcysteine 3 ml of 20% solution every 4 hours, and inhaled heparin 5000 units in 3 ml saline every 4 hours."}
 );
+
+/* Additions read from printed pages 521 to 523: how pain is assessed and reassessed in the ICU. */
+window.CH35S_RECALL.push(
+  { q: "How is pain assessed in the ICU, and which scales does the chapter name?",
+    a: "Management of pain in adult ICU patients should be guided by routine pain assessment, and the way it is monitored depends on whether the patient can self-report. An awake patient is assessed with the Numerical Rating Scale, the faces pain scale or a verbal descriptive scale. A patient who cannot self-report is assessed with a validated behavioural score: the Behavioural Pain Scale for the intubated patient and the BPS-NI for the non-intubated patient. A paralysed patient on a neuromuscular blocker is assessed with a validated behavioural score, and an electrophysiological device for nociception may be considered." },
+  { q: "How often is pain reassessed?",
+    a: "Pain is reassessed one hour after treatment, then regularly: every one to two hours when there is pain, every six to eight hours in the absence of pain, every two to four hours on continuous opioid or sedation, and during and after a procedure." }
+);
+window.CH35S_MCQS.push(
+  { q: "Which scale is used for an intubated patient who cannot self-report pain?",
+    o: ["The Behavioural Pain Scale", "The Numerical Rating Scale", "The faces pain scale", "A verbal descriptive scale"],
+    a: 0,
+    why: "The Behavioural Pain Scale is the behavioural score for the intubated patient, and the BPS-NI is for the non-intubated patient." },
+  { q: "When is pain reassessed after analgesic treatment?",
+    o: ["After one hour", "After fifteen minutes", "After six hours", "After twenty-four hours"],
+    a: 0,
+    why: "The algorithm says to reassess pain one hour after treatment, then at the intervals the chapter lists." }
+);
