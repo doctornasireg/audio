@@ -112,7 +112,7 @@ function render(screen,arg){const el=document.getElementById('app');window.scrol
   el.innerHTML='<div class="big">Biostatistics</div>'+
    (e.cards?'<button class="btn gold" onclick="go(\'cards\',{title:\'Biostatistics cards\',list:A.bio.cards})">Review cards — '+e.cards.length+'</button>':'<div class="card soon"><h3>Cards</h3><div class="sub">Coming soon</div></div>')+
    (e.questions?'<button class="btn gold" onclick="go(\'quiz\',{title:\'Biostatistics questions\',list:A.bio.questions})">Exam questions — '+e.questions.length+'</button>':'<div class="card soon"><h3>Questions</h3><div class="sub">Coming soon</div></div>')+
-   '<button class="btn" onclick="go(\'audio\',{title:\'Biostatistics voice notes\',list:A.bio.audio})">Voice notes — '+BIO.length+' parts</button>'+
+   '<button class="btn" onclick="go(\'audio\',{title:\'Biostatistics voice notes\',list:A.bio.audio})">Voice notes — '+e.audio.length+' parts</button>'+
    e.pdfs.map(x=>'<a class="btn" style="text-decoration:none" href="'+x[1]+'" target="_blank" rel="noopener">'+x[0]+' ↗</a>').join('');return}
  if(screen==='oph'){setBar('Ophthalmology');const e=A.oph;
   el.innerHTML='<div class="big">Ophthalmology</div>'+
