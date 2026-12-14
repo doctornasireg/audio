@@ -89,7 +89,7 @@ function render(screen,arg){const el=document.getElementById('app');window.scrol
   el.innerHTML='<div class="big">'+esc(t.title)+'</div>'+
    (t.cards?'<button class="btn gold" onclick="go(\'cards\',{title:\''+esc(t.title)+'\',list:A.topics.find(x=>x.id===\''+t.id+'\').cards})">Study cards — '+t.cards.length+'</button>':'<div class="card soon"><h3>Study cards</h3><div class="sub">Coming soon</div></div>')+
    (t.questions?'<button class="btn gold" onclick="go(\'quiz\',{title:\''+esc(t.title)+'\',list:A.topics.find(x=>x.id===\''+t.id+'\').questions})">Exam questions — '+t.questions.length+'</button>':'<div class="card soon"><h3>Exam questions</h3><div class="sub">Coming soon</div></div>')+
-   (t.audio.length?'<button class="btn" onclick="go(\'audio\',{title:\''+esc(t.title)+'\',list:A.topics.find(x=>x.id===\''+t.id+'\').audio})">Voice notes — '+(t.title==='Biostatistics'?BIO.length:t.audio.length)+' parts</button>':'<div class="card soon"><h3>Voice notes</h3><div class="sub">Coming soon</div></div>')+
+   (t.audio.length?'<button class="btn" onclick="go(\'audio\',{title:\''+esc(t.title)+'\',list:A.topics.find(x=>x.id===\''+t.id+'\').audio})">Voice notes — '+t.audio.length+' parts</button>':'<div class="card soon"><h3>Voice notes</h3><div class="sub">Coming soon</div></div>')+
    (t.pdf?'<a class="btn" style="text-decoration:none" href="'+t.pdf+'" target="_blank" rel="noopener">Summary PDF ↗</a>':'<div class="card soon"><h3>Summary PDF</h3><div class="sub">Coming soon</div></div>');return}
  if(screen==='cards'){setBar(arg.title);let i=0,open=false;
   function draw(){const c=arg.list[i];el.innerHTML='<div class="count">Card '+(i+1)+' of '+arg.list.length+'</div>'+
@@ -112,7 +112,7 @@ function render(screen,arg){const el=document.getElementById('app');window.scrol
   el.innerHTML='<div class="big">Biostatistics</div>'+
    (e.cards?'<button class="btn gold" onclick="go(\'cards\',{title:\'Biostatistics cards\',list:A.bio.cards})">Review cards — '+e.cards.length+'</button>':'<div class="card soon"><h3>Cards</h3><div class="sub">Coming soon</div></div>')+
    (e.questions?'<button class="btn gold" onclick="go(\'quiz\',{title:\'Biostatistics questions\',list:A.bio.questions})">Exam questions — '+e.questions.length+'</button>':'<div class="card soon"><h3>Questions</h3><div class="sub">Coming soon</div></div>')+
-   '<button class="btn" onclick="go(\'audio\',{title:\'Biostatistics voice notes\',list:A.bio.audio})">Voice notes — '+e.audio.length+' parts</button>'+
+   '<button class="btn" onclick="go(\'audio\',{title:\'Biostatistics voice notes\',list:A.bio.audio})">Voice notes — '+BIO.length+' parts</button>'+
    e.pdfs.map(x=>'<a class="btn" style="text-decoration:none" href="'+x[1]+'" target="_blank" rel="noopener">'+x[0]+' ↗</a>').join('');return}
  if(screen==='oph'){setBar('Ophthalmology');const e=A.oph;
   el.innerHTML='<div class="big">Ophthalmology</div>'+
