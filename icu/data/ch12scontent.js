@@ -168,3 +168,25 @@ window.CH12S_CASE = {
       ]}
   ]
 };
+
+/* Additions read from printed page 109 (Table 12-1): the quantities the table defines that
+   this chapter did not carry as definitions yet. The sentences are the book's own words. */
+window.CH12S_DEFS.push(
+  { term: "Volume", page: "p109", text: "Volume is the amount of gas delivered to lung at given pressure" },
+  { term: "Tidal volume", page: "p109", text: "Tidal volume is the volume of air inspired or expired in a single breath" },
+  { term: "Minute volume", page: "p109", text: "Minute volume is the volume of air inspired or expired in a minute" },
+  { term: "Dead space", page: "p109", text: "The portion of tidal volume that does not take part in gas exchange" },
+  { term: "Alveolar ventilation", page: "p109", text: "The proportion of tidal volume that reaching perfused alveoli each minute" },
+  { term: "Flow", page: "p109", text: "The movement of gas volume per time" },
+  { term: "Dynamic compliance", page: "p109", text: "The measurement of the total system compliance in the presence of flow" }
+);
+window.CH12S_MCQS.push(
+  { q: "Which part of the tidal volume takes no part in gas exchange?",
+    o: ["Dead space", "Minute volume", "Alveolar ventilation", "Flow"],
+    a: 0,
+    why: "Dead space is the portion of tidal volume that does not take part in gas exchange." },
+  { q: "How is alveolar ventilation calculated from the table?",
+    o: ["Respiratory rate times tidal volume minus dead space", "Tidal volume times respiratory rate", "Flow times time", "PIP minus plateau pressure"],
+    a: 0,
+    why: "Alveolar ventilation is the proportion of tidal volume reaching perfused alveoli each minute, calculated as respiratory rate times tidal volume minus dead space." }
+);
