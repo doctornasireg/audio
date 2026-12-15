@@ -143,3 +143,15 @@ window.CH4S_CASE = {
       ]}
   ]
 };
+
+/* Additions read from printed page 35: fluid tolerance alongside fluid responsiveness. */
+window.CH4S_RECALL.push(
+  { q: "What two concepts does the chapter say to assess before giving fluid?",
+    a: "Fluid responsiveness and fluid tolerance. Different patients, and the same patient at different times during the illness, need to be assessed with both before fluid administration." }
+);
+window.CH4S_MCQS.push(
+  { q: "Besides fluid responsiveness, what else should be assessed before giving fluid?",
+    o: ["Fluid tolerance", "Serum lactate only", "The chest radiograph only", "The urine specific gravity only"],
+    a: 0,
+    why: "The chapter says to assess both fluid responsiveness and fluid tolerance before fluid administration." }
+);

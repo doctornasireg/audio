@@ -161,3 +161,21 @@ window.CH2S_CASE = {
       ]}
   ]
 };
+
+/* Additions read from printed page 19: the MAP target and the central venous pressure values. */
+window.CH2S_RECALL.push(
+  { q: "What mean arterial pressure does the chapter target, and when is a higher one needed?",
+    a: "Most resuscitation guidelines recommend initially achieving a mean arterial pressure of 65 mmHg or more to avoid organ hypoperfusion. A higher mean arterial pressure above 65 mmHg may be required in a patient with chronic hypertension and in the case of a high central venous pressure." },
+  { q: "What does the chapter say about central venous pressure?",
+    a: "Central venous pressure reflects cardiac preload and the function of the right ventricle. It is unreliable as a predictor of fluid responsiveness. Normal is 0 to 7 mmHg, and a high central venous pressure above 12 mmHg is associated with impaired kidney and gut function." }
+);
+window.CH2S_MCQS.push(
+  { q: "Which mean arterial pressure do most resuscitation guidelines recommend initially?",
+    o: ["65 mmHg or more", "50 mmHg or more", "80 mmHg or more", "100 mmHg or more"],
+    a: 0,
+    why: "Most resuscitation guidelines recommend initially achieving a mean arterial pressure of 65 mmHg or more to avoid organ hypoperfusion." },
+  { q: "A central venous pressure above 12 mmHg is associated with which of these?",
+    o: ["Impaired kidney and gut function", "Improved fluid responsiveness", "A normal preload", "Low right ventricular pressure"],
+    a: 0,
+    why: "A high central venous pressure above 12 mmHg is associated with impaired kidney and gut function, and it is unreliable as a predictor of fluid responsiveness." }
+);
