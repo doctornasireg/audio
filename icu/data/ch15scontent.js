@@ -190,3 +190,15 @@ window.CH15S_CASE = {
       ]}
   ]
 };
+
+/* Additions read from printed page 134: the objective criteria that make a spontaneous breathing trial fail. */
+window.CH15S_RECALL.push(
+  { q: "What objective findings make a spontaneous breathing trial fail?",
+    a: "A PaO2 below 60 mmHg on FiO2 0.5 or more, a PaCO2 above 50 mmHg or a rise of more than 8 mmHg from baseline, a respiratory rate above 35 per minute or a rise of more than 50%, a heart rate above 140 per minute or a rise of 20%, a systolic blood pressure below 90 mmHg or above 180 mmHg or a change of more than 20%, and cardiac arrhythmia." }
+);
+window.CH15S_MCQS.push(
+  { q: "Which respiratory rate during a spontaneous breathing trial counts as failure?",
+    o: ["Above 20 per minute", "Above 25 per minute", "Above 35 per minute or a rise of more than 50%", "Above 50 per minute only"],
+    a: 2,
+    why: "The page lists a respiratory rate above 35 per minute, or a rise of more than 50%, among the objective failure criteria." }
+);
