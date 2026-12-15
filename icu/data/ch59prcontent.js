@@ -556,3 +556,21 @@ window.CH59PR_CASE = {
   }
  ]
 };
+
+/* Additions read from printed page 503: the complications of hypothermia and the shivering protocol. */
+window.CH59PR_RECALL.push(
+  { q: "What cardiovascular effects does hypothermia have, and when do severe dysrhythmias become more common?",
+    a: "Hypothermia causes bradycardia, hypotension and decreased cardiac output. Atrial fibrillation is common, and severe dysrhythmias are more common below 30 degrees Celsius, which is 86 degrees Fahrenheit. Other ECG changes include prolongation of the PR, QRS and QT intervals." },
+  { q: "How is shivering prevented and how is it treated?",
+    a: "Prevention: wrap the head, hands and feet with a blanket, and give magnesium 4 grams as a bolus over 4 hours. Treatment: fentanyl 50 micrograms as a bolus, increase the basal sedation with propofol or midazolam, and give a bolus of a neuromuscular blocking agent followed by a continuous infusion if needed." }
+);
+window.CH59PR_MCQS.push(
+  { q: "Below which temperature are severe dysrhythmias more common in hypothermia?",
+    o: ["28 degrees Celsius", "30 degrees Celsius", "32 degrees Celsius", "34 degrees Celsius"],
+    a: 1,
+    why: "The page states that severe dysrhythmias are more common below 30 degrees Celsius, which is 86 degrees Fahrenheit." },
+  { q: "What magnesium dose does the chapter give to prevent shivering?",
+    o: ["1 gram bolus over 1 hour", "2 grams bolus over 2 hours", "4 grams bolus over 4 hours", "8 grams bolus over 8 hours"],
+    a: 2,
+    why: "Shivering prevention is wrapping the head, hands and feet with a blanket plus magnesium 4 grams as a bolus over 4 hours." }
+);
