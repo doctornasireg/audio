@@ -1,4 +1,4 @@
-/* Chapter 49 - Hypertensive emergencies. Built from the book's pages 431 to 433 (page 432 is absent from the scan). Globals are prefixed CH49HE. */
+/* Chapter 49 - Hypertensive emergencies. Built from the chapter's pages 431 to 433 (page 432 is absent from the scan). Globals are prefixed CH49HE. */
 
 window.CH49HE_DEFS = [
   { term: "Hypertensive emergencies", page: "p431",
@@ -25,21 +25,21 @@ window.CH49HE_DEFS = [
     text: "Immediate blood pressure reduction may be needed in some conditions such as acute coronary syndrome, cardiogenic pulmonary edema, aortic dissection." },
   { term: "The drugs of neurological hypertensive emergency", page: "p433",
     text: "In neurological hypertensive emergency, treatment with dihydropyridine agents such as nicardipine and clevidipine, and the alpha and beta blocker labetalol, are recommended." },
-  { term: "Table 49-1, esmolol", page: "p433",
+  { term: "the table, esmolol", page: "p433",
     text: "500 to 1000 micrograms/kg i.v. bolus in 1 min, or 50 to 250 micrograms/kg/min continuous i.v. infusion. A beta-1 blocker. Side effects: hypotension, dizziness, peripheral ischemia, infusion site reaction, bradycardia. Contraindicated in sinus bradycardia, sick sinus syndrome, second or third degree heart block, and heart failure." },
-  { term: "Table 49-1, labetalol", page: "p433",
+  { term: "the table, labetalol", page: "p433",
     text: "0.25 to 0.5 mg/kg i.v. bolus, or 2 to 4 mg/min i.v. infusion, thereafter 5 to 20 mg/h. A non-selective alpha-1 and beta blocker. Side effects: symptomatic postural hypotension, flushing, acute left ventricular failure. Contraindicated in asthma, heart failure, second or third degree heart block, and cardiogenic shock." },
-  { term: "Table 49-1, nicardipine", page: "p433",
+  { term: "the table, nicardipine", page: "p433",
     text: "5 mg/h continuous i.v. infusion, increase the dose by 2.5 mg/h every 15 min to a maximum dose of 15 mg/h. A calcium channel blocker, an arterial dilator. Side effects: dizziness, flushing, reflex tachycardia. Contraindicated in liver failure." },
-  { term: "Table 49-1, clevidipine", page: "p433",
+  { term: "the table, clevidipine", page: "p433",
     text: "1 to 2 mg/h i.v. infusion, increased every 2 min. A calcium channel blocker, an arterial dilator. Side effects: systemic hypotension, reflex tachycardia. Contraindicated in allergies to soybeans, soy products, eggs or egg products, defective lipid metabolism, and severe aortic stenosis." },
-  { term: "Table 49-1, nitroglycerine", page: "p433",
+  { term: "the table, nitroglycerine", page: "p433",
     text: "5 to 200 micrograms/min continuous i.v. infusion, increase by 5 micrograms/min every 5 min. A nitric oxide donor, a venous dilator. Side effects: headache, reflex tachycardia, vomiting, flushing, methemoglobinemia. Contraindicated in severe anemia, right sided myocardial infarction, and concurrent use with phosphodiesterase-5 inhibitors." },
-  { term: "Table 49-1, nitroprusside", page: "p433",
+  { term: "the table, nitroprusside", page: "p433",
     text: "0.25 to 10 micrograms/kg/min continuous i.v. infusion, increase by 0.5 micrograms/kg/min every 5 min, to a maximal dose only for 10 min. A nitric oxide donor, an arterial and venous dilator. Side effects: thiocyanate intoxication, methemoglobinemia, acidosis, cyanide poisoning. Contraindicated in concurrent use with phosphodiesterase-5 inhibitors and in vitamin B12 deficiency." },
-  { term: "Table 49-1, phentolamine", page: "p433",
+  { term: "the table, phentolamine", page: "p433",
     text: "1 to 10 mg i.v. bolus, followed if needed by an infusion of 0.5 to 2 mg/min. A non-selective alpha blocker. Side effects: tachyarrhythmias, orthostatic hypotension, chest pain." },
-  { term: "Table 49-1, the four sites of action", page: "p433",
+  { term: "the table, the four sites of action", page: "p433",
     text: "The table groups its seven drugs by site of action: a beta-1 blocker, which is esmolol; a non-selective alpha-1 and beta blocker, which is labetalol; the calcium channel blockers acting as arterial dilators, which are nicardipine and clevidipine; the nitric oxide donors, which are nitroglycerine as a venous dilator and nitroprusside as an arterial and venous dilator; and a non-selective alpha blocker, which is phentolamine." }
 ];
 
@@ -58,7 +58,7 @@ window.CH49HE_RECALL = [
     a: "In some conditions such as acute coronary syndrome, cardiogenic pulmonary edema, and aortic dissection." },
   { q: "Which drugs are recommended in neurological hypertensive emergency?",
     a: "The dihydropyridine calcium channel blockers, nicardipine and clevidipine, and the alpha and beta blocker labetalol." },
-  { q: "Walk Table 49-1's drugs by site of action.",
+  { q: "Walk the table's drugs by site of action.",
     a: "Esmolol is a beta-1 blocker; labetalol a non-selective alpha-1 and beta blocker; nicardipine and clevidipine are calcium channel blockers acting as arterial dilators; nitroglycerine is a nitric oxide donor acting as a venous dilator and nitroprusside a nitric oxide donor acting as an arterial and venous dilator; and phentolamine is a non-selective alpha blocker." },
   { q: "Give the dose of esmolol and of labetalol.",
     a: "Esmolol 500 to 1000 micrograms/kg as an i.v. bolus over 1 minute, or 50 to 250 micrograms/kg/min as a continuous i.v. infusion. Labetalol 0.25 to 0.5 mg/kg as an i.v. bolus, or 2 to 4 mg/min as an i.v. infusion, thereafter 5 to 20 mg/h." },

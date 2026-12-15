@@ -1,5 +1,5 @@
 /* Chapter 35 - Management of diabetic keto-acidosis (DKA) and hyperosmolar hyperglycemic state (HHS).
-   Built from the book's pages 289, 291 and 292. Globals are prefixed CH35DK to keep clear of the burn chapter's CH35S set. */
+   Built from the chapter's pages 289, 291 and 292. Globals are prefixed CH35DK to keep clear of the burn chapter's CH35S set. */
 
 window.CH35DK_DEFS = [
   { term: "DKA diagnosis, the ketone criterion", page: "p289",
@@ -82,7 +82,7 @@ window.CH35DK_RECALL = [
 ];
 
 window.CH35DK_MCQS = [
-  { q: "Which ketone level defines ketoacidosis in the book's criteria?",
+  { q: "Which ketone level defines ketoacidosis in the chapter's criteria?",
     o: ["Above 3.0 mmol/L", "Above 6 mmol/L", "Above 1.5 mmol/L", "Above 10 mmol/L"], a: 0,
     why: "Ketonemia above 3.0 mmol/L, or significant ketonuria of more than 2+." },
   { q: "Which bicarbonate level supports the diagnosis of DKA?",
@@ -168,7 +168,7 @@ window.CH35DK_MCQS = [
     why: "The lower fixed rate is the difference from DKA." },
   { q: "Why is the glucose lowered slowly in hyperosmolar hyperglycemic state?",
     o: ["Because of the high risk of cerebral edema, so it should not fall faster than 70 mg/dL", "Because insulin is scarce", "To avoid hypoglycemia only", "Because ketones must clear first"], a: 0,
-    why: "That is the book's reason and its rate." },
+    why: "That is the chapter's reason and its rate." },
   { q: "Which single investigation does the hyperosmolar state add to the DKA list?",
     o: ["Calculated osmolality, from twice the sodium plus glucose plus urea", "Serum cortisol", "Anion gap", "Blood ketones"], a: 0,
     why: "Blood ketones are already on the DKA list." }

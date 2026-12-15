@@ -1,5 +1,5 @@
 /* Chapter 34 - Management of critically ill patients with diabetes, pages 280 to 288.
-   Definitions are the book's own sentences, word for word, with the page they come from. */
+   Definitions are the chapter's own sentences, word for word, with the page they come from. */
 
 window.CH34_DEFS = [
   { term: "Glucose target on a variable rate intravenous insulin infusion", page: "p282",

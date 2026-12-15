@@ -2,7 +2,7 @@
    English on screen only. Each slide carries the narration lines it belongs to.
    Narration lines 1-61 are recorded as numbered wavs; the video is built against those numbers. */
 window.CH3_SLIDES = [
-  { s: 1,  lines: [1],       kind: "title",  title: "Chapter 3 - Community Acquired Pneumonia", sub: "Antibiotic therapy, with Figure 4 from Chapter 4" },
+  { s: 1,  lines: [1],       kind: "title",  title: "Chapter 3 - Community Acquired Pneumonia", sub: "Antibiotic therapy, with the figure from Chapter 4" },
   { s: 2,  lines: [2],       kind: "def",    title: "Definition", body: ["CAP is pneumonia acquired outside the hospital setting"] },
   { s: 3,  lines: [3],       kind: "two",    title: "CAP vs HAP", body: ["HAP appears 48 hours or more after hospital admission"] },
   { s: 4,  lines: [4],       kind: "bullets",title: "Clinical presentation", body: ["Fever", "Cough", "Pleurisy", "Dyspnea", "Increased sputum", "Radiological lung infiltrate"] },
@@ -21,7 +21,7 @@ window.CH3_SLIDES = [
   { s: 17, lines: [29, 30],  kind: "bullets",title: "Risk for Pseudomonas 2 of 2", body: ["Immunosuppression", "Prior respiratory isolation of Pseudomonas"] },
   { s: 18, lines: [31, 32],  kind: "bullets",title: "Risk for MRSA 1 of 2", body: ["History or prior isolation of MRSA", "Skin lesion", "Injecting drug use", "Necrotizing or cavitary pneumonia", "Empyema", "Gross hemoptysis"] },
   { s: 19, lines: [33],      kind: "bullets",title: "Risk for MRSA 2 of 2", body: ["Antimicrobial therapy in the prior 3 months with recent influenza"] },
-  { s: 20, lines: [34],      kind: "table",  title: "Table 3 - CAP treatment", sub: "No risk", body: ["Ertapenem 1 g every 24 hours", "PLUS one of the following"] },
+  { s: 20, lines: [34],      kind: "table",  title: "the table - CAP treatment", sub: "No risk", body: ["Ertapenem 1 g every 24 hours", "PLUS one of the following"] },
   { s: 21, lines: [35],      kind: "bullets",title: "No risk - the plus", body: ["Azithromycin 500 mg / 24 h", "Clarithromycin 500 mg / 12 h", "Levofloxacin 750 mg / 24 h", "Moxifloxacin oral 400 mg / 24 h"] },
   { s: 22, lines: [36, 37],  kind: "bullets",title: "Pseudomonas risk", body: ["Cefepime 2 g / 8 h", "Piperacillin-Tazobactam 4.5 g / 6 h", "Meropenem 1 g / 8 h", "Imipenem-Cilastatin 500 mg / 6 h", "PLUS one macrolide or quinolone as above"] },
   { s: 23, lines: [38],      kind: "bullets",title: "MRSA risk", body: ["Add ONE of the following to the previous regimen", "Vancomycin IV", "Teicoplanin IV", "Linezolid IV"] },
@@ -36,6 +36,6 @@ window.CH3_SLIDES = [
   { s: 32, lines: [52, 53],  kind: "bullets",title: "Prevention 3 of 3", body: ["Oral care with brushing and removal of poorly maintained teeth", "Semi-recumbent feeding in stroke", "Role of nasogastric tubes is uncertain", "Postpyloric feeding is not superior to gastric feeding"] },
   { s: 33, lines: [54, 55],  kind: "bullets",title: "When to give antibiotics", body: ["History of aspiration with abnormal chest X-ray", "OR history of aspiration with normal chest X-ray plus severe illness (shock and/or intubation)"] },
   { s: 34, lines: [56, 57, 58], kind: "bullets", title: "Choosing the antibiotic", body: ["Dictated by site of acquisition: community or hospital", "Cover MDR if a risk factor is present", "Clindamycin for poor oral or dental hygiene with necrotizing pneumonia or lung abscess"] },
-  { s: 35, lines: [59],      kind: "flow",   title: "Figure 4 - the first split", body: ["Community acquired OR hospital acquired / long term care", "Then abnormal OR clear chest X-ray"] },
-  { s: 36, lines: [60, 61],  kind: "bullets",title: "Figure 4 - the rest", body: ["Each branch names its regimen", "Clear X-ray with mild to moderate illness: withhold antibiotics and observe", "Reassess at 48 to 72 hours", "The tables are the reference"] }
+  { s: 35, lines: [59],      kind: "flow",   title: "the figure - the first split", body: ["Community acquired OR hospital acquired / long term care", "Then abnormal OR clear chest X-ray"] },
+  { s: 36, lines: [60, 61],  kind: "bullets",title: "the figure - the rest", body: ["Each branch names its regimen", "Clear X-ray with mild to moderate illness: withhold antibiotics and observe", "Reassess at 48 to 72 hours", "The tables are the reference"] }
 ];

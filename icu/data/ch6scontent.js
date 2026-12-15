@@ -1,7 +1,7 @@
-/* Chapter 6 - Acute pulmonary embolism protocol, built from the book pages 63 to 75 (printed page numbers).
+/* Chapter 6 - Acute pulmonary embolism protocol, built from the pages 63 to 75 (printed page numbers).
    Pages 72 and 74 are absent from the scanned PDF and are not filled in by inference; the page list skips them.
    The chapter runs 63 to 71, then 73, then 75, and the scan is not in page order in places.
-   Definitions are the book's own sentences, word for word, with the page they come from. */
+   Definitions are the chapter's own sentences, word for word, with the page they come from. */
 
 window.CH6S_DEFS = [
   { term: "Where pulmonary embolism sits", page: "p63",
@@ -31,7 +31,7 @@ window.CH6S_RECALL = [
     a: "Pulmonary embolism is globally the third most frequent acute cardiovascular syndrome behind myocardial infarction and stroke, and its management covers diagnosis, risk stratification and treatment." },
   { q: "On what is the severity of pulmonary embolism stratified, and what two groups come out of it?",
     a: "Stratification is based on the patient's clinical status at presentation. High risk pulmonary embolism is a patient presenting with hemodynamic instability, and not-high risk pulmonary embolism is a patient who is hemodynamically stable." },
-  { q: "Walk through the three columns of Table 6-1, the definition of hemodynamic instability.",
+  { q: "Walk through the three columns of the table, the definition of hemodynamic instability.",
     a: "Cardiac arrest means the need for cardiopulmonary resuscitation. Obstructive shock means a systolic blood pressure below 90 mm Hg, or vasopressors required to achieve a blood pressure of 90 mm Hg or more despite adequate filling status, AND end-organ hypoperfusion, which is altered mental status, cold clammy skin, oliguria or anuria, and increased serum lactate. Persistent hypotension means a systolic blood pressure below 90 mm Hg, or a systolic blood pressure drop of 40 mm Hg or more, lasting longer than 15 minutes and not caused by new-onset arrhythmia, hypovolemia or sepsis." },
   { q: "How is a hemodynamically stable patient with suspected pulmonary embolism investigated?",
     a: "The diagnosis is based on a combination of clinical probability scores and D-dimer. Pulmonary embolism can be ruled out if the patient has BOTH a low clinical probability score AND a low cutoff level of D-dimer." },
@@ -74,7 +74,7 @@ window.CH6S_MCQS = [
   { q: "What is the basis of severity stratification in pulmonary embolism?",
     o: ["The patient's clinical status at presentation", "The size of the clot on CT", "The D-dimer level", "The platelet count"], a: 0,
     why: "The stratification of severity is based on the patient's clinical status at presentation: hemodynamic instability or hemodynamic stability." },
-  { q: "Which blood pressure defines obstructive shock in Table 6-1?",
+  { q: "Which blood pressure defines obstructive shock in the table?",
     o: ["Systolic below 100 mm Hg", "Systolic below 90 mm Hg", "Mean arterial pressure below 70 mm Hg", "Diastolic below 60 mm Hg"], a: 1,
     why: "Obstructive shock is a systolic blood pressure below 90 mm Hg, or vasopressors required to achieve a blood pressure of 90 mm Hg or more despite adequate filling status, plus end-organ hypoperfusion." },
   { q: "How long must persistent hypotension last to meet the definition?",
@@ -135,11 +135,11 @@ window.CH6S_CASE = {
     { q: "Step 1. Where does she sit in the chapter's clinical classification?",
       o: [
         {"t": "High risk pulmonary embolism, because she presented with hemodynamic instability", "ok": true, "why": "Correct. High risk pulmonary embolism is a patient presenting with hemodynamic instability, and she has a systolic of 84 mm Hg with end-organ hypoperfusion."},
-        {"t": "Not-high risk pulmonary embolism, because she is not in cardiac arrest", "why": "Wrong. Cardiac arrest is only one column of Table 6-1; obstructive shock and persistent hypotension are also instability."},
+        {"t": "Not-high risk pulmonary embolism, because she is not in cardiac arrest", "why": "Wrong. Cardiac arrest is only one column of the table; obstructive shock and persistent hypotension are also instability."},
         {"t": "Low risk, because her electrocardiogram has no ischemic changes", "why": "Wrong. The classification rests on clinical status at presentation, not on the electrocardiogram."},
         {"t": "Intermediate high risk, because she has tachycardia", "why": "Wrong. Intermediate groups are for patients without shock."}
       ]},
-    { q: "Step 2. Does she meet the definition of obstructive shock in Table 6-1?",
+    { q: "Step 2. Does she meet the definition of obstructive shock in the table?",
       o: [
         {"t": "Yes: systolic below 90 mm Hg AND end-organ hypoperfusion with altered mental status, cold clammy skin, oliguria and a raised lactate", "ok": true, "why": "Correct. Obstructive shock is a systolic below 90 mm Hg, or vasopressors to achieve 90 mm Hg or more despite adequate filling, AND end-organ hypoperfusion with altered mental status, cold clammy skin, oliguria or anuria and increased serum lactate."},
         {"t": "No, because she is not yet on vasopressors", "why": "Wrong. The systolic below 90 mm Hg alone satisfies the first half; vasopressors are the alternative route into the definition."},

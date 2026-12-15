@@ -1,5 +1,5 @@
-/* Chapter 2 - Hemodynamic determinants of tissue oxygenation, built from the book pages 19 to 21, PDF numbering.
-   Definitions are the book's own sentences, word for word, with the page they come from. */
+/* Chapter 2 - Hemodynamic determinants of tissue oxygenation, built from the pages 19 to 21, PDF numbering.
+   Definitions are the chapter's own sentences, word for word, with the page they come from. */
 
 window.CH2S_DEFS = [
   { term: "Oxygen delivery", page: "p20",
@@ -39,7 +39,7 @@ window.CH2S_RECALL = [
     a: "A high SvO2 is caused by a high DO2 and or a low VO2, while a low SvO2 implies a low cardiac output, a low hemoglobin, or a high VO2." },
   { q: "What is ScvO2, how does it relate to SvO2, and how is it obtained?",
     a: "Central venous oxygen saturation, ScvO2, represents hemoglobin saturation from a central venous line, and it can be used as a surrogate for SvO2. It is generally 2% to 7% lower than SvO2. The blood is drawn from a central catheter placed in the internal jugular or subclavian veins, whereas SvO2 is the saturation in the pulmonary artery." },
-  { q: "Walk through the four bands of Table 2-2.",
+  { q: "Walk through the four bands of the table.",
     a: "An SvO2 above 80% means low oxygen extraction and low cell metabolism. From 65% to 80% means normal oxygen delivery. From 30% to 50% means critical oxygen delivery. Below 25% means cell death." },
   { q: "What is the PCO2 gap, what is normal, and what does it mark?",
     a: "The PCO2 gap is the difference between the venous and arterial partial pressures of CO2. A normal PCO2 gap is less than 6 mm Hg, and it is a marker of the adequacy of venous return and cardiac output. A normal PCO2 gap cannot be used to detect hypoxia and anaerobic metabolism, and the gap did not change with anemia and hypoxemia." },

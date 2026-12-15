@@ -1,5 +1,5 @@
 /* Chapter 36 - Management of thyroid dysfunction.
-   Built from the book's pages 294, 296 and 297. Globals are prefixed CH36TH. */
+   Built from the chapter's pages 294, 296 and 297. Globals are prefixed CH36TH. */
 
 window.CH36TH_DEFS = [
   { term: "The axis", page: "p294",
@@ -73,9 +73,9 @@ window.CH36TH_RECALL = [
     a: "Clinically by high TSH and low T4. Symptoms include lethargy, memory loss, weight gain, cold intolerance and depression." },
   { q: "What is non-thyroidal illness syndrome, and what else is it called?",
     a: "It is seen in patients with decreased T3 and T4 while TSH is maintained within a normal to slightly decreased range, and its other names are euthyroid syndrome or low T3 syndrome." },
-  { q: "Walk the decreased TSH branch of Figure 36-1.",
+  { q: "Walk the decreased TSH branch of the figure.",
     a: "Decreased TSH with a low free T4 gives central hypothyroidism or NTIS; with a normal free T4 and a normal T3 it gives subclinical hyperthyroidism or NTIS; with a normal free T4 and an elevated T3 it gives T3 toxicosis; and with an elevated free T4 it gives hyperthyroidism." },
-  { q: "Walk the increased TSH branch of Figure 36-1.",
+  { q: "Walk the increased TSH branch of the figure.",
     a: "Increased TSH with a low free T4 gives primary hypothyroidism; with a normal free T4 it gives subclinical hypothyroidism; and with an elevated free T4 it gives a TSH secreting tumor." },
   { q: "How is myxedema coma diagnosed, and what confirms it in the laboratory?",
     a: "It is a clinical diagnosis, with low total and free serum T4 and a high TSH, together with dilutional hyponatremia, a high total CK with a normal MB fraction, and a high LDH." },
@@ -83,13 +83,13 @@ window.CH36TH_RECALL = [
     a: "Hypotension, coarse dry skin, myxedema facies, hypoglycemia, an atonic gastrointestinal tract, an atonic bladder, and pleural, pericardial and peritoneal effusions." },
   { q: "Where is myxedema coma treated, and what are the mainstays?",
     a: "It is a medical emergency and should be managed in an ICU setting. The mainstays are supportive care with ventilatory and hemodynamic support, rewarming, correction of hyponatremia and hypoglycemia, treatment of the precipitating incident, and administration of thyroid hormone." },
-  { q: "Walk the supportive measures of Table 36-1.",
+  { q: "Walk the supportive measures of the table.",
     a: "Assisted ventilation, hemodynamic support, passive rewarming for hypothermia avoiding active heating, intravenous glucose for hypoglycemia, water restriction or hypertonic saline for severe hyponatremia, hydrocortisone IV 100 mg every 8 hours, treatment of the precipitating factor or factors, and avoidance of all CNS-acting medications." },
   { q: "Why is active heating avoided in myxedema coma?",
     a: "Because it increases oxygen consumption and promotes peripheral vasodilation and circulatory collapse." },
-  { q: "Walk the thyroid hormone replacement of Table 36-1.",
+  { q: "Walk the thyroid hormone replacement of the table.",
     a: "T4 at a 200 to 300 mg loading dose intravenously, up to 500 mg intravenously in the first 24 hours, and or T3 at 12.5 mg intravenously every 6 hours." },
-  { q: "Walk the five ways Figure 36-2 blocks the thyroid storm.",
+  { q: "Walk the five ways the figure blocks the thyroid storm.",
     a: "Block synthesis with carbimazole or propylthiouracil, block release with Lugol solution, potassium iodide or intravenous ipodate, block the circulating hormones with bile acid sequestration and cholestyramine, block conversion of T4 to T3 with hydrocortisone or dexamethasone, and add supportive care with oxygen, a cardiac monitor and intravenous saline." },
   { q: "Walk the two antithyroid drug regimens of the figure.",
     a: "Carbimazole 40 to 60 mg given by mouth initially, then maintenance between 5 and 20 mg daily; or propylthiouracil, called PTU, at a loading dose of 600 to 1000 mg by mouth followed by 200 to 250 mg every 4 hours, a total daily dose of 1200 to 1500 mg per day." },
@@ -97,9 +97,9 @@ window.CH36TH_RECALL = [
     a: "Lugol solution 8 to 10 drops by mouth every 6 to 8 hours, or potassium iodide five drops by mouth every 6 hours, or intravenous ipodate 1 g; and for conversion, hydrocortisone 100 mg intravenously initially then 100 mg three times a day until stable, or dexamethasone 2 mg intravenously every 6 hours." },
   { q: "How is temperature controlled in thyroid storm, and what is avoided?",
     a: "External cooling, and paracetamol 650 mg every 6 to 8 hours as needed; aspirin is avoided because it releases thyroxine from protein binding sites." },
-  { q: "Walk the beta blocker options of Figure 36-2.",
+  { q: "Walk the beta blocker options of the figure.",
     a: "Propranolol 60 to 80 mg every 4 hours orally; propranolol intravenously in slow 1 to 2 mg boluses, which may be repeated every 10 to 15 minutes until the desired effect is achieved; or esmolol, 500 micrograms per kilogram intravenous bolus then 50 to 200 micrograms per kilogram per minute maintenance." },
-  { q: "Walk the symptoms that Figure 36-2 ties to the excess hormone, system by system.",
+  { q: "Walk the symptoms that the figure ties to the excess hormone, system by system.",
     a: "The brain: delirium, restlessness, convulsion and coma. The body temperature: fever. The heart: tachycardia, pulmonary edema and cardiogenic shock. And the gut: nausea, vomiting, diarrhea and jaundice." }
 ];
 
@@ -130,8 +130,8 @@ window.CH36TH_MCQS = [
     why: "T3 and T4 are decreased while TSH is maintained within a normal to slightly decreased range." },
   { q: "Which other names are given for NTIS?",
     o: ["Euthyroid syndrome or low T3 syndrome", "Sick euthyroid storm", "Subclinical hypothyroidism", "Central hyperthyroidism"], a: 0,
-    why: "The book prints both names beside the finding." },
-  { q: "A patient has a decreased TSH, a low free T4 and a low T3. What does Figure 36-1 give?",
+    why: "The chapter prints both names beside the finding." },
+  { q: "A patient has a decreased TSH, a low free T4 and a low T3. What does the figure give?",
     o: ["Central hypothyroidism or NTIS", "T3 toxicosis", "Primary hypothyroidism", "Subclinical hypothyroidism"], a: 0,
     why: "A decreased TSH with a low free T4 lands on that box." },
   { q: "A patient has a decreased TSH, a normal free T4 and an elevated T3. What is it?",
@@ -160,17 +160,17 @@ window.CH36TH_MCQS = [
     why: "And severe hyponatremia is treated with water restriction or hypertonic saline." },
   { q: "Where should myxedema coma be managed?",
     o: ["In an ICU setting", "On a general ward", "At home", "In a day case unit"], a: 0,
-    why: "The book calls it a medical emergency and puts it in the ICU." },
+    why: "The chapter calls it a medical emergency and puts it in the ICU." },
   { q: "Which of these is one of the mainstays of therapy?",
     o: ["Treatment of the precipitating incident", "Active heating", "Aspirin", "CNS-acting sedation"], a: 0,
     why: "Alongside support, rewarming, correction of hyponatremia and hypoglycemia, and thyroid hormone." },
   { q: "Why is active heating avoided?",
     o: ["It increases oxygen consumption and promotes vasodilation and circulatory collapse", "It causes hypoglycemia", "It worsens hyponatremia", "It blocks thyroid hormone absorption"], a: 0,
     why: "That is the reason printed beside passive rewarming." },
-  { q: "Which steroid regimen is in Table 36-1 for myxedema coma?",
+  { q: "Which steroid regimen is in the table for myxedema coma?",
     o: ["Hydrocortisone IV 100 mg every 8 hours", "Dexamethasone 2 mg every 6 hours", "Hydrocortisone 100 mg three times a day", "No steroid at all"], a: 0,
     why: "Dexamethasone 2 mg every 6 hours belongs to the thyroid storm figure." },
-  { q: "What does Table 36-1 give as the T4 loading dose?",
+  { q: "What does the table give as the T4 loading dose?",
     o: ["200 to 300 mg IV, up to 500 mg IV in the first 24 hours", "12.5 mg IV every 6 hours", "50 mg orally daily", "600 to 1000 mg orally"], a: 0,
     why: "12.5 mg IV every 6 hours is the T3 dose." },
   { q: "Which medication is avoided in myxedema coma?",
@@ -179,7 +179,7 @@ window.CH36TH_MCQS = [
   { q: "Which drug blocks the synthesis of thyroid hormone in thyroid storm?",
     o: ["Carbimazole 40 to 60 mg by mouth initially", "Lugol solution", "Cholestyramine", "Esmolol"], a: 0,
     why: "Propylthiouracil is the other synthesis blocker." },
-  { q: "What is the total daily dose of propylthiouracil printed in Figure 36-2?",
+  { q: "What is the total daily dose of propylthiouracil printed in the figure?",
     o: ["1,200 to 1,500 mg per day", "200 to 250 mg per day", "40 to 60 mg per day", "600 to 1,000 mg per day"], a: 0,
     why: "600 to 1000 mg is the loading dose, then 200 to 250 mg every 4 hours, giving that daily total." },
   { q: "Which drug blocks the release of thyroid hormone?",
@@ -200,7 +200,7 @@ window.CH36TH_MCQS = [
   { q: "What is the esmolol regimen in the figure?",
     o: ["500 micrograms per kilogram bolus, then 50 to 200 micrograms per kilogram per minute", "60 to 80 mg every 4 hours", "1 to 2 mg boluses every 10 to 15 minutes", "2 mg every 6 hours"], a: 0,
     why: "It is the third line of the beta blocker box." },
-  { q: "Which cardiac complications does Figure 36-2 tie to the excess hormone?",
+  { q: "Which cardiac complications does the figure tie to the excess hormone?",
     o: ["Tachycardia, pulmonary edema and cardiogenic shock", "Bradycardia and heart block", "Pericardial effusion only", "Hypertension alone"], a: 0,
     why: "The heart panel lists those three." },
   { q: "Which gastrointestinal symptoms does the figure list?",
@@ -219,14 +219,14 @@ window.CH36TH_CASE = {
   steps: [
     { q: "Step 1. What is the diagnosis, and how is it made?",
       o: [
-        {"t": "Myxedema coma, which is a clinical diagnosis supported by a low total and free T4 with a high TSH", "ok": true, "why": "Correct. The book calls it a clinical diagnosis, and her T4 is low with a TSH of 46."},
+        {"t": "Myxedema coma, which is a clinical diagnosis supported by a low total and free T4 with a high TSH", "ok": true, "why": "Correct. The chapter calls it a clinical diagnosis, and her T4 is low with a TSH of 46."},
         {"t": "Non-thyroidal illness syndrome", "why": "Wrong. In NTIS the TSH is normal to slightly decreased, and hers is markedly high."},
         {"t": "Thyroid storm", "why": "Wrong. She is cold, bradycardic and hypotensive, which is the hypothyroid picture."},
         {"t": "Primary hypothyroidism alone, managed as an outpatient", "why": "Wrong. The reduced consciousness, hypotension, hyponatremia and hypothermia make it a coma, which is an emergency."}
       ]},
     { q: "Step 2. Where is she managed?",
       o: [
-        {"t": "In an ICU setting, because treatment of myxedema coma is a medical emergency", "ok": true, "why": "Correct. The book says it should be managed in an ICU setting."},
+        {"t": "In an ICU setting, because treatment of myxedema coma is a medical emergency", "ok": true, "why": "Correct. The chapter says it should be managed in an ICU setting."},
         {"t": "On a general ward with oral thyroxine", "why": "Wrong. She needs ventilatory and hemodynamic support and intravenous hormone."},
         {"t": "At home, since the thyroid hormone can be given orally", "why": "Wrong. This is a medical emergency."},
         {"t": "In a psychiatric unit, because of the confusion", "why": "Wrong. The confusion is part of the metabolic picture."}
@@ -234,20 +234,20 @@ window.CH36TH_CASE = {
     { q: "Step 3. Her temperature is 34.5 degrees. How is she warmed?",
       o: [
         {"t": "Passively, avoiding active heating", "ok": true, "why": "Correct. Active heating increases oxygen consumption and promotes peripheral vasodilation and circulatory collapse."},
-        {"t": "Actively, with warm blankets and warmed fluids to normalise the temperature quickly", "why": "Wrong. The book warns that active heating promotes vasodilation and circulatory collapse."},
+        {"t": "Actively, with warm blankets and warmed fluids to normalise the temperature quickly", "why": "Wrong. The chapter warns that active heating promotes vasodilation and circulatory collapse."},
         {"t": "Not at all, because rewarming worsens hyponatremia", "why": "Wrong. Rewarming is one of the mainstays, done passively."},
         {"t": "With aspirin for the fever", "why": "Wrong. Aspirin belongs to the thyroid storm advice and is avoided there; here the problem is hypothermia."}
       ]},
     { q: "Step 4. Her sodium is 118 and her glucose 3.1. What is done?",
       o: [
-        {"t": "Intravenous glucose for the hypoglycemia, and water restriction or hypertonic saline for the severe hyponatremia", "ok": true, "why": "Correct. Both are in the supportive box of Table 36-1."},
+        {"t": "Intravenous glucose for the hypoglycemia, and water restriction or hypertonic saline for the severe hyponatremia", "ok": true, "why": "Correct. Both are in the supportive box of the table."},
         {"t": "Free water to correct the sodium", "why": "Wrong. The hyponatremia is dilutional, so the treatment is water restriction or hypertonic saline."},
         {"t": "Nothing, because both correct with the thyroid hormone alone", "why": "Wrong. Correction of hyponatremia and hypoglycemia is one of the mainstays."},
         {"t": "Insulin with dextrose for the glucose", "why": "Wrong. Intravenous glucose is what the table gives."}
       ]},
     { q: "Step 5. What hormone is given, and by which route?",
       o: [
-        {"t": "T4 at a 200 to 300 mg loading dose intravenously, up to 500 mg in the first 24 hours, and or T3 12.5 mg intravenously every 6 hours", "ok": true, "why": "Correct. That is the thyroid hormone replacement box of Table 36-1."},
+        {"t": "T4 at a 200 to 300 mg loading dose intravenously, up to 500 mg in the first 24 hours, and or T3 12.5 mg intravenously every 6 hours", "ok": true, "why": "Correct. That is the thyroid hormone replacement box of the table."},
         {"t": "Oral thyroxine 50 micrograms daily", "why": "Wrong. The loading dose is intravenous in this setting."},
         {"t": "T3 only, 25 micrograms every 6 hours", "why": "Wrong. The T3 dose in the table is 12.5 mg every 6 hours."},
         {"t": "Carbimazole 40 to 60 mg", "why": "Wrong. That blocks synthesis, which is the opposite of what she needs."}

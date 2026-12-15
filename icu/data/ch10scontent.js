@@ -1,5 +1,5 @@
-/* Chapter 10 - Acute dyspnea and hypoxemia, built from the book pages 90 to 98.
-   Definitions are the book's own sentences, word for word, with the page they come from. */
+/* Chapter 10 - Acute dyspnea and hypoxemia, built from the pages 90 to 98.
+   Definitions are the chapter's own sentences, word for word, with the page they come from. */
 
 window.CH10S_DEFS = [
   { term: "Hypoxemia", page: "p90",
@@ -15,15 +15,15 @@ window.CH10S_DEFS = [
   { term: "The P/F ratio", page: "p91",
     text: "Ratio of PaO2 to FiO2" },
   { term: "Type I respiratory failure", page: "p98",
-    text: "Type I respiratory failure PaO2<60 mmHg (Figure 10-5)" },
+    text: "Type I respiratory failure PaO2<60 mmHg (the figure)" },
   { term: "Type II respiratory failure", page: "p98",
-    text: "Type II respiratory failure PaCO2>50 mmHg (Figure 10-5)" }
+    text: "Type II respiratory failure PaCO2>50 mmHg (the figure)" }
 ];
 
 window.CH10S_RECALL = [
   { q: "How are hypoxemia and hypercapnia defined, and what is the normal arterial oxygen tension?",
     a: "Hypoxemia is defined as arterial oxygen tension PaO2 below normal value, and the normal PaO2 ranges from 90 to 110 mm Hg. Hypercapnia is defined as arterial CO2 tension, PaCO2, above 45 mm Hg." },
-  { q: "Where can the cause of acute dyspnea and hypoxemia lie, and what groups does Figure 10-1 sort them into?",
+  { q: "Where can the cause of acute dyspnea and hypoxemia lie, and what groups does the figure sort them into?",
     a: "Dyspnea and hypoxia occur frequently in hospitalized patients, and the cause may be in the respiratory, cardiac, or outside the cardiopulmonary system. The figure sorts causes into respiratory, which is airways, alveoli and vessels; musculoskeletal, which is diaphragm dysfunction and abdominal pressure; cardiac, which is myocardial infarction, arrhythmias, pericardial disease and valvular disease; and the three As, which are anxiety, acidosis metabolic and respiratory, and anemia." },
   { q: "Walk through the airway and alveolar causes in that figure.",
     a: "Airways: anaphylaxis, angioedema, mucus plugging, airway stenosis, bronchoconstriction in COPD and asthma. Alveoli: things that fill alveoli and things that collapse alveoli. Filling is blood in diffuse alveolar hemorrhage, pus in pneumonia, water in edema; collapse is atelectasis and the pleural process of blood, pus, water and air. The vessels hold pulmonary embolism." },
@@ -35,17 +35,17 @@ window.CH10S_RECALL = [
     a: "The expected A-a gradient is age divided by 4, plus 4, plus 7 mm Hg per 10% rise of FiO2 above 21%. The P/F ratio is the ratio of PaO2 to FiO2, and a normal P/F is 400 to 500." },
   { q: "What can the P/F ratio not do?",
     a: "The P/F ratio alone cannot distinguish hypoxemia due to alveolar hypoventilation, which comes with a high PaCO2, from other causes such as V/Q mismatch and shunt." },
-  { q: "Walk through Figure 10-2, the differential diagnosis of respiratory distress.",
+  { q: "Walk through the figure, the differential diagnosis of respiratory distress.",
     a: "Is the airway patent? If not, secure the airway. If it is, is the patient hypoxic? If not, consider shock, acidosis, pulmonary embolism and bronchospasm. If hypoxic, what is the PCO2? If it is low, consider pneumonia, ARDS, pulmonary embolism, pulmonary edema and pneumothorax. If it is normal or high, is the A-a gradient increased? If yes, consider fatigue from hypoxia and acute on chronic respiratory failure. If no, is the patient breathing hard? If yes, consider asthma, COPD and pulmonary embolism. If no, consider primary hypoventilation from medication, CNS injury, neuromuscular disease and toxins." },
   { q: "What does the clinical and laboratory approach start with, and which additional investigations may confirm the diagnosis?",
     a: "Physical examination, chest x-ray and oxygen saturation can differentiate between different pulmonary and extrapulmonary pathologies. Additional investigation may be arterial blood gases, troponin for acute coronary syndrome or demand ischemia, D-dimer, complete blood count for anemia, electrocardiogram, echocardiogram for right and left ventricular function and the presence of tamponade, and CT scan to differentiate and identify an alveolar filling process, atelectasis or a pleural process." },
-  { q: "Walk through the rows of Figure 10-3, the clinical approach for acute dyspnea and hypoxemia.",
+  { q: "Walk through the rows of the figure, the clinical approach for acute dyspnea and hypoxemia.",
     a: "Bilateral diffuse crackles with diffuse alveolar opacities and low oxygen saturation point to cardiogenic or non-cardiogenic pulmonary edema, depending on whether there are signs of hypovolemia. Bilateral diffuse crackles with diffuse interstitial opacities point to interstitial lung disease. Unilateral focal crackles with a focal opacity point to pneumonia. Bilateral diminished air entry with wheezing and a normal x-ray point to asthma or COPD. Unilateral diminished air entry with an effusion points to pleural effusion. Unilateral diminished air entry with a pneumothorax points to pneumothorax. A normal lung examination with a normal x-ray and normal or low oxygen saturation raises pulmonary embolism, metabolic acidosis, sepsis or anemia." },
   { q: "What does lung sliding mean, and how are A lines and B lines used?",
     a: "Lung sliding present means no pneumothorax. Bilateral A lines in the upper lung field send the examiner to look for right heart dysfunction or acute DVT, which would mean pulmonary embolism; if the right side is normal and there is no DVT, unilateral B lines or consolidation mean pneumonia, and absent B lines mean COPD or bronchospasm, anemia or sepsis, with CT angiography if the probability of pulmonary embolism is still high." },
   { q: "What does absent lung sliding mean on lung ultrasound?",
     a: "With absent lung sliding and a B line present, there is no pneumothorax. With absent lung sliding and no B line, the presence of a lung pulse means atelectasis, the presence of a lung point confirms pneumothorax, and neither lung pulse nor lung point means suspected pneumothorax." },
-  { q: "How is cardiogenic pulmonary edema separated from ARDS on ultrasound, using Table 10-1?",
+  { q: "How is cardiogenic pulmonary edema separated from ARDS on ultrasound, using the table?",
     a: "In cardiogenic ALI the left ventricular function is systolic and or diastolic dysfunction, lung sliding is normal, the pleural line is normal, distribution is homogenous, there is no consolidation, lung pulse is absent and pleural effusion is common. In ARDS left ventricular function is usually normal, lung sliding is reduced or absent, the pleural line is irregular thickened and coarse, often with multiple small anterior subpleural consolidations, distribution spares areas, there is dependent consolidation, lung pulse is present in areas of reduced sliding, and pleural effusion is less common." },
   { q: "What do consolidation and pleural effusion look like on ultrasound?",
     a: "A shred sign or dynamic air bronchogram means pneumonia, and a hypoechoic shadow floating in a large pleural effusion means compressive collapse. A clear anechoic black area is a simple effusion, and a septated hypoechoic area is a complex effusion." },
@@ -130,7 +130,7 @@ window.CH10S_CASE = {
         {"t": "It proves hypoventilation, because the ratio is low", "why": "Wrong. His PaCO2 is low, which points away from hypoventilation."},
         {"t": "It means nothing without a chest x-ray", "why": "Wrong. It quantifies the hypoxemia; the x-ray is a separate step."}
       ]},
-    { q: "Step 3. With a normal chest x-ray and a clear chest, which causes does Figure 10-3 raise?",
+    { q: "Step 3. With a normal chest x-ray and a clear chest, which causes does the figure raise?",
       o: [
         {"t": "Pulmonary embolism, metabolic acidosis, sepsis or anemia", "ok": true, "why": "Correct. A normal lung examination with a normal x-ray raises pulmonary embolism, metabolic acidosis, sepsis and anemia."},
         {"t": "Pneumonia and pleural effusion", "why": "Wrong. Those come with focal signs and an abnormal x-ray."},

@@ -1,7 +1,7 @@
 /* Chapter 4 - Aspiration pneumonia.
    Everything here is taken from the chapter pages: p20 (general principles, diagnosis, prevention, treatment)
-   and p21 (Figure 4, the algorithmic approach to antibiotic therapy).
-   Definitions are the book's own sentences; the second one is marked as a statement because the chapter
+   and p21 (the figure, the algorithmic approach to antibiotic therapy).
+   Definitions are the chapter's own sentences; the second one is marked as a statement because the chapter
    states it as a fact rather than defining a term. */
 
 window.CH4_DEFS = [
@@ -59,7 +59,7 @@ window.CH4_MCQS = [
   { old: true, q: "Which statement about prevention is correct?",
     o: ["Postpyloric feeding is superior to gastric feeding", "The role of nasogastric tubes in preventing aspiration pneumonia is uncertain", "Oral care does not matter", "No fasting is needed before elective surgery"], a: 1,
     why: "The chapter says the role of nasogastric tubes is uncertain and postpyloric feeding is not superior to gastric feeding. Oral care and fasting are both advised." },
-  { old: true, q: "In Figure 4, a community acquired aspiration with a clear chest X-ray and a patient who is intubated: what is the branch?",
+  { old: true, q: "In the figure, a community acquired aspiration with a clear chest X-ray and a patient who is intubated: what is the branch?",
     o: ["Withhold antibiotics and observe", "Treat as severe illness and give antibiotics", "Discharge home", "Repeat the X-ray in one week"], a: 1,
     why: "A clear X-ray with severe illness, meaning shock and/or intubation, is treated with antibiotics; withholding applies only to mild to moderate illness." }
 ];
@@ -110,7 +110,7 @@ window.CH4_CASE = {
     { old: true, q: "Step 6. He is not in shock and not intubated, and the X-ray is clear. The treatment part of this chapter gives antibiotics for a history of aspiration with an abnormal chest X-ray, or with a normal X-ray and severe illness such as shock or intubation. What does it advise now?",
       o: [
         {"t": "Start meropenem now", "why": "Wrong. That is not what the treatment algorithm does for a clear film in a mild to moderate illness."},
-        {"t": "Withhold antibiotics and reassess in 48 to 72 hours", "ok": true, "why": "Correct. Antibiotics are for a history of aspiration with an abnormal chest X-ray, or with a normal X-ray but severe illness such as shock or intubation. He has neither, and Figure 4 withholds antibiotics and reassesses at 48 to 72 hours."},
+        {"t": "Withhold antibiotics and reassess in 48 to 72 hours", "ok": true, "why": "Correct. Antibiotics are for a history of aspiration with an abnormal chest X-ray, or with a normal X-ray but severe illness such as shock or intubation. He has neither, and the figure withholds antibiotics and reassesses at 48 to 72 hours."},
         {"t": "Start clindamycin now", "why": "Wrong. Clindamycin is for poor oral hygiene with necrotizing pneumonia or lung abscess, which he does not have yet."},
         {"t": "Start antibiotics and repeat the X-ray in a month", "why": "Wrong. The reassessment window in the treatment algorithm is 48 to 72 hours."}
       ]},

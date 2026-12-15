@@ -1,5 +1,5 @@
-/* Chapter 19 - Chronic liver decompensation management, built from the book pages 170 to 181.
-   Definitions are the book's own sentences. */
+/* Chapter 19 - Chronic liver decompensation management, built from the pages 170 to 181.
+   Definitions are the chapter's own sentences. */
 
 window.CH19S_DEFS = [
   { term: "Hepatic decompensation", page: "p170",
@@ -20,15 +20,15 @@ window.CH19S_DEFS = [
     text: "Grade I: mild confusion, euphoria, and/or depression. Grade II: Moderate confusion, disorientation to time, slurred speech, impaired handwriting" },
   { term: "Grade III and grade IV encephalopathy", page: "p174",
     text: "Grade III: Marked confusion, completely disoriented, lethargic but arousable, nystagmus, hypo or hyperactive reflexes. Grade IV: Coma, dilated pupil, loss of reflexes, sign of herniation" },
-  { term: "Spontaneous bacterial peritonitis", page: "p175, Figure 19-2",
+  { term: "Spontaneous bacterial peritonitis", page: "p175, the figure",
     text: "A diagnostic paracentesis is done, with a cell count total and differential. Neutrophils more than 250 /m3 means SBP is diagnosed, and empirical antibiotics are started" },
-  { term: "The AKI definition in cirrhosis", page: "p177, Table 19-2",
+  { term: "The AKI definition in cirrhosis", page: "p177, the table",
     text: "Definition of AKI: increase in serum creatinine of 0.3 mg/dL or more within 48 h; or a percentage increase in serum creatinine of 50% or more from a baseline that is known, or presumed, to have occurred within the prior 7 days" },
-  { term: "The AKI stages in cirrhosis", page: "p177, Table 19-2",
+  { term: "The AKI stages in cirrhosis", page: "p177, the table",
     text: "Stage I: increase in serum creatinine of 0.3 mg/dL or more, or an increase in serum creatinine of 1.5 fold to 2 fold from baseline. Stage II: increase in serum creatinine more than 2 to 3 fold from baseline. Stage III: increase in serum creatinine more than 3 fold from baseline or serum creatinine 4.0 mg/dL or more, or initiation of renal replacement therapy" },
-  { term: "Hepatorenal syndrome, type 1", page: "p179, Figure 19-3",
+  { term: "Hepatorenal syndrome, type 1", page: "p179, the figure",
     text: "HRS-AKI (HRS type 1): increase in serum creatinine of 0.3 mg/dl within 48 hr, increase in serum creatinine of 1.5 times baseline, urine output less than 0.5 ml/kg/hr for 6 hrs" },
-  { term: "Hepatorenal syndrome, type 2", page: "p179, Figure 19-3",
+  { term: "Hepatorenal syndrome, type 2", page: "p179, the figure",
     text: "HRS-CKD (HRS type 2): eGFR less than 60 ml/min/1.73 m2 for 3 months or more in absence of other structure causes" }
 ];
 
@@ -37,7 +37,7 @@ window.CH19S_RECALL = [
     a: "Hepatic decompensation is the acute development or worsening of ascites, overt encephalopathy, GI-hemorrhage or non-obstructive jaundice. ACLF is that decompensation plus one or more extrahepatic organ failures." },
   { q: "What is the CLIF-C-OF score for?",
     a: "To diagnose organ failure in ACLF, across liver, kidney, brain, coagulation, circulation and respiration." },
-  { q: "Walk Table 19-1, the six organs and their ACLF 3 thresholds.",
+  { q: "Walk the table, the six organs and their ACLF 3 thresholds.",
     a: "Liver bilirubin 12 mg/dl or more, kidney creatinine 3.5 mg/dl or more or renal replacement therapy, brain West Haven grade III to IV, coagulation INR 2.5 or more, circulation use of vasopressors, respiration PaO2 to FiO2 of 200 or less, or SpO2 to FiO2 of 214 or less, with mechanical ventilation unless it is due to hepatic encephalopathy." },
   { q: "How are the three ACLF grades defined?",
     a: "ACLF-1 is a single kidney failure, or a non-renal organ failure with renal dysfunction of creatinine 1.5 to 1.9 mg/dl and/or grade 1 to 2 hepatic encephalopathy. ACLF-2 is two organ failures. ACLF-3 is three or more organ failures." },
@@ -81,9 +81,9 @@ window.CH19S_RECALL = [
     a: "If the creatinine is unchanged and intrinsic renal disease criteria are met, start diuresis if there is volume overload and/or ultrafiltration. If the creatinine is unchanged and HRS-AKI criteria are met, start splanchnic vasoconstrictors." },
   { q: "Walk the splanchnic vasoconstrictor regimen.",
     a: "Albumin 20 to 40 g a day plus terlipressin 0.5 to 1 mg every 6 hours, as a bolus or a continuous infusion, or norepinephrine 8 to 50 microgram/min to raise the mean arterial pressure by more than 10 mmHg from baseline when terlipressin is contraindicated or unavailable. Creatinine is checked after 3 to 4 days. If it is at or above baseline, or complications develop, stop and assess for renal replacement therapy. If it falls by less than 25 to 30%, escalate terlipressin up to 12 mg a day. Stop when the creatinine is below 1.5 mg/dl, and never continue beyond 14 days." },
-  { q: "Walk Figure 19-3, the AKI pathway in cirrhosis.",
+  { q: "Walk the figure, the AKI pathway in cirrhosis.",
     a: "Start with history and examination, stopping the diuretics, non-steroidal anti-inflammatory drugs, non-selective beta blockers, ACE inhibitors and angiotensin receptor blockers, a diagnostic paracentesis to rule out SBP, and a urine test. Then the cause is renal hypoperfusion, which is the most common, intrinsic renal disease, or urinary obstruction, which is the least common. In hypoperfusion, assess volume status: hypovolemia gets crystalloid, an equivocal volume gets 25% albumin at 1 g/kg up to 100 g a day, and the creatinine is measured after 24 hours. If it falls, continue monitoring. If it is unchanged, reassess volume status and repeat 1 g/kg of albumin if not overloaded, then again if unchanged look for the causes of intrinsic AKI, and the final branches are acute tubular necrosis against HRS-AKI, with diuretics or dialysis for the first and vasoconstrictor plus albumin for the second." },
-  { q: "Walk Figure 19-4, the vasoconstrictor pathway.",
+  { q: "Walk the figure, the vasoconstrictor pathway.",
     a: "Vasoconstrictor plus albumin. Terlipressin by the FDA label is 1 mg every 6 hours as an intravenous bolus, and by the EASL guidance 1 mg every 4 to 6 hours as a bolus or a continuous infusion starting at 2 mg a day. If terlipressin is contraindicated or unavailable, norepinephrine 8 to 50 microgram/min, titrated to raise the mean arterial pressure by more than 10 mmHg. Creatinine is measured on day 4 by the FDA label and day 3 by the EASL guidance. If it is at or above baseline, or complications appear such as ischemia, respiratory failure or volume overload, stop the vasoconstrictor and evaluate for renal replacement therapy. If it falls by less than 30% under the FDA label or less than 25% under EASL, the dose is increased stepwise to a maximum of 12 mg a day, and the vasoconstrictor continues until reversal, which is two consecutive measurements at least 2 hours apart of 1.5 mg/dl or less under the FDA label, and below 1.5 mg/dl under EASL, with a maximum duration of 14 days." }
 ];
 
@@ -100,10 +100,10 @@ window.CH19S_MCQS = [
   { q: "How many organ failures define ACLF grade 3?",
     o: ["Three or more", "Two", "One with brain dysfunction", "Four or more"], a: 0,
     why: "ACLF-3 is three or more organ failures; ACLF-2 is two." },
-  { q: "In Table 19-1, which bilirubin makes the liver an ACLF 3 organ failure?",
+  { q: "In the table, which bilirubin makes the liver an ACLF 3 organ failure?",
     o: ["12 mg/dl or more", "6 mg/dl or more", "12 mg/dl or less", "2 mg/dl or more"], a: 0,
     why: "ACLF 1 is under 6 mg/dl, ACLF 2 is 6 to under 12, and ACLF 3 is 12 mg/dl or more." },
-  { q: "In Table 19-1, which creatinine makes the kidney an ACLF 3 organ failure?",
+  { q: "In the table, which creatinine makes the kidney an ACLF 3 organ failure?",
     o: ["3.5 mg/dl or more, or renal replacement therapy", "2 mg/dl or more", "1.5 to 1.9 mg/dl", "1.5 mg/dl or more"], a: 0,
     why: "ACLF 1 is 1.5 to 1.9, ACLF 2 is 2 to under 3.5, ACLF 3 is 3.5 or more or RRT." },
   { q: "Which brain grade makes the brain an ACLF 3 organ failure?",
@@ -114,7 +114,7 @@ window.CH19S_MCQS = [
     why: "45 to 64 gives 20 to 70%, and 65 or more gives 90%." },
   { q: "Which pressure range is targeted in decompensated cirrhosis?",
     o: ["Mean arterial pressure 60 to 65 mmHg", "Systolic pressure above 140 mmHg", "Mean arterial pressure above 90 mmHg", "Central venous pressure 8 to 12 mmHg"], a: 0,
-    why: "The book states the mean arterial pressure should be maintained between 60 and 65 mmHg." },
+    why: "The chapter states the mean arterial pressure should be maintained between 60 and 65 mmHg." },
   { q: "What fluid bolus is given with evidence of fluid or blood loss?",
     o: ["10 to 20 ml/kg of colloid, with or without blood", "5 ml/kg of crystalloid", "500 ml of albumin 25%", "No fluid until the pressure falls"], a: 0,
     why: "An initial 10 to 20 ml/kg colloid bolus, with or without blood transfusion." },
@@ -160,7 +160,7 @@ window.CH19S_MCQS = [
   { q: "What albumin regimen is used when there is no obvious volume depletion?",
     o: ["Albumin 20 to 25% at 1 g/kg per day, maximum 100 g, for 2 days", "Albumin 5% at 10 ml/kg daily", "Albumin 1.5 g/kg on day 1 and 1 g/kg on day 3", "No albumin"], a: 0,
     why: "Daily creatinine is checked during those two days." },
-  { q: "What is the terlipressin dose in the book's regimen?",
+  { q: "What is the terlipressin dose in the chapter's regimen?",
     o: ["0.5 to 1 mg every 6 hours, bolus or continuous infusion", "2 mg every 12 hours", "1 mg once daily", "0.2 to 0.7 mg every 6 hours"], a: 0,
     why: "With albumin 20 to 40 g a day." },
   { q: "When is norepinephrine used instead of terlipressin?",
@@ -196,10 +196,10 @@ window.CH19S_CASE = {
       ]},
     { q: "Step 2. What is the mean arterial pressure here, and is it at target?",
       o: [
-        {"t": "About 64 mmHg, at the 60 to 65 target, but the tissue perfusion is not adequate", "ok": true, "why": "Correct. 88/52 gives a mean of about 64, inside the book's 60 to 65 range, but the oliguria says perfusion is not adequate."},
+        {"t": "About 64 mmHg, at the 60 to 65 target, but the tissue perfusion is not adequate", "ok": true, "why": "Correct. 88/52 gives a mean of about 64, inside the chapter's 60 to 65 range, but the oliguria says perfusion is not adequate."},
         {"t": "About 70 mmHg, above target", "why": "Wrong. The mean is about 64."},
         {"t": "About 45 mmHg, well below target", "why": "Wrong. The mean is about 64."},
-        {"t": "The mean arterial pressure does not matter in cirrhosis", "why": "Wrong. The book targets 60 to 65 mmHg."}
+        {"t": "The mean arterial pressure does not matter in cirrhosis", "why": "Wrong. The chapter targets 60 to 65 mmHg."}
       ]},
     { q: "Step 3. What is the first thing to do about his volume before any vasoconstrictor?",
       o: [
@@ -217,7 +217,7 @@ window.CH19S_CASE = {
       ]},
     { q: "Step 5. He is drowsy with a high white cell count. Which encephalopathy treatment is right, and which is forbidden?",
       o: [
-        {"t": "Lactulose 15 ml every 1 to 2 hours until two soft stools then titrated, and rifaximin 550 mg twice daily; L-ornithine L-aspartate is not used because the creatinine is above 2 mg/dl", "ok": true, "why": "Correct. That is the book's own rule for L-ornithine L-aspartate."},
+        {"t": "Lactulose 15 ml every 1 to 2 hours until two soft stools then titrated, and rifaximin 550 mg twice daily; L-ornithine L-aspartate is not used because the creatinine is above 2 mg/dl", "ok": true, "why": "Correct. That is the chapter's own rule for L-ornithine L-aspartate."},
         {"t": "Lactulose with intravenous L-ornithine L-aspartate 20 g over 4 hours", "why": "Wrong. It should not be used with a serum creatinine above 2 mg/dl, and his is 2.6."},
         {"t": "Sedation to settle the confusion", "why": "Wrong. Sedatives are among the causes to exclude, not a treatment."},
         {"t": "Flumazenil in every patient", "why": "Wrong. Flumazenil is for suspected benzodiazepine overdose."}
@@ -232,7 +232,7 @@ window.CH19S_CASE = {
     { q: "Step 7. The creatinine stays at 2.6 after two days of albumin 1 g/kg a day. What next?",
       o: [
         {"t": "Start a splanchnic vasoconstrictor with albumin 20 to 40 g a day: terlipressin 0.5 to 1 mg every 6 hours, or norepinephrine 8 to 50 microgram/min if terlipressin is contraindicated or unavailable", "ok": true, "why": "Correct. Unchanged creatinine with HRS-AKI criteria met means vasoconstrictors, reviewed after 3 to 4 days and never beyond 14 days."},
-        {"t": "Repeat the same albumin for another five days", "why": "Wrong. The book gives albumin for 2 days, then vasoconstrictors if HRS-AKI criteria are met."},
+        {"t": "Repeat the same albumin for another five days", "why": "Wrong. The chapter gives albumin for 2 days, then vasoconstrictors if HRS-AKI criteria are met."},
         {"t": "Start haemodialysis now", "why": "Wrong. Renal replacement therapy is assessed if the creatinine does not respond or complications develop."},
         {"t": "Give more diuretic to raise the creatinine clearance", "why": "Wrong. Diuresis is for volume overload with intrinsic disease, not for HRS-AKI."}
       ]}

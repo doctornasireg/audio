@@ -1,4 +1,4 @@
-/* AMC exam practice. Questions live here as data so the page stays separate from the book chapters.
+/* AMC exam practice. Questions live here as data so the page stays separate from the chapter chapters.
    Each question: q (stem), o (five options, first one is the correct one before shuffling),
    why (one line shown after he answers). The app shuffles options with a seed from the stem. */
 window.AMC_SETS = [

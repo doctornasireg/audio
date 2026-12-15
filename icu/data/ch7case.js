@@ -1,4 +1,4 @@
-/* Chapter 7 patient case - abdominal infection, built on pages 249 and 250 and on Figure 29-1. */
+/* Chapter 7 patient case - abdominal infection, built on pages 249 and 250 and on the figure. */
 
 window.CH7_CASE = {
   title: "The patient-decision case",
@@ -25,12 +25,12 @@ window.CH7_CASE = {
       ] },
     { q: "Step 3. Which type of peritonitis is this?",
       o: [
-        {"t": "Secondary peritonitis, because a hollow viscus has perforated", "ok": true, "why": "Correct. Secondary peritonitis is the most common form and results from loss of integrity of the gastrointestinal tract or from infected viscera; Figure 29-1 names perforation of a hollow viscus and surgical anastomotic leak."},
+        {"t": "Secondary peritonitis, because a hollow viscus has perforated", "ok": true, "why": "Correct. Secondary peritonitis is the most common form and results from loss of integrity of the gastrointestinal tract or from infected viscera; the figure names perforation of a hollow viscus and surgical anastomotic leak."},
         {"t": "Primary peritonitis, such as spontaneous bacterial peritonitis", "why": "Wrong. Primary peritonitis is a diffuse bacterial infection without loss of integrity of the gastrointestinal tract, with no source found at exploration. Here a perforated appendix is the source."},
         {"t": "Tertiary peritonitis", "why": "Wrong. Tertiary peritonitis is a recurrent infection after an earlier episode has been treated, and this is his first episode."},
         {"t": "It cannot be typed until the culture grows an organism", "why": "Wrong. The type comes from the anatomy and the source, both of which are known here."}
       ] },
-    { q: "Step 4. Which organisms does Figure 29-1 lead you to expect?",
+    { q: "Step 4. Which organisms does the figure lead you to expect?",
       o: [
         {"t": "E coli, Bacteroides fragilis, Clostridium spp, other anaerobes and Klebsiella spp", "ok": true, "why": "Correct. That is the microbiology box for secondary peritonitis."},
         {"t": "E coli, Enterococcus, Streptococcus and Klebsiella only", "why": "Wrong. That is the box for primary peritonitis."},
@@ -46,10 +46,10 @@ window.CH7_CASE = {
       ] },
     { q: "Step 6. He had no healthcare contact and no recent travel. What is his risk of multidrug resistant bacteria?",
       o: [
-        {"t": "No listed MDR risk factor, since he has no healthcare-acquired infection, no recent travel and no known colonization", "ok": true, "why": "Correct. The MDR risks in Figure 29-1 are a healthcare-acquired infection, travel to an area with higher rates of resistant organisms within the few weeks before onset, and known colonization with resistant organisms. He has none of them."},
+        {"t": "No listed MDR risk factor, since he has no healthcare-acquired infection, no recent travel and no known colonization", "ok": true, "why": "Correct. The MDR risks in the figure are a healthcare-acquired infection, travel to an area with higher rates of resistant organisms within the few weeks before onset, and known colonization with resistant organisms. He has none of them."},
         {"t": "High, because his APACHE II score is above 15", "why": "Wrong. APACHE II above 15 is a mortality risk, not an MDR risk."},
         {"t": "High, because he has chronic liver disease", "why": "Wrong. Liver disease is a mortality risk, not an MDR risk."},
-        {"t": "MDR risk cannot be assessed in intra-abdominal infection", "why": "Wrong. Figure 29-1 lists the MDR risks for exactly this situation."}
+        {"t": "MDR risk cannot be assessed in intra-abdominal infection", "why": "Wrong. the figure lists the MDR risks for exactly this situation."}
       ] },
     { q: "Step 7. In theatre he becomes hypotensive and needs noradrenaline, and his lactate is rising. Which empirical regimen does the chapter give now?",
       o: [

@@ -98,7 +98,7 @@ window.CH58NM_DEFS = [
  {
   "term": "Drugs that may increase the weakness",
   "page": "p499",
-  "text": "Table 58-1 lists neuromuscular blocking agents; selected antibiotics, the aminoglycosides particularly gentamicin and the macrolides particularly erythromycin and azithromycin; selected cardiovascular agents, beta-blockers, calcium channel blockers and procainamide; quinidine; quinine; corticosteroids; magnesium salts, including antacids, laxatives and intravenous tocolytics; iodinated contrast agents; and d-penicillamine."
+  "text": "the table lists neuromuscular blocking agents; selected antibiotics, the aminoglycosides particularly gentamicin and the macrolides particularly erythromycin and azithromycin; selected cardiovascular agents, beta-blockers, calcium channel blockers and procainamide; quinidine; quinine; corticosteroids; magnesium salts, including antacids, laxatives and intravenous tocolytics; iodinated contrast agents; and d-penicillamine."
  },
  {
   "term": "Plasma exchange in myasthenia gravis",
@@ -199,7 +199,7 @@ window.CH58NM_MCQS = [
    "The anterior horn cell"
   ],
   "a": 0,
-  "why": "Per the book."
+  "why": "Per the chapter."
  },
  {
   "q": "Which bacterium precedes it?",
@@ -265,7 +265,7 @@ window.CH58NM_MCQS = [
    "75 percent"
   ],
   "a": 0,
-  "why": "Per the book."
+  "why": "Per the chapter."
  },
  {
   "q": "Dysautonomia in Guillain-Barre may be complicated by:",
@@ -320,7 +320,7 @@ window.CH58NM_MCQS = [
    "Bronchospasm only"
   ],
   "a": 0,
-  "why": "Per the book."
+  "why": "Per the chapter."
  },
  {
   "q": "Persistent hypertension is treated only if:",
@@ -331,7 +331,7 @@ window.CH58NM_MCQS = [
    "Always"
   ],
   "a": 0,
-  "why": "Per the book."
+  "why": "Per the chapter."
  },
  {
   "q": "The short-acting vasodilator used is:",
@@ -444,7 +444,7 @@ window.CH58NM_MCQS = [
   "why": "Aminoglycosides, and macrolides such as erythromycin and azithromycin."
  },
  {
-  "q": "Which is on Table 58-1?",
+  "q": "Which is on the table?",
   "o": [
    "Magnesium salts",
    "Insulin",
@@ -474,7 +474,7 @@ window.CH58NM_MCQS = [
    "1 g/kg per day for 10 days"
   ],
   "a": 0,
-  "why": "Per the book."
+  "why": "Per the chapter."
  },
  {
   "q": "Corticosteroids in myasthenic crisis are:",

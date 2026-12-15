@@ -1,5 +1,5 @@
 /* Chapter 3 - Shock causes and management, built from the PDF pages 24 to 34.
-   Definitions are the book's own sentences, word for word, with the page they come from. */
+   Definitions are the chapter's own sentences, word for word, with the page they come from. */
 
 window.CH3S_DEFS = [
   { term: "Circulatory shock", page: "p25",
@@ -37,7 +37,7 @@ window.CH3S_RECALL = [
     a: "Point of care ultrasound to differentiate the cause of shock. Ask whether there is evidence of overt fluid or blood loss, such as gastro-intestinal bleeding, which calls for blood and fluid resuscitation. In the absence of overt blood loss, assess fluid responsiveness. Titrate noradrenaline to reach a mean arterial pressure of 65 mmHg or more. After reaching the target, assess tissue perfusion using lactate and capillary refill time. If perfusion is adequate, start weaning the vasopressor. If perfusion is inadequate, consider a higher mean arterial pressure of 70 to 75 mmHg. If perfusion remains inadequate after reaching the higher pressure, consider inotropic support in patients with poor contractility." },
   { q: "What does the stepwise figure place at the end of the pathway?",
     a: "Treatment of the cause. For sepsis, check the source of sepsis with the BIG LAWS: bladder, IV line, lung and VAP, abdomen, wound swabs, and bones, last resort, then source control and antibiotics. For acute coronary syndrome, reperfusion therapy. For pulmonary embolism, its own treatment." },
-  { q: "What does Figure 24 draw as the causes of each type of shock?",
+  { q: "What does the figure draw as the causes of each type of shock?",
     a: "Sepsis, anaphylaxis and neurogenic causes lead to distributive shock. Hemorrhage, trauma, and non-hemorrhagic loss of fluid and electrolytes lead to hypovolemic shock. Myocardial infarction, cardiomyopathy, valvular disease and arrhythmia lead to cardiogenic shock. Pericardial tamponade and tension pneumothorax lead to obstructive shock, where the heart is hypervolemic or normovolemic and the lungs are normal or show pleural effusion, and echocardiography shows dilated RV, pleural effusion, pericardial effusion, and a plethoric IVC or collapsible IVC under compression." }
 ];
 

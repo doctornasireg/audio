@@ -1,5 +1,5 @@
-/* Chapter 1 - Admission and discharge protocol, built from the book pages 11 to 16, PDF numbering.
-   Definitions are the book's own sentences, word for word, with the page they come from. */
+/* Chapter 1 - Admission and discharge protocol, built from the pages 11 to 16, PDF numbering.
+   Definitions are the chapter's own sentences, word for word, with the page they come from. */
 
 window.CH1S_DEFS = [
   { term: "Admission to intermediate care after head injury", page: "p12",

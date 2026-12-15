@@ -1,4 +1,4 @@
-/* ACU for Study — chapter structure, taken from the book's own contents.
+/* ACU for Study — chapter structure, taken from the chapter's own contents.
    54 chapters in 13 sections. Every written word here is English.
    Each chapter page carries the voice explanation, recall questions, definitions and MCQs.
    parts.* are null / empty until that chapter's material is built. */

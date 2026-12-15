@@ -73,7 +73,7 @@ window.CH56SE_DEFS = [
  {
   "term": "Lorazepam",
   "page": "p490",
-  "text": "Table 56-2 gives lorazepam as 0.15 mg per kg intravenously up to 10 mg per dose, which may be repeated in 5 minutes, at up to 2 mg per minute, with hypotension and respiratory depression, diluted 1 to 1 with saline and containing propylene glycol. The text and Figure 56-1 give 0.1 mg per kg up to 4 mg per dose, repeated once after 5 to 10 minutes, which is the dose taught here."
+  "text": "the table gives lorazepam as 0.15 mg per kg intravenously up to 10 mg per dose, which may be repeated in 5 minutes, at up to 2 mg per minute, with hypotension and respiratory depression, diluted 1 to 1 with saline and containing propylene glycol. The text and the figure give 0.1 mg per kg up to 4 mg per dose, repeated once after 5 to 10 minutes, which is the dose taught here."
  },
  {
   "term": "Midazolam",
@@ -118,7 +118,7 @@ window.CH56SE_DEFS = [
  {
   "term": "Refractory thiopental",
   "page": "p492",
-  "text": "Thiopental 2 to 7 mg per kg at an infusion rate of 50 mg per minute or less, then 0.5 to 5 mg per kg per hour, with breakthrough seizures given 1 to 2 mg per kg as a bolus and the rate increased by 0.5 to 1 mg per kg per hour every 12 hours. It requires mechanical ventilation and is metabolized to pentobarbital. The text and Figure 56-1 give pentobarbital 5 to 15 mg per kg and 0.5 to 5 mg per kg per hour."
+  "text": "Thiopental 2 to 7 mg per kg at an infusion rate of 50 mg per minute or less, then 0.5 to 5 mg per kg per hour, with breakthrough seizures given 1 to 2 mg per kg as a bolus and the rate increased by 0.5 to 1 mg per kg per hour every 12 hours. It requires mechanical ventilation and is metabolized to pentobarbital. The text and the figure give pentobarbital 5 to 15 mg per kg and 0.5 to 5 mg per kg per hour."
  },
  {
   "term": "Refractory ketamine",
@@ -128,15 +128,15 @@ window.CH56SE_DEFS = [
  {
   "term": "Superrefractory status epilepticus",
   "page": "p491",
-  "text": "Figure 56-1 gives ketamine 0.5 to 3 mg per kg intravenous bolus then 1 to 10 mg per kg per hour, and trial alternative therapies: the ketogenic diet, neurosurgical resection of the seizure focus, steroids, plasmapheresis or intravenous immunoglobulin, and vagus nerve stimulation or deep brain stimulation."
+  "text": "the figure gives ketamine 0.5 to 3 mg per kg intravenous bolus then 1 to 10 mg per kg per hour, and trial alternative therapies: the ketogenic diet, neurosurgical resection of the seizure focus, steroids, plasmapheresis or intravenous immunoglobulin, and vagus nerve stimulation or deep brain stimulation."
  },
  {
   "term": "Weaning the continuous infusion",
   "page": "p491",
-  "text": "Figure 56-1 weans the continuous intravenous infusion after 24 to 48 hours of seizure freedom, and if the seizures persist in spite of it, the case becomes superrefractory status epilepticus."
+  "text": "the figure weans the continuous intravenous infusion after 24 to 48 hours of seizure freedom, and if the seizures persist in spite of it, the case becomes superrefractory status epilepticus."
  },
  {
-  "term": "The phases of Figure 56-1",
+  "term": "The phases of the figure",
   "page": "p491",
   "text": "ABCDE with oxygen or intubation, ECG, saturation and blood pressure monitoring and intravenous access; emergent or initial therapy with a benzodiazepine; urgent control or second therapy phase; refractory or third therapy phase with a continuous intravenous infusion; then observation, prevention of recurrence and treatment of the underlying cause when the seizures stop."
  }
@@ -180,14 +180,14 @@ window.CH56SE_RECALL = [
  },
  {
   "q": "What is superrefractory status epilepticus?",
-  "a": "Persisting seizures despite the continuous infusion. Figure 56-1 gives ketamine and trial alternatives: ketogenic diet, neurosurgical resection, steroids, plasmapheresis or intravenous immunoglobulin, vagus nerve stimulation or deep brain stimulation."
+  "a": "Persisting seizures despite the continuous infusion. the figure gives ketamine and trial alternatives: ketogenic diet, neurosurgical resection, steroids, plasmapheresis or intravenous immunoglobulin, vagus nerve stimulation or deep brain stimulation."
  },
  {
-  "q": "Name the second line drugs of Table 56-2 with their key cautions.",
+  "q": "Name the second line drugs of the table with their key cautions.",
   "a": "Lorazepam: dilute, propylene glycol. Phenytoin: only in saline, purple glove. Valproate: hyperammonemia, pancreatitis, thrombocytopenia, hepatotoxicity, caution in head injury. Levetiracetam: no hepatic metabolism. Lacosamide: PR prolongation. Topiramate: no intravenous form."
  },
  {
-  "q": "What are the infusion cautions of Table 56-3?",
+  "q": "What are the infusion cautions of the table?",
   "a": "Propofol above 80 micrograms per kg per minute for more than 48 hours risks infusion syndrome. Midazolam causes tachyphylaxis. Thiopental and propofol need mechanical ventilation. Ketamine raises blood pressure."
  }
 ];
@@ -322,7 +322,7 @@ window.CH56SE_MCQS = [
    "0.5 mg per kg up to 2 mg"
   ],
   "a": 0,
-  "why": "Repeated once after 5 to 10 minutes, per the text and Figure 56-1."
+  "why": "Repeated once after 5 to 10 minutes, per the text and the figure."
  },
  {
   "q": "Intramuscular midazolam for a patient over 40 kg is:",
@@ -366,7 +366,7 @@ window.CH56SE_MCQS = [
    "40 mg per kg with no maximum"
   ],
   "a": 0,
-  "why": "That is the text and Figure 56-1 dose."
+  "why": "That is the text and the figure dose."
  },
  {
   "q": "Levetiracetam in the urgent phase is:",
@@ -377,7 +377,7 @@ window.CH56SE_MCQS = [
    "100 mg per kg"
   ],
   "a": 0,
-  "why": "That is the text and Figure 56-1 dose."
+  "why": "That is the text and the figure dose."
  },
  {
   "q": "Phenobarbital in the urgent phase is:",
@@ -454,7 +454,7 @@ window.CH56SE_MCQS = [
    "72 hours"
   ],
   "a": 0,
-  "why": "Per Figure 56-1."
+  "why": "Per the figure."
  },
  {
   "q": "Ketamine in the table starts at:",
@@ -465,7 +465,7 @@ window.CH56SE_MCQS = [
    "0.1 mg per kg"
   ],
   "a": 0,
-  "why": "Figure 56-1 gives 0.5 to 3 mg per kg."
+  "why": "the figure gives 0.5 to 3 mg per kg."
  },
  {
   "q": "Ketamine causes:",
@@ -509,7 +509,7 @@ window.CH56SE_MCQS = [
    "Midazolam"
   ],
   "a": 0,
-  "why": "Per Table 56-3."
+  "why": "Per the table."
  }
 ];
 window.CH56SE_CASE = {
@@ -524,7 +524,7 @@ window.CH56SE_CASE = {
     {
      "t": "ABCDE: oxygen, ECG, saturation and blood pressure monitoring, intravenous access, and finger stick glucose",
      "ok": true,
-     "why": "Correct. Figure 56-1 starts with ABCDE."
+     "why": "Correct. the figure starts with ABCDE."
     },
     {
      "t": "An EEG before anything",
@@ -612,7 +612,7 @@ window.CH56SE_CASE = {
     {
      "t": "Wean the infusion, observe, prevent recurrence and treat the underlying cause",
      "ok": true,
-     "why": "Correct. Figure 56-1 weans after 24 to 48 hours of seizure freedom."
+     "why": "Correct. the figure weans after 24 to 48 hours of seizure freedom."
     },
     {
      "t": "Stop the infusion at once without weaning",

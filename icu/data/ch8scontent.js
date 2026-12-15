@@ -1,6 +1,6 @@
-/* Chapter 8 - Resuscitation protocol in traumatic hemorrhagic shock, built from the book pages 81 to 85 (printed page numbers).
-   Identification and coagulation lines are on page 81, the haemodynamic management on 82, and Figure 8-1 on 83.
-   Definitions are the book's own sentences, word for word, with the page they come from. */
+/* Chapter 8 - Resuscitation protocol in traumatic hemorrhagic shock, built from the pages 81 to 85 (printed page numbers).
+   Identification and coagulation lines are on page 81, the haemodynamic management on 82, and the figure on 83.
+   Definitions are the chapter's own sentences, word for word, with the page they come from. */
 
 window.CH8S_DEFS = [
   { term: "Shock index", page: "p81",
@@ -26,7 +26,7 @@ window.CH8S_RECALL = [
     a: "Isolated or persistent systolic blood pressure below 110 mmHg; a shock index, heart rate divided by systolic pressure, above 1.0 or a delta SI above 0.1; ultrasound eFAST including evaluation of thoracic structures for pneumothorax and hemothorax; lactate 4 mmol/L or more, or base deficit of -6 or more; loss of central pulses; and poorly perfused extremities." },
   { q: "What is the tranexamic acid dose and timing?",
     a: "A loading dose of 1 g over 10 minutes, then an infusion of 1 g over 8 hours, given to the bleeding trauma patient within 3 hours after injury." },
-  { q: "What are the coagulation targets in Table 17, without and with traumatic brain injury?",
+  { q: "What are the coagulation targets in the table, without and with traumatic brain injury?",
     a: "Hemoglobin 7 to 9 g/dL without traumatic brain injury and 10 g/dL or more with it. PT and PTT under 1.5 times normal values in both. Platelets above 50000 without, and above 100000 with. Fibrinogen 1.5 to 2.0 g/L in both. Ionized calcium 1.1 to 1.3 mmol/l in both." },
   { q: "When is fresh frozen plasma given, at what dose, and what does it do to fibrinogen?",
     a: "In all patients when PT or PTT is 1.5 times normal or more, at an initial dose of 10 to 15 mL/kg. Resuscitation with 10 to 15 mL/kg of FFP only increased the fibrinogen plasma level to 40 mg/dL, and more than 30 mL/kg of FFP should be necessary to increase the fibrinogen plasma level to 100 mg/dL." },

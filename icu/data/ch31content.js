@@ -1,5 +1,5 @@
 /* Chapter 31 - Fungal infection in critically ill patients, pages 257 to 265.
-   Definitions are the book's own sentences, word for word, with the page they come from.
+   Definitions are the chapter's own sentences, word for word, with the page they come from.
    The photographed pages for this chapter are folded in on the parts marked with a star. */
 
 window.CH31_DEFS = [

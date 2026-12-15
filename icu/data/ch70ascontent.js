@@ -37,7 +37,7 @@ window.CH70AS_RECALL = [
     a: "A bolus of 0.5 to 1.0 mg/kg over 2 to 4 minutes, followed by a continuous infusion of 0.5 to 2 mg/kg per hour." },
   { q: "What are the initial ventilator settings in severe acute asthma?",
     a: "Assist controlled ventilation, volume or pressure, is the preferred mode. FiO2 to keep the saturation between 88% and 95%, tidal volume 4 to 6 mL/kg, rate 8 to 20 per minute, PEEP 5 to 10 cmH2O to counterbalance auto-PEEP, inspiratory time 1.0 to 1.5 seconds, and a trigger of minus 1 to minus 2 cmH2O for pressure triggering or 2 L/min for flow triggering." },
-  { q: "Walk through Figure 45 from the first setting to the auto-PEEP branch.",
+  { q: "Walk through the figure from the first setting to the auto-PEEP branch.",
     a: "Start from CMV in assist control, pressure or volume, tidal volume 4 to 6 mL/kg, rate 8 to 20 per minute, inspiratory time 1 to 1.5 seconds, plateau 30 cmH2O or less, PEEP 5 cmH2O and FiO2 1.0. Then read the saturation: below 88% raise the FiO2, above 95% lower it, and between 88 and 95% move to the pH. With a pH above 7.45, a plateau above 30 means drop the tidal volume and a plateau of 30 or less means drop the rate. With a pH below 7.3, a plateau below 25 means raise the tidal volume and a plateau of 25 or more means raise the rate. Then check for auto-PEEP: give bronchodilators, and if it persists decrease the minute ventilation and allow permissive hypercapnia." }
 ];
 
@@ -69,13 +69,13 @@ window.CH70AS_MCQS = [
   { q: "Which PEEP is set, and why?",
     o: ["5 to 10 cmH2O to counterbalance auto-PEEP", "12 to 15 cmH2O to recruit", "Zero PEEP always", "15 to 20 cmH2O"], a: 0,
     why: "Positive end expiratory pressure 5 to 10 cmH2O to counterbalance auto-PEEP." },
-  { q: "In Figure 45 the plateau pressure is 34 cmH2O with a pH above 7.45. What is done?",
+  { q: "In the figure the plateau pressure is 34 cmH2O with a pH above 7.45. What is done?",
     o: ["Drop the tidal volume", "Drop the rate", "Raise the tidal volume", "Raise the PEEP"], a: 0,
     why: "With a pH above 7.45 a plateau above 30 means reduce the tidal volume; a plateau of 30 or less means reduce the rate." },
-  { q: "In Figure 45 the pH is below 7.3 with a plateau of 22 cmH2O. What is done?",
+  { q: "In the figure the pH is below 7.3 with a plateau of 22 cmH2O. What is done?",
     o: ["Raise the tidal volume", "Raise the rate", "Drop the tidal volume", "Drop the PEEP"], a: 0,
     why: "With a pH below 7.3 a plateau below 25 means increase the tidal volume; a plateau of 25 or more means increase the rate." },
-  { q: "Auto-PEEP persists after bronchodilators in Figure 45. What is the next step?",
+  { q: "Auto-PEEP persists after bronchodilators in the figure. What is the next step?",
     o: ["Decrease the minute ventilation and allow permissive hypercapnia", "Increase the rate", "Increase the tidal volume", "Add extrinsic PEEP of 15"], a: 0,
     why: "The figure reads: decrease minute ventilation, allow permissive hypercapnia." },
   { q: "Which single finding from the ICU admission list is a sign of a complication rather than of severity?",
@@ -126,7 +126,7 @@ window.CH70AS_CASE = {
         { t: "Pressure support alone as the initial mode", why: "Wrong. Assist control is printed as the preferred initial mode." },
         { t: "PEEP 15 with a tidal volume of 8 mL/kg", why: "Wrong. The printed PEEP is 5 to 10 cmH2O to counterbalance auto-PEEP." }
       ] },
-    { q: "Step 6. On those settings the plateau pressure reads 34 cmH2O and the pH is 7.44. What does Figure 45 do next?",
+    { q: "Step 6. On those settings the plateau pressure reads 34 cmH2O and the pH is 7.44. What does the figure do next?",
       o: [
         { t: "Reduce the tidal volume, because the plateau is above 30 with a pH above 7.45", ok: true, why: "Correct. The same figure reduces the rate instead when the plateau is 30 or less with that pH." },
         { t: "Increase the rate", why: "Wrong. Increasing the rate is the branch for a low plateau with a high pH." },

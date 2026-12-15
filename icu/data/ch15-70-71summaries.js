@@ -15,7 +15,7 @@ window.SUMMARIES[70] = {
       { t: "Steroids", l: ["Methylprednisolone 60 mg IV every 6 hours", "Improving in 24 hours: 60 mg every 12 hours for a day or two", "Then prednisone 1 mg/kg or up to 60 mg daily for two days", "Then 40 mg for three days, then a taper"] },
       { t: "Added when the first line fails", l: ["Magnesium sulphate 2 g over 20 minutes", "Ketamine 0.5 to 1 mg/kg then 0.5 to 2 mg/kg per hour", "Leukotriene antagonists with a poor response", "Theophylline not recommended"] },
       { t: "Ventilator settings", l: ["Assist control, volume or pressure", "FiO2 for saturation 88 to 95 percent", "Tidal volume 4 to 6 mL/kg", "Rate 8 to 20 per minute", "PEEP 5 to 10 for auto-PEEP", "Inspiratory time 1.0 to 1.5 seconds"] },
-      { t: "Figure 45", l: ["Settings, then saturation, then pH, then auto-PEEP", "Plateau above 30: drop the tidal volume", "Plateau below 25: raise the tidal volume", "Auto-PEEP: bronchodilators, then less minute ventilation"] }
+      { t: "the figure", l: ["Settings, then saturation, then pH, then auto-PEEP", "Plateau above 30: drop the tidal volume", "Plateau below 25: raise the tidal volume", "Auto-PEEP: bronchodilators, then less minute ventilation"] }
     ]
   },
   blocks: [
@@ -42,7 +42,7 @@ window.SUMMARIES[70] = {
         { t: "Leukotriene antagonists", chips: ["Limited data", "Considered in patients who responded poorly to initial therapy"] },
         { t: "Theophylline", chips: ["Not recommended", "Not shown to be beneficial in the emergency department"] }
       ] },
-    { h: "Ventilator settings and Figure 45",
+    { h: "Ventilator settings and the figure",
       p: ["Assist controlled ventilation, volume or pressure, is the preferred initial mode."],
       groups: [
         { t: "The setting", chips: ["FiO2 for saturation 88% to 95%", "Tidal volume 4 to 6 mL/kg", "Rate 8 to 20 per minute", "PEEP 5 to 10 cmH2O for auto-PEEP", "Inspiratory time 1.0 to 1.5 seconds", "Trigger minus 1 to minus 2 cmH2O, or 2 L/min"] }
@@ -62,7 +62,7 @@ window.SUMMARIES[71] = {
       { t: "Tidal volume", l: ["4 to 8 mL/kg ideal body weight"] },
       { t: "Time and PEEP", l: ["Inspiratory time 0.5 to 0.8 seconds, depending on the leak", "PEEP as low as possible, depending on oxygenation"] },
       { t: "Oxygen against pressure", l: ["A high FiO2 is more desirable than a high pressure", "Permissive hypoxemia accepted", "PaO2 above 50 mmHg"] },
-      { t: "Figure 46", l: ["Exhaled tidal volume above 75% of the inhaled volume", "Titrate FiO2 for saturation 88% to 95%, then follow the pH", "Below 75%: volume, rate, PEEP, time, pressure, mode"] }
+      { t: "the figure", l: ["Exhaled tidal volume above 75% of the inhaled volume", "Titrate FiO2 for saturation 88% to 95%, then follow the pH", "Below 75%: volume, rate, PEEP, time, pressure, mode"] }
     ]
   },
   blocks: [
@@ -78,7 +78,7 @@ window.SUMMARIES[71] = {
         { t: "Volume and time", chips: ["Tidal volume 4 to 8 mL/kg ideal body weight", "Inspiratory time 0.5 to 0.8 seconds, depending on the air leak"] },
         { t: "PEEP and oxygen", chips: ["PEEP as low as possible, depending on oxygenation", "A high FiO2 is more desirable than a high pressure", "Permissive hypoxemia accepted, PaO2 above 50 mmHg"] }
       ] },
-    { h: "Figure 46, the two branches",
+    { h: "the figure, the two branches",
       flow: ["Start: CMV A/C, pressure or volume, tidal volume 4 to 8 mL/kg, rate 10 to 20, inspiratory time 0.5 to 0.8 seconds, PEEP 5, FiO2 1.0", "Exhaled tidal volume above 75% of the inhaled: titrate FiO2 for saturation 88% to 95%", "Then the pH: below 7.25 raise the rate, above 7.35 lower it", "Not above 75%: evaluate the changes in tidal volume, rate, PEEP, inspiratory time, airway pressure and mode"] },
     { h: "Two rules printed beside the figure",
       callouts: [
@@ -90,7 +90,7 @@ window.SUMMARIES[71] = {
 
 /* The weaning chapter gains the material printed on pages 144 to 149 that it did not carry:
    the three degrees of difficulty, the risk factors of extubation failure, the high risk of
-   failure strategy of Figure 49, and the patient-ventilator dyssynchrony rule. */
+   failure strategy of the figure, and the patient-ventilator dyssynchrony rule. */
 window.SUMMARIES[15].map.b.push({ t: "Three degrees of difficulty", l: ["Simple: extubated after the first trial", "Difficult: up to three trials or seven days", "Prolonged: three failed trials or more than seven days"] });
 window.SUMMARIES[15].map.b.push({ t: "High risk of failure", l: ["Older than 65, chronic respiratory or cardiac disease", "Trial of two hours with RSBI below 105", "BNP change below 20%, ScvO2 change below 4.5%, E/E below 14.5", "PaCO2 above 45 after the trial: extubate to non-invasive ventilation"] });
 window.SUMMARIES[15].blocks.push({
@@ -103,6 +103,6 @@ window.SUMMARIES[15].blocks.push({
   ]
 });
 window.SUMMARIES[15].blocks.push({
-  h: "Figure 49, the high risk of failure strategy",
+  h: "the figure, the high risk of failure strategy",
   flow: ["High risk: older than 65, chronic respiratory and/or cardiac disease", "Not ready: re-assess after 24 hours", "Trial successful if tolerated for 2 hours with RSBI below 105", "And no significant change: BNP below 20%, ScvO2 below 4.5%, E/E below 14.5", "Successful trial: extubate, and if PaCO2 is above 45 mmHg extubate to non-invasive ventilation", "Unsuccessful trial: terminate the trial"]
 });

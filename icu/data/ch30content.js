@@ -1,7 +1,7 @@
 /* Chapter 8 - Fungal classification and antifungal therapy, book chapter 30, pages 253 to 255.
-   Everything here is printed in the book; nothing is merged from an older edition, so nothing in this
-   chapter carries a star. Definitions are the book's own sentences, word for word, with the page they
-   come from. The doses, the dose adjustments and the side effects come from Figure 30-2, read from the
+   Everything here is printed in the chapter; nothing is merged from an older edition, so nothing in this
+   chapter carries a star. Definitions are the chapter's own sentences, word for word, with the page they
+   come from. The doses, the dose adjustments and the side effects come from the figure, read from the
    printed page. */
 
 window.CH8_DEFS = [
@@ -88,5 +88,5 @@ window.CH8_MCQS = [
     why: "Flucytosine is never used alone and should be used in combination, and it does need dose adjustment in renal impairment." },
   { q: "Which two antifungals need a renal dose adjustment?", 
     o: ["Fluconazole and flucytosine", "Voriconazole and posaconazole", "Caspofungin and micafungin", "Amphotericin B and liposomal amphotericin"], a: 0,
-    why: "Fluconazole and flucytosine are the two agents with renal impairment adjustment in Figure 30-2." }
+    why: "Fluconazole and flucytosine are the two agents with renal impairment adjustment in the figure." }
 ];

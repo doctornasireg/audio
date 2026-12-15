@@ -1,20 +1,20 @@
-/* Chapter 16 - Acute kidney injury protocol, built from the book pages 142 to 154.
-   Definitions are the book's own sentences and tables. */
+/* Chapter 16 - Acute kidney injury protocol, built from the pages 142 to 154.
+   Definitions are the chapter's own sentences and tables. */
 
 window.CH16S_DEFS = [
-  { term: "Acute kidney injury", page: "p142, Table 16-1",
+  { term: "Acute kidney injury", page: "p142, the table",
     text: "KDIGO criteria for AKI: increase in serum creatinine 1.5 times baseline within 7 days; increase in serum creatinine 0.3 mg/dl within 48 h; urine output less than 0.5 ml/kg/h for 6 h" },
-  { term: "Stage I AKI", page: "p142, Table 16-1",
+  { term: "Stage I AKI", page: "p142, the table",
     text: "Increase in serum creatinine 1.5 to 1.9 times baseline; increase in serum creatinine 0.3 mg/dl within 48 h; urine output less than 0.5 ml/kg/h for 6 to 12 h" },
-  { term: "Stage II AKI", page: "p142, Table 16-1",
+  { term: "Stage II AKI", page: "p142, the table",
     text: "Increase in serum creatinine 2.0 to 2.9 times baseline; urine output less than 0.5 ml/kg/h for 12 h or more" },
-  { term: "Stage III AKI", page: "p142, Table 16-1",
+  { term: "Stage III AKI", page: "p142, the table",
     text: "Increase in serum creatinine 3.0 times baseline; increase in serum creatinine to 4.0 mg/dl or more; urine output less than 0.3 ml/kg/h for 24 h or more; anuria for 12 h or more; need for initiation of renal replacement therapy" },
   { term: "Perfusion pressure", page: "p145",
     text: "In the presence of high CVP, perfusion pressure will be equal to MAP minus CVP and should be kept 65 mmHg or more. In the presence of high intra-abdominal pressure, perfusion pressure will be equal to MAP minus 2 times IAP and should be kept 65 mmHg or more" },
   { term: "Furosemide stress test", page: "p146",
     text: "FST is used in patient who are adequately resuscitated and has persistent oliguria. The test includes administration of 1 mg/kg furosemide (if the patient is furosemide naive) or 1.5 mg/kg otherwise. If more than 200 ml urine is produced over next two hours, then the patient passed the test. If less than 200 ml urine is produced, then the patient has failed the furosemide stress test which suggests significant intrinsic renal failure. Failed FST means that the urine output cannot be used as a measurement of perfusion" },
-  { term: "Diuretic resistance step rule", page: "p149, Table 16-4",
+  { term: "Diuretic resistance step rule", page: "p149, the table",
     text: "The patient is moved to a higher diuretic dose if urine output is less than 3 L/day on the current dose" },
   { term: "Continuous renal replacement dosing", page: "p150",
     text: "CRRT: sum of hemofiltration rate and dialysate flow rate of 20 ml/kg/hour or more" },
@@ -40,7 +40,7 @@ window.CH16S_RECALL = [
   { q: "What are the signs of hypervolemia and of hypovolemia in the workup?",
     a: "Hypervolemia: lower limb edema, a distended neck vein, and a distended inferior vena cava on ultrasound. Hypovolemia: a history of fluid loss, nausea, vomiting and diarrhea." },
   { q: "Which laboratory tests are ordered in every patient?",
-    a: "Serum creatinine, sodium, potassium, calcium, magnesium and phosphorus, urine analysis, and a complete blood count, with specific investigation according to the clinical context as shown in Figure 16-1." },
+    a: "Serum creatinine, sodium, potassium, calcium, magnesium and phosphorus, urine analysis, and a complete blood count, with specific investigation according to the clinical context as shown in the figure." },
   { q: "What does renal ultrasound look for?",
     a: "It rules out obstruction and diagnoses parenchymal disease." },
   { q: "What do the three casts on urine microscopy point to?",
@@ -61,7 +61,7 @@ window.CH16S_RECALL = [
     a: "By capillary refill time and pulse pressure. A narrow pulse pressure, defined as less than 25% of the systolic pressure, indicates a low stroke volume. After initial resuscitation, a narrow pulse pressure with prolonged capillary refill and a cold clammy periphery indicates poor perfusion. Echocardiography is done for patients with poor perfusion, and when there is poor cardiac function with poor peripheral perfusion, dobutamine is started." },
   { q: "How is the furosemide stress test done and read?",
     a: "It is used in a patient who is adequately resuscitated and still oliguric. Give 1 mg/kg of furosemide if the patient is furosemide naive, or 1.5 mg/kg otherwise. More than 200 ml of urine over the next two hours means the test is passed. Less than 200 ml means the test has failed, which suggests significant intrinsic renal failure, and after a failed test the urine output cannot be used as a measurement of perfusion." },
-  { q: "Walk through Figure 16-2, the resuscitation of AKI.",
+  { q: "Walk through the figure, the resuscitation of AKI.",
     a: "Step one, check the mean arterial pressure, and with a high central venous pressure calculate the perfusion pressure as mean arterial pressure minus central venous pressure. At 65 or more, step two is volume status: with hypervolemia consider diuretics with or without ultrafiltration, without hypervolemia give fluid boluses and check pulse pressure. Below 65, with hypervolemia start norepinephrine, without hypervolemia give fluid boluses and check the mean arterial pressure. Step three, check tissue perfusion by pulse pressure and the periphery: a narrow pulse pressure with cold extremities means check echocardiography, and poor function means start dobutamine, while normal or wide pulse pressure with warm extremities goes straight on. Step four, check urine output: adequate output ends the pathway, and persistent oliguria despite adequate resuscitation leads to the furosemide stress test, with 1 mg/kg if there is no previous furosemide and 1.5 mg/kg if there is, and urine above 200 ml after two hours means renal function is intact while failure means intrinsic renal dysfunction." },
   { q: "How are loop diuretics dosed and adjusted?",
     a: "A patient on long-term loop diuretics gets 2.5 times the outpatient dose on a milligram per milligram basis, so 40 mg of oral furosemide twice daily becomes 100 mg of intravenous furosemide twice daily. A patient not on long-term loop diuretics starts at 40 to 80 mg intravenously twice daily. Because of post-dosing sodium retention, the intravenous loop diuretic is given at least twice daily. If the response to the initial dose is inadequate, meaning less than 150 ml/h, there is no need to wait for the next scheduled dose: double the previous intravenous dose and repeat up to 300 mg of furosemide equivalent, as a bolus of 20 to 40 mg over 5 minutes, 60 to 120 mg over 20 minutes, or 160 to 200 mg over 40 to 50 minutes." },
@@ -69,7 +69,7 @@ window.CH16S_RECALL = [
     a: "A stepped infusion protocol is used, with four steps of furosemide dose, furosemide infusion and metolazone, and the patient moves to a higher dose when urine output is below 3 L/day on the current dose. Thiazides are added to block distal sodium reabsorption, hydrochlorothiazide 25 to 50 mg twice daily to a maximum of 100 mg/day, or metolazone 5 to 10 mg to a maximum of 20 mg once daily. A patient with no or minimal response to high-dose loop diuretics with a thiazide should be considered for dialysis or ultrafiltration. There is no role for low dose dopamine. A rise in serum creatinine of up to 0.5 mg/dl during diuretic treatment is common and does not always mean stopping or reducing the diuretic, especially if congestion persists." },
   { q: "What are the indications for renal replacement therapy?",
     a: "Refractory volume overload or pulmonary edema, severe electrolyte disturbance mainly refractory hyperkalemia above 6.5 mmol/L, severe metabolic acidosis with a pH below 7.1, meaning severe lactic acidosis with refractory shock and multiorgan failure, and severe azotemia or symptoms of uremia such as uremic encephalopathy or uremic pericarditis. The potential indications are grade III KDIGO, rapidly worsening AKI, refractory fluid overload, refractory septic shock, acute liver failure, severe electrolyte disturbance, and the timing of renal replacement therapy." },
-  { q: "What does the book say about the type and dosing of renal replacement therapy?",
+  { q: "What does the chapter say about the type and dosing of renal replacement therapy?",
     a: "The data do not support the superiority of either continuous renal replacement therapy or intermittent hemodialysis. Intermittent hemodialysis runs three times per week on alternate days with monitoring of the delivered dose to ensure a Kt/V of 1.2 or more per treatment, and continuous renal replacement therapy uses a sum of hemofiltration rate and dialysate flow rate of 20 ml/kg/hour or more." },
   { q: "Who is at risk of contrast induced nephropathy?",
     a: "Patient-related: sepsis and acute hypotension; an eGFR below 60 ml/min/1.73 m2 with significant proteinuria, defined as albuminuria above 300 mg/day which corresponds to proteinuria above 500 mg/day; an eGFR below 60 with diabetes, heart failure, liver failure or multiple myeloma; an eGFR below 30, which is the highest risk; and concomitant nephrotoxic drugs. Procedural: an interventional procedure rather than a diagnostic one, because of the higher contrast volume, and arterial rather than venous administration." },
@@ -83,7 +83,7 @@ window.CH16S_RECALL = [
     a: "Age above 50 to 70 scores 1, above 70 to 80 scores 2, above 80 scores 3. Female scores 1. Initial creatinine 1.4 to 2.2 scores 1.5, above 2.2 scores 3. Initial calcium below 7.5 mg/dl scores 2. Initial creatine phosphokinase above 40000 U/L scores 2. An origin other than seizure, syncope, exercise or statin scores 3. Initial phosphate 4 to 5.4 scores 1.5, above 5.4 scores 3. Initial bicarbonate below 19 mmol/L scores 2." },
   { q: "What is the cardio-renal syndrome and how common is it?",
     a: "It is a subset of AKI or chronic kidney disease in patients with worsening cardiovascular disease. It occurs in 47% of patients with decompensated heart failure, and 20% of patients with AKI secondary to it may need dialysis." },
-  { q: "Walk through Figure 16-3, the management of cardio-renal syndrome.",
+  { q: "Walk through the figure, the management of cardio-renal syndrome.",
     a: "Start an empiric intravenous loop diuretic at 2.5 times the home dose in divided doses, or furosemide 80 mg if loop naive, and assess urine output at 2 to 6 hours. Above 150 ml/h, repeat the current dose every 6 to 12 hours with repeat assessment. Below 150 ml/h, give the intravenous loop diuretic at double the previous dose; if ineffective, repeat up to 300 mg of furosemide equivalent; if ineffective, add a thiazide first line or spironolactone second line; if ineffective, add a vasoactive drug to increase cardiac output; if ineffective, add hypertonic saline 150 ml with 150 to 250 mg of furosemide over 1 hour; and if still ineffective, dialysis or ultrafiltration. A continuous infusion on the stepped protocol is considered alongside the thiazide step." }
 ];
 
@@ -147,7 +147,7 @@ window.CH16S_MCQS = [
     why: "Below 150 ml/h means double the dose, up to 300 mg of furosemide equivalent." },
   { q: "In diuretic resistance, when is the dose stepped up?",
     o: ["Urine output below 3 L/day on the current dose", "Urine output below 1 L/day", "Creatinine rises at all", "Weight gains 1 kg"], a: 0,
-    why: "Table 16-4: below 3 L/day on the current dose." },
+    why: "the table: below 3 L/day on the current dose." },
   { q: "Which drug has no role in AKI management?",
     o: ["Low dose dopamine", "Norepinephrine", "Furosemide", "Dobutamine"], a: 0,
     why: "No role for low dose dopamine." },
@@ -184,10 +184,10 @@ window.CH16S_MCQS = [
   { q: "What proportion of decompensated heart failure patients have cardio-renal syndrome?",
     o: ["47%", "10%", "20%", "80%"], a: 0,
     why: "47%, and 20% of those with AKI secondary to it may need dialysis." },
-  { q: "In Figure 16-3, what is the first diuretic step for a loop naive patient?",
+  { q: "In the figure, what is the first diuretic step for a loop naive patient?",
     o: ["Furosemide 80 mg intravenously", "Furosemide 20 mg", "Metolazone 5 mg", "Hypertonic saline"], a: 0,
     why: "2.5 times the home dose, or 80 mg if loop naive, with output assessed at 2 to 6 hours." },
-  { q: "In Figure 16-3, what follows an ineffective thiazide step?",
+  { q: "In the figure, what follows an ineffective thiazide step?",
     o: ["A vasoactive drug to increase cardiac output", "Dialysis at once", "Hypertonic saline with furosemide", "Repeat the thiazide"], a: 0,
     why: "Thiazide or spironolactone, then a vasoactive drug, then hypertonic saline with furosemide, then dialysis." }
 ];
@@ -215,7 +215,7 @@ window.CH16S_CASE = {
       ]},
     { q: "Step 3. Mean arterial pressure is 65 and he has no sign of hypervolemia. What do you do?",
       o: [
-        {"t": "Repeated fluid boluses guided by pulse pressure, where a rise above 10% means he is fluid responsive", "ok": true, "why": "Correct. That is the fourth combination in the book's table: pressure 65 or more, no hypervolemia, boluses guided by pulse pressure."},
+        {"t": "Repeated fluid boluses guided by pulse pressure, where a rise above 10% means he is fluid responsive", "ok": true, "why": "Correct. That is the fourth combination in the chapter's table: pressure 65 or more, no hypervolemia, boluses guided by pulse pressure."},
         {"t": "Start norepinephrine", "why": "Wrong. Norepinephrine belongs to the combination of pressure below 65 with hypervolemia."},
         {"t": "Start furosemide and ultrafiltration", "why": "Wrong. Fluid removal belongs to the hypervolemic combinations, and he is dry."},
         {"t": "Give 30 ml/kg at once, as in sepsis", "why": "Wrong. He has no sepsis; without sepsis the fluid is given in small boluses of 250 to 500 ml over 20 to 30 minutes."}
@@ -243,8 +243,8 @@ window.CH16S_CASE = {
       ]},
     { q: "Step 7. Two days later he is anuric, potassium is 7.0 mmol/L and pH is 7.05. What now, and how is the therapy dosed?",
       o: [
-        {"t": "Start renal replacement therapy urgently; either continuous therapy at 20 ml/kg/h of hemofiltration plus dialysate, or intermittent hemodialysis three times a week to a Kt/V of 1.2 or more", "ok": true, "why": "Correct. Refractory hyperkalemia above 6.5 and a pH below 7.1 are both indications, and the book gives both dosing targets without preferring one type."},
-        {"t": "Wait for the creatinine to reach a fixed threshold", "why": "Wrong. The book says to use the clinical context and trends rather than any specific BUN or creatinine threshold."},
+        {"t": "Start renal replacement therapy urgently; either continuous therapy at 20 ml/kg/h of hemofiltration plus dialysate, or intermittent hemodialysis three times a week to a Kt/V of 1.2 or more", "ok": true, "why": "Correct. Refractory hyperkalemia above 6.5 and a pH below 7.1 are both indications, and the chapter gives both dosing targets without preferring one type."},
+        {"t": "Wait for the creatinine to reach a fixed threshold", "why": "Wrong. The chapter says to use the clinical context and trends rather than any specific BUN or creatinine threshold."},
         {"t": "Give more furosemide", "why": "Wrong. He is anuric with life-threatening potassium and acid base changes, which are indications for renal replacement therapy."},
         {"t": "Continuous therapy is superior, so intermittent hemodialysis is contraindicated", "why": "Wrong. The data do not support the superiority of either."}
       ]}

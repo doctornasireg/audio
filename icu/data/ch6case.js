@@ -1,5 +1,5 @@
-/* Chapter 6 patient case - catheter related blood stream infection, built on Figure 28-1 and Figure 28-2
-   and on pages 243 to 247 of the book. Every option and explanation comes from the printed pages. */
+/* Chapter 6 patient case - catheter related blood stream infection, built on the figure and the figure
+   and on pages 243 to 247 of the chapter. Every option and explanation comes from the printed pages. */
 
 window.CH6_CASE = {
   title: "The patient-decision case",
@@ -26,10 +26,10 @@ window.CH6_CASE = {
       ] },
     { q: "Step 3. Does he have a high risk of complications, and what does that decide?",
       o: [
-        {"t": "No high risk, so with no differential time of positivity or quantitative culture available, remove the catheter tip and send a peripheral blood culture", "ok": true, "why": "Correct. He is hemodynamically stable, not neutropenic, has no intravascular device and no suppuration or erythema above 0.5 cm. Without a high risk, and without differential time of positivity or quantitative culture, Figure 28-1 removes the catheter tip and sends a peripheral blood culture."},
+        {"t": "No high risk, so with no differential time of positivity or quantitative culture available, remove the catheter tip and send a peripheral blood culture", "ok": true, "why": "Correct. He is hemodynamically stable, not neutropenic, has no intravascular device and no suppuration or erythema above 0.5 cm. Without a high risk, and without differential time of positivity or quantitative culture, the figure removes the catheter tip and sends a peripheral blood culture."},
         {"t": "Yes, high risk, so keep the catheter and treat without removing it", "why": "Wrong. He has none of the listed risks, and a high risk would point to removing the tip, not to keeping the line."},
         {"t": "No high risk, so keep the catheter and wait for the cultures already taken", "why": "Wrong. Keeping the line is the path only when differential time to positivity or quantitative culture is available, and his hospital has neither."},
-        {"t": "The risk assessment does not change the diagnostic technique", "why": "Wrong. The choice of diagnostic technique in Figure 28-1 starts from the risk of complications."}
+        {"t": "The risk assessment does not change the diagnostic technique", "why": "Wrong. The choice of diagnostic technique in the figure starts from the risk of complications."}
       ] },
     { q: "Step 4. The catheter tip is removed and cultured. Which result confirms CRBSI?",
       o: [
@@ -40,7 +40,7 @@ window.CH6_CASE = {
       ] },
     { q: "Step 5. Empirical therapy was started before the cultures came back. What does he receive?",
       o: [
-        {"t": "Vancomycin for gram-positive cocci, plus an echinocandin because he is on total parenteral nutrition", "ok": true, "why": "Correct. All patients receive empirical gram-positive cocci coverage with vancomycin as first line. Total parenteral nutrition is one of the indications for Candida coverage in Figure 28-2, and echinocandins are the first line of antifungal therapy."},
+        {"t": "Vancomycin for gram-positive cocci, plus an echinocandin because he is on total parenteral nutrition", "ok": true, "why": "Correct. All patients receive empirical gram-positive cocci coverage with vancomycin as first line. Total parenteral nutrition is one of the indications for Candida coverage in the figure, and echinocandins are the first line of antifungal therapy."},
         {"t": "Gram-positive coverage only, because he is stable and not neutropenic", "why": "Wrong. He still needs Candida coverage: total parenteral nutrition is a listed indication."},
         {"t": "Gram-negative coverage with meropenem alone", "why": "Wrong. Gram-negative coverage is indicated for neutropenia below 500/mm3, organ transplantation, femoral catheter, prolonged ICU stay or a high index of colonization with gram-negative bacilli, none of which he has, and every patient still needs gram-positive coverage."},
         {"t": "No empirical therapy until the tip culture result is available", "why": "Wrong. Empirical therapy starts before the culture result; that is what empirical means."}

@@ -1,7 +1,7 @@
 /* Bronchopleural fistula, built from the printed pages 141 and 143.
    The printed page that carries the definition of the fistula did not arrive, so this chapter
    carries only what those two pages print: the indication for ventilation, the settings,
-   Figure 46, and the two rules printed beside it. */
+   the figure, and the two rules printed beside it. */
 
 window.CH71BP_RECALL = [
   { q: "Is a bronchopleural fistula by itself an indication for mechanical ventilation?",
@@ -16,7 +16,7 @@ window.CH71BP_RECALL = [
     a: "As low as possible, depending on oxygenation." },
   { q: "When the oxygenation cannot be held, what is preferred, oxygen or pressure?",
     a: "A high FiO2 is more desirable than a high pressure, and permissive hypoxemia is accepted with a PaO2 above 50 mmHg." },
-  { q: "Walk through Figure 46.",
+  { q: "Walk through the figure.",
     a: "Start from CMV in assist control, pressure or volume, tidal volume 4 to 8 mL/kg, rate 10 to 20 per minute, inspiratory time 0.5 to 0.8 seconds, PEEP 5 cmH2O and FiO2 1.0. If the exhaled tidal volume is more than 75% of the inhaled tidal volume, titrate the FiO2 for a saturation of 88% to 95% and follow the pH, raising the rate when the pH is below 7.25 and lowering it when the pH is above 7.35. If the exhaled volume is not above 75%, evaluate the changes systematically in tidal volume, respiratory rate, PEEP, inspiratory time, airway pressure and mode." },
   { q: "What does the chapter say about patient-ventilator dyssynchrony?",
     a: "The choice of rescue therapy should be based on equipment availability and clinician expertise, and if the therapy does not result in improved oxygenation it should be abandoned." },
@@ -40,10 +40,10 @@ window.CH71BP_MCQS = [
   { q: "Which PaO2 is accepted when permissive hypoxemia is used?",
     o: ["Above 50 mmHg", "Above 80 mmHg", "Above 60 mmHg only", "Above 90 mmHg"], a: 0,
     why: "A high FiO2 is more desirable than a high pressure, and permissive hypoxemia is accepted with a PaO2 above 50 mmHg." },
-  { q: "In Figure 46 the exhaled tidal volume is more than 75% of the inhaled volume. What follows?",
+  { q: "In the figure the exhaled tidal volume is more than 75% of the inhaled volume. What follows?",
     o: ["Titrate the FiO2 for a saturation of 88% to 95%, then follow the pH", "Increase the PEEP to 15", "Change the mode at once", "Extubate"], a: 0,
     why: "The other branch, taken when the exhaled volume is not above 75%, goes through volume, rate, PEEP, inspiratory time, airway pressure and mode." },
-  { q: "In Figure 46 the pH is 7.20. What does the figure do?",
+  { q: "In the figure the pH is 7.20. What does the figure do?",
     o: ["Raises the rate", "Lowers the rate", "Raises the tidal volume only", "Nothing"], a: 0,
     why: "Below 7.25 the rate is increased; above 7.35 it is decreased." }
 ];
@@ -84,7 +84,7 @@ window.CH71BP_CASE = {
         { t: "Accept any PaO2 above 30 mmHg", why: "Wrong. The printed figure is above 50 mmHg." },
         { t: "Increase the tidal volume to improve oxygenation", why: "Wrong. The tidal volume range is printed, and the chapter prefers oxygen to pressure." }
       ] },
-    { q: "Step 5. The exhaled tidal volume is 320 mL against 600 mL inhaled. What does Figure 46 do?",
+    { q: "Step 5. The exhaled tidal volume is 320 mL against 600 mL inhaled. What does the figure do?",
       o: [
         { t: "That is below 75%, so go through the tidal volume, rate, PEEP, inspiratory time, airway pressure and mode systematically", ok: true, why: "Correct. The oxygen titration branch is taken only when the exhaled volume is above 75% of the inhaled volume." },
         { t: "That is above 75%, so titrate the FiO2 only", why: "Wrong. 320 of 600 is about 53%, which is below the printed 75% threshold." },

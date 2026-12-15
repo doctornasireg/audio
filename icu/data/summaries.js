@@ -1733,7 +1733,7 @@ window.SUMMARIES = {
         { "t": "Pressure criteria", "chips": ["SBP under 90 mmHg for 30 minutes or more", "Or support to maintain SBP at 90 mmHg or more"] },
         { "t": "Hypoperfusion", "chips": ["Altered mental status", "Cold clammy skin extremities", "Urine output under 30 mL/h", "Lactate 2 mmol/L or more"] }
       ] },
-    { "h": "Figure 28: volume status against peripheral circulation",
+    { "h": "the figure: volume status against peripheral circulation",
       "groups": [
         { "t": "Wet and cold: classic cardiogenic", "chips": ["Cardiac index down", "SVR up", "PCWP up"] },
         { "t": "Dry and cold: euvolemic cardiogenic", "chips": ["Cardiac index down", "SVR up", "PCWP unchanged"] },
@@ -1745,7 +1745,7 @@ window.SUMMARIES = {
     { "h": "Hemodynamic management",
       "stats": [ { "n": "60-65", "l": "mmHg, the MAP target" }, { "n": "300-500", "l": "mL, the fluid bolus" }, { "n": "15-30", "l": "minutes, over which it is given" } ],
       "flow": ["Keep MAP between 60 and 65 mmHg", "Excess lung water: titrate noradrenaline to the target", "No excess lung water: assess fluid responsiveness with dynamic measures or a fluid challenge", "Target not achieved: infuse noradrenaline", "After the target: assess tissue perfusion", "Hypoperfusion: dobutamine or levosimendan", "Persistent hypoperfusion despite inotropes: V-A ECMO"] },
-    { "h": "Figure 29, the pathway",
+    { "h": "the figure, the pathway",
       "flow": ["Cardiogenic shock, arterial and central lines, echocardiography", "Cardiac output by VTI and lung water by lung ultrasound", "VTI under 15 cm with no excess lung water: euvolemic cardiogenic shock", "Assess preload responsiveness", "Spontaneous breathing, arrhythmia, or tidal volume under 8 mL/kg: mini fluid challenge or passive leg raising", "Otherwise: pulse pressure variation, stroke volume variation, respiratory variation of IVC or SVC", "Positive: fluid bolus 300 to 500 mL over 15 to 30 minutes", "Negative: noradrenaline", "Both: target MAP 60 to 65 mmHg", "Low output with excess lung water: classic cardiogenic shock, straight to noradrenaline"] },
     { "h": "After the pressure target",
       "groups": [
@@ -1827,7 +1827,7 @@ window.SUMMARIES = {
     { "h": "Coagulation management",
       "stats": [ { "n": "3 h", "l": "window for tranexamic acid" }, { "n": "1.5x", "l": "PT or PTT for plasma" }, { "n": "150-200", "l": "mg/dL fibrinogen target" }, { "n": "1.1-1.3", "l": "mmol/L ionized calcium" } ],
       "flow": ["Tranexamic acid 1 g over 10 minutes, then 1 g over 8 hours, within 3 hours of injury", "Fresh frozen plasma 10 to 15 mL/kg when PT or PTT is 1.5 times normal or more", "That volume only raises fibrinogen to about 40 mg/dL; more than 30 mL/kg is needed to reach 100 mg/dL", "Ten single bags of cryoprecipitate raise fibrinogen by 100 mg/dL", "Initial fibrinogen 3 to 4 g, equal to 15 to 20 single donor units of cryoprecipitate", "Ionized calcium kept at 1.1 to 1.3 mmol/L", "Factor VIIa off-label only if bleeding and coagulopathy persist despite everything else", "Oral anticoagulants: early prothrombin complex concentrate", "Dabigatran: idarucizumab 5 g IV, or high-dose 25 to 50 U/kg PCC or aPCC with tranexamic acid"] },
-    { "h": "Table 17: the coagulation targets",
+    { "h": "the table: the coagulation targets",
       "groups": [
         { "t": "Without traumatic brain injury", "chips": ["Hemoglobin 7 to 9 g/dL", "PT and PTT under 1.5 times normal", "Platelets above 50000", "Fibrinogen 1.5 to 2.0 g/L", "Ionized calcium 1.1 to 1.3 mmol/l"] },
         { "t": "With traumatic brain injury", "chips": ["Hemoglobin 10 g/dL or more", "PT and PTT under 1.5 times normal", "Platelets above 100000", "Fibrinogen 1.5 to 2.0 g/L", "Ionized calcium 1.1 to 1.3 mmol/l"] }
@@ -1995,7 +1995,7 @@ window.SUMMARIES = {
         ]
       },
       {
-        "t": "Table 2-2",
+        "t": "the table",
         "l": [
           "Above 80% low extraction, low cell metabolism",
           "65% to 80% normal oxygen delivery",
@@ -2568,7 +2568,7 @@ window.SUMMARIES = {
      "Lung sliding present: no pneumothorax",
      "Absent sliding: B line, lung pulse, lung point",
      "A lines plus right heart strain: embolism",
-     "Table 10-1 separates ARDS from cardiogenic edema"
+     "the table separates ARDS from cardiogenic edema"
     ]
    },
    {
@@ -2618,7 +2618,7 @@ window.SUMMARIES = {
    ]
   },
   {
-   "h": "Figure 10-1, the causes sorted into their groups",
+   "h": "the figure, the causes sorted into their groups",
    "groups": [
     {
      "t": "Airways",
@@ -2702,7 +2702,7 @@ window.SUMMARIES = {
    ]
   },
   {
-   "h": "Figure 10-2, respiratory distress in five questions",
+   "h": "the figure, respiratory distress in five questions",
    "flow": [
     "Is the airway patent? No: secure the airway",
     "Is the patient hypoxic? No: think shock, acidosis, pulmonary embolism, bronchospasm",
@@ -2713,7 +2713,7 @@ window.SUMMARIES = {
    ]
   },
   {
-   "h": "Figure 10-3, what each bedside pattern points to",
+   "h": "the figure, what each bedside pattern points to",
    "groups": [
     {
      "t": "Bilateral diffuse crackles, diffuse alveolar opacities, low saturation",
@@ -2770,7 +2770,7 @@ window.SUMMARIES = {
    ]
   },
   {
-   "h": "Figure 10-4 and Table 10-1, ultrasound at the bedside",
+   "h": "the figure and the table, ultrasound at the bedside",
    "flow": [
     "Three examinations: lung, cardiac and vascular, with the probe in the same sitting",
     "Lung sliding present means no pneumothorax",
@@ -2942,7 +2942,7 @@ window.SUMMARIES = {
    ]
   },
   {
-   "h": "Figure 11-1, the two pathways",
+   "h": "the figure, the two pathways",
    "flow": [
     "Does the patient need immediate intubation? Yes: intubate",
     "No: is he at risk of type II hypercapnic respiratory failure?",
@@ -2996,7 +2996,7 @@ window.SUMMARIES = {
    ]
   },
   {
-   "h": "Table 11-1, oxygen in the critically ill",
+   "h": "the table, oxygen in the critically ill",
    "groups": [
     {
      "t": "May benefit from SpO2 100%",
@@ -3033,7 +3033,7 @@ window.SUMMARIES = {
    ]
   },
   {
-   "h": "Table 11-2, which device for which patient",
+   "h": "the table, which device for which patient",
    "flow": [
     "Acute hypoxemic respiratory failure: high flow nasal oxygen over conventional oxygen therapy, and over non-invasive ventilation",
     "Postoperative patient at low risk: conventional oxygen therapy or high flow nasal oxygen",
@@ -3075,7 +3075,7 @@ window.SUMMARIES = {
    ]
   },
   {
-   "h": "Non-invasive ventilation, Table 11-3 and its settings",
+   "h": "Non-invasive ventilation, the table and its settings",
    "groups": [
     {
      "t": "Indicated",
@@ -3143,7 +3143,7 @@ window.SUMMARIES = {
 12: {
   style: "flow",
   map: { c: "Invasive mechanical ventilation", b: [
-    { t: "Blowing air down a straw", l: ["Air flows down the pressure gradient and fills the balloon", "Every number below comes from Table 12-1"] },
+    { t: "Blowing air down a straw", l: ["Air flows down the pressure gradient and fills the balloon", "Every number below comes from the table"] },
     { t: "Pressures", l: ["Peak: total pressure to push the gas in, high with high resistance", "Plateau: end of inspiration, no flow, reflects alveolar pressure, high with low compliance", "PEEP: applied at the end of each breath, adjusted for best oxygenation", "Driving pressure: plateau minus PEEP, target below 15 cm H2O", "Mean airway pressure: the average pressure in the airway"] },
     { t: "Volumes and flows", l: ["Tidal volume 4 to 8 mL/kg predicted body weight", "Dead space 2 mL/kg", "Minute volume: tidal volume times rate", "Alveolar ventilation: rate times tidal volume minus dead space", "Flow: volume over time"] },
     { t: "Resistance and compliance", l: ["Resistance: peak minus plateau divided by flow, normal below 5", "Dynamic compliance: tidal volume divided by peak minus PEEP, 30 to 40", "Static compliance: tidal volume divided by plateau minus PEEP, 50 to 100"] },
@@ -3158,7 +3158,7 @@ window.SUMMARIES = {
    {
     "h": "A balloon on the end of a straw",
     "p": [
-     "Ventilation here is one physical idea repeated. Gas moves because a pressure gradient pushes it down the tube, and the balloon at the end fills to whatever pressure is left in it. Every number in the chapter comes from Table 12-1, so the chapter can be read as that table explained.",
+     "Ventilation here is one physical idea repeated. Gas moves because a pressure gradient pushes it down the tube, and the balloon at the end fills to whatever pressure is left in it. Every number in the chapter comes from the table, so the chapter can be read as that table explained.",
      "Everything else follows. Which pressure you watch depends on whether the problem is resistance or compliance, which volume you set depends on predicted body weight, and how long you leave for expiration depends on the time constant."
     ]
    },
@@ -3308,13 +3308,13 @@ window.SUMMARIES = {
   map: { c: "Acute Respiratory Distress Syndrome", b: [
     { t: "The definition, in four rows", l: ["Timing: within one week of a known clinical insult", "Imaging: bilateral opacities not explained by effusions, lobar or lung collapse, or nodules", "Origin of edema: not cardiac failure or fluid overload, echocardiography to exclude it", "Hypoxemia: the PaO2/FiO2 ratio on PEEP of 5 or more"] },
     { t: "Three grades", l: ["Mild 201 to 300, NIV or CPAP PEEP 5 or more, or HFNO above 30 L/min", "Moderate 101 to 200 with PEEP 5 or more", "Severe 100 or less with PEEP 5 or more", "SpO2/FiO2 315 or less with SpO2 97% or less"] },
-    { t: "Two halves of management", l: ["Ventilatory and non-ventilatory", "The guideline is Figure 13-2", "No mode has a survival benefit; the goal matters, not the mode"] },
+    { t: "Two halves of management", l: ["Ventilatory and non-ventilatory", "The guideline is the figure", "No mode has a survival benefit; the goal matters, not the mode"] },
     { t: "Body weight first", l: ["Ideal: male 50 + 0.91 [height - 152.4], female 45.5 + 0.91 [height - 152.4]", "Predicted: male height - 100, female height - 105", "Tidal volume 6 mL/kg of that weight, never the actual weight"] },
     { t: "Initial settings", l: ["Assist control", "Tidal volume 6 mL/kg", "Rate 20 to 30", "Inspiratory time 0.8 to 1.2 seconds", "PEEP 8", "FiO2 as needed"] },
     { t: "Targets", l: ["PaO2 55 to 80 mm Hg, SpO2 88 to 95%", "Plateau 30 cmH2O or less", "pH 7.3 to 7.45"] },
     { t: "Three PEEP approaches", l: ["Highest compliance: start 5, up in 2 cmH2O steps", "PEEP/FiO2 table: 0.3 to 5, 0.5 to 8 to 10, 0.7 to 10 to 14, 1.0 to 18 to 24", "Stress index: 1 linear, below 1 raise PEEP, above 1 lower it"] },
     { t: "Plateau and pH rules", l: ["Plateau above 30: tidal volume down 1 mL/kg to 5, then 4", "Plateau below 25 with volume under 6: up 1 mL/kg", "Breath stacking or severe dyspnea: 7 or 8 mL/kg if plateau 30 or less", "pH 7.15 to 7.3: rate up, maximum 35", "pH below 7.15: rate up and volume up, plateau goal may be exceeded"] },
-    { t: "Rescue by P/F", l: ["Below 200: high PEEP test above 12", "Below 150: prone at least 16 hours per Figure 13-2 plus a neuromuscular blocker (text: at least 12 consecutive hours)", "Below 80: veno-venous ECMO", "High PEEP only if oxygenation improves, hemodynamics stable, compliance holds, plateau below 30"] },
+    { t: "Rescue by P/F", l: ["Below 200: high PEEP test above 12", "Below 150: prone at least 16 hours per the figure plus a neuromuscular blocker (text: at least 12 consecutive hours)", "Below 80: veno-venous ECMO", "High PEEP only if oxygenation improves, hemodynamics stable, compliance holds, plateau below 30"] },
     { t: "Prone position", l: ["Indicated at P/F below 150 on PEEP 5 or more", "Start within 24 to 48 hours, at least 12 consecutive hours", "Stop when P/F 150 or more with PEEP 10 or less and FiO2 0.6 or less, in supine 4 hours after the session", "Absolute: spinal instability, unmonitored high intracranial pressure", "Relative: open abdomen, unstable fractures, pregnancy, shock, airway and access dependency"] },
     { t: "Drugs and fluids", l: ["Cisatracurium or atracurium, early, P/F below 150", "Methylprednisolone 80 mg bolus, then 1 mg/kg/day to day 14, taper to day 28", "COVID: dexamethasone 6 mg for 10 days", "Conservative fluids with or without furosemide, avoid hypovolemia"] },
     { t: "ECMO", l: ["EOLIA: P/F below 80 for 3 to 6 hours optimized", "Or pH below 7.25 with PaCO2 above 60 for 6 hours at rate 35", "No if ventilated over 7 days, CNS catastrophe, multiple organ failure, age over 70"] }
@@ -3407,7 +3407,7 @@ window.SUMMARIES = {
     "h": "Rescue, by the PaO2/FiO2 ratio",
     "flow": [
      "Below 200: a high PEEP trial above 12",
-     "Below 150: prone for at least 16 hours per Figure 13-2 plus a neuromuscular blocker (text: at least 12 consecutive hours)",
+     "Below 150: prone for at least 16 hours per the figure plus a neuromuscular blocker (text: at least 12 consecutive hours)",
      "Below 80: veno-venous ECMO"
     ],
     "callouts": [
@@ -3455,7 +3455,7 @@ window.SUMMARIES = {
     { t: "NIV", l: ["Contraindicated: severe impaired consciousness, cannot clear secretions or protect the airway, high aspiration risk", "Bilevel when pH 7.35 or less, PaCO2 above 45, rate above 20 to 24 despite therapy", "Start 8 inspiratory and 3 expiratory, up to 15 inspiratory", "Gas after two hours: worse or pH below 7.25 means intubate"] },
     { t: "Early phase, passive", l: ["Objective: prevent dynamic hyperinflation", "Do not normalize the blood gases", "Tidal volume 6 to 8 mL/kg", "Rate 12, constant flow 60 to 90 L/min", "I:E 1:4 to 1:6", "Plateau 28 cmH2O or less", "PEEP 5 cmH2O or less", "AutoPEEP by inspiratory or expiratory hold"] },
     { t: "Late phase, active", l: ["Objective: least work of breathing, limit ineffective triggering", "Switch to pressure support", "PEEP about 80% of intrinsic PEEP", "Ineffective triggering: support down to tidal volume about 6 mL/kg", "Raise expiratory sensitivity to shorten inspiration"] },
-    { t: "Weaning", l: ["Facilitative NIV: after repeated failed breathing trials", "Preventive NIV: immediately after extubation", "High flow nasal oxygen between NIV sessions", "Figure 14-2: trial, then preventive or facilitative, monitor, failure means intubate"] }
+    { t: "Weaning", l: ["Facilitative NIV: after repeated failed breathing trials", "Preventive NIV: immediately after extubation", "High flow nasal oxygen between NIV sessions", "the figure: trial, then preventive or facilitative, monitor, failure means intubate"] }
   ] },
   blocks: [
    {
@@ -3584,7 +3584,7 @@ window.SUMMARIES = {
      "Preventive non-invasive ventilation immediately after extubation",
      "Facilitative non-invasive ventilation after repeated failed breathing trials",
      "High flow nasal oxygen between sessions",
-     "Figure 14-2: trial, then preventive or facilitative, then monitor, and failure means intubate"
+     "the figure: trial, then preventive or facilitative, then monitor, and failure means intubate"
     ]
    }
   ]
@@ -3638,7 +3638,7 @@ window.SUMMARIES = {
         'Below 110 mL, or below 12 to 24% of delivered tidal volume, is the threshold of absence of leak'
       ],
       callouts: [
-        { t: 'No leak means steroid', d: 'Methylprednisolone 60 mg, and extubation 4 to 6 hours after the steroid. Figure 15-1 places the steroid 4 to 6 hours before extubation.' },
+        { t: 'No leak means steroid', d: 'Methylprednisolone 60 mg, and extubation 4 to 6 hours after the steroid. the figure places the steroid 4 to 6 hours before extubation.' },
         { t: 'High risk of failure means support', d: 'NIV or HFNO is recommended for a patient at high risk of post-extubation weaning failure.' }
       ] },
     { h: 'Stridor after the tube is out',
@@ -3687,7 +3687,7 @@ window.SUMMARIES = {
         { t: 'Postrenal', chips: ['Obstruction'] }
       ] },
     { h: 'The workup',
-      p: ['Hemodynamic assessment comes first, then renal ultrasound, then laboratory investigation, then specific tests according to the clinical context in Figure 16-1.'],
+      p: ['Hemodynamic assessment comes first, then renal ultrasound, then laboratory investigation, then specific tests according to the clinical context in the figure.'],
       groups: [
         { t: 'Hemodynamic', chips: ['Mean arterial pressure', 'Echocardiography for cardiac function', 'Hypervolemia: lower limb edema, distended neck vein, distended IVC', 'Hypovolemia: history of fluid loss, nausea, vomiting, diarrhea'] },
         { t: 'Laboratory', chips: ['Serum creatinine', 'Na, K, Ca, Mg, phosphorus', 'Urine analysis', 'Complete blood count'] },
@@ -3713,7 +3713,7 @@ window.SUMMARIES = {
       groups: [
         { t: 'Dose', chips: ['On long-term loop: 2.5 times the home dose', '40 mg oral twice daily becomes 100 mg IV twice daily', 'Naive: 40 to 80 mg IV twice daily', 'Give at least twice daily, because of sodium retention'] },
         { t: 'Adjust', chips: ['Response expected within 2 h', 'Below 150 ml/h: no need to wait, double the dose', 'Repeat up to 300 mg of furosemide equivalent', 'Bolus 20 to 40 mg over 5 min, 60 to 120 over 20 min, 160 to 200 over 40 to 50 min'] },
-        { t: 'Resistance', chips: ['Stepped infusion protocol, Table 16-4', 'Below 3 L/day on the current dose: move up a step', 'Add a thiazide, or spironolactone second line', 'No response: dialysis or ultrafiltration', 'No role for low dose dopamine'] },
+        { t: 'Resistance', chips: ['Stepped infusion protocol, the table', 'Below 3 L/day on the current dose: move up a step', 'Add a thiazide, or spironolactone second line', 'No response: dialysis or ultrafiltration', 'No role for low dose dopamine'] },
         { t: 'Creatinine rise', chips: ['Up to 0.5 mg/dl during diuresis is common', 'It does not always mean stopping the diuretic, especially with congestion'] }
       ] },
     { h: 'Renal replacement therapy',
@@ -3733,7 +3733,7 @@ window.SUMMARIES = {
       groups: [
         { t: 'Rhabdomyolysis', chips: ['Muscle injury with myoglobinuria, often AKI', 'Risk: large muscle injury, vascular injury or ischemia, extreme exertion, toxins', 'May be asymptomatic, or weakness, pain, tenderness, swelling', 'CK above 5 times normal or above 1000 IU/L, high myoglobin, LDH, K, creatinine, AST'] },
         { t: 'McMahon 6 or more', chips: ['High incidence of RRT', 'Needs high-volume fluid resuscitation', 'Ringer or saline 0.9% at 400 ml/h', 'Urine goal 1 to 3 ml/kg/h, up to 300 ml/h', 'No diuretics or bicarbonate, except loop diuretics with overload'] },
-        { t: 'Cardio-renal syndrome', chips: ['AKI or chronic kidney disease with worsening cardiovascular disease', '47% of decompensated heart failure', '20% of those with AKI secondary to it need dialysis', 'Figure 16-3 runs diuretic, then double, then 300 mg, then thiazide, then vasoactive, then hypertonic saline, then dialysis'] }
+        { t: 'Cardio-renal syndrome', chips: ['AKI or chronic kidney disease with worsening cardiovascular disease', '47% of decompensated heart failure', '20% of those with AKI secondary to it need dialysis', 'the figure runs diuretic, then double, then 300 mg, then thiazide, then vasoactive, then hypertonic saline, then dialysis'] }
       ] }
   ]
 },
@@ -3800,7 +3800,7 @@ window.SUMMARIES = {
     { t: 'The definition', l: ['Rapid decline of a previously healthy liver', 'Massive hepatic necrosis', 'Encephalopathy and coagulopathy within 26 weeks of jaundice', 'No pre-existing liver disease'] },
     { t: 'The three steps', l: ['Assess the etiology', 'Assess severity and need for transplantation', 'Assess the complications'] },
     { t: 'The three classes', l: ['Hyperacute: 7 days or less from jaundice to encephalopathy', 'Acute: 8 to 28 days', 'Subacute: more than 28 days'] },
-    { t: 'Table 18-1 across the classes', l: ['Coagulopathy worst in hyperacute, mildest in subacute', 'Jaundice mildest in hyperacute, worst in subacute', 'Intracranial hemorrhage most likely in hyperacute', 'Survival without transplant: good, moderate, poor', 'Causes: acetaminophen with hepatitis A and E, hepatitis B, non-acetaminophen drug toxicity'] },
+    { t: 'the table across the classes', l: ['Coagulopathy worst in hyperacute, mildest in subacute', 'Jaundice mildest in hyperacute, worst in subacute', 'Intracranial hemorrhage most likely in hyperacute', 'Survival without transplant: good, moderate, poor', 'Causes: acetaminophen with hepatitis A and E, hepatitis B, non-acetaminophen drug toxicity'] },
     { t: 'Drugs and toxins', l: ['Acetaminophen: level, ethanol, urine ethyl glucuronide, urine drug screen', 'NAC for up to 72 hours', 'Ipecac and charcoal only for a single ingestion within 12 hours', 'Drug induced injury: stop the agent, NAC considered'] },
     { t: 'Viral', l: ['Hepatitis B: HBsAg, anti-HBc IgM, HBV DNA, anti-HDV', 'Tenofovir, entecavir or tenofovir alafenamide', 'Hepatitis A, C, D, E, EBV, CMV, HSV', 'HSV: intravenous acyclovir 5 to 10 mg/kg every 8 hours'] },
     { t: 'Vascular', l: ['Ischemic hepatitis from shock liver', 'Budd-Chiari: Doppler ultrasound, contrast imaging, thrombophilia screen', 'Continuous heparin infusion or other anticoagulants'] },
@@ -3858,16 +3858,16 @@ window.SUMMARIES = {
   map: { c: 'Chronic liver decompensation', b: [
     { t: 'Decompensation', l: ['Acute development or worsening of ascites, overt encephalopathy, GI hemorrhage, non-obstructive jaundice', 'Distinguished from ACLF'] },
     { t: 'ACLF', l: ['Acute hepatic decompensation with one or more extrahepatic organ failure', 'Scored by the CLIF-C-OF score'] },
-    { t: 'Table 19-1, the six organs', l: ['Liver: bilirubin 6, then 12 mg/dl', 'Kidney: creatinine 1.5 to 1.9, 2 to under 3.5, then 3.5 or RRT', 'Brain: West Haven 0, then I to II, then III to IV', 'Coagulation: INR under 2, 2 to under 2.5, then 2.5 or more', 'Circulation: mean arterial pressure 70 or more, under 70, then vasopressors', 'Respiration: PaO2 to FiO2 above 300, 300 to 200, then 200 or less'] },
+    { t: 'the table, the six organs', l: ['Liver: bilirubin 6, then 12 mg/dl', 'Kidney: creatinine 1.5 to 1.9, 2 to under 3.5, then 3.5 or RRT', 'Brain: West Haven 0, then I to II, then III to IV', 'Coagulation: INR under 2, 2 to under 2.5, then 2.5 or more', 'Circulation: mean arterial pressure 70 or more, under 70, then vasopressors', 'Respiration: PaO2 to FiO2 above 300, 300 to 200, then 200 or less'] },
     { t: 'The three grades', l: ['ACLF-1: single kidney failure, or non-renal organ failure with creatinine 1.5 to 1.9 and/or grade 1 to 2 encephalopathy', 'ACLF-2: two organ failures', 'ACLF-3: three or more organ failures'] },
     { t: 'The CLIF-C ACLF score', l: ['10 times (0.33 x CLIF-C OF + 0.04 x age + 0.63 x ln white cells - 2)', 'Runs from 0 to 100', '45 to 64: 28 day mortality 20 to 70 percent', '65 or more: 28 day mortality 90 percent'] },
     { t: 'The shunt problem', l: ['Splanchnic vasodilatation steals blood into the splanchnic bed', 'Effective blood volume falls', 'Total blood volume rises', 'Target mean arterial pressure 60 to 65 mmHg'] },
-    { t: 'Volume first, Figure 19-1', l: ['Hypovolemia: vomiting, diarrhea, GI bleeding, so crystalloid with or without blood', 'Equivocal: assess fluid responsiveness, challenge the responders', 'Hypervolemia: edema, high JVP, congestion, so diuresis with vasoconstrictors', 'Follow up once the pressure is 65 or above with adequate perfusion'] },
+    { t: 'Volume first, the figure', l: ['Hypovolemia: vomiting, diarrhea, GI bleeding, so crystalloid with or without blood', 'Equivocal: assess fluid responsiveness, challenge the responders', 'Hypervolemia: edema, high JVP, congestion, so diuresis with vasoconstrictors', 'Follow up once the pressure is 65 or above with adequate perfusion'] },
     { t: 'The vasoconstrictors', l: ['Vasopressin, terlipressin, norepinephrine', 'Norepinephrine 0.2 to 0.7 microgram/kg/min if the pressure is below target', 'Hydrocortisone 200 to 300 mg/day if still below target', 'Albumin 25 percent, diuretics'] },
     { t: 'Encephalopathy grades', l: ['I: mild confusion, euphoria or depression', 'II: disorientation to time, slurred speech, impaired handwriting', 'III: marked confusion, lethargic but arousable, nystagmus', 'IV: coma, dilated pupil, loss of reflexes, herniation'] },
     { t: 'Encephalopathy treatment', l: ['Lactulose 15 ml every 1 to 2 hours to two soft stools, then 2 to 3 a day', 'Rifaximin 550 mg twice daily', 'L-ornithine L-aspartate 20 g in 250 cc over 4 hours, not with creatinine above 2 mg/dl', 'Exclude hypoglycemia, hypercarbia, seizures, stroke, sedatives', 'Persistent: sepsis, GI bleeding, hypothyroidism, EEG, stop diuretics'] },
     { t: 'Spontaneous bacterial peritonitis', l: ['Diagnostic tap with total and differential cell count', 'Neutrophils above 250 /m3 diagnoses it', 'Third generation cephalosporin if MDR risk is low, piperacillin with tazobactam or carbapenem if high', 'Albumin 1.5 g/kg on day 1 and 1 g/kg on day 3', 'At least 5 to 7 days of antibiotics'] },
-    { t: 'Acute kidney injury, Table 19-2', l: ['Creatinine up 0.3 mg/dl in 48 hours, or 50 percent up in 7 days', 'Stage I: 1.5 to 2 fold, stage II: 2 to 3 fold, stage III: over 3 fold or 4 mg/dl or RRT', 'Baseline is the value closest to admission within 3 months', 'HRS-AKI is HRS type 1, HRS-CKD is HRS type 2'] },
+    { t: 'Acute kidney injury, the table', l: ['Creatinine up 0.3 mg/dl in 48 hours, or 50 percent up in 7 days', 'Stage I: 1.5 to 2 fold, stage II: 2 to 3 fold, stage III: over 3 fold or 4 mg/dl or RRT', 'Baseline is the value closest to admission within 3 months', 'HRS-AKI is HRS type 1, HRS-CKD is HRS type 2'] },
     { t: 'AKI management', l: ['Tense ascites: tap with albumin even for a small volume', 'Dehydration: crystalloid or albumin 5 percent', 'No obvious depletion: albumin 20 to 25 percent at 1 g/kg a day, maximum 100 g, for 2 days', 'Then diuresis for overload, or vasoconstrictor plus albumin for HRS-AKI', 'Terlipressin 0.5 to 1 mg every 6 hours, or norepinephrine 8 to 50 microgram/min', 'Stop below 1.5 mg/dl, maximum 14 days'] }
   ] },
   blocks: [
@@ -3894,7 +3894,7 @@ window.SUMMARIES = {
         { t: 'Intrinsic renal disease', chips: ['Acute tubular necrosis: sepsis, intravenous contrast', 'Acute interstitial nephritis: NSAIDs, proton pump inhibitor', 'Glomerular disease: cryoglobulinemia', 'Renal ultrasound and urine test'] },
         { t: 'Urinary obstruction, least common', chips: ['Renal ultrasound', 'Urethral obstruction', 'Urethral stricture'] }
       ] },
-    { h: 'The vasoconstrictor pathway, Figure 19-4',
+    { h: 'The vasoconstrictor pathway, the figure',
       groups: [
         { t: 'Terlipressin', chips: ['FDA label: 1 mg every 6 hours as an intravenous bolus', 'EASL: 1 mg every 4 to 6 hours, or infusion starting at 2 mg a day', 'Creatinine on day 4 by FDA, day 3 by EASL'] },
         { t: 'Norepinephrine', chips: ['When terlipressin is contraindicated or unavailable', '8 to 50 microgram/min, titrated to raise the mean arterial pressure by more than 10 mmHg'] },
@@ -3985,7 +3985,7 @@ window.SUMMARIES = {
         { t: 'Severe', chips: ['Persistent organ failure more than 48 hours', 'Single or multiple organs'] },
         { t: 'Organ failure rule', chips: ['Modified Marshall Score of at least 2 in that organ', 'Lung, kidney, cardiovascular'] }
       ] },
-    { h: 'The management bundle, from Figure 21-1',
+    { h: 'The management bundle, from the figure',
       groups: [
         { t: 'Fluid', chips: ['Balanced solution', '10 ml/kg bolus', 'Then 1.5 ml/kg/hr'] },
         { t: 'Analgesia', chips: ['No NSAID in acute kidney injury', 'Morphine 0.1 mg/kg', 'Fentanyl 0.5 to 2 microgram/kg'] },
@@ -4025,7 +4025,7 @@ window.SUMMARIES = {
         'If no source is found, take a CT of the sinuses and remove all nasal tubes',
         'Keep the non-infectious list beside the infectious one while the cultures are running'
       ] },
-    { h: 'Two columns of Figure 22-1',
+    { h: 'Two columns of the figure',
       groups: [
         { t: 'Non-infectious', chips: ['Brain hemorrhage', 'Acute respiratory distress syndrome', 'Acute pancreatitis', 'Drug-induced fever', 'Blood and blood products', 'Venous thrombosis'] },
         { t: 'Sinus and device', chips: ['CT of the sinuses', 'Insertion site and echocardiography for a device'] },
@@ -4051,12 +4051,12 @@ window.SUMMARIES = {
     { t: 'Pharmacokinetics', l: ['How the drug enters and gets out of the body', 'Three phases: absorption, distribution, metabolism and excretion', 'ADME', 'Concentration on the Y axis, time on the X axis', 'The area under that curve is the AUC'] },
     { t: 'MIC and pharmacodynamics', l: ['MIC: the minimum concentration that inhibits growth', 'Pharmacodynamics: how the drug interacts with the organism', 'Kill the organism or inhibit its growth', 'High dose at once, or lower for longer'] },
     { t: 'PK/PD classification', l: ['Time-dependent: efficacy depends on how long above the MIC', 'Give it as an extended infusion', 'Concentration-dependent: efficacy depends on the peak above the MIC', 'Give it once or twice daily'] },
-    { t: 'The PK/PD grid, Figure 23-2', l: ['Bactericidal, time-dependent: beta-lactams, vancomycin, sulfamethoxazole', 'Bactericidal, concentration-dependent: vancomycin, aminoglycosides, daptomycin, quinolones, metronidazole', 'Bacteriostatic, time-dependent: tetracycline, macrolide, glycylcyclines, linezolid', 'Bacteriostatic, concentration-dependent: azithromycin', 'Vancomycin and azithromycin have both properties'] },
-    { t: 'Site of action, four classes', l: ['Cell wall: beta-lactams, glycopeptides', 'Cell membrane: daptomycin, polymyxin colistin', 'Protein synthesis: 30S and 50S ribosome', 'Nucleic acid: quinolones, metronidazole, antifolates', 'Figure 23-2 adds enzymatic inhibition: sulfonamides, trimethoprim'] },
-    { t: 'The classes, Figure 23-3', l: ['Penicillins: natural, penicillinase-resistant, aminopenicillins, extended spectrum', 'Cephalosporins: first to fifth generation', 'Carbapenems: ertapenem, imipenem, meropenem, doripenem', 'Monobactam: aztreonam', 'Glycopeptides: vancomycin, teicoplanin', 'Glycolipopeptides: dalbavancin, telavancin'] },
+    { t: 'The PK/PD grid, the figure', l: ['Bactericidal, time-dependent: beta-lactams, vancomycin, sulfamethoxazole', 'Bactericidal, concentration-dependent: vancomycin, aminoglycosides, daptomycin, quinolones, metronidazole', 'Bacteriostatic, time-dependent: tetracycline, macrolide, glycylcyclines, linezolid', 'Bacteriostatic, concentration-dependent: azithromycin', 'Vancomycin and azithromycin have both properties'] },
+    { t: 'Site of action, four classes', l: ['Cell wall: beta-lactams, glycopeptides', 'Cell membrane: daptomycin, polymyxin colistin', 'Protein synthesis: 30S and 50S ribosome', 'Nucleic acid: quinolones, metronidazole, antifolates', 'the figure adds enzymatic inhibition: sulfonamides, trimethoprim'] },
+    { t: 'The classes, the figure', l: ['Penicillins: natural, penicillinase-resistant, aminopenicillins, extended spectrum', 'Cephalosporins: first to fifth generation', 'Carbapenems: ertapenem, imipenem, meropenem, doripenem', 'Monobactam: aztreonam', 'Glycopeptides: vancomycin, teicoplanin', 'Glycolipopeptides: dalbavancin, telavancin'] },
     { t: 'Ribosome and nucleic acid agents', l: ['30S: amikacin, gentamicin, tobramycin, plazomicin', '30S: tetracycline, doxycycline, minocycline, tigecycline', '50S: erythromycin, clarithromycin, azithromycin', '50S: linezolid, tedizolid, clindamycin, chloramphenicol', 'Quinolones: nalidixic acid, ciprofloxacin, levofloxacin, moxifloxacin', 'Metronidazole, sulfonamide, sulfamethoxazole, trimethoprim'] },
-    { t: 'Spectrum, Figure 23-4', l: ['MRSA: tigecycline, linezolid, vancomycin, daptomycin', 'Pseudomonas: piperacillin-tazobactam, ceftazidime, cefepime', 'Pseudomonas: carbapenems except ertapenem, aztreonam, ciprofloxacin, levofloxacin, aminoglycosides, colistin', 'Anaerobes: piperacillin-tazobactam, carbapenems, tigecycline, clindamycin, linezolid, vancomycin, daptomycin, metronidazole', 'Ertapenem spares Pseudomonas'] },
-    { t: 'Dosing in MDR, Table 23-1', l: ['Polymyxin B: no renal adjustment, no CRRT adjustment', 'Meropenem 1 to 2 g every 8 hours, stepped down by clearance', 'Imipenem 0.5 to 1 g every 6 hours over 3 hours', 'Ertapenem 1 g every 24 hours', 'Piperacillin-tazobactam 4.5 g every 6 hours', 'Aminoglycosides by weight and clearance', 'Cefiderocol by the effluent flow rate on CRRT', 'After the dialysis session on a dialysis day'] },
+    { t: 'Spectrum, the figure', l: ['MRSA: tigecycline, linezolid, vancomycin, daptomycin', 'Pseudomonas: piperacillin-tazobactam, ceftazidime, cefepime', 'Pseudomonas: carbapenems except ertapenem, aztreonam, ciprofloxacin, levofloxacin, aminoglycosides, colistin', 'Anaerobes: piperacillin-tazobactam, carbapenems, tigecycline, clindamycin, linezolid, vancomycin, daptomycin, metronidazole', 'Ertapenem spares Pseudomonas'] },
+    { t: 'Dosing in MDR, the table', l: ['Polymyxin B: no renal adjustment, no CRRT adjustment', 'Meropenem 1 to 2 g every 8 hours, stepped down by clearance', 'Imipenem 0.5 to 1 g every 6 hours over 3 hours', 'Ertapenem 1 g every 24 hours', 'Piperacillin-tazobactam 4.5 g every 6 hours', 'Aminoglycosides by weight and clearance', 'Cefiderocol by the effluent flow rate on CRRT', 'After the dialysis session on a dialysis day'] },
     { t: 'Colistin, the calculation', l: ['Dose written in colistin based activity, CBA', '1 mg CBA is 30,000 IU of colistimethate', '1 mg CBA is 2.4 mg of colistimethate', 'Loading 4 times actual body weight, no renal adjustment', 'Maintenance 12 hours later, in 2 to 3 doses, by kidney function', '80 kg, clearance 80: 320 mg CBA, 9.6 million IU, 768 mg', 'Then 300 mg CBA a day, 4.5 million IU every 12 hours'] },
     { t: 'Colistin outside the blood, and the gram positives', l: ['Intrathecal 125,000 to 250,000 IU once daily for MDR meningitis', 'Intrapleural 0.5 million units in 50 ml every 12 hours, drain clamped 2 hours', 'Inhalational 1.5 to 2 million IU every 8 to 12 hours for VAP', 'Vancomycin intermittent: 20 to 30 mg/kg loading, 15 to 20 mg/kg q8-12h', 'Vancomycin continuous: 30 to 40 mg/kg over 24 hours', 'Teicoplanin by filtration rate: 6, 5 or 3 mg/kg from day 4'] }
   ] },
@@ -4069,8 +4069,8 @@ window.SUMMARIES = {
         'Then the MIC, and the pharmacodynamics: does it kill or inhibit, and how high or how long',
         'Place the drug on the PK/PD grid: time-dependent goes in as an extended infusion, concentration-dependent once or twice daily',
         'Place it again by site of action: wall, membrane, ribosome or nucleic acid',
-        'Read its spectrum in Figure 23-4, column by column, before you choose it',
-        'Then write the dose from Table 23-1, and adjust it to the kidney, to dialysis or to CRRT'
+        'Read its spectrum in the figure, column by column, before you choose it',
+        'Then write the dose from the table, and adjust it to the kidney, to dialysis or to CRRT'
       ] },
     { h: 'The grid, at a glance',
       groups: [
@@ -4084,7 +4084,7 @@ window.SUMMARIES = {
       callouts: [
         { t: 'The loading dose of colistin is never reduced for the kidney', d: 'It is 4 times the actual body weight in colistin based activity; only the maintenance dose follows the creatinine clearance bands.' },
         { t: 'Polymyxin B needs no adjustment at all', d: 'No dose adjustment for renal function and none for continuous renal replacement therapy.' },
-        { t: 'Ertapenem is the carbapenem that spares Pseudomonas', d: 'In Figure 23-4 every other carbapenem reaches Pseudomonas, ertapenem does not.' }
+        { t: 'Ertapenem is the carbapenem that spares Pseudomonas', d: 'In the figure every other carbapenem reaches Pseudomonas, ertapenem does not.' }
       ] }
   ]
 },
@@ -4092,13 +4092,13 @@ window.SUMMARIES = {
   style: 'flow',
   map: { c: 'Critical care of burn patient', b: [
     { t: 'Why the burn patient dies', l: ['The inflammatory response to burn injury causes multiorgan failure', 'And early death without adequate resuscitation', 'Survival and a meaningful recovery depend on fluid, airway and timely burn care'] },
-    { t: 'The two tracks of Figure 60-1', l: ['Medical: primary survey, burn assessment and fluid resuscitation', 'With multi-organ monitoring, microbiological surveillance and sepsis management', 'Then nutrition, then pain control', 'Surgical: hydrotherapy and escharotomy in the first days, debridement, autografting from day 7'] },
-    { t: 'Primary survey, Table 60-1', l: ['Airway with cervical spine control, and signs of inhalation injury', 'Breathing: humidified oxygen, early intubation if compromised', 'Circulation: pulses, blood pressure, access, escharotomy for the tourniquet effect', 'Disability: the conscious state', 'Exposure: percentage burned, and avoid hypothermia', 'Brief history: allergy, past history, tetanus, drugs, last meal'] },
+    { t: 'The two tracks of the figure', l: ['Medical: primary survey, burn assessment and fluid resuscitation', 'With multi-organ monitoring, microbiological surveillance and sepsis management', 'Then nutrition, then pain control', 'Surgical: hydrotherapy and escharotomy in the first days, debridement, autografting from day 7'] },
+    { t: 'Primary survey, the table', l: ['Airway with cervical spine control, and signs of inhalation injury', 'Breathing: humidified oxygen, early intubation if compromised', 'Circulation: pulses, blood pressure, access, escharotomy for the tourniquet effect', 'Disability: the conscious state', 'Exposure: percentage burned, and avoid hypothermia', 'Brief history: allergy, past history, tetanus, drugs, last meal'] },
     { t: 'Airway at risk', l: ['Facial burn', 'Cough, stridor or wheezes', 'Oropharyngeal blister or edema', 'Hypoxia and hypercapnia', 'Circumferential neck burn'] },
     { t: 'Carbon monoxide', l: ['Suspected inhalational injury means suspected carbon monoxide poisoning', 'Assess with a cooximeter', 'Impaired consciousness comes from hypoxia, not from the burn alone'] },
     { t: 'Fluid, first 24 hours', l: ['Parkland: 4 ml/kg per percent burn, half in 8 hours, half in 16', 'Rule of 10: 10 times the percentage for 40 to 80 kg, plus 10 times the kilograms above 80', 'Modified brooks: 3 ml/kg per percent burn, for burns of 20 per cent or more'] },
     { t: 'Titration and colloid', l: ['Urine output sets the hourly rate, from minus 20 to plus 20 per cent', 'At 12 hours: infused volume above 250 ml/kg, urine under 0.5 ml/kg, MAP under 65', 'Then albumin 5% at 50, 100 or 150 ml per hour by burn size', 'Refractory shock: vasopressin, norepinephrine, calcium, hydrocortisone, missed injuries'] },
-    { t: 'Children', l: ['Modified brooks 3 ml/kg per percent burn', 'Maintenance D5 0.45% sodium chloride by 4:2:1', 'The book example: 12 kg with 40 per cent, 90 then 45 ml per hour, plus 44 ml per hour'] },
+    { t: 'Children', l: ['Modified brooks 3 ml/kg per percent burn', 'Maintenance D5 0.45% sodium chloride by 4:2:1', 'The chapter example: 12 kg with 40 per cent, 90 then 45 ml per hour, plus 44 ml per hour'] },
     { t: 'Resuscitation endpoints', l: ['Arterial lactate every 4 hours until under 2 mmol/L', 'Urine output 30 to 50 ml per hour', 'Creatine kinase daily until under 2500 mcg/L in electrical injury', 'Hemoglobin not trending upward'] },
     { t: 'Nutrition', l: ['Indirect calorimetry first, a predictive equation when it is absent', 'Toronto equation in adults, Schoffield in children', 'Protein 1.5 to 2 g/kg a day', 'Copper, selenium, zinc, vitamins C, A and E, glutamine', 'Propranolol to cut hypermetabolism, heart rate down 15 to 20 per cent'] },
     { t: 'Pain', l: ['BSPAS and CPOT in adults, FLACC in non-verbal children, PAAT from 4 to 12 years', 'Background, procedural, breakthrough and chronic pain', 'Chronic means more than 6 months after healing, usually neuropathic'] },
@@ -4150,7 +4150,7 @@ window.SUMMARIES = {
     { t: 'Why it matters', l: ['Critically ill adults have moderate to severe pain at rest and in procedures', 'Pain and anxiety in up to 70 per cent of ICU patients', 'Routine assessment guides every decision'] },
     { t: 'Risk factors', l: ['Postoperative pain', 'Procedural pain: line insertion, blood draw, femoral sheet removal', 'Respiratory exercises, mouth care, eye care, mobilization', 'Nasogastric tube, nursing care, extubation'] },
     { t: 'Choosing the pain tool', l: ['Awake: Numerical Rating Scale, Faces Pain Scale, Verbal Descriptor Scale', 'Sedated or ventilated: Behavior Pain Scale, non-intubated version, CPOT', 'Vital signs never alone'] },
-    { t: 'Figure 61-2, the algorithm', l: ['Ask if the patient is comfortable', 'Then rate 0 to 10, with a visually enlarged scale if needed', 'No answer: behavior score, or interrupt the blocker if paralyzed', 'Reassess at 1 hour, then 1-2, 6-8 or 2-4 hourly by situation'] },
+    { t: 'the figure, the algorithm', l: ['Ask if the patient is comfortable', 'Then rate 0 to 10, with a visually enlarged scale if needed', 'No answer: behavior score, or interrupt the blocker if paralyzed', 'Reassess at 1 hour, then 1-2, 6-8 or 2-4 hourly by situation'] },
     { t: 'Opioids', l: ['The drug of choice', 'Infusion or scheduled doses beat on-demand dosing', 'PCA for the patient who can use it', 'Fentanyl and remifentanil for rapid control', 'Fentanyl, hydromorphone or remifentanil in instability or renal failure'] },
     { t: 'Non-opioids', l: ['Acetaminophen, nefopam, ketamine, lidocaine, neuropathic agents', 'As adjuvants, never as the whole plan', 'No routine NSAID: renal toxicity and wound bleeding'] },
     { t: 'Multimodal and epidural', l: ['Paracetamol with ketoprofen, plus a titrated opioid', 'Epidural for thoracic, upper and lower abdominal surgery', 'Bupivacaine or ropivacaine with fentanyl or sufentanil', '4 to 8 ml per hour, 8 to 15 in lower abdominal surgery'] },
@@ -4179,7 +4179,7 @@ window.SUMMARIES = {
         { t: 'Behavior tools', chips: ['Behavior Pain Scale for intubated', 'Behavior Pain Scale for non-intubated', 'Critical-Care Pain Observation Tool', 'Treat at 5 or more, and 3 or more'] },
         { t: 'Sedation', chips: ['Richmond Agitation-Sedation Scale', 'Start sedation above plus 1', 'Target light sedation', 'Bispectral index if the scale cannot be used'] },
         { t: 'Delirium', chips: ['CAM-ICU at least twice daily', 'ICDSC as the alternative', 'Stop at minus 4 or minus 5', 'Feature 1 onset, 2 inattention, 3 consciousness, 4 thinking'] },
-        { t: 'Pain thresholds in Figure 61-4', chips: ['Behavior score 5 or more', 'CPOT 3 or more', 'Visual analogue 3 or more', 'Numerical rating 4 or more'] }
+        { t: 'Pain thresholds in the figure', chips: ['Behavior score 5 or more', 'CPOT 3 or more', 'Visual analogue 3 or more', 'Numerical rating 4 or more'] }
       ] },
     { h: 'Doses to keep in mind',
       groups: [
@@ -4422,7 +4422,7 @@ window.SUMMARIES = {
           "Carried by six tables and figures, not by paragraphs",
           "Four questions: is the right ventricle failing, is there tamponade, what type of shock, will fluid help"
         ] },
-      { t: "Right ventricular size, Table 63-2",
+      { t: "Right ventricular size, the table",
         l: [
           "Relative size, standard apical 4 chamber at end diastole",
           "Normal RV/LV area ratio 0.6 or less",
@@ -4430,13 +4430,13 @@ window.SUMMARIES = {
           "Diameter: base above 41 mm, mid cavity above 35 mm, base to apex above 83 mm",
           "Avoid foreshortening the right ventricle and avoid opening up the aortic valve"
         ] },
-      { t: "Right ventricular wall, Table 63-2",
+      { t: "Right ventricular wall, the table",
         l: [
           "Subcostal view, end diastole, 2D or M-mode",
           "Decrease the depth and avoid epicardial fat",
           "5 mm means hypertrophy from chronic pressure overload, pulmonary hypertension"
         ] },
-      { t: "Right ventricular function, Table 63-3",
+      { t: "Right ventricular function, the table",
         l: [
           "Fractional area change below 35 per cent is dysfunction",
           "End diastolic area minus end systolic area, over end diastolic area",
@@ -4444,14 +4444,14 @@ window.SUMMARIES = {
           "Tricuspid annular plane systolic excursion below 1.7 cm is abnormal",
           "Pulsed tissue Doppler S' below 9.5 cm/s is abnormal"
         ] },
-      { t: "Pericardial effusion, Table 63-4",
+      { t: "Pericardial effusion, the table",
         l: [
           "Small: under 100 ml, posterior only, under 1 cm",
           "Moderate: 100 to 500 ml, anterior and posterior, 1 to 2 cm",
           "Large: above 500 ml, anterior and posterior, above 2 cm",
           "The space is looked for in both systole and diastole"
         ] },
-      { t: "Tamponade, Table 63-5",
+      { t: "Tamponade, the table",
         l: [
           "Right atrial systolic collapse: apical 4 chamber and subcostal",
           "Right ventricular diastolic collapse: apical 4 chamber, parasternal long and short axis",
@@ -4459,7 +4459,7 @@ window.SUMMARIES = {
           "Expiration does the reverse",
           "A plethoric inferior vena cava with under 50 per cent collapse"
         ] },
-      { t: "Naming shock, Figure 63-1",
+      { t: "Naming shock, the figure",
         l: [
           "Systolic pressure below 90 mmHg, or mean below 65 mmHg",
           "Shock index above 0.9 in trauma",
@@ -4474,7 +4474,7 @@ window.SUMMARIES = {
           "Normal left ventricle with free fluid and a collapsed vena cava: hypovolemic",
           "Normal left ventricle with a variable vena cava and a sepsis source: septic"
         ] },
-      { t: "Heart-lung interaction, Figure 63-2",
+      { t: "Heart-lung interaction, the figure",
         l: [
           "Positive pressure ventilation drives the cyclic change",
           "Inspiration: right ventricular preload down, left ventricular preload up",
@@ -4497,7 +4497,7 @@ window.SUMMARIES = {
           "Mini fluid challenge: 150 ml over 60 seconds",
           "Velocity time integral of 12 per cent or more"
         ] },
-      { t: "Will fluid help, Figure 63-3",
+      { t: "Will fluid help, the figure",
         l: [
           "Collapsed cava under 1.5 cm: give fluid",
           "Normal 1.5 to 2.5 cm: ask about ventilation",
@@ -4513,7 +4513,7 @@ window.SUMMARIES = {
           "Some B lines: caution, consider fluid",
           "Diffuse bilateral B lines: no, hold fluid"
         ] },
-      { t: "Trauma scan, Figure 63-5",
+      { t: "Trauma scan, the figure",
         l: [
           "Morison pouch and right costophrenic angle",
           "Perisplenic view and left costophrenic angle",
@@ -4532,7 +4532,7 @@ window.SUMMARIES = {
         "For function, do fractional area change, tricuspid annular plane systolic excursion and S'",
         "For the pericardium, look in systole and diastole, anterior and posterior, and measure the space in centimetres",
         "For tamponade, look for right atrial systolic collapse, right ventricular diastolic collapse, respiratory inflow variation and a plethoric vena cava",
-        "For the shock type, follow Figure 63-1 from tamponade to right ventricular strain to ejection fraction to normal function",
+        "For the shock type, follow the figure from tamponade to right ventricular strain to ejection fraction to normal function",
         "For fluid, read the vena cava size, then the ventilation status, then the lung pattern"
       ] },
     { h: "Cut-offs that decide a decision",
@@ -4596,10 +4596,10 @@ window.SUMMARIES = {
     { h: "Rules not to miss",
       callouts: [
         { t: "Every right heart measurement is taken at end diastole", d: "The tables say it three times: apical 4 chamber for the areas, subcostal for the wall, and the same moment in the cycle for each." },
-        { t: "A big effusion is not a tamponade", d: "Size comes from Table 63-4 and tamponade from Table 63-5: the collapse and the respiratory variation are what make it." },
+        { t: "A big effusion is not a tamponade", d: "Size comes from the table and tamponade from the table: the collapse and the respiratory variation are what make it." },
         { t: "The respiratory variation test needs a passive, ventilated patient", d: "Spontaneous breathing, an irregular rhythm, a low tidal volume and an open thorax are all listed as limitations." },
         { t: "The lung decides safety, not the vena cava", d: "The vena cava says whether fluid will help; the lung pattern says whether it can be given safely." },
-        { t: "Two different distensibility numbers live in this chapter", d: "12 per cent is the responsiveness cut off in Figure 63-2, and 18 per cent is the box in the fluid algorithm of Figure 63-3; keep them apart." }
+        { t: "Two different distensibility numbers live in this chapter", d: "12 per cent is the responsiveness cut off in the figure, and 18 per cent is the box in the fluid algorithm of the figure; keep them apart." }
       ] }
   ]
 },
@@ -4613,7 +4613,7 @@ window.SUMMARIES = {
     "l": [
      "Two hyperglycemic emergencies on one spine",
      "DKA is defined by ketones and acid, HHS by glucose and osmolality",
-     "The chapter is carried by Figure 35-1, the DKA management protocol",
+     "The chapter is carried by the figure, the DKA management protocol",
      "One figure for each state, plus one paragraph of special groups"
     ]
    },
@@ -4779,8 +4779,8 @@ window.SUMMARIES = {
   {
    "h": "One line on each figure",
    "flow": [
-    "Figure 35-1 is the whole protocol: diagnosis, ICU, fluids, insulin, potassium, sodium, response, resolution, special groups",
-    "Table 36-1 and Figure 36-2 belong to the thyroid chapter that follows, not here"
+    "the figure is the whole protocol: diagnosis, ICU, fluids, insulin, potassium, sodium, response, resolution, special groups",
+    "the table and the figure belong to the thyroid chapter that follows, not here"
    ]
   }
  ]
@@ -4797,7 +4797,7 @@ window.SUMMARIES = {
      "The axis: hypothalamus, pituitary, thyroid, peripheral tissue",
      "Hyperthyroidism and hypothyroidism are read off TSH and T4",
      "Two emergencies: myxedema coma and thyroid storm",
-     "Carried by Figure 36-1, Table 36-1 and Figure 36-2"
+     "Carried by the figure, the table and the figure"
     ]
    },
    {
@@ -4828,7 +4828,7 @@ window.SUMMARIES = {
     ]
    },
    {
-    "t": "Decreased TSH branch, Figure 36-1",
+    "t": "Decreased TSH branch, the figure",
     "l": [
      "Free T4 low: central hypothyroidism or NTIS",
      "Free T4 normal, T3 normal: subclinical hyperthyroidism or NTIS",
@@ -4837,7 +4837,7 @@ window.SUMMARIES = {
     ]
    },
    {
-    "t": "Increased TSH branch, Figure 36-1",
+    "t": "Increased TSH branch, the figure",
     "l": [
      "Free T4 low: primary hypothyroidism",
      "Free T4 normal: subclinical hypothyroidism",
@@ -4873,7 +4873,7 @@ window.SUMMARIES = {
     ]
    },
    {
-    "t": "Table 36-1, supportive care",
+    "t": "the table, supportive care",
     "l": [
      "Assisted ventilation and hemodynamic support",
      "Passive rewarming, avoid active heating",
@@ -4883,7 +4883,7 @@ window.SUMMARIES = {
     ]
    },
    {
-    "t": "Table 36-1, the hormone",
+    "t": "the table, the hormone",
     "l": [
      "T4 200 to 300 mg loading IV",
      "Up to 500 mg IV in the first 24 hours",
@@ -4891,7 +4891,7 @@ window.SUMMARIES = {
     ]
    },
    {
-    "t": "Figure 36-2, blocking the storm",
+    "t": "the figure, blocking the storm",
     "l": [
      "Block synthesis: carbimazole, or PTU 600 to 1000 mg then 200 to 250 mg every 4 hours",
      "Block release: Lugol, potassium iodide, IV ipodate",
@@ -4900,7 +4900,7 @@ window.SUMMARIES = {
     ]
    },
    {
-    "t": "Figure 36-2, support and control",
+    "t": "the figure, support and control",
     "l": [
      "Oxygen and a cardiac monitor, IV saline with dextrose if the sugar is low",
      "External cooling, paracetamol 650 mg every 6 to 8 hours",
@@ -4908,7 +4908,7 @@ window.SUMMARIES = {
     ]
    },
    {
-    "t": "Figure 36-2, the beta blocker",
+    "t": "the figure, the beta blocker",
     "l": [
      "Propranolol 60 to 80 mg every 4 hours orally",
      "Propranolol 1 to 2 mg slow IV boluses, repeated every 10 to 15 minutes",
@@ -4951,9 +4951,9 @@ window.SUMMARIES = {
   {
    "h": "One line on each figure and table",
    "flow": [
-    "Figure 36-1: start at TSH, then free T4, then T3 only when the free T4 is normal and the TSH is low",
-    "Table 36-1: supportive box first, hormone box second",
-    "Figure 36-2: four blocks on the right, symptom panels on the left"
+    "the figure: start at TSH, then free T4, then T3 only when the free T4 is normal and the TSH is low",
+    "the table: supportive box first, hormone box second",
+    "the figure: four blocks on the right, symptom panels on the left"
    ]
   }
  ]
@@ -5027,7 +5027,7 @@ window.SUMMARIES = {
     ]
    },
    {
-    "t": "Medical protocol, Table 37-4",
+    "t": "Medical protocol, the table",
     "l": [
      "Assess on ICU admission and daily",
      "Padua below 4: no prophylaxis",
@@ -5048,7 +5048,7 @@ window.SUMMARIES = {
     ]
    },
    {
-    "t": "Surgical protocol, Table 37-5",
+    "t": "Surgical protocol, the table",
     "l": [
      "0: early and frequent ambulation",
      "1 to 2: mechanical",
@@ -5058,7 +5058,7 @@ window.SUMMARIES = {
     ]
    },
    {
-    "t": "Orthopedics, Table 37-6",
+    "t": "Orthopedics, the table",
     "l": [
      "Hip and knee arthroplasty and hip fracture surgery",
      "LMWH or UFH, fondaparinux, warfarin, a new oral anticoagulant, or aspirin",
@@ -5088,7 +5088,7 @@ window.SUMMARIES = {
     ]
    },
    {
-    "t": "Table 37-7, the agents",
+    "t": "the table, the agents",
     "l": [
      "Enoxaparin, tinzaparin, hirudin, fondaparinux, heparin, new oral anticoagulants",
      "Each has a renal band and a weight band",
@@ -5143,27 +5143,27 @@ window.SUMMARIES = {
 {"t":"What this chapter is","l":["One clot, and every drug that treats it","Three months is the floor for treatment","Then which agent, at what dose, for how long","Then how to switch from one to another, how to reverse it, and when to stop it around a needle or a knife"]},
 {"t":"How long, and in whom","l":["Isolated distal DVT with a high recurrence risk: 3 months","Proximal DVT: at least 3 months","Upper extremity DVT: ultrasound to diagnose, treat like a leg","Pregnancy: LMWH, continued at least 6 weeks after delivery, minimum 3 months","Recurrence models: Vienna, DASH, HERDOO-2"]},
 {"t":"Which drug","l":["The direct oral anticoagulants are the preferred agents for uncomplicated VTE","Warfarin, LMWH and HMWH remain options and win in specific scenarios"]},
-{"t":"Figure 38-1, the first branch","l":["Workup: PT/PTT, CBC, creatinine, weight","Hemodynamic instability, unstable renal function or morbid obesity: HMWH","Otherwise HMWH or LMWH, then the oral decision once stable and procedures are done"]},
-{"t":"Figure 38-1, the oral branch","l":["Antiphospholipid syndrome, mechanical valve, moderate to severe mitral stenosis: VKA","Dialysis: VKA, and apixaban is FDA approved there but not by EMA","Pregnancy: LMWH","History of GI bleeding: edoxaban or apixaban"]},
-{"t":"Figure 38-1, cirrhosis","l":["Child A: all the NOACs or warfarin","Child B: NOACs with cautious warfarin","Child C: no NOACs, LMWH if there is an indication"]},
+{"t":"the figure, the first branch","l":["Workup: PT/PTT, CBC, creatinine, weight","Hemodynamic instability, unstable renal function or morbid obesity: HMWH","Otherwise HMWH or LMWH, then the oral decision once stable and procedures are done"]},
+{"t":"the figure, the oral branch","l":["Antiphospholipid syndrome, mechanical valve, moderate to severe mitral stenosis: VKA","Dialysis: VKA, and apixaban is FDA approved there but not by EMA","Pregnancy: LMWH","History of GI bleeding: edoxaban or apixaban"]},
+{"t":"the figure, cirrhosis","l":["Child A: all the NOACs or warfarin","Child B: NOACs with cautious warfarin","Child C: no NOACs, LMWH if there is an indication"]},
 {"t":"High molecular weight heparin","l":["For renal dysfunction, renal replacement therapy, or a drug that must clear fast before surgery","Bolus 80 IU/kg then 18 IU/kg/hr","50 ml syringe, one ampoule in 50 ml normal saline to 100 IU/ml, or five ampoules for the fluid restricted","Actual body weight, and BMI 40 or more uses adjusted weight: IBW plus 0.4 of the excess"]},
-{"t":"Table 38-1, the PTT dance","l":["Check the PTT 6 hours after starting and after each change","Below 35: bolus 80 IU/kg, add 4 IU/kg/hr","35 to 40: bolus 40 IU/kg, add 2 IU/kg/hr","46 to 70 is the target, then daily","71 to 90: subtract 2","Above 90: stop for 1 hour, then subtract 3"]},
+{"t":"the table, the PTT dance","l":["Check the PTT 6 hours after starting and after each change","Below 35: bolus 80 IU/kg, add 4 IU/kg/hr","35 to 40: bolus 40 IU/kg, add 2 IU/kg/hr","46 to 70 is the target, then daily","71 to 90: subtract 2","Above 90: stop for 1 hour, then subtract 3"]},
 {"t":"Low molecular weight heparin","l":["Agent of choice in cancer associated VTE, in pregnancy, and when moving to warfarin","Onset within 2 hours","Enoxaparin 1 mg/kg twice daily, once daily below a clearance of 30, and 0.8 mg/kg twice daily above 100 kg capped at 150 mg","Fondaparinux 5, 7.5 or 10 mg by weight, contraindicated below a clearance of 30","Dalteparin 100 IU/kg twice daily or 200 IU/kg once daily"]},
 {"t":"The new oral anticoagulants","l":["Preferred for uncomplicated VTE","No overlap with a parenteral drug is needed","Dabigatran and edoxaban need a 5 to 10 day parenteral lead-in","Never in a mechanical valve or moderate to severe mitral stenosis, under 18, pregnancy or lactation, antiphospholipid syndrome, or active GI malignancy"]},
-{"t":"Figure 38-2, the four regimens","l":["Apixaban 10 mg twice daily 7 days then 5 mg twice daily","Dabigatran 150 mg twice daily after the lead-in","Edoxaban 60 mg once daily after the lead-in","Rivaroxaban 15 mg twice daily with food 21 days then 20 mg once daily","AF reduction: age 80 or more, weight 60 kg or less, creatinine 1.5 or more","Obesity: any agent to a BMI of 40 or a weight of 120 kg"]},
+{"t":"the figure, the four regimens","l":["Apixaban 10 mg twice daily 7 days then 5 mg twice daily","Dabigatran 150 mg twice daily after the lead-in","Edoxaban 60 mg once daily after the lead-in","Rivaroxaban 15 mg twice daily with food 21 days then 20 mg once daily","AF reduction: age 80 or more, weight 60 kg or less, creatinine 1.5 or more","Obesity: any agent to a BMI of 40 or a weight of 120 kg"]},
 {"t":"Warfarin","l":["Preferred when a NOAC is not a candidate","Overlap a parenteral drug at least 5 days and until the INR is above 2 twice","Start the same day as the parenteral drug, with a baseline INR first","Tube feed held 1 hour either side of the dose"]},
-{"t":"Table 38-3, who over-responds","l":["INR response: baseline INR 1.5 or more, age over 65, weight under 45 kg, malnourished or NPO over 3 days, albumin under 2, decompensated heart failure","Bleeding: antiplatelets, platelets under 75 K, cirrhosis or bilirubin over 2.4, alcohol, end stage renal disease, GI bleed within 30 days"]},
-{"t":"Table 38-4, the first five days","l":["Day 1: 2.5 to 5 mg high sensitivity, 5 to 7.5 mg low sensitivity","Day 3 and day 5 adjust by the INR band and yesterday's dose","INR goal 2 to 3"]},
-{"t":"Table 38-5, the interactions","l":["Anti-infectives, cardiovascular, analgesics, CNS, GI and food, herbal, other","Ciprofloxacin, erythromycin, fluconazole raise it; rifampin lowers it","Amiodarone raises it; cholestyramine lowers it","Mango and omeprazole raise it; avocado lowers it","Fenugreek, feverfew, fish oil, ginkgo, guilinggao raise it; alfalfa lowers it"]},
+{"t":"the table, who over-responds","l":["INR response: baseline INR 1.5 or more, age over 65, weight under 45 kg, malnourished or NPO over 3 days, albumin under 2, decompensated heart failure","Bleeding: antiplatelets, platelets under 75 K, cirrhosis or bilirubin over 2.4, alcohol, end stage renal disease, GI bleed within 30 days"]},
+{"t":"the table, the first five days","l":["Day 1: 2.5 to 5 mg high sensitivity, 5 to 7.5 mg low sensitivity","Day 3 and day 5 adjust by the INR band and yesterday's dose","INR goal 2 to 3"]},
+{"t":"the table, the interactions","l":["Anti-infectives, cardiovascular, analgesics, CNS, GI and food, herbal, other","Ciprofloxacin, erythromycin, fluconazole raise it; rifampin lowers it","Amiodarone raises it; cholestyramine lowers it","Mango and omeprazole raise it; avocado lowers it","Fenugreek, feverfew, fish oil, ginkgo, guilinggao raise it; alfalfa lowers it"]},
 {"t":"Switching parenteral drugs","l":["From IV heparin or IV bivalirudin: stop one, start the other at the same time","Moving to IV heparin: start it 4 hours before the next dose of the old drug","Moving to IV bivalirudin: 2 hours before","Moving to another subcutaneous drug: at the next dose time"]},
 {"t":"Switching oral drugs","l":["VKA to NOAC once the INR is below 2","NOAC to VKA: overlap, then stop the NOAC 3 days later, or use LMWH until the INR is above 2","NOAC to NOAC at the next dose time","NOAC to parenteral at the next dose time","Subcutaneous LMWH to NOAC at the next dose time; IV HMWH to NOAC immediately"]},
 {"t":"Reversal","l":["Apixaban and rivaroxaban: andexanet alfa low or high dose by drug and elapsed time","Dabigatran: idarucizumab 2.5 mg twice, 15 minutes apart","Warfarin: vitamin K 10 mg IV over 20 minutes and PCC by baseline INR 25, 30 or 50 IU/kg","Heparin: protamine 1 mg per 100 units immediately, 0.5 at 30 minutes to 2 hours, 0.25 after 2 hours","Enoxaparin and dalteparin: protamine about 60 per cent; fondaparinux has no antidote"]},
-{"t":"Needles and knives","l":["Figure 38-4 gives a stop time, a target test and a restart time for every drug","Heparin low dose 4 hours; enoxaparin low dose 12 hours, 24 below a clearance of 30","Fondaparinux low dose 36 hours, high dose 4 days","Dabigatran high dose 72 hours; VKA 5 days for warfarin, 3 for acenocoumarol","Aspirin low dose never stops; P2Y12 inhibitors 3 to 7 days"]},
-{"t":"The perioperative balance","l":["Bleeding risk minimal, mild to moderate or high","Thrombotic risk high, moderate or low, in Table 38-9","Warfarin continues at minimal bleeding risk, bridges at moderate and high","NOAC stop and restart 24 hours, or 48 and 48 to 72 at high risk","Dabigatran below a clearance of 50 stops 4 days at high risk","Aspirin continues; the P2Y12 inhibitor resumes within 24 hours"]}
+{"t":"Needles and knives","l":["the figure gives a stop time, a target test and a restart time for every drug","Heparin low dose 4 hours; enoxaparin low dose 12 hours, 24 below a clearance of 30","Fondaparinux low dose 36 hours, high dose 4 days","Dabigatran high dose 72 hours; VKA 5 days for warfarin, 3 for acenocoumarol","Aspirin low dose never stops; P2Y12 inhibitors 3 to 7 days"]},
+{"t":"The perioperative balance","l":["Bleeding risk minimal, mild to moderate or high","Thrombotic risk high, moderate or low, in the table","Warfarin continues at minimal bleeding risk, bridges at moderate and high","NOAC stop and restart 24 hours, or 48 and 48 to 72 at high risk","Dabigatran below a clearance of 50 stops 4 days at high risk","Aspirin continues; the P2Y12 inhibitor resumes within 24 hours"]}
 ]},"blocks":[
 {"h":"The numbers to carry","flow":["3 months minimum, at least 6 weeks after delivery","80 IU/kg then 18 IU/kg/hr, target PTT 46 to 70","Enoxaparin 1 mg/kg twice daily, 0.8 above 100 kg capped at 150 mg","INR above 2 twice, over at least 5 days","Andexanet alfa 400 or 800 mg; idarucizumab 2.5 mg twice","Vitamin K 10 mg and PCC 25, 30 or 50 IU/kg","Protamine 1 mg per 100 units, or 1 mg per 1 mg of enoxaparin"]},
 {"h":"The two algorithms","flow":["Workup first: PT/PTT, CBC, creatinine, weight","Unstable, renal failure or morbid obesity: HMWH","Then the oral branch: VKA for the valve, the syndrome and dialysis","LMWH for pregnancy, edoxaban or apixaban after a GI bleed","Cirrhosis by Child class: A all, B cautious, C none"]},
-{"h":"The three tables to know cold","flow":["Table 38-1 for the heparin infusion","Table 38-2 for the LMWH doses","Table 38-7 for the reversal","Figure 38-4 for the block stop times"]},
+{"h":"The three tables to know cold","flow":["the table for the heparin infusion","the table for the LMWH doses","the table for the reversal","the figure for the block stop times"]},
 {"h":"The perioperative picture","flow":["Balance the bleed against the clot","Minimal bleeding risk: warfarin continues","Moderate or high: stop and bridge","NOAC: 24 hours both ways, 48 at high risk","Aspirin never stops for a block","P2Y12 back within 24 hours at the maintenance dose"]}
 ]},
 "39": {"style":"flow","map":{"c":"Thrombocytopenia","b":[
@@ -5171,17 +5171,17 @@ window.SUMMARIES = {
 {"t":"The definition and the size of the problem","l":["Platelets under 100,000 per microlitre","Seen in 20 to 50 per cent of ICU patients"]},
 {"t":"The four mechanisms","l":["Pseudothrombocytopenia","Dilutional thrombocytopenia","Increased platelet clearance","Increased platelet sequestration: cirrhosis and portal hypertension"]},
 {"t":"What sits inside increased clearance","l":["Sepsis, the major cause in intensive care","Consumptive coagulopathy: liver failure, HELLP syndrome, abruption placentae","Microangiopathic hemolytic anemia: TTP and HUS","Immune: idiopathic, heparin induced, drug induced"]},
-{"t":"Table 39-1, the drugs to suspect","l":["Antimicrobials: linezolid, vancomycin, fluoroquinolones, amphotericin, tetracyclines, sulfonamides, penicillins, chloramphenicol, cephalosporins","Anticonvulsants: phenytoin, carbamazepine","Diuretics: furosemide, thiazides, ethacrynic acid","Others: alcohol, phenylbutazone, aspirin, gold salts, colchicine, chlorpromazine, chlordiazepoxide, H2 blockers"]},
-{"t":"Figure 39-1, the ladder","l":["Entry: platelets under 100,000 or a drop above 50,000 in 24 hours","Clumping on the film: pseudothrombocytopenia","Prolonged PT or PTT with massive bleeding: loss of platelets and factors","DIC: underlying disorder, high D-dimer, low fibrinogen; otherwise sepsis, non-overt DIC, cirrhosis","Heparin: HIT antibody and HIT score","Schistocytes: ADAMTS13 and Shiga toxin stool testing","Drug with antiplatelet antibodies: drug-induced ITP","Bone marrow biopsy: marrow depression"]},
-{"t":"Table 39-2, the transfusion triggers","l":["Brain or eye surgery: 100,000","Laparotomy, epidural, gastroscopy and biopsy, transbronchial or liver biopsy: 50,000","Surgery with active bleeding: 50,000","Lumbar puncture: 20,000","Stable, not bleeding, minor procedure: 20,000","Additional risk factors such as sepsis: 10,000 to 20,000","Routine prophylaxis: 10,000"]},
+{"t":"the table, the drugs to suspect","l":["Antimicrobials: linezolid, vancomycin, fluoroquinolones, amphotericin, tetracyclines, sulfonamides, penicillins, chloramphenicol, cephalosporins","Anticonvulsants: phenytoin, carbamazepine","Diuretics: furosemide, thiazides, ethacrynic acid","Others: alcohol, phenylbutazone, aspirin, gold salts, colchicine, chlorpromazine, chlordiazepoxide, H2 blockers"]},
+{"t":"the figure, the ladder","l":["Entry: platelets under 100,000 or a drop above 50,000 in 24 hours","Clumping on the film: pseudothrombocytopenia","Prolonged PT or PTT with massive bleeding: loss of platelets and factors","DIC: underlying disorder, high D-dimer, low fibrinogen; otherwise sepsis, non-overt DIC, cirrhosis","Heparin: HIT antibody and HIT score","Schistocytes: ADAMTS13 and Shiga toxin stool testing","Drug with antiplatelet antibodies: drug-induced ITP","Bone marrow biopsy: marrow depression"]},
+{"t":"the table, the transfusion triggers","l":["Brain or eye surgery: 100,000","Laparotomy, epidural, gastroscopy and biopsy, transbronchial or liver biopsy: 50,000","Surgery with active bleeding: 50,000","Lumbar puncture: 20,000","Stable, not bleeding, minor procedure: 20,000","Additional risk factors such as sepsis: 10,000 to 20,000","Routine prophylaxis: 10,000"]},
 {"t":"Heparin induced thrombocytopenia","l":["Heralded by a falling platelet count, prevalence 1 per cent in intensive care","Type I: nonimmunologic, 48 to 72 hours, direct heparin to platelet interaction","Type II: immunologic, with venous or arterial thrombosis","Suspected means stop every heparin product at once"]},
 {"t":"The 4Ts","l":["Thrombocytopenia: fall above 50 per cent, nadir 20 or more, no surgery in 3 days","Timing: 5 to 10 days after heparin is 2 points","Thrombosis: confirmed new thrombosis is 2 points","Other causes: no alternative explanation is 2 points","0 to 3 low, 4 to 5 intermediate, 6 to 8 high"]},
-{"t":"Figure 39-2, the two arms","l":["4 or more: stop heparin, start a non-heparin anticoagulant, obtain an immunoassay","Immunoassay positive: avoid heparin, obtain a functional assay","Functional assay positive: HIT is likely, manage the acute phase","Below 4: HIT is unlikely, continue or resume heparin"]},
-{"t":"Table 39-3, what to use instead","l":["Fondaparinux by weight: 5, 7.5 or 10 mg every 24 hours","Argatroban 2 micrograms per kilogram per minute, 1 in the critically ill, 0.5 in Child B, 0.25 in Child C, ECMO or heart failure","Bivalirudin 0.15, 0.08 or 0.05 mg per kilogram per hour by clearance","Then by PTT: add 20 per cent, continue, subtract 20 per cent, or hold 1 hour and restart at half"]},
+{"t":"the figure, the two arms","l":["4 or more: stop heparin, start a non-heparin anticoagulant, obtain an immunoassay","Immunoassay positive: avoid heparin, obtain a functional assay","Functional assay positive: HIT is likely, manage the acute phase","Below 4: HIT is unlikely, continue or resume heparin"]},
+{"t":"the table, what to use instead","l":["Fondaparinux by weight: 5, 7.5 or 10 mg every 24 hours","Argatroban 2 micrograms per kilogram per minute, 1 in the critically ill, 0.5 in Child B, 0.25 in Child C, ECMO or heart failure","Bivalirudin 0.15, 0.08 or 0.05 mg per kilogram per hour by clearance","Then by PTT: add 20 per cent, continue, subtract 20 per cent, or hold 1 hour and restart at half"]},
 {"t":"Thrombotic microangiopathy and TTP","l":["Thrombocytopenia, hemolysis with schistocytes, renal dysfunction, neurologic abnormalities","Rule out Shiga-toxin HUS, complement-mediated HUS, secondary TMA first","ADAMTS13 activity below 10 per cent is diagnostic"]},
-{"t":"Table 39-4, the PLASMIC score","l":["One point each: platelets under 30, the hemolysis variables, no active malignancy, no transplant, MCV under 90, INR under 1.5, creatinine under 2","4 or less low, 5 to 6 intermediate, 6 to 7 above 80 per cent"]},
-{"t":"Figure 39-3, the workup","l":["Hemolysis box beside the normal hemostasis box","Causes box beside the organ dysfunction box","Above 10 per cent: non-TTP, primary HUS or drug, secondary DIC, infection, pre-eclampsia or HELLP, transplant, B12, malignancy, antiphospholipid","Below 10 per cent: TTP, hereditary gene mutation or acquired antibodies"]},
-{"t":"Figure 39-4, the treatment","l":["Plasma exchange within 6 hours, daily until platelets stay above 150 for 48 hours, 1.5 times blood volume","Methylprednisolone 1 g a day for 3 days, then prednisone 1 mg per kilogram for 21 days","Rituximab and caplacizumab: first line in severe, second line in refractory","Splenectomy for refractory disease","Support: folate, prophylaxis above 50, platelets only for severe bleeding","Severe: age over 60, cerebral, cardiac, persistent high LDH","Refractory: no platelet normalization by day 5"]}
+{"t":"the table, the PLASMIC score","l":["One point each: platelets under 30, the hemolysis variables, no active malignancy, no transplant, MCV under 90, INR under 1.5, creatinine under 2","4 or less low, 5 to 6 intermediate, 6 to 7 above 80 per cent"]},
+{"t":"the figure, the workup","l":["Hemolysis box beside the normal hemostasis box","Causes box beside the organ dysfunction box","Above 10 per cent: non-TTP, primary HUS or drug, secondary DIC, infection, pre-eclampsia or HELLP, transplant, B12, malignancy, antiphospholipid","Below 10 per cent: TTP, hereditary gene mutation or acquired antibodies"]},
+{"t":"the figure, the treatment","l":["Plasma exchange within 6 hours, daily until platelets stay above 150 for 48 hours, 1.5 times blood volume","Methylprednisolone 1 g a day for 3 days, then prednisone 1 mg per kilogram for 21 days","Rituximab and caplacizumab: first line in severe, second line in refractory","Splenectomy for refractory disease","Support: folate, prophylaxis above 50, platelets only for severe bleeding","Severe: age over 60, cerebral, cardiac, persistent high LDH","Refractory: no platelet normalization by day 5"]}
 ]},"blocks":[
 {"h":"The numbers to carry","flow":["Under 100,000 defines it, and 20 to 50 per cent of ICU patients have it","Platelets 100,000 for brain or eye surgery, 50,000 for the rest","10,000 for routine prophylaxis","4Ts 4 or more means stop heparin","ADAMTS13 below 10 per cent means TTP","PLASMIC 6 to 7 is above 80 per cent","Platelets above 150 for 48 hours before exchange stops"]},
 {"h":"The two diseases in one line each","flow":["HIT: falling platelets, 5 to 10 days after heparin, thrombosis, stop all heparin","TTP: schistocytes, hemolysis, renal and brain signs, exchange plasma fast"]},
@@ -5194,9 +5194,9 @@ window.SUMMARIES = {
 {"t":"The hemorrhagic side","l":["Non-malignant: trauma and peripartum, where bleeding at the site gives a hypocoagulable state with activated fibrinolysis","Worsened by uncontrolled bleeding and hemodilution","Malignant: leukemia and pancreatic cancer, tumor tissue factor with hyperfibrinolysis overwhelming it"]},
 {"t":"The thrombotic side","l":["Sepsis-induced: fibrin formation, microangiopathic thrombosis, depletion of factors and platelets","Progresses from sepsis-induced coagulopathy, the non-overt stage, to overt DIC","Solid cancer: minimal symptoms, mild or chronic consumption"]},
 {"t":"The workup","l":["History of systemic conditions linked to coagulation disorders","CBC, PT, PTT, INR, fibrinogen, FDP, D-dimer, renal and liver function","Commonest abnormality: thrombocytopenia, then high FDPs, long PT, long PTT, low fibrinogen"]},
-{"t":"Table 40-1, the two scores","l":["Platelets: 2 points under 100 and under 50","D-dimer: 3 points above 4000, 2 points from 400 to 4000","INR: 2 points above 1.4 and above 1.7","Fibrinogen 1 point, SOFA 2 and 1 points","4 or more for sepsis-induced coagulopathy, 5 or more for overt DIC"]},
-{"t":"Table 40-2, reading the screen","l":["Long PT, normal aPTT: factor VII, mild vitamin K deficiency, mild liver insufficiency, low dose vitamin K antagonist","Normal PT, long aPTT: factor VIII, IX or XI, unfractionated heparin, antiphospholipid antibody","Both long: factor X, V, II or fibrinogen, severe vitamin K deficiency, vitamin K antagonists, global deficiency from liver failure, massive hemorrhage or consumption"]},
-{"t":"Figure 40-1, the treatment column","l":["Treat the cause; transfuse for bleeding, not for numbers","Normothermia, normocapnia, normal pH","Tranexamic acid within 3 hours of trauma, 1 g then 1 g over 8 hours","Platelets under 50,000: 6 to 12 units","Fibrinogen under 1.5 g: concentrate 25 to 50 mg per kilogram or 8 to 10 units of cryoprecipitate","INR above 1.7: fresh frozen plasma if hypovolemic, prothrombin complex concentrate if on a new oral anticoagulant or refractory","Heparin only for clot prophylaxis; thrombomodulin and sivelestat under trial"]}
+{"t":"the table, the two scores","l":["Platelets: 2 points under 100 and under 50","D-dimer: 3 points above 4000, 2 points from 400 to 4000","INR: 2 points above 1.4 and above 1.7","Fibrinogen 1 point, SOFA 2 and 1 points","4 or more for sepsis-induced coagulopathy, 5 or more for overt DIC"]},
+{"t":"the table, reading the screen","l":["Long PT, normal aPTT: factor VII, mild vitamin K deficiency, mild liver insufficiency, low dose vitamin K antagonist","Normal PT, long aPTT: factor VIII, IX or XI, unfractionated heparin, antiphospholipid antibody","Both long: factor X, V, II or fibrinogen, severe vitamin K deficiency, vitamin K antagonists, global deficiency from liver failure, massive hemorrhage or consumption"]},
+{"t":"the figure, the treatment column","l":["Treat the cause; transfuse for bleeding, not for numbers","Normothermia, normocapnia, normal pH","Tranexamic acid within 3 hours of trauma, 1 g then 1 g over 8 hours","Platelets under 50,000: 6 to 12 units","Fibrinogen under 1.5 g: concentrate 25 to 50 mg per kilogram or 8 to 10 units of cryoprecipitate","INR above 1.7: fresh frozen plasma if hypovolemic, prothrombin complex concentrate if on a new oral anticoagulant or refractory","Heparin only for clot prophylaxis; thrombomodulin and sivelestat under trial"]}
 ]},"blocks":[
 {"h":"The numbers to carry","flow":["4 or more for sepsis-induced coagulopathy, 5 or more for overt DIC","D-dimer 4000 and 400 nanograms per millilitre","Platelets 50,000 for transfusion","Fibrinogen 1.5 g","INR 1.7","Tranexamic acid within 3 hours, 1 g and 1 g"]},
 {"h":"The one rule to remember","flow":["Treat the cause first","Laboratory numbers alone do not transfuse","Bleeding transfuses"]},
@@ -5208,12 +5208,12 @@ window.SUMMARIES = {
 {"t":"The workup","l":["Complete blood picture and reticulocyte count","Bilirubin, LDH and haptoglobin when retics are high","Coomb's test to exclude hemolytic anemia","Ferritin and transferrin saturation, creatinine and TSH"]},
 {"t":"The trigger","l":["Acute bleeding with instability, or inadequate oxygen delivery shown by high lactate or base deficit","Non-bleeding: 7.0 g/dL or below, target 7.0 to 9.0","One unit, then review the indication","Ceiling 9.0, and 10 in brain injury and acute coronary syndrome","Subarachnoid hemorrhage: individualized"]},
 {"t":"The stimulating agent","l":["Critically ill anemic, hemoglobin 10.0 to 12.0 g/dL or less, and/or trauma, no contraindication","40,000 IU subcutaneously once weekly with an iron supplement","Iron alone is not recommended except in that combination"]},
-{"t":"Figure 41-1, the tree","l":["Under 13 g/dL in men, under 12 in women","Low retics: microcytic iron workup, normocytic creatinine and CRP, macrocytic TSH","High retics: hemolysis workup, then occult blood for GIT bleeding"]},
+{"t":"the figure, the tree","l":["Under 13 g/dL in men, under 12 in women","Low retics: microcytic iron workup, normocytic creatinine and CRP, macrocytic TSH","High retics: hemolysis workup, then occult blood for GIT bleeding"]},
 {"t":"The table of two anemias","l":["Iron deficiency: low MCV, low MCH, high transferrin, low ferritin","Anemia of inflammation: normal MCV, normal MCH, low transferrin, high ferritin"]},
-{"t":"Figure 41-2, the bands","l":["Low bound starts, upper bound stops, interrupted bound is uncertainty","General intensive care 7 to 9, trauma 7 to 9","Brain injury 7 to 10, acute coronary syndrome 8 to 10"]},
-{"t":"Figure 41-2, the doses","l":["Epoetin alpha to darbepoetin alpha by the printed table, 6.25 to 200 micrograms","Epoetin alpha 300 IU/kg three times weekly or 600 IU/kg weekly","Iron deficit = weight × (target - actual Hb) × 2.4, plus 10 mg/kg for stores"]},
-{"t":"Figure 41-3, iron deficiency","l":["Ferritin under 30: IV iron","30 to 100 with transferrin under 20% and CRP over 5: IV iron, then add erythropoietin if no response","Over 100 with the same pattern: IV iron plus erythropoietin"]},
-{"t":"Figure 41-3, postoperative","l":["Deficiency: ferritin under 100, or under 300 with saturation under 20% or reticulocyte hemoglobin under 28 pg","Blood loss over 500 cc or over 2 hours: check hemoglobin and iron status","Mild 11 or above and moderate 8-11: IV iron and search for a cause","Severe under 8: IV iron if asymptomatic, transfusion if symptomatic"]}
+{"t":"the figure, the bands","l":["Low bound starts, upper bound stops, interrupted bound is uncertainty","General intensive care 7 to 9, trauma 7 to 9","Brain injury 7 to 10, acute coronary syndrome 8 to 10"]},
+{"t":"the figure, the doses","l":["Epoetin alpha to darbepoetin alpha by the printed table, 6.25 to 200 micrograms","Epoetin alpha 300 IU/kg three times weekly or 600 IU/kg weekly","Iron deficit = weight × (target - actual Hb) × 2.4, plus 10 mg/kg for stores"]},
+{"t":"the figure, iron deficiency","l":["Ferritin under 30: IV iron","30 to 100 with transferrin under 20% and CRP over 5: IV iron, then add erythropoietin if no response","Over 100 with the same pattern: IV iron plus erythropoietin"]},
+{"t":"the figure, postoperative","l":["Deficiency: ferritin under 100, or under 300 with saturation under 20% or reticulocyte hemoglobin under 28 pg","Blood loss over 500 cc or over 2 hours: check hemoglobin and iron status","Mild 11 or above and moderate 8-11: IV iron and search for a cause","Severe under 8: IV iron if asymptomatic, transfusion if symptomatic"]}
 ]},"blocks":[
 {"h":"The numbers to carry","flow":["Trigger 7.0, target 7.0 to 9.0, ceiling 9.0 and 10","Stimulating agent 40,000 IU weekly with iron","Ferritin 30 and 100, transferrin 20%, CRP 5","Iron deficit weight × deficit × 2.4 plus 10 mg/kg","Postoperative ferritin 100 and 300, hemoglobin 11, 10 and 8"]},
 {"h":"The one rule to remember","flow":["A stable non-bleeding patient waits at 7.0","One unit, then ask whether another is needed","An unstable bleeding patient is transfused on the clinical picture, not the number"]},
@@ -5223,17 +5223,17 @@ window.SUMMARIES = {
 "42": {"style":"flow","map":{"c":"Fluid therapy and electrolyte replacement protocol","b":[
 {"t":"The four definitions","l":["Crystalloids: small molecular weight solutes","Colloids: larger molecules, albumin and starch","Balanced: they do not significantly alter the homeostasis of the extracellular compartment","Osmolarity in mOsm per litre; tonicity has no units and cannot be measured"]},
 {"t":"Why osmolarity is not tonicity","l":["Osmolarity counts every solute, including dextrose that enters the cell","Tonicity counts only solutes that stay outside and are osmotically active"]},
-{"t":"Table 42-1, plasma and the isotonic group","l":["Normal plasma: Na 142, osmolarity 291","0.9% saline 154 and 308; Plasma-Lyte 148 with acetate 27","Ringer acetate with acetate 36.8; D5% 0.9% NS at 506","Isotonic bicarbonate at 514, made from 150 mL of 8.4% in 850 mL of D5%"]},
-{"t":"Table 42-1, hypotonic and hypertonic","l":["D5% 278; D5% 0.45% NS 406; 0.45% NaCl 154","0.18% saline in 4% dextrose 284","Hartmann's 278 and Lactated Ringer's 273, both with lactate","NaCl 3% at 1027"]},
+{"t":"the table, plasma and the isotonic group","l":["Normal plasma: Na 142, osmolarity 291","0.9% saline 154 and 308; Plasma-Lyte 148 with acetate 27","Ringer acetate with acetate 36.8; D5% 0.9% NS at 506","Isotonic bicarbonate at 514, made from 150 mL of 8.4% in 850 mL of D5%"]},
+{"t":"the table, hypotonic and hypertonic","l":["D5% 278; D5% 0.45% NS 406; 0.45% NaCl 154","0.18% saline in 4% dextrose 284","Hartmann's 278 and Lactated Ringer's 273, both with lactate","NaCl 3% at 1027"]},
 {"t":"Resuscitation fluid","l":["Crystalloids with sodium 130 to 154 mmol/l, 500 ml over 15 to 30 minutes","Sepsis: saline or balanced, never hydroxyethyl starches, albumin when lots of crystalloid is needed","Trauma: isotonic or balanced, avoid excessive 0.9% NaCl","Brain injury: normal saline, avoid hypotonic fluid and albumin","AKI with hypovolemia: albumin 20%","Burn: Lactated Ringer for Parkland","Acidosis: isotonic bicarbonate; alkalosis: normal saline"]},
 {"t":"Maintenance","l":["25-30 ml/kg/day of water","About 1 mmol/kg/day of potassium, sodium and chloride","50-100 g/day of glucose to limit starvation ketosis","D5% 0.2% NS with 40 mmol/l potassium, or two bags of 5% glucose to one of 0.9% saline"]},
 {"t":"Replacement","l":["Diarrhea, vomiting, fistula, polyuric phase of acute renal failure, sweating","Polyuria and sweating: more maintenance hypotonic fluid","Gastrointestinal losses rich in sodium chloride: balanced solution such as Lactated Ringer"]},
-{"t":"Table 42-2","l":["Gastric and small bowel: 0.45% NaCl with KCl 10 meq/L","Biliary: Ringer Lactate or acetate","Large bowel diarrhea: 0.45% NaCl with KCl 20 meq/L","Urine: 0.45% NaCl with KCl 10 meq/L"]},
+{"t":"the table","l":["Gastric and small bowel: 0.45% NaCl with KCl 10 meq/L","Biliary: Ringer Lactate or acetate","Large bowel diarrhea: 0.45% NaCl with KCl 20 meq/L","Urine: 0.45% NaCl with KCl 10 meq/L"]},
 {"t":"Who may enter the protocols","l":["Creatinine under 2 mg/dL and weight over 40 kg"]},
-{"t":"Potassium","l":["Normal 3.6-5.5; mild 3.0-3.5, moderate 2.5-3.0, severe under 2.5","Rate 10 mEq/h, maximum 20 with ECG, 40 in an emergency","Central 20 mEq/50 ml, peripheral 10 mEq/50 ml","Table 42-3: 40, 60, 80, 100 mEq by band"]},
-{"t":"Magnesium","l":["Normal 1.7-2.5; mild 1.5-1.9, moderate 1.0-1.5, severe under 1.0","No faster than 1 g over 30-60 minutes; 1 g/100 mL and 2 g/50 mL","1 mmol = 2 mEq = 24 mg elemental = 240 mg magnesium sulphate","Table 42-4: 1-2 g, 2-4 g, 4-8 g, and 1-2 g over 2-15 minutes if unstable"]},
-{"t":"Phosphate","l":["Normal 2.8-4.5; mild 2.0-2.5, moderate 1.0-2.0, severe under 1.0","Central 15 mmol/h, peripheral about 6.5 mmol/h","Potassium under 4: K-Phos; above 4: Na-Phos","Table 42-6: 15, 30 and 45 mmol","It can precipitate with calcium and cause hypocalcemia and arrhythmia"]},
-{"t":"Calcium","l":["Corrected calcium = measured total + 0.8 x (4 - albumin)","Mild 3.5-4.3 ionized and 8-8.5 total; moderate 2.5-3.4 and 7.5-8.0; severe under 2.5 and under 7.5","Chloride has three times the elemental calcium and goes centrally, 1 g over 10 minutes","Gluconate goes centrally or peripherally, 3 g over 10 minutes","Table 42-8: 2, 4, 6 and 8 g"]}
+{"t":"Potassium","l":["Normal 3.6-5.5; mild 3.0-3.5, moderate 2.5-3.0, severe under 2.5","Rate 10 mEq/h, maximum 20 with ECG, 40 in an emergency","Central 20 mEq/50 ml, peripheral 10 mEq/50 ml","the table: 40, 60, 80, 100 mEq by band"]},
+{"t":"Magnesium","l":["Normal 1.7-2.5; mild 1.5-1.9, moderate 1.0-1.5, severe under 1.0","No faster than 1 g over 30-60 minutes; 1 g/100 mL and 2 g/50 mL","1 mmol = 2 mEq = 24 mg elemental = 240 mg magnesium sulphate","the table: 1-2 g, 2-4 g, 4-8 g, and 1-2 g over 2-15 minutes if unstable"]},
+{"t":"Phosphate","l":["Normal 2.8-4.5; mild 2.0-2.5, moderate 1.0-2.0, severe under 1.0","Central 15 mmol/h, peripheral about 6.5 mmol/h","Potassium under 4: K-Phos; above 4: Na-Phos","the table: 15, 30 and 45 mmol","It can precipitate with calcium and cause hypocalcemia and arrhythmia"]},
+{"t":"Calcium","l":["Corrected calcium = measured total + 0.8 x (4 - albumin)","Mild 3.5-4.3 ionized and 8-8.5 total; moderate 2.5-3.4 and 7.5-8.0; severe under 2.5 and under 7.5","Chloride has three times the elemental calcium and goes centrally, 1 g over 10 minutes","Gluconate goes centrally or peripherally, 3 g over 10 minutes","the table: 2, 4, 6 and 8 g"]}
 ]},"blocks":[
 {"h":"The numbers to carry","flow":["Sodium 130-154 for resuscitation, bolus 500 ml over 15-30 minutes","Maintenance 25-30 ml/kg/day, 1 mmol/kg/day, 50-100 g glucose","Potassium 10, 20, 40 mEq/h and 20 or 10 mEq/50 ml","Magnesium 1 g over 30-60 minutes","Phosphate 15 mmol/h central","Calcium 2 g/hour, 1 g chloride or 3 g gluconate over 10 minutes"]},
 {"h":"The one rule to remember","flow":["Match the fluid to the loss and the patient","Numbers decide the dose, the line decides the concentration","Recheck time is part of every protocol"]},
@@ -5244,18 +5244,18 @@ window.SUMMARIES = {
   map: { c: "Sodium imbalance", b: [
     {t:"Four ways to describe the same low sodium", l:["By severity: mild 130 to 135, moderate 125 to 129, profound under 125", "By time: acute under 48 hours, chronic 48 hours or more; unclassifiable counts as chronic unless clinical or anamnestic evidence says otherwise", "By symptoms: moderately severe is any biochemical degree with nausea without vomiting, confusion or headache; severe is any biochemical degree with vomiting, cardiorespiratory distress, seizures or coma with a Glasgow coma scale of 8 or less", "By etiology: non-hypotonic at a measured osmolality of 275 or more, hypotonic under 275"]},
     {t:"Diagnosis in three steps", l:["Serum osmolality splits non-hypotonic from hypotonic at 275", "Urine osmolality under 100 means low sodium intake or polydipsia; over 100 means measure urinary sodium", "Urinary sodium under 30 means ADH is appropriately secreted: hypovolemia from vomiting or diarrhea, hypervolemia from liver failure, heart failure or nephrotic syndrome", "Urinary sodium of 30 or more means check volume status: hypovolemia with diuretics, salt losing nephropathy or cerebral losing nephropathy; euvolemia with thyroid dysfunction, corticosteroid deficiency or SIADH"]},
-    {t:"Table 43-1, the criteria for SIADH", l:["Essential: effective osmolality under 275, urine osmolality over 100, clinical euvolemia, urine sodium over 30 on normal salt and water, no adrenal, thyroid, pituitary or renal insufficiency, no recent diuretics", "Supplemental: uric acid under 0.24 mmol/L, urea under 3.6, failure to correct after 0.9% saline, fractional sodium excretion over 0.5%, fractional urea excretion over 55%, fractional uric acid excretion over 12%, correction by fluid restriction"]},
-    {t:"Table 43-2, SIADH against cerebral salt wasting", l:["Urea normal to low against normal to high; uric acid low in both", "Urine volume normal to low against normal to high", "Blood pressure normal against normal with orthostatic hypotension; central venous pressure normal against low"]},
+    {t:"the table, the criteria for SIADH", l:["Essential: effective osmolality under 275, urine osmolality over 100, clinical euvolemia, urine sodium over 30 on normal salt and water, no adrenal, thyroid, pituitary or renal insufficiency, no recent diuretics", "Supplemental: uric acid under 0.24 mmol/L, urea under 3.6, failure to correct after 0.9% saline, fractional sodium excretion over 0.5%, fractional urea excretion over 55%, fractional uric acid excretion over 12%, correction by fluid restriction"]},
+    {t:"the table, SIADH against cerebral salt wasting", l:["Urea normal to low against normal to high; uric acid low in both", "Urine volume normal to low against normal to high", "Blood pressure normal against normal with orthostatic hypotension; central venous pressure normal against low"]},
     {t:"Non-hypotonic hyponatremia and glucose", l:["It does not cause brain edema, and it is managed differently", "Excess effective osmoles pull water out of the cells, giving dilutional hyponatremia with no edema risk", "Corrected sodium equals the measured sodium plus 2.4 times the glucose in mg/dL minus 100, divided by 100", "Tonicity equals twice the sodium plus the glucose in mmol/L; keep the glucose fall under 50 to 70 mg/dL and the tonicity fall under 3 to 8 mOsm/L per hour"]},
     {t:"Severe symptoms, the protocol", l:["Two boluses of 3% saline over 20 minutes each, to raise the sodium by 5 mmol/L", "If symptoms improve: stop the hypertonic saline, run 0.9% saline at a lower rate until the workup is complete, check sodium at 6, 12 and every 24 hours", "If they do not improve: continue 3% to raise the sodium by 1 mmol/L per hour, predict with Adrogue-Madias, check sodium every 4 hours", "Stop when symptoms improve, when sodium has risen by 10 mmol, or when it reaches 130; the ceiling is 10 mmol in the first 24 hours and 8 more in each 24 hours until 130"]},
     {t:"Moderately severe symptoms, the protocol", l:["One bolus of 3% saline over 20 minutes, to raise the sodium by 5 mmol/L", "Check sodium at 1, 6 and 12 hours", "Same ceiling: 10 mmol in the first 24 hours, 8 more in each 24 hours until 130"]},
-    {t:"Table 43-3, the calculator", l:["Total body water from weight: 0.6 of body weight for a man under 65, 0.5 for a man over 65 or a woman under 65, 0.45 for a woman over 65", "Maximum infusion rates of 0.9% saline and 3% saline for a rise of 0.5 or 1 mEq/L per hour", "Initially cap 3% at 75 mL per hour for 0.5 and 150 mL per hour for 1", "Deficit: total body water times the goal minus the current sodium, divided by the fluid sodium per litre, times 1000"]},
+    {t:"the table, the calculator", l:["Total body water from weight: 0.6 of body weight for a man under 65, 0.5 for a man over 65 or a woman under 65, 0.45 for a woman over 65", "Maximum infusion rates of 0.9% saline and 3% saline for a rise of 0.5 or 1 mEq/L per hour", "Initially cap 3% at 75 mL per hour for 0.5 and 150 mL per hour for 1", "Deficit: total body water times the goal minus the current sodium, divided by the fluid sodium per litre, times 1000"]},
     {t:"Non-symptomatic hyponatremia by volume", l:["Acute asymptomatic: stop the provoking medication and fluids, and if the drop is over 10 mmol infuse 150 ml of saline over 20 minutes, then check sodium after 4 hours", "Chronic asymptomatic: no more than 10 mmol in the first 24 hours, 8 more in each 24 hours after", "Hypovolemic: 0.9% saline or balanced crystalloid at 0.5 to 1.0 ml/kg per hour, and hemodynamic instability overrides the risk of a fast rise", "Hypervolemic: fluid restriction, loop diuretics, cause-specific treatment, dialysis or ultrafiltration if refractory", "Euvolemic: fluid restriction, urea 0.2 to 0.5 g/kg, low dose loop diuretics with oral sodium chloride; vaptans and demeclocycline are controversial"]},
-    {t:"Overcorrection and osmotic demyelination", l:["Risk rises above 10 mmol in the first 24 hours and 18 mmol in 48 hours, and is greater under 120 mmol/L and beyond 48 hours", "Central pontine myelinolysis: quadriparesis, ataxia, nystagmus, dysarthria, ophthalmoplegia, dysphagia, pseudobulbar palsy, locked-in syndrome", "Extra-pontine, mainly cerebellar: extrapyramidal syndrome, dystonia, choreoathetosis, myoclonus, opsoclonus, akinetic-rigid state, akinetic mutism, emotional lability", "Table 43-5: stop the active treatment, give 10 ml/kg of electrolyte-free water over 1 hour under strict urine and balance monitoring, add intravenous desmopressin 2 micrograms, not repeated within 8 hours"]},
+    {t:"Overcorrection and osmotic demyelination", l:["Risk rises above 10 mmol in the first 24 hours and 18 mmol in 48 hours, and is greater under 120 mmol/L and beyond 48 hours", "Central pontine myelinolysis: quadriparesis, ataxia, nystagmus, dysarthria, ophthalmoplegia, dysphagia, pseudobulbar palsy, locked-in syndrome", "Extra-pontine, mainly cerebellar: extrapyramidal syndrome, dystonia, choreoathetosis, myoclonus, opsoclonus, akinetic-rigid state, akinetic mutism, emotional lability", "the table: stop the active treatment, give 10 ml/kg of electrolyte-free water over 1 hour under strict urine and balance monitoring, add intravenous desmopressin 2 micrograms, not repeated within 8 hours"]},
     {t:"Hypernatremia, the definition and causes", l:["Serum sodium above 145 mmol/L, typically developing during ICU admission from inadequate free water, and untreated it is a hallmark of low-quality ICU care", "Three categories: water and solute deficit, pure water deficit, solute gain", "The most important cause in the critically ill is inadequate water intake", "The differential depends on assessing extracellular fluid with and without urinary sodium and potassium"]},
     {t:"Hypernatremia, the management", l:["In hypotension, restore intravascular volume with isotonic saline before any free water", "Water deficit equals total body water times the corrected sodium divided by the target sodium, minus 1", "Electrolyte free water equals the urinary volume times 1 minus the urinary sodium plus potassium divided by the serum sodium", "Replace the deficit plus the daily requirement plus ongoing losses at no more than 0.5 mEq/L per hour, to 10 to 12 mEq per day"]},
-    {t:"Figure 43-4, the three columns", l:["Water and solute deficit: renal loss with loop or osmotic diuretics, post-obstruction, acute and chronic kidney; extra-renal loss with fever, exercise, GI loss, burn", "Pure water deficit: central or nephrogenic diabetes insipidus; low water intake, fever, mechanical ventilation", "Solute gain: hypertonic saline, sodium bicarbonate, mechanical ventilation, correction of water loss with 0.9% saline", "Treatment: restore volume if hypoperfused, restore the deficit, treat the cause; water orally, D5% or 0.45% saline; no more than 12 mmol per day"]},
-    {t:"Table 43-6, the worked example", l:["A 50 year old man of 70 kg, sodium 150, glucose 300 mg/dL, urine 2000 ml in 24 hours, urinary sodium and potassium 40", "Corrected sodium 150 plus 2.4 times 2, which is 157", "Free water deficit 42 times 157 over 145 minus 1, which is 3.47 litres", "Daily requirement 2000 times 1 minus 40 over 157, which is 1.5 litres; total 5 litres, as oral water or D5%"]},
+    {t:"the figure, the three columns", l:["Water and solute deficit: renal loss with loop or osmotic diuretics, post-obstruction, acute and chronic kidney; extra-renal loss with fever, exercise, GI loss, burn", "Pure water deficit: central or nephrogenic diabetes insipidus; low water intake, fever, mechanical ventilation", "Solute gain: hypertonic saline, sodium bicarbonate, mechanical ventilation, correction of water loss with 0.9% saline", "Treatment: restore volume if hypoperfused, restore the deficit, treat the cause; water orally, D5% or 0.45% saline; no more than 12 mmol per day"]},
+    {t:"the table, the worked example", l:["A 50 year old man of 70 kg, sodium 150, glucose 300 mg/dL, urine 2000 ml in 24 hours, urinary sodium and potassium 40", "Corrected sodium 150 plus 2.4 times 2, which is 157", "Free water deficit 42 times 157 over 145 minus 1, which is 3.47 litres", "Daily requirement 2000 times 1 minus 40 over 157, which is 1.5 litres; total 5 litres, as oral water or D5%"]},
     {t:"Diabetes insipidus, the two types", l:["Central: DDAVP orally, intranasally, subcutaneously or intravenously; ten micrograms by nasal insufflation or 4 micrograms subcutaneously or intravenously in adults", "Nephrogenic: correct the cause and stop the offending agent such as lithium, low solute diet, thiazide diuretics, DDAVP with NSAIDs"]}
   ] },
   blocks: [
@@ -5266,17 +5266,17 @@ window.SUMMARIES = {
   ] },
 "44": {"style":"flow","map":{"c":"High K, Ca, PO4 serum level","b":[
 {"t":"Hyperkalemia and its two mechanisms","l":["Plasma potassium above 5.5 mmol/L; severe above 6.5", "Two mechanism groups: causes that increase extracellular potassium, and causes that decrease potassium elimination"]},
-{"t":"Table 44-1, the increasing column","l":["Tissue injury: hemolysis, rhabdomyolysis, tumor lysis syndrome", "Shift out of the cell: mineral acidosis, succinylcholine", "Inability to enter the myocyte: diabetes, hyperglycemia, hypertonicity, B2-receptor antagonists, aldosterone blockers, cardiac glycosides", "High acute iatrogenic load: dietary intake, blood transfusion, error of injection"]},
-{"t":"Table 44-1, the elimination column","l":["AKI, hypovolemia, sepsis, acidosis treatment", "RAAS inhibitor, calcineurin inhibitor, cardiac glycosides"]},
+{"t":"the table, the increasing column","l":["Tissue injury: hemolysis, rhabdomyolysis, tumor lysis syndrome", "Shift out of the cell: mineral acidosis, succinylcholine", "Inability to enter the myocyte: diabetes, hyperglycemia, hypertonicity, B2-receptor antagonists, aldosterone blockers, cardiac glycosides", "High acute iatrogenic load: dietary intake, blood transfusion, error of injection"]},
+{"t":"the table, the elimination column","l":["AKI, hypovolemia, sepsis, acidosis treatment", "RAAS inhibitor, calcineurin inhibitor, cardiac glycosides"]},
 {"t":"The rule that picks the route","l":["ECG changes present: drugs acting on membrane stabilizers and intracellular shift", "No ECG changes: interventions that enhance potassium excretion"]},
-{"t":"Figure 44-1, bands and ECG","l":["Mild 5.5-5.9, moderate 6-6.4, severe 6.5 and above", "At 6 mmol/L a tented T wave, at 7 loss of the P wave, at 8 a wide QRS, above 8 a sine wave"]},
+{"t":"the figure, bands and ECG","l":["Mild 5.5-5.9, moderate 6-6.4, severe 6.5 and above", "At 6 mmol/L a tented T wave, at 7 loss of the P wave, at 8 a wide QRS, above 8 a sine wave"]},
 {"t":"Protect the heart","l":["Calcium chloride 10 ml or calcium gluconate 30 ml intravenously over 5-10 minutes", "Hypertonic saline 3% 50 ml over 5 minutes"]},
 {"t":"Shift potassium into the cell","l":["Nebulized salbutamol 10 mg", "Rapid insulin 5-10 units with 100 ml of D25% over 30 minutes", "NaHCO3 8.4% 100 ml intravenously"]},
 {"t":"Remove potassium from the body","l":["Furosemide 0.2-0.4 mg/kg without AKI and 1-1.5 mg/kg with AKI; intravenous loop diuretics when hypervolemic and making urine", "IHD blood flow 250 ml/min with dialysate 500 ml/min; CRRT ultrafiltration 45 ml/kg/hr then 25", "Gut: sodium zirconium cyclosilicate 10 g, sodium polystyrene sulfonate 15-60 g, patiromer 8.4-25.2 g", "Treat the cause and prevent recurrence"]},
 {"t":"Hypercalcemia and the albumin correction","l":["Total calcium above 10.5 mg/dL, or ionized above 5.6 mg/dL or 1.4 mmol/L", "Corrected calcium equals 4.0 minus the albumin in g/dL, times 0.8, plus the measured calcium"]},
-{"t":"Table 44-2, the two cause groups","l":["Parathyroid-dependent: primary hyperparathyroidism with adenoma, hyperplasia or rare carcinoma; tertiary hyperparathyroidism; familial hypocalciuric hypercalcemia; lithium", "Parathyroid-independent: malignancy through local osteolytic osteolysis or humoral parathyroid hormone-related protein and 1.25 dihydroxyvitamin D; granulomatous disease; hyperthyroidism; adrenal insufficiency; thiazide, vitamin D, calcium, vitamin A and teriparatide; immobilization"]},
-{"t":"Table 44-3, stones, bones, moans, groans","l":["Stones: nephrolithiasis, diabetes insipidus, polyuria, polydipsia", "Bones: bone pain, arthritis, osteoporosis", "Abdominal moans: nausea, vomiting, anorexia, constipation, abdominal pain", "Psychic groans: impaired memory, confusion, muscle weakness; and cardiovascular: shortened QT, bradycardia, bundle branch block"]},
-{"t":"Figure 44-3, the PTH branch","l":["Low PTH: malignancy work-up, with PTHrP in lung cancer, alkaline phosphatase in breast cancer, myeloma screen, calcitriol in lymphoma; if negative, TSH, T4, cortisol and insulin-like growth factor-1", "High PTH: 24 hour urinary calcium, low for familial hypocalciuric hypercalcemia and high for primary or tertiary hyperparathyroidism"]},
+{"t":"the table, the two cause groups","l":["Parathyroid-dependent: primary hyperparathyroidism with adenoma, hyperplasia or rare carcinoma; tertiary hyperparathyroidism; familial hypocalciuric hypercalcemia; lithium", "Parathyroid-independent: malignancy through local osteolytic osteolysis or humoral parathyroid hormone-related protein and 1.25 dihydroxyvitamin D; granulomatous disease; hyperthyroidism; adrenal insufficiency; thiazide, vitamin D, calcium, vitamin A and teriparatide; immobilization"]},
+{"t":"the table, stones, bones, moans, groans","l":["Stones: nephrolithiasis, diabetes insipidus, polyuria, polydipsia", "Bones: bone pain, arthritis, osteoporosis", "Abdominal moans: nausea, vomiting, anorexia, constipation, abdominal pain", "Psychic groans: impaired memory, confusion, muscle weakness; and cardiovascular: shortened QT, bradycardia, bundle branch block"]},
+{"t":"the figure, the PTH branch","l":["Low PTH: malignancy work-up, with PTHrP in lung cancer, alkaline phosphatase in breast cancer, myeloma screen, calcitriol in lymphoma; if negative, TSH, T4, cortisol and insulin-like growth factor-1", "High PTH: 24 hour urinary calcium, low for familial hypocalciuric hypercalcemia and high for primary or tertiary hyperparathyroidism"]},
 {"t":"Treatment of hypercalcemia, in order","l":["Isotonic saline 1-2 litres over an hour, then about 4-6 litres a day", "Furosemide 20-40 mg every 2 hours after dehydration is corrected, expecting a fall of 0.25-0.75 mmol/L in 24 hours", "Phosphate by mouth under 3 mg/dL and intravenously under 1.5 mg/dL", "Then a bisphosphonate, then calcitonin, and steroids for vitamin D toxicity, myeloma, lymphoma or granulomatous disease"]},
 {"t":"The calcium lowering drugs","l":["Zoledronate 4 mg in 50 ml over 5-15 minutes, effect in 2 days, median 33 days, not repeated within 7 days", "Pamidronate 60-90 mg in 50-200 ml, maximum effect in 2-4 days, median 2-4 weeks, not repeated within 7 days", "Calcitonin 4-8 IU/kg every 12 hours, additive with a bisphosphonate, at most 0.3-0.5 mmol/L, tachyphylaxis in 2-3 days", "Hydrocortisone 200-300 mg for 3-5 days or prednisone 60 mg a day for 10 days; dialysis at 4.5-5.0 mmol/L with symptoms, heart failure or renal insufficiency"]},
 {"t":"Hyperphosphatemia","l":["Significant above 1.6 mmol/L, which is 5 mg/dL", "Pseudohyperphosphatemia: myeloma, Waldenstrom, monoclonal gammopathy, extreme hypertriglyceridemia, in vitro hemolysis, hyperbilirubinemia", "Massive acute load: rhabdomyolysis, tumour lysis, leukemias, hemolysis, malignant hyperthermia, ischemic bowel, lactic acidosis, ketoacidosis, hyperglycemia, vitamin D, phosphate salts", "Renal failure with GFR under 20-25: hypoparathyroidism, pseudohypoparathyroidism, vitamin D, acromegaly, thyrotoxicosis, steroid withdrawal, tumoral calcinosis, bisphosphonates, magnesium deficiency", "Treatment: saline, a diuretic with acetazolamide, stop the offending drug, dextrose insulin to shift, and dialysis if life threatening"]}
@@ -5284,35 +5284,35 @@ window.SUMMARIES = {
 {"h":"The numbers to carry","flow":["Potassium 5.5 defines it and 6.5 makes it severe; 6, 7, 8 and above 8 are the ECG steps", "Calcium 10.5 mg/dL total, 5.6 mg/dL or 1.4 mmol/L ionized", "Phosphate 1.6 mmol/L or 5 mg/dL"]},
 {"h":"The order in hyperkalemia","flow":["Look at the ECG first", "Stabilize the membrane, then shift, then remove", "Treat the cause so it does not come back"]},
 {"h":"The order in hypercalcemia","flow":["Volume first with saline", "Then furosemide once dehydration is corrected", "Then a bisphosphonate, with calcitonin while you wait and steroids only for the steroid responsive causes"]},
-{"h":"The two traps","flow":["A normal total calcium with a low albumin can still be hypercalcemia, so correct it", "A high phosphate can be a laboratory artifact, so read Table 44-4 before treating"]}
+{"h":"The two traps","flow":["A normal total calcium with a low albumin can still be hypercalcemia, so correct it", "A high phosphate can be a laboratory artifact, so read the table before treating"]}
 ]},
-"47": {"style": "flow", "map": {"c": "Atrial fibrillation", "b": [{"t": "The five patterns", "l": ["First diagnosed: never diagnosed before, whatever the duration or symptoms", "Paroxysmal: terminates spontaneously or with intervention within 7 days", "Persistent: continuous beyond 7 days", "Long-standing persistent: continuous beyond 12 months", "Permanent: patient and clinician decide to stop restoring sinus rhythm"]}, {"t": "How it presents", "l": ["Asymptomatic: found on a 12 lead ECG", "Symptomatic: palpitation, dyspnea, fatigue, chest tightness, poor effort tolerance, disordered sleep", "Unstable: hypotension, heart failure, pulmonary edema, myocardial ischemia"]}, {"t": "The evaluation", "l": ["History and examination to date the first discovery", "ECG: confirm rhythm, LVH, prior MI, pre-excitation", "Transthoracic echo: atrial size, ventricular size and function, RV pressure, LA thrombus, pericardium", "Blood: thyroid, renal and hepatic function"]}, {"t": "Table 47-1, the two scores", "l": ["CHA2DS2-VASc: age 75 or more 2, age 65-74 1, heart failure 1, stroke or TIA 2, hypertension 1, vascular disease 1, female 1", "HAS-BLED: hypertension, abnormal liver or renal function, stroke or TIA, bleeding history, labile INR, age over 65, drugs or alcohol", "Bands: 0 in men or 1 in women no anticoagulation; 1 in men or 2 in women may be considered; 2 in men or 3 in women recommended"]}, {"t": "The bleeding rule", "l": ["HAS-BLED 3 or more is high bleeding risk", "High bleeding risk does not withhold anticoagulation", "The score modifies the dose with concomitant antiplatelet therapy"]}, {"t": "The two pathways", "l": ["Rate control is a heart rate under 110 b/min", "Rhythm control is restoration of normal sinus rhythm", "The choice depends on symptoms and quality of life", "Rhythm control for the unstable patient and for symptoms that reduce quality of life"]}, {"t": "Figure 47-1, the tree", "l": ["Unstable: emergent cardioversion", "Stable: symptoms decide, and palpitation, dyspnea, fatigue, chest pain, dizziness or syncope go to rhythm control", "Rhythm control: electrical or pharmacological, EF under 40% amiodarone, EF 40% or more propafenone or flecainide, sotalol for maintenance", "Rate control: unstable amiodarone and digoxin, EF under 40% beta blocker amiodarone digoxin, EF over 40% beta blocker calcium blocker digoxin, COPD calcium blocker amiodarone digoxin"]}, {"t": "Electrical cardioversion", "l": ["Indications: instability with AF or flutter, failed drugs with ongoing ischemia or heart failure, selected persistent AF", "Anteroposterior paddles are more effective than anterolateral", "AF 120-150 joules biphasic, atrial flutter 70-120 joules", "Pre-treat with amiodarone, flecainide or propafenone to improve success"]}, {"t": "Pharmacological cardioversion and Table 47-2", "l": ["Only in a stable patient, after the thromboembolic risk is considered", "Flecainide and propafenone when there is no structural heart disease, and not in atrial flutter", "Vernakalant and amiodarone in mild heart failure class I or II", "Only IV amiodarone with LVEF under 40% or significant aortic stenosis", "Amiodarone 5-7 mg/kg over 1-2 h then 50 mg/hr to 1.2 g in 24 h; ibutilide 1 mg over 10 min, not with a prolonged QT"]}, {"t": "Maintaining sinus rhythm", "l": ["Amiodarone for long term rhythm control in all AF patients", "Flecainide or propafenone with a normal LV and no structural disease", "Sotalol may be considered with a normal LV"]}, {"t": "Rate control by patient group", "l": ["LVEF 40% or more: beta blocker, diltiazem or verapamil first choice", "EF under 40%: beta blocker and/or digoxin", "Severe asthma or COPD: diltiazem, verapamil and/or digoxin", "Unstable or severely depressed LVEF: intravenous amiodarone for acute control"]}, {"t": "Table 47-3 and the pre-excitation trap", "l": ["Verapamil 2.5-10 mg over 5 min then 40 mg b.i.d. to 480 mg; contraindicated in heart failure with reduced EF", "Diltiazem 0.25 mg/kg over 5 min then 5-15 mg/h, oral 60 mg t.i.d. to 360 mg", "Digoxin 0.5 mg bolus or 0.75-1.5 mg in 24 h, then 0.0625-0.25 mg daily; check renal function", "Amiodarone 300 mg in 250 mL of 5% dextrose over 30-60 min, then 900-1200 mg over 24 h", "Pre-excitation: no digoxin, no non-dihydropyridine calcium channel antagonist, no beta blocker, no intravenous amiodarone"]}, {"t": "Stroke prevention without cardioversion", "l": ["Mechanical valve or moderate to severe mitral stenosis: vitamin K antagonist", "New oral anticoagulant preferred over a vitamin K antagonist", "Target INR 2.0-3.0 if a vitamin K antagonist is used", "Antiplatelet monotherapy is not recommended at any stroke risk"]}, {"t": "Anticoagulation around cardioversion", "l": ["Unstable: emergency synchronized cardioversion", "Stable on therapeutic anticoagulation: immediate or elective", "Stable not anticoagulated: 3 weeks of therapeutic anticoagulation or a transesophageal echocardiogram", "High risk: duration over 48 hours or unknown, prosthetic valve, moderate to severe mitral stenosis, prior thromboembolism", "After cardioversion: 4 weeks, or omitted if 24 hours or less with a score of 0 in men or 1 in women"]}, {"t": "Figure 47-3, the special populations", "l": ["ACS with PCI: triple therapy 1 month or less, then dual therapy up to 12 months", "Chronic coronary syndrome with PCI: dual therapy up to 6 months; medically treated ACS up to 6 months", "High bleeding risk: rivaroxaban 15 mg, dabigatran 110 mg twice daily", "Stroke: start at 48 hours for TIA or mild, 5-7 days moderate, 10-14 days severe", "Intracerebral hemorrhage: modify risks, then start after 2-4 weeks"]}]}, "blocks": [{"h": "The four decisions", "flow": ["What is the stroke risk, which decides whether to anticoagulate at all", "What is the bleeding risk, which modifies the dose but never removes the indication", "Are there symptoms that reduce the quality of life, which chooses rhythm control", "How long has the AF lasted, which decides what must happen before cardioversion"]}, {"h": "Restoring the rhythm", "flow": ["Unstable: emergent synchronized cardioversion at 120-150 joules for AF and 70-120 for flutter", "Stable: prepare the patient first, 3 weeks of anticoagulation or a transesophageal echocardiogram", "Pharmacological cardioversion only when stable, and the left ventricle chooses the drug", "Maintain with amiodarone in everyone, or flecainide, propafenone or sotalol with a normal left ventricle"]}, {"h": "Controlling the rate", "flow": ["Target a rate under 110 beats per minute", "Beta blocker, diltiazem or verapamil when the ejection fraction is 40% or more", "Beta blocker and/or digoxin when the ejection fraction is under 40%", "Never digoxin, a non-dihydropyridine calcium channel antagonist, a beta blocker or intravenous amiodarone in pre-excited AF"]}, {"h": "Preventing the stroke", "flow": ["A mechanical valve or moderate to severe mitral stenosis means a vitamin K antagonist with an INR of 2.0-3.0", "Everyone else eligible takes a new oral anticoagulant in preference", "The score sets the band, and the bleeding score sets the dose", "Aspirin alone is never the answer, and after a stroke the timing is graded by severity"]}]},
-"46": {"style": "flow", "map": {"c": "Tachyarrhythmia and bradyarrhythmia", "b": [{"t": "The definitions", "l": ["Tachyarrhythmia: heart rate above 100 /min", "Narrow complex: QRS < 0.12 sec", "Wide complex: QRS 0.12 sec or more", "Bradyarrhythmia: heart rate below 60 beats/min"]}, {"t": "The unstable list", "l": ["Hypotension, syncope, light-headedness", "Heart failure, shock", "Myocardial infarction, pulmonary edema", "Any one of them makes the tachycardia unstable"]}, {"t": "Figure 46-1, the regular ones", "l": ["Sinus tachycardia: SA node, constant P wave positive in lead II", "Atrial tachycardia: ectopic atrial focus, retrograde P in lead II", "AVNRT: P hidden in the QRS or after it", "AVRT: orthodromic narrow without a delta wave, antidromic wide with one", "Atrial flutter: single re-entry, saw tooth F waves"]}, {"t": "Figure 46-1, the irregular ones", "l": ["Atrial fibrillation: multiple re-entry, no P wave, fibrillatory f waves, total irregularity", "Multifocal atrial tachycardia: several foci, P morphology varies beat to beat", "Flutter with variable block is irregular too"]}, {"t": "Figure 46-2, the narrow tree", "l": ["QRS under 120 ms, then regular or irregular", "Regular with P visible and atrial rate above ventricular rate: atrial tachycardia or flutter", "Short RP under 70 ms: AVNRT or atrial tachycardia; over 70 ms: AVRT or atypical AVNRT", "Long RP with a retrograde P: atrial tachycardia, AVRT, atypical AVNRT; positive P: sinus tachycardia"]}, {"t": "Figure 46-3, three calls for VT", "l": ["Concordance: monophasic, same polarity in all precordial leads", "AV dissociation: fusion or capture beats", "QRS in V1 and V6 not fitting LBBB or RBBB", "Consistent with LBBB or RBBB argues for SVT"]}, {"t": "Figure 46-4, the unstable branch", "l": ["ABCDE: oxygen if SpO2 under 94%, monitor, treat reversible causes", "Synchronized shock up to 3 attempts", "Amiodarone 300 mg IV over 10-20 min or procainamide 10-15 mg/kg over 20 min", "Then repeat the synchronized shock"]}, {"t": "Figure 46-4, stable narrow regular", "l": ["Vagal manoeuvre, then adenosine 6 mg, 12 mg, 18 mg rapid IV bolus", "If it fails: broad QRS amiodarone 300 mg over 20 min or procainamide 10-15 mg/kg over 20 min", "Narrow QRS: verapamil, diltiazem or a beta blocker", "If it fails: synchronized shock up to 3 attempts"]}, {"t": "Figure 46-4, the other two stable sides", "l": ["Narrow irregular is probable AF: rate control with a beta blocker or diltiazem", "Digoxin or amiodarone when there is heart failure", "Broad irregular: treat as narrow if AF with bundle branch block", "2 g MgSO4 over 10 min for torsades de pointes"]}, {"t": "Table 46-1, the energies", "l": ["Narrow regular 50-100 J", "Narrow irregular 120-200 J biphasic or 200 J monophasic", "Wide regular 100 J", "Wide irregular: defibrillation, not synchronized"]}, {"t": "Table 46-1, the drugs", "l": ["Verapamil 5-10 mg over 2 min then 10 mg; diltiazem 0.25 then 0.35 mg/kg", "Metoprolol 2.5-5 mg then 5 mg every 5 min to 15 mg", "Procainamide 20-50 mg/min to 17 mg/kg, stop at QRS over 70 ms; amiodarone 150 mg every 10 min to 2.2 g in 24 h", "Sotalol 100 mg over 5 min, avoid with a prolonged QT; DC cardioversion when drugs fail"]}, {"t": "Bradyarrhythmia and its types", "l": ["Sinus rhythm: upright P in I, II, aVF, inverted in aVR", "Sick sinus syndrome: sinus bradycardia, sinus arrest, tachy-brady", "First degree: PR prolongation, rarely symptomatic", "Second degree type 1: progressive PR then a dropped beat; type 2: fixed PR with a dropped beat", "Third degree: atrioventricular dissociation"]}, {"t": "Slow AF and the bedside questions", "l": ["Slow AF: irregular RR interval without a recognizable P wave", "History: fever or travel, chest pain, cold intolerance and weight gain", "Headache, AMS, trauma, abdominal pain and distension, medication changes", "Examination: perfusion, fistula or dialysis catheter, existing device for malfunction"]}, {"t": "Figure 46-5, the slow algorithm", "l": ["Heart rate under 50, then ABCDE", "Life threatening features: atropine 0.5 mg, repeat every 3-5 min to 3 mg", "If ineffective: transcutaneous pacing, dopamine 2-20 µg/kg/min, or epinephrine 2-10 µg/min", "Hs and Ts: hypovolemia, hypoxia, acidosis, hypoglycemia, hyperkalemia, hypothermia, tension pneumothorax, tamponade, toxins, pulmonary and cardiac thrombosis"]}]}, "blocks": [{"h": "The two cuts that decide everything", "flow": ["The QRS width says where the rhythm comes from: under 0.12 sec narrow, 0.12 sec or more wide", "The patient says whether it is stable: hypotension, syncope, light-headedness, heart failure, shock, myocardial infarction or pulmonary edema", "Width chooses the drug, stability chooses the shock"]}, {"h": "Reading the strip", "flow": ["Rate first, then QRS width, then regularity, then the P wave", "Regular narrow with a P wave: sinus or atrial tachycardia, flutter", "Narrow with no P wave: AF if irregular, AVNRT or AVRT if regular", "Wide: concordance, AV dissociation, or a morphology that fits neither bundle branch means VT"]}, {"h": "Treating the fast rhythm", "flow": ["Unstable: synchronized shock, up to 3 attempts, then amiodarone or procainamide, then shock again", "Stable narrow regular: vagal manoeuvre, adenosine 6 then 12 then 18 mg", "Then the agents by width, and cardioversion when they fail", "Narrow irregular: rate control, with digoxin or amiodarone in heart failure", "Wide irregular: defibrillate, and magnesium for torsades"]}, {"h": "Treating the slow rhythm", "flow": ["Rate under 60 by definition, and the algorithm enters at 50", "ABC and oxygen, then atropine 0.5 mg every 3-5 min to 3 mg", "Then pacing, dopamine 2-20 µg/kg/min, or epinephrine 2-10 µg/min", "Look for the Hs and Ts, and treat the toxin with its antidote"]}]},
+"47": {"style": "flow", "map": {"c": "Atrial fibrillation", "b": [{"t": "The five patterns", "l": ["First diagnosed: never diagnosed before, whatever the duration or symptoms", "Paroxysmal: terminates spontaneously or with intervention within 7 days", "Persistent: continuous beyond 7 days", "Long-standing persistent: continuous beyond 12 months", "Permanent: patient and clinician decide to stop restoring sinus rhythm"]}, {"t": "How it presents", "l": ["Asymptomatic: found on a 12 lead ECG", "Symptomatic: palpitation, dyspnea, fatigue, chest tightness, poor effort tolerance, disordered sleep", "Unstable: hypotension, heart failure, pulmonary edema, myocardial ischemia"]}, {"t": "The evaluation", "l": ["History and examination to date the first discovery", "ECG: confirm rhythm, LVH, prior MI, pre-excitation", "Transthoracic echo: atrial size, ventricular size and function, RV pressure, LA thrombus, pericardium", "Blood: thyroid, renal and hepatic function"]}, {"t": "the table, the two scores", "l": ["CHA2DS2-VASc: age 75 or more 2, age 65-74 1, heart failure 1, stroke or TIA 2, hypertension 1, vascular disease 1, female 1", "HAS-BLED: hypertension, abnormal liver or renal function, stroke or TIA, bleeding history, labile INR, age over 65, drugs or alcohol", "Bands: 0 in men or 1 in women no anticoagulation; 1 in men or 2 in women may be considered; 2 in men or 3 in women recommended"]}, {"t": "The bleeding rule", "l": ["HAS-BLED 3 or more is high bleeding risk", "High bleeding risk does not withhold anticoagulation", "The score modifies the dose with concomitant antiplatelet therapy"]}, {"t": "The two pathways", "l": ["Rate control is a heart rate under 110 b/min", "Rhythm control is restoration of normal sinus rhythm", "The choice depends on symptoms and quality of life", "Rhythm control for the unstable patient and for symptoms that reduce quality of life"]}, {"t": "the figure, the tree", "l": ["Unstable: emergent cardioversion", "Stable: symptoms decide, and palpitation, dyspnea, fatigue, chest pain, dizziness or syncope go to rhythm control", "Rhythm control: electrical or pharmacological, EF under 40% amiodarone, EF 40% or more propafenone or flecainide, sotalol for maintenance", "Rate control: unstable amiodarone and digoxin, EF under 40% beta blocker amiodarone digoxin, EF over 40% beta blocker calcium blocker digoxin, COPD calcium blocker amiodarone digoxin"]}, {"t": "Electrical cardioversion", "l": ["Indications: instability with AF or flutter, failed drugs with ongoing ischemia or heart failure, selected persistent AF", "Anteroposterior paddles are more effective than anterolateral", "AF 120-150 joules biphasic, atrial flutter 70-120 joules", "Pre-treat with amiodarone, flecainide or propafenone to improve success"]}, {"t": "Pharmacological cardioversion and the table", "l": ["Only in a stable patient, after the thromboembolic risk is considered", "Flecainide and propafenone when there is no structural heart disease, and not in atrial flutter", "Vernakalant and amiodarone in mild heart failure class I or II", "Only IV amiodarone with LVEF under 40% or significant aortic stenosis", "Amiodarone 5-7 mg/kg over 1-2 h then 50 mg/hr to 1.2 g in 24 h; ibutilide 1 mg over 10 min, not with a prolonged QT"]}, {"t": "Maintaining sinus rhythm", "l": ["Amiodarone for long term rhythm control in all AF patients", "Flecainide or propafenone with a normal LV and no structural disease", "Sotalol may be considered with a normal LV"]}, {"t": "Rate control by patient group", "l": ["LVEF 40% or more: beta blocker, diltiazem or verapamil first choice", "EF under 40%: beta blocker and/or digoxin", "Severe asthma or COPD: diltiazem, verapamil and/or digoxin", "Unstable or severely depressed LVEF: intravenous amiodarone for acute control"]}, {"t": "the table and the pre-excitation trap", "l": ["Verapamil 2.5-10 mg over 5 min then 40 mg b.i.d. to 480 mg; contraindicated in heart failure with reduced EF", "Diltiazem 0.25 mg/kg over 5 min then 5-15 mg/h, oral 60 mg t.i.d. to 360 mg", "Digoxin 0.5 mg bolus or 0.75-1.5 mg in 24 h, then 0.0625-0.25 mg daily; check renal function", "Amiodarone 300 mg in 250 mL of 5% dextrose over 30-60 min, then 900-1200 mg over 24 h", "Pre-excitation: no digoxin, no non-dihydropyridine calcium channel antagonist, no beta blocker, no intravenous amiodarone"]}, {"t": "Stroke prevention without cardioversion", "l": ["Mechanical valve or moderate to severe mitral stenosis: vitamin K antagonist", "New oral anticoagulant preferred over a vitamin K antagonist", "Target INR 2.0-3.0 if a vitamin K antagonist is used", "Antiplatelet monotherapy is not recommended at any stroke risk"]}, {"t": "Anticoagulation around cardioversion", "l": ["Unstable: emergency synchronized cardioversion", "Stable on therapeutic anticoagulation: immediate or elective", "Stable not anticoagulated: 3 weeks of therapeutic anticoagulation or a transesophageal echocardiogram", "High risk: duration over 48 hours or unknown, prosthetic valve, moderate to severe mitral stenosis, prior thromboembolism", "After cardioversion: 4 weeks, or omitted if 24 hours or less with a score of 0 in men or 1 in women"]}, {"t": "the figure, the special populations", "l": ["ACS with PCI: triple therapy 1 month or less, then dual therapy up to 12 months", "Chronic coronary syndrome with PCI: dual therapy up to 6 months; medically treated ACS up to 6 months", "High bleeding risk: rivaroxaban 15 mg, dabigatran 110 mg twice daily", "Stroke: start at 48 hours for TIA or mild, 5-7 days moderate, 10-14 days severe", "Intracerebral hemorrhage: modify risks, then start after 2-4 weeks"]}]}, "blocks": [{"h": "The four decisions", "flow": ["What is the stroke risk, which decides whether to anticoagulate at all", "What is the bleeding risk, which modifies the dose but never removes the indication", "Are there symptoms that reduce the quality of life, which chooses rhythm control", "How long has the AF lasted, which decides what must happen before cardioversion"]}, {"h": "Restoring the rhythm", "flow": ["Unstable: emergent synchronized cardioversion at 120-150 joules for AF and 70-120 for flutter", "Stable: prepare the patient first, 3 weeks of anticoagulation or a transesophageal echocardiogram", "Pharmacological cardioversion only when stable, and the left ventricle chooses the drug", "Maintain with amiodarone in everyone, or flecainide, propafenone or sotalol with a normal left ventricle"]}, {"h": "Controlling the rate", "flow": ["Target a rate under 110 beats per minute", "Beta blocker, diltiazem or verapamil when the ejection fraction is 40% or more", "Beta blocker and/or digoxin when the ejection fraction is under 40%", "Never digoxin, a non-dihydropyridine calcium channel antagonist, a beta blocker or intravenous amiodarone in pre-excited AF"]}, {"h": "Preventing the stroke", "flow": ["A mechanical valve or moderate to severe mitral stenosis means a vitamin K antagonist with an INR of 2.0-3.0", "Everyone else eligible takes a new oral anticoagulant in preference", "The score sets the band, and the bleeding score sets the dose", "Aspirin alone is never the answer, and after a stroke the timing is graded by severity"]}]},
+"46": {"style": "flow", "map": {"c": "Tachyarrhythmia and bradyarrhythmia", "b": [{"t": "The definitions", "l": ["Tachyarrhythmia: heart rate above 100 /min", "Narrow complex: QRS < 0.12 sec", "Wide complex: QRS 0.12 sec or more", "Bradyarrhythmia: heart rate below 60 beats/min"]}, {"t": "The unstable list", "l": ["Hypotension, syncope, light-headedness", "Heart failure, shock", "Myocardial infarction, pulmonary edema", "Any one of them makes the tachycardia unstable"]}, {"t": "the figure, the regular ones", "l": ["Sinus tachycardia: SA node, constant P wave positive in lead II", "Atrial tachycardia: ectopic atrial focus, retrograde P in lead II", "AVNRT: P hidden in the QRS or after it", "AVRT: orthodromic narrow without a delta wave, antidromic wide with one", "Atrial flutter: single re-entry, saw tooth F waves"]}, {"t": "the figure, the irregular ones", "l": ["Atrial fibrillation: multiple re-entry, no P wave, fibrillatory f waves, total irregularity", "Multifocal atrial tachycardia: several foci, P morphology varies beat to beat", "Flutter with variable block is irregular too"]}, {"t": "the figure, the narrow tree", "l": ["QRS under 120 ms, then regular or irregular", "Regular with P visible and atrial rate above ventricular rate: atrial tachycardia or flutter", "Short RP under 70 ms: AVNRT or atrial tachycardia; over 70 ms: AVRT or atypical AVNRT", "Long RP with a retrograde P: atrial tachycardia, AVRT, atypical AVNRT; positive P: sinus tachycardia"]}, {"t": "the figure, three calls for VT", "l": ["Concordance: monophasic, same polarity in all precordial leads", "AV dissociation: fusion or capture beats", "QRS in V1 and V6 not fitting LBBB or RBBB", "Consistent with LBBB or RBBB argues for SVT"]}, {"t": "the figure, the unstable branch", "l": ["ABCDE: oxygen if SpO2 under 94%, monitor, treat reversible causes", "Synchronized shock up to 3 attempts", "Amiodarone 300 mg IV over 10-20 min or procainamide 10-15 mg/kg over 20 min", "Then repeat the synchronized shock"]}, {"t": "the figure, stable narrow regular", "l": ["Vagal manoeuvre, then adenosine 6 mg, 12 mg, 18 mg rapid IV bolus", "If it fails: broad QRS amiodarone 300 mg over 20 min or procainamide 10-15 mg/kg over 20 min", "Narrow QRS: verapamil, diltiazem or a beta blocker", "If it fails: synchronized shock up to 3 attempts"]}, {"t": "the figure, the other two stable sides", "l": ["Narrow irregular is probable AF: rate control with a beta blocker or diltiazem", "Digoxin or amiodarone when there is heart failure", "Broad irregular: treat as narrow if AF with bundle branch block", "2 g MgSO4 over 10 min for torsades de pointes"]}, {"t": "the table, the energies", "l": ["Narrow regular 50-100 J", "Narrow irregular 120-200 J biphasic or 200 J monophasic", "Wide regular 100 J", "Wide irregular: defibrillation, not synchronized"]}, {"t": "the table, the drugs", "l": ["Verapamil 5-10 mg over 2 min then 10 mg; diltiazem 0.25 then 0.35 mg/kg", "Metoprolol 2.5-5 mg then 5 mg every 5 min to 15 mg", "Procainamide 20-50 mg/min to 17 mg/kg, stop at QRS over 70 ms; amiodarone 150 mg every 10 min to 2.2 g in 24 h", "Sotalol 100 mg over 5 min, avoid with a prolonged QT; DC cardioversion when drugs fail"]}, {"t": "Bradyarrhythmia and its types", "l": ["Sinus rhythm: upright P in I, II, aVF, inverted in aVR", "Sick sinus syndrome: sinus bradycardia, sinus arrest, tachy-brady", "First degree: PR prolongation, rarely symptomatic", "Second degree type 1: progressive PR then a dropped beat; type 2: fixed PR with a dropped beat", "Third degree: atrioventricular dissociation"]}, {"t": "Slow AF and the bedside questions", "l": ["Slow AF: irregular RR interval without a recognizable P wave", "History: fever or travel, chest pain, cold intolerance and weight gain", "Headache, AMS, trauma, abdominal pain and distension, medication changes", "Examination: perfusion, fistula or dialysis catheter, existing device for malfunction"]}, {"t": "the figure, the slow algorithm", "l": ["Heart rate under 50, then ABCDE", "Life threatening features: atropine 0.5 mg, repeat every 3-5 min to 3 mg", "If ineffective: transcutaneous pacing, dopamine 2-20 µg/kg/min, or epinephrine 2-10 µg/min", "Hs and Ts: hypovolemia, hypoxia, acidosis, hypoglycemia, hyperkalemia, hypothermia, tension pneumothorax, tamponade, toxins, pulmonary and cardiac thrombosis"]}]}, "blocks": [{"h": "The two cuts that decide everything", "flow": ["The QRS width says where the rhythm comes from: under 0.12 sec narrow, 0.12 sec or more wide", "The patient says whether it is stable: hypotension, syncope, light-headedness, heart failure, shock, myocardial infarction or pulmonary edema", "Width chooses the drug, stability chooses the shock"]}, {"h": "Reading the strip", "flow": ["Rate first, then QRS width, then regularity, then the P wave", "Regular narrow with a P wave: sinus or atrial tachycardia, flutter", "Narrow with no P wave: AF if irregular, AVNRT or AVRT if regular", "Wide: concordance, AV dissociation, or a morphology that fits neither bundle branch means VT"]}, {"h": "Treating the fast rhythm", "flow": ["Unstable: synchronized shock, up to 3 attempts, then amiodarone or procainamide, then shock again", "Stable narrow regular: vagal manoeuvre, adenosine 6 then 12 then 18 mg", "Then the agents by width, and cardioversion when they fail", "Narrow irregular: rate control, with digoxin or amiodarone in heart failure", "Wide irregular: defibrillate, and magnesium for torsades"]}, {"h": "Treating the slow rhythm", "flow": ["Rate under 60 by definition, and the algorithm enters at 50", "ABC and oxygen, then atropine 0.5 mg every 3-5 min to 3 mg", "Then pacing, dopamine 2-20 µg/kg/min, or epinephrine 2-10 µg/min", "Look for the Hs and Ts, and treat the toxin with its antidote"]}]},
 "45": {"style":"flow","map":{"c":"Nutrition protocol","b":[
 {"t":"The stepwise start","l":["Assess on admission: energy 25-30 kcal/kg/d, protein 1.2-2.0 g/kg/d", "20% fewer calories if sedated or paralyzed", "Stable and able to eat: oral within 24 hours; not able: enteral within 48 hours", "Enteral contraindicated: no malnutrition risk waits 7-10 days for parenteral, high risk starts it as soon as possible"]},
-{"t":"Figure 45-1, the branches","l":["Oral diet plus supplement, and if 60-70% of the target is not met within 5 days, enteral plus oral", "Low risk of malnutrition initiates total parenteral nutrition after 7 days, high risk as early as possible", "High risk by scores: Nutric 5 or more, MUST 2 or more, NRS-2002 5 or more; or ICU stay over 2 days, ventilated, underfed over 5 days"]},
+{"t":"the figure, the branches","l":["Oral diet plus supplement, and if 60-70% of the target is not met within 5 days, enteral plus oral", "Low risk of malnutrition initiates total parenteral nutrition after 7 days, high risk as early as possible", "High risk by scores: Nutric 5 or more, MUST 2 or more, NRS-2002 5 or more; or ICU stay over 2 days, ventilated, underfed over 5 days"]},
 {"t":"Contraindications to enteral nutrition","l":["Uncontrolled shock, uncontrolled life threatening hypoxemia, hypercapnia or acidosis", "Overt bowel ischemia, active upper GI bleeding, abdominal compartment syndrome", "High output fistula with no reliable access distal to it", "Gastric aspirate above 500 ml per 6 hours, intractable vomiting and diarrhea"]},
 {"t":"Energy estimation and the route","l":["Indirect calorimetry from 100% of the measurement, predictive equation from 70%, volumetric CO2 from 100% of VCO2", "Gastric route is the standard of care; post-pyloric for high aspiration risk or gastric intolerance"]},
 {"t":"Initiation and advancement","l":["Start at 25% of the feeding target, reach 60-70% within 3-5 days", "Divide the volume over 20 hours as a continuous infusion", "Supplemental parenteral nutrition if 60% is not met after 7 days"]},
 {"t":"Tolerance and gastric residual volume","l":["Assess vomiting, pain, distension, rising intra-abdominal pressure and a high residual", "Residual volume is not part of routine care; do not hold feed above 500 ml without other signs", "200-500 ml raises concern and calls for aspiration precautions", "Pain, distension or an x-ray of intolerance: withhold until resuscitated and stable"]},
-{"t":"Diarrhea and Figure 45-3","l":["Diarrhea is above 200 g a day or 3 or more liquid stools a day; consider a small peptide formula", "Address hyperosmolar drugs, C. difficile, formula components and aseptic technique", "Gastric intolerance: low rate or stop, prokinetics, then post-pyloric; bowel paralysis: low rate, measure intra-abdominal pressure, laxative and prokinetics; lower bowel: keep a low rate, stop laxatives, exclude infection, stop hyperosmolar drugs"]},
-{"t":"Figure 45-2, the monitors","l":["Thiamine 100-200 mg intravenously a day and a screen for refeeding", "Intolerance: gastric distension, vomiting, residual above 500 ml, answered with metoclopramide and erythromycin", "Refeeding: daily potassium, magnesium and phosphate; phosphate under 0.65 or a fall over 0.16 restricts energy for 48 hours", "Count non-nutritional energy: 500 ml of glucose 5% is 85 kcal, 100 ml of Dipeptiven 55, 100 ml of propofol 110"]},
+{"t":"Diarrhea and the figure","l":["Diarrhea is above 200 g a day or 3 or more liquid stools a day; consider a small peptide formula", "Address hyperosmolar drugs, C. difficile, formula components and aseptic technique", "Gastric intolerance: low rate or stop, prokinetics, then post-pyloric; bowel paralysis: low rate, measure intra-abdominal pressure, laxative and prokinetics; lower bowel: keep a low rate, stop laxatives, exclude infection, stop hyperosmolar drugs"]},
+{"t":"the figure, the monitors","l":["Thiamine 100-200 mg intravenously a day and a screen for refeeding", "Intolerance: gastric distension, vomiting, residual above 500 ml, answered with metoclopramide and erythromycin", "Refeeding: daily potassium, magnesium and phosphate; phosphate under 0.65 or a fall over 0.16 restricts energy for 48 hours", "Count non-nutritional energy: 500 ml of glucose 5% is 85 kcal, 100 ml of Dipeptiven 55, 100 ml of propofol 110"]},
 {"t":"Refeeding syndrome","l":["Phosphate under 0.65 mmol/L or a fall of more than 0.16 within 72 hours of starting enteral nutrition", "Profound hypophosphatemia, hypokalemia and hypomagnesemia", "Nausea, lethargy, respiratory and cardiac failure, hypotension, arrhythmia, delirium, coma, death"]},
-{"t":"Figure 45-4, risk and the feeding ladder","l":["Minor: BMI under 18.5, weight loss over 10% in 3-6 months, little or no intake over 5 days, alcohol or drugs including insulin, chemotherapy, antacids, diuretics", "Major: BMI under 16, weight loss over 15%, intake under 10 days, low phosphate, potassium or magnesium", "Very high: BMI under 14, intake over 15 days, low phosphate, potassium or magnesium", "Low risk 15-25 then 30; high risk 10-15, 15-25, 25-30; very high risk 5-10, 10-20, 20-30; sodium under 1 mmol/kg/d and thiamine 200-300 mg a day"]},
+{"t":"the figure, risk and the feeding ladder","l":["Minor: BMI under 18.5, weight loss over 10% in 3-6 months, little or no intake over 5 days, alcohol or drugs including insulin, chemotherapy, antacids, diuretics", "Major: BMI under 16, weight loss over 15%, intake under 10 days, low phosphate, potassium or magnesium", "Very high: BMI under 14, intake over 15 days, low phosphate, potassium or magnesium", "Low risk 15-25 then 30; high risk 10-15, 15-25, 25-30; very high risk 5-10, 10-20, 20-30; sodium under 1 mmol/kg/d and thiamine 200-300 mg a day"]},
 {"t":"Parenteral nutrition, when and how much","l":["Withheld 7 days in the low risk patient; on admission for high risk or severe malnutrition when enteral is not feasible; to supplement after 7-10 days under 60%", "20 kcal/kg/d or 80% of estimated needs with protein 1.2 g/kg/d, and no routine parenteral glutamine", "Carbohydrate 60-70% as dextrose at 3.4 kcal/g, at most 5 mg/kg/min, which is 500 g a day at 70 kg", "Fat 30-40% at 9 kcal/g, tolerance 2.5 g/kg and 60% of energy; protein from 1.2 g/kg/d; fluid 30 ml/kg/d"]},
-{"t":"Figure 45-5, the calculation","l":["70 kg: energy 70 times 25 is 1750 kcal, protein 70 times 1.5 is 100 g", "70% carbohydrate is 1225 kcal, which is about 1400 cc of D25%; 30% fat is 525 kcal, about 60 cc of fat 2%", "Amino acid 10% is 1000 cc; total 2460 cc", "High osmolarity needs a central line; under 850 mOsm/L a dedicated peripheral line"]},
-{"t":"Table 45-1 and Table 45-2","l":["Baseline, then daily in week one, then weekly: glucose, sodium, potassium, calcium, magnesium, phosphate, urea and creatinine", "Liver panel: ALT and AST weekly, alkaline phosphatase, bilirubin and albumin twice weekly then weekly; CBC and triglycerides weekly", "Copper, zinc and ferritin after a month then every 3 months; thyroid function every 6 months", "Access: short peripheral under 600 mOsm/L, midline under 900, PICC for 3 months, nontunnelled and tunnelled central lines for the rest"]},
+{"t":"the figure, the calculation","l":["70 kg: energy 70 times 25 is 1750 kcal, protein 70 times 1.5 is 100 g", "70% carbohydrate is 1225 kcal, which is about 1400 cc of D25%; 30% fat is 525 kcal, about 60 cc of fat 2%", "Amino acid 10% is 1000 cc; total 2460 cc", "High osmolarity needs a central line; under 850 mOsm/L a dedicated peripheral line"]},
+{"t":"the table and the table","l":["Baseline, then daily in week one, then weekly: glucose, sodium, potassium, calcium, magnesium, phosphate, urea and creatinine", "Liver panel: ALT and AST weekly, alkaline phosphatase, bilirubin and albumin twice weekly then weekly; CBC and triglycerides weekly", "Copper, zinc and ferritin after a month then every 3 months; thyroid function every 6 months", "Access: short peripheral under 600 mOsm/L, midline under 900, PICC for 3 months, nontunnelled and tunnelled central lines for the rest"]},
 {"t":"Special populations","l":["Obese: 11-14 kcal/kg actual weight at BMI 30-50, 22-25 of ideal above 50; protein 2.0 g/kg ideal at 30-40 and 2.5 above 40", "Burns: glucose 5-7 mg/kg/min as half the calories, protein 1.5-2 g, glutamine 0.3-0.5 g/kg for 10-15 days above 20% surface area", "Liver failure: standard formulas, no benefit from branched-chain amino acids; respiratory failure: high lipid low carbohydrate not recommended", "Acute kidney injury: standard formula, protein 1.2-2 g/kg, up to 2.5 on dialysis or continuous replacement, never restricted to delay dialysis"]},
-{"t":"Figure 45-6, the four phases","l":["Acute days 1-4: progressive feeding, protein at 25%, 50% and 75%", "Post acute ICU beyond day 5: 70% of the predictive equation or 100% of calorimetry, protein at least 1.3 g/kg", "Post ICU: 125% of the predictive equation or 30 kcal/kg, protein 1.5-2 g/kg", "After discharge: 150% or 35 kcal/kg, protein 2-2.5 g/kg, with oral supplements"]}
+{"t":"the figure, the four phases","l":["Acute days 1-4: progressive feeding, protein at 25%, 50% and 75%", "Post acute ICU beyond day 5: 70% of the predictive equation or 100% of calorimetry, protein at least 1.3 g/kg", "Post ICU: 125% of the predictive equation or 30 kcal/kg, protein 1.5-2 g/kg", "After discharge: 150% or 35 kcal/kg, protein 2-2.5 g/kg, with oral supplements"]}
 ]},"blocks":[
 {"h":"The numbers to carry","flow":["25-30 kcal/kg/d and 1.2-2.0 g of protein, with 20% less when sedated", "Start at 25% and reach 60-70% in 3-5 days over 20 hours", "Phosphate under 0.65 or a fall over 0.16 means refeeding, and energy is restricted for 48 hours"]},
 {"h":"The order in enteral feeding","flow":["Can the patient eat, and is enteral nutrition contraindicated", "Set the target, then the route, then the rate", "Watch tolerance and watch refeeding, and count non-nutritional calories"]},
-{"h":"The order in parenteral nutrition","flow":["Only when enteral is contraindicated or insufficient after 7-10 days", "Energy first, then carbohydrate at 60-70%, fat at 30-40%, protein from 1.2 g/kg", "The osmolarity chooses the line, and Table 45-1 chooses the labs"]},
+{"h":"The order in parenteral nutrition","flow":["Only when enteral is contraindicated or insufficient after 7-10 days", "Energy first, then carbohydrate at 60-70%, fat at 30-40%, protein from 1.2 g/kg", "The osmolarity chooses the line, and the table chooses the labs"]},
 {"h":"The two traps","flow":["A gastric residual alone is not a reason to stop feeding; the other signs decide", "Propofol, glucose and citrate are calories too, so count them or you overfeed"]}
 ]},
 };
 
-window.SUMMARIES[37].map.b.push({ t: "Figure 37-1, the algorithm", l: [
+window.SUMMARIES[37].map.b.push({ t: "the figure, the algorithm", l: [
   "Population table: medical Padua 4, surgical Caprini 5, critically ill almost all at high risk",
   "Orthopedic is the operation itself, trauma is AIS 3 or ISS 10",
   "Bleeding risk high: mechanical, bleeding risk low: pharmacological",
@@ -5326,7 +5326,7 @@ window.SUMMARIES[37].blocks.push({ h: "The algorithm in five questions", flow: [
   "Is the patient above 100 kg or a BMI above 40, which changes the dose",
   "What is the creatinine clearance, which chooses the agent",
   "How long, which the population also decides"] });
-window.SUMMARIES[41].map.b.push({t:"TRALI and TACO", l:["TRALI: new acute lung injury during or within six hours of transfusion, not explained by another risk factor","Type I: no ARDS risk factors, P/F 300 or less or SpO2 under 90%, bilateral edema, no left atrial hypertension","Type II: ARDS risk factors or mild ARDS, worse on transfusion, stable 12 hours before","Figure 41-4: every overload marker yes in TACO, no in TRALI"]});
+window.SUMMARIES[41].map.b.push({t:"TRALI and TACO", l:["TRALI: new acute lung injury during or within six hours of transfusion, not explained by another risk factor","Type I: no ARDS risk factors, P/F 300 or less or SpO2 under 90%, bilateral edema, no left atrial hypertension","Type II: ARDS risk factors or mild ARDS, worse on transfusion, stable 12 hours before","the figure: every overload marker yes in TACO, no in TRALI"]});
 window.SUMMARIES[41].blocks.push({h:"Telling TRALI from TACO", flow:["Timing does not decide it; the overload markers do","BNP above 250, wedge above 18, E/e' above 14, pedicle above 65 mm, effusions, positive balance, response to diuretic","TRALI: all of those are no"]});
 
 
@@ -5335,21 +5335,21 @@ window.SUMMARIES[48] = {"style": "flow", "map": {"c": "Acute coronary syndrome",
 {"t": "The fourth universal definition", "l": ["A rise and/or fall of troponin with at least one value above the 99th percentile upper reference limit", "Plus one of: symptoms, new ischemic ECG changes, pathological Q waves", "Or imaging evidence of new loss of viable myocardium or a new regional wall motion abnormality", "Or a coronary thrombus at angiography or autopsy"]},
 {"t": "The clinical findings of unstable angina", "l": ["Prolonged angina at rest, more than 20 min", "New onset of severe angina", "Angina increasing in frequency, longer in duration, or lower in threshold", "Angina after a recent myocardial infarction"]},
 {"t": "The five types", "l": ["Type 1: spontaneous, plaque rupture", "Type 2: ischemic imbalance, increased demand or decreased supply, as anemia, tachyarrhythmia, coronary spasm", "Type 3: death with biomarkers unavailable", "Type 4a: related to percutaneous coronary intervention, troponin above 5 times the 99th percentile; type 4b: stent thrombosis", "Type 5: related to bypass grafting, above 10 times the 99th percentile plus new Q waves, block, occlusion or imaging loss"]},
-{"t": "Figure 48-1, the presentation", "l": ["Asymptomatic or mild, then increasing chest pain, then persistent chest pain, then cardiogenic shock or acute heart failure, then cardiac arrest", "ECG normal or ST depression on the non-ST-elevation side, ST elevation or arrhythmia on the ST-elevation side", "Working diagnosis: non-ST-elevation acute coronary syndrome or ST-elevation myocardial infarction", "Final diagnosis: unstable angina, non-ST-elevation myocardial infarction, or ST-elevation myocardial infarction"]},
-{"t": "The chest pain and the extra symptoms", "l": ["Retrosternal pain, pressure or heaviness radiating to the left arm, both arms, the right arm, the neck or the jaw", "Intermittent, usually several minutes, or persistent", "Additional: sweating, nausea, vomiting, epigastric pain, dyspnea, syncope", "Table 48-1 mimics: cardiac, pulmonary, vascular, gastrointestinal, orthopedic, anxiety"]},
-{"t": "Figure 48-2, the diagnostic algorithm", "l": ["Chest pain, then the ECG, then the baseline troponin and its change at 1, 2 and 3 hours", "Normal ECG, negative troponin, no change: ruled out, non-cardiac", "T wave inversion or ST depression, borderline troponin with change: observation, unstable angina or other cardiac", "ST elevation, high troponin with change: ruled in, non-ST-elevation or ST-elevation myocardial infarction"]},
-{"t": "Table 48-2, the patterns", "l": ["ST elevation above 1 mm in 2 contiguous leads except V2-V3", "V2-V3: 2.5 mm in a male under 40, 2.0 mm in a male of 40 or more, 1.5 mm in a female at any age", "Posterior: ST depression in V1-V3 with a positive terminal T wave, confirmed by 0.5 mm or more in V7-V9", "Wellens: type A biphasic T, type B deeply and symmetrically inverted, critical left anterior descending stenosis", "LBBB or paced: concordant ST elevation 1 mm or depression 1 mm in V1-V3, or a discordant ST to S ratio of 0.25 or more", "Left main: ST depression 1 mm or more in eight or more leads with ST elevation in aVR and/or V1"]},
+{"t": "the figure, the presentation", "l": ["Asymptomatic or mild, then increasing chest pain, then persistent chest pain, then cardiogenic shock or acute heart failure, then cardiac arrest", "ECG normal or ST depression on the non-ST-elevation side, ST elevation or arrhythmia on the ST-elevation side", "Working diagnosis: non-ST-elevation acute coronary syndrome or ST-elevation myocardial infarction", "Final diagnosis: unstable angina, non-ST-elevation myocardial infarction, or ST-elevation myocardial infarction"]},
+{"t": "The chest pain and the extra symptoms", "l": ["Retrosternal pain, pressure or heaviness radiating to the left arm, both arms, the right arm, the neck or the jaw", "Intermittent, usually several minutes, or persistent", "Additional: sweating, nausea, vomiting, epigastric pain, dyspnea, syncope", "the table mimics: cardiac, pulmonary, vascular, gastrointestinal, orthopedic, anxiety"]},
+{"t": "the figure, the diagnostic algorithm", "l": ["Chest pain, then the ECG, then the baseline troponin and its change at 1, 2 and 3 hours", "Normal ECG, negative troponin, no change: ruled out, non-cardiac", "T wave inversion or ST depression, borderline troponin with change: observation, unstable angina or other cardiac", "ST elevation, high troponin with change: ruled in, non-ST-elevation or ST-elevation myocardial infarction"]},
+{"t": "the table, the patterns", "l": ["ST elevation above 1 mm in 2 contiguous leads except V2-V3", "V2-V3: 2.5 mm in a male under 40, 2.0 mm in a male of 40 or more, 1.5 mm in a female at any age", "Posterior: ST depression in V1-V3 with a positive terminal T wave, confirmed by 0.5 mm or more in V7-V9", "Wellens: type A biphasic T, type B deeply and symmetrically inverted, critical left anterior descending stenosis", "LBBB or paced: concordant ST elevation 1 mm or depression 1 mm in V1-V3, or a discordant ST to S ratio of 0.25 or more", "Left main: ST depression 1 mm or more in eight or more leads with ST elevation in aVR and/or V1"]},
 {"t": "Reperfusion in STEMI", "l": ["Under 12 hours: primary PCI if within 120 min of the diagnosis, otherwise fibrinolysis with no contraindication", "Fibrinolysis failure: under 50% ST resolution at 60-90 min, or instability or worsening ischemia at any time, then rescue PCI", "Routine PCI 2 to 24 hours after successful fibrinolysis", "12 to 48 hours: primary PCI with ongoing ischemia, heart failure, instability or life-threatening arrhythmia, and consider it in the stable asymptomatic patient", "Beyond 48 hours: the same indications, and routine PCI not indicated in the stable asymptomatic patient"]},
-{"t": "Figure 48-3, the pathway", "l": ["Diagnosis, then time to PCI: 120 min or less to primary PCI", "More than 120 min: fibrinolysis with a bolus, then transfer to a PCI centre", "Wire crossing is reperfusion at 90 min", "Criteria met: routine PCI; not met: rescue PCI"]},
-{"t": "Table 48-3, the fibrinolytics", "l": ["Alteplase accelerated: 15 mg bolus, then 0.75 mg/kg to 50 mg over 30 min, then 0.5 mg/kg to 35 mg over 60 min", "Tenecteplase single bolus over 5-10 sec: 30 mg under 60 kg, 35 mg 60-69, 40 mg 70-79, 45 mg 80-89, 50 mg 90 or more", "Reteplase 10 units over 2 min, then 10 units at 30 min", "Streptokinase 1.5 million units over 30-60 min, cheaper, inferior, neutralizing antibodies and hypersensitivity on repeat use"]},
-{"t": "Figure 48-4, the periprocedural drugs", "l": ["Primary PCI: aspirin plus a P2Y12 inhibitor plus heparin, enoxaparin or bivalirudin", "Aspirin 150-300 mg loading, 75-100 mg maintenance; clopidogrel 600 mg loading, 75 mg maintenance; prasugrel 60 then 10 mg; ticagrelor 180 then 90 mg twice daily", "Heparin 70-100 IU/kg, or 50-70 with a glycoprotein IIb/IIIa inhibitor; enoxaparin 0.5 mg/kg; bivalirudin 0.75 mg/kg then 1.75 mg/kg/hr", "Fibrinolysis: aspirin plus clopidogrel 300 mg plus heparin 60 IU/kg to 4000 IU then 12 IU/kg/hr, or enoxaparin, or fondaparinux with streptokinase only"]},
-{"t": "Figure 48-5, the long term regimen", "l": ["Default: aspirin plus a P2Y12 inhibitor for 1 month, then a choice at 3, 6 and 12 months", "High ischemic risk follows the same ladder", "After 12 months aspirin alone, or aspirin with rivaroxaban in the high risk patient, or a P2Y12 inhibitor alone"]},
-{"t": "Table 48-4, the medical therapy", "l": ["Intravenous beta blocker at presentation for primary PCI, no acute heart failure, systolic above 120 mmHg; oral with heart failure or an ejection fraction of 40% or less", "Intravenous nitrates with hypertension or heart failure, routine use not recommended; contraindicated in hypotension, right ventricular infarction, and phosphodiesterase type 5 inhibitors within 48 hours", "High intensity statin, LDL under 1.8 mmol/L or a 50% reduction", "ACE inhibitor within 24 hours with heart failure, systolic dysfunction, diabetes or an anterior infarct, with an ARB if intolerant", "Mineralocorticoid receptor antagonist with an ejection fraction of 40% or less plus heart failure or diabetes, no renal failure or hyperkalemia"]},
-{"t": "NSTEMI and Figure 48-7", "l": ["Criteria: persistent chest discomfort or ischemic symptoms, ECG criteria, and the troponin level", "ECG: ST depression 0.5 mm or more in 2 contiguous leads, and/or T wave inversion 1 mm or more in 2 contiguous leads", "Rapid troponin algorithms 0/1 hour and 0/2 hours, repeat sampling with ongoing or recurrent pain", "Immediate invasive in under 2 hours: instability or shock, refractory pain, life-threatening arrhythmia, acute heart failure, ST depression over 1 mm in 6 leads with ST elevation in aVR and/or V1", "Early invasive in under 24 hours: confirmed NSTEMI, dynamic ST changes, GRACE above 140, transient ST elevation; selective invasive for the rest"]}
+{"t": "the figure, the pathway", "l": ["Diagnosis, then time to PCI: 120 min or less to primary PCI", "More than 120 min: fibrinolysis with a bolus, then transfer to a PCI centre", "Wire crossing is reperfusion at 90 min", "Criteria met: routine PCI; not met: rescue PCI"]},
+{"t": "the table, the fibrinolytics", "l": ["Alteplase accelerated: 15 mg bolus, then 0.75 mg/kg to 50 mg over 30 min, then 0.5 mg/kg to 35 mg over 60 min", "Tenecteplase single bolus over 5-10 sec: 30 mg under 60 kg, 35 mg 60-69, 40 mg 70-79, 45 mg 80-89, 50 mg 90 or more", "Reteplase 10 units over 2 min, then 10 units at 30 min", "Streptokinase 1.5 million units over 30-60 min, cheaper, inferior, neutralizing antibodies and hypersensitivity on repeat use"]},
+{"t": "the figure, the periprocedural drugs", "l": ["Primary PCI: aspirin plus a P2Y12 inhibitor plus heparin, enoxaparin or bivalirudin", "Aspirin 150-300 mg loading, 75-100 mg maintenance; clopidogrel 600 mg loading, 75 mg maintenance; prasugrel 60 then 10 mg; ticagrelor 180 then 90 mg twice daily", "Heparin 70-100 IU/kg, or 50-70 with a glycoprotein IIb/IIIa inhibitor; enoxaparin 0.5 mg/kg; bivalirudin 0.75 mg/kg then 1.75 mg/kg/hr", "Fibrinolysis: aspirin plus clopidogrel 300 mg plus heparin 60 IU/kg to 4000 IU then 12 IU/kg/hr, or enoxaparin, or fondaparinux with streptokinase only"]},
+{"t": "the figure, the long term regimen", "l": ["Default: aspirin plus a P2Y12 inhibitor for 1 month, then a choice at 3, 6 and 12 months", "High ischemic risk follows the same ladder", "After 12 months aspirin alone, or aspirin with rivaroxaban in the high risk patient, or a P2Y12 inhibitor alone"]},
+{"t": "the table, the medical therapy", "l": ["Intravenous beta blocker at presentation for primary PCI, no acute heart failure, systolic above 120 mmHg; oral with heart failure or an ejection fraction of 40% or less", "Intravenous nitrates with hypertension or heart failure, routine use not recommended; contraindicated in hypotension, right ventricular infarction, and phosphodiesterase type 5 inhibitors within 48 hours", "High intensity statin, LDL under 1.8 mmol/L or a 50% reduction", "ACE inhibitor within 24 hours with heart failure, systolic dysfunction, diabetes or an anterior infarct, with an ARB if intolerant", "Mineralocorticoid receptor antagonist with an ejection fraction of 40% or less plus heart failure or diabetes, no renal failure or hyperkalemia"]},
+{"t": "NSTEMI and the figure", "l": ["Criteria: persistent chest discomfort or ischemic symptoms, ECG criteria, and the troponin level", "ECG: ST depression 0.5 mm or more in 2 contiguous leads, and/or T wave inversion 1 mm or more in 2 contiguous leads", "Rapid troponin algorithms 0/1 hour and 0/2 hours, repeat sampling with ongoing or recurrent pain", "Immediate invasive in under 2 hours: instability or shock, refractory pain, life-threatening arrhythmia, acute heart failure, ST depression over 1 mm in 6 leads with ST elevation in aVR and/or V1", "Early invasive in under 24 hours: confirmed NSTEMI, dynamic ST changes, GRACE above 140, transient ST elevation; selective invasive for the rest"]}
 ]}, "blocks": [
 {"h": "The four decisions", "flow": ["Is this acute coronary syndrome at all, and which final diagnosis", "Is the ST segment elevated, which chooses the pathway", "How long has the pain lasted, which decides reperfusion", "Is the patient stable, which decides how fast the angiography must be"]},
 {"h": "The STEMI pathway", "flow": ["Diagnose with ST elevation above 1 mm in 2 contiguous leads, respecting the V2-V3 thresholds", "Under 12 hours: primary PCI within 120 min, otherwise fibrinolysis", "Fibrinolysis failed: rescue PCI at once; fibrinolysis succeeded: routine PCI in 2 to 24 hours", "Over 12 hours: intervene for ongoing ischemia, heart failure, instability or arrhythmia, and not routinely in the stable patient beyond 48 hours"]},
-{"h": "The drugs", "flow": ["Periprocedural: aspirin, a P2Y12 inhibitor, and an anticoagulant, chosen by whether it is intervention or lysis", "Long term: aspirin plus a P2Y12 inhibitor for a year, then aspirin alone or with rivaroxaban in the high risk patient", "Table 48-4: beta blocker, nitrate, statin, ACE inhibitor or ARB, and a mineralocorticoid receptor antagonist by indication", "Never a nitrate in hypotension, right ventricular infarction, or recent phosphodiesterase type 5 inhibitor"]},
+{"h": "The drugs", "flow": ["Periprocedural: aspirin, a P2Y12 inhibitor, and an anticoagulant, chosen by whether it is intervention or lysis", "Long term: aspirin plus a P2Y12 inhibitor for a year, then aspirin alone or with rivaroxaban in the high risk patient", "the table: beta blocker, nitrate, statin, ACE inhibitor or ARB, and a mineralocorticoid receptor antagonist by indication", "Never a nitrate in hypotension, right ventricular infarction, or recent phosphodiesterase type 5 inhibitor"]},
 {"h": "The traps", "flow": ["A posterior infarct hides as ST depression in V1-V3, so look at V7-V9", "Left bundle branch block needs the concordant and discordant criteria, not the ST segment alone", "A pacemaker prevents ST interpretation, and the patient may need urgent angiography", "A raised troponin alone is injury, not infarction, so the definition needs the whole picture"]}
 ]};
 
@@ -5360,10 +5360,10 @@ window.SUMMARIES[49] = {"style": "flow", "map": {"c": "Hypertensive emergencies"
 {"t": "The initial investigations", "l": ["Complete blood count", "Sodium, potassium, urea and creatinine", "Lactate dehydrogenase", "Electrocardiogram and fundoscopy", "Further tests follow the symptoms and the differential of each associated condition"]},
 {"t": "The target ladder", "l": ["The principle is a gradual reduction in a controlled manner", "First hour: a 25% reduction", "4 to 6 hours: under 160/100 mmHg", "24 to 48 hours: under 140/90 mmHg"]},
 {"t": "When the ladder is skipped", "l": ["Immediate reduction may be needed in acute coronary syndrome, cardiogenic pulmonary edema, and aortic dissection", "Those three are the exceptions to the gradual principle"]},
-{"t": "Table 49-1, the beta blocker", "l": ["Esmolol 500-1000 micrograms/kg bolus over 1 min, or 50-250 micrograms/kg/min infusion", "Contraindicated in sinus bradycardia, sick sinus syndrome, second or third degree block, heart failure"]},
-{"t": "Table 49-1, the mixed blocker", "l": ["Labetalol 0.25-0.5 mg/kg bolus, or 2-4 mg/min infusion, then 5-20 mg/h", "Non-selective alpha-1 and beta blocker", "Contraindicated in asthma, heart failure, second or third degree block, cardiogenic shock"]},
-{"t": "Table 49-1, the arterial dilators", "l": ["Nicardipine 5 mg/h, up by 2.5 mg/h every 15 min to 15 mg/h; contraindicated in liver failure", "Clevidipine 1-2 mg/h, increased every 2 min; contraindicated in soy and egg allergy, defective lipid metabolism, severe aortic stenosis", "Both are calcium channel blockers acting on arteries, and both cause reflex tachycardia"]},
-{"t": "Table 49-1, the nitric oxide donors and the alpha blocker", "l": ["Nitroglycerine 5-200 micrograms/min, up by 5 every 5 min; a venous dilator; no severe anemia, no right sided infarct, no phosphodiesterase-5 inhibitor", "Nitroprusside 0.25-10 micrograms/kg/min, maximal dose only 10 min; arterial and venous; thiocyanate, cyanide, acidosis", "Phentolamine 1-10 mg bolus, then 0.5-2 mg/min if needed; non-selective alpha blocker; tachyarrhythmias, orthostatic hypotension, chest pain", "In neurological emergency the recommended agents are nicardipine, clevidipine and labetalol"]}
+{"t": "the table, the beta blocker", "l": ["Esmolol 500-1000 micrograms/kg bolus over 1 min, or 50-250 micrograms/kg/min infusion", "Contraindicated in sinus bradycardia, sick sinus syndrome, second or third degree block, heart failure"]},
+{"t": "the table, the mixed blocker", "l": ["Labetalol 0.25-0.5 mg/kg bolus, or 2-4 mg/min infusion, then 5-20 mg/h", "Non-selective alpha-1 and beta blocker", "Contraindicated in asthma, heart failure, second or third degree block, cardiogenic shock"]},
+{"t": "the table, the arterial dilators", "l": ["Nicardipine 5 mg/h, up by 2.5 mg/h every 15 min to 15 mg/h; contraindicated in liver failure", "Clevidipine 1-2 mg/h, increased every 2 min; contraindicated in soy and egg allergy, defective lipid metabolism, severe aortic stenosis", "Both are calcium channel blockers acting on arteries, and both cause reflex tachycardia"]},
+{"t": "the table, the nitric oxide donors and the alpha blocker", "l": ["Nitroglycerine 5-200 micrograms/min, up by 5 every 5 min; a venous dilator; no severe anemia, no right sided infarct, no phosphodiesterase-5 inhibitor", "Nitroprusside 0.25-10 micrograms/kg/min, maximal dose only 10 min; arterial and venous; thiocyanate, cyanide, acidosis", "Phentolamine 1-10 mg bolus, then 0.5-2 mg/min if needed; non-selective alpha blocker; tachyarrhythmias, orthostatic hypotension, chest pain", "In neurological emergency the recommended agents are nicardipine, clevidipine and labetalol"]}
 ]}, "blocks": [
 {"h": "The three questions", "flow": ["Is there acute organ damage, which separates emergency from urgency", "Is there one of the three exceptions, which skips the gradual ladder", "Which organ is damaged, which chooses the agent"]},
 {"h": "The ladder", "flow": ["First hour: 25% down", "4 to 6 hours: under 160/100 mmHg", "24 to 48 hours: under 140/90 mmHg", "Neurological involvement: nicardipine, clevidipine or labetalol, and recheck the neurology"]},
@@ -5374,18 +5374,18 @@ window.SUMMARIES[49] = {"style": "flow", "map": {"c": "Hypertensive emergencies"
 window.SUMMARIES[50] = {"style": "flow", "map": {"c": "Acute and chronic heart failure", "b": [
 {"t": "Acute heart failure", "l": ["Rapid or gradual onset of symptoms or signs leading to urgent attention, unplanned admission or an emergency visit", "Acute decompensated in a known patient, de novo in a new one", "Four profiles by congestion and perfusion: wet-warm 70%, wet-cold 20%, dry-warm 9%, dry-cold 1%"]},
 {"t": "The 7 Ps", "l": ["Phenotypes: the four subtypes", "Pathophysiology: vasodilator and diuretic for congestion, inotrope for perfusion", "Precipitants, pathology, polymorbidities", "Iatrogenic harms, and preferences and ethics evaluated early"]},
-{"t": "Table 50-1 by profile", "l": ["Warm-dry: up-titrate oral therapy, treat comorbidities", "Warm-wet: vasodilator for redistribution, diuretic for accumulation, consider renal replacement", "Cold-dry: fluid challenge if responsive, inotrope", "Cold-wet: vasodilator if the pressure allows, inotrope, vasopressor for refractory hypotension, diuretics once perfusion returns, mechanical support if refractory"]},
-{"t": "Figure 50-1, congestion and perfusion", "l": ["Congestion yes or no, then perfusion adequate or inadequate", "Congestion: crackles, edema, raised JVP; dilated IVC, B-lines, high VExUS; CVP above 12, wedge above 15", "Hypoperfusion: pulse pressure under 25%, altered mentation, delayed refill; low LVOT VTI; lactate above 2, power under 0.6 W, gap above 6"]},
-{"t": "Figure 50-2, the ultrasound", "l": ["E/e' is left ventricular pressure, B-lines are lung water", "Neither raised: normal", "E/e' alone: hemodynamic congestion", "Both: hemodynamic and pulmonary; B-lines alone: pulmonary without hemodynamic, so look for another cause"]},
+{"t": "the table by profile", "l": ["Warm-dry: up-titrate oral therapy, treat comorbidities", "Warm-wet: vasodilator for redistribution, diuretic for accumulation, consider renal replacement", "Cold-dry: fluid challenge if responsive, inotrope", "Cold-wet: vasodilator if the pressure allows, inotrope, vasopressor for refractory hypotension, diuretics once perfusion returns, mechanical support if refractory"]},
+{"t": "the figure, congestion and perfusion", "l": ["Congestion yes or no, then perfusion adequate or inadequate", "Congestion: crackles, edema, raised JVP; dilated IVC, B-lines, high VExUS; CVP above 12, wedge above 15", "Hypoperfusion: pulse pressure under 25%, altered mentation, delayed refill; low LVOT VTI; lactate above 2, power under 0.6 W, gap above 6"]},
+{"t": "the figure, the ultrasound", "l": ["E/e' is left ventricular pressure, B-lines are lung water", "Neither raised: normal", "E/e' alone: hemodynamic congestion", "Both: hemodynamic and pulmonary; B-lines alone: pulmonary without hemodynamic, so look for another cause"]},
 {"t": "The diuretic rules", "l": ["Loop diuretics are the backbone", "Naive: at least 20-40 mg furosemide equivalent IV", "On oral at home: 2 times the home dose, at least 80 mg a day", "Insufficient: sodium under 50-70 mEq/L at 2 h, or output under 100-150 mL/hour in 6 h"]},
-{"t": "Doubling and combining", "l": ["Double and repeat up to 400-600 mg of furosemide", "At the maximum with congestion: thiazide, acetazolamide, spironolactone", "Figure 50-3: first 24 hours by starting dose and response, after 24 hours by the 24 hour output"]},
-{"t": "Table 50-2, the three loops", "l": ["Potency furosemide 40, bumetanide 1, torsemide 20", "Maximum daily IV: 600 mg, 10 mg, 200 mg", "Metabolism: 50% renal, 50% hepatic, 80% hepatic", "Effect: 6-8 h, 4-6 h, 6-8 h"]},
-{"t": "Table 50-3, the steps", "l": ["Step 1: 40 mg plus 5 mg/hr, no metolazone", "Step 2: 80 mg plus 10 mg/hr, metolazone 5 mg once daily", "Step 3: 80 mg plus 20 mg/hr, 5 mg twice daily", "Step 4: 80 mg plus 30 mg/hr, 5 mg twice daily; move up if output is under 3 L a day"]},
+{"t": "Doubling and combining", "l": ["Double and repeat up to 400-600 mg of furosemide", "At the maximum with congestion: thiazide, acetazolamide, spironolactone", "the figure: first 24 hours by starting dose and response, after 24 hours by the 24 hour output"]},
+{"t": "the table, the three loops", "l": ["Potency furosemide 40, bumetanide 1, torsemide 20", "Maximum daily IV: 600 mg, 10 mg, 200 mg", "Metabolism: 50% renal, 50% hepatic, 80% hepatic", "Effect: 6-8 h, 4-6 h, 6-8 h"]},
+{"t": "the table, the steps", "l": ["Step 1: 40 mg plus 5 mg/hr, no metolazone", "Step 2: 80 mg plus 10 mg/hr, metolazone 5 mg once daily", "Step 3: 80 mg plus 20 mg/hr, 5 mg twice daily", "Step 4: 80 mg plus 30 mg/hr, 5 mg twice daily; move up if output is under 3 L a day"]},
 {"t": "Chronic heart failure", "l": ["A syndrome of symptoms or signs from a structural or functional abnormality with raised natriuretic peptide or congestion", "Reduced 40% or less, mildly reduced 41-49%, preserved 50% or more"]},
 {"t": "The four stages", "l": ["A: at risk, no symptoms, no structural disease, no biomarkers", "B: pre-heart failure, structural disease or raised filling pressures or biomarkers", "C: structural disease with current or previous symptoms", "D: marked symptoms despite optimized therapy"]},
-{"t": "Figure 50-4, stage A and B", "l": ["A: control pressure, SGLT2 inhibitor in diabetes and vascular disease, manage vascular disease, genetic counselling, natriuretic peptide screening and a risk score", "B: ACE inhibitor or ARB, beta blocker", "B with EF 30% or less, over 1 year survival and over 40 days after infarction: defibrillator", "Non-ischemic cardiomyopathy: genetic counselling"]},
-{"t": "Figure 50-4, stage C", "l": ["Reduced EF: ARNI in NYHA II-III or ACE inhibitor or ARB in II-IV, beta blocker, MRA, SGLT2 inhibitor, diuretic as needed", "Persistent: hydralazine nitrate, defibrillator, resynchronization with defibrillator", "Preserved EF: diuretic, SGLT2 inhibitor, ARNI, MRA, ARB", "Stage D: mechanical device, transplant"]},
-{"t": "Figure 50-4, the special population", "l": ["Ivabradine: NYHA II-III, sinus rhythm above 70 on maximal beta blockers", "Vericiguat: NYHA II-IV, EF under 45%, recent heart failure or IV diuretics, raised peptides", "Digoxin: symptomatic reduced EF", "Potassium binder: hyperkalemia on a renin-angiotensin-aldosterone inhibitor"]}
+{"t": "the figure, stage A and B", "l": ["A: control pressure, SGLT2 inhibitor in diabetes and vascular disease, manage vascular disease, genetic counselling, natriuretic peptide screening and a risk score", "B: ACE inhibitor or ARB, beta blocker", "B with EF 30% or less, over 1 year survival and over 40 days after infarction: defibrillator", "Non-ischemic cardiomyopathy: genetic counselling"]},
+{"t": "the figure, stage C", "l": ["Reduced EF: ARNI in NYHA II-III or ACE inhibitor or ARB in II-IV, beta blocker, MRA, SGLT2 inhibitor, diuretic as needed", "Persistent: hydralazine nitrate, defibrillator, resynchronization with defibrillator", "Preserved EF: diuretic, SGLT2 inhibitor, ARNI, MRA, ARB", "Stage D: mechanical device, transplant"]},
+{"t": "the figure, the special population", "l": ["Ivabradine: NYHA II-III, sinus rhythm above 70 on maximal beta blockers", "Vericiguat: NYHA II-IV, EF under 45%, recent heart failure or IV diuretics, raised peptides", "Digoxin: symptomatic reduced EF", "Potassium binder: hyperkalemia on a renin-angiotensin-aldosterone inhibitor"]}
 ]}, "blocks": [
 {"h": "The two questions at the bedside", "flow": ["Is the patient wet, meaning congested", "Is the patient cold, meaning hypoperfused", "The pair of answers is the profile, and the profile is the treatment"]},
 {"h": "The diuretic ladder", "flow": ["Start at 20-40 mg if naive, or 2 times the home dose", "Check sodium at 2 hours and volume at 6 hours", "Double to 400-600 mg, then combine with a thiazide", "After 24 hours the output decides, and an SGLT2 inhibitor is the third add-on"]},
@@ -5396,7 +5396,7 @@ window.SUMMARIES[50] = {"style": "flow", "map": {"c": "Acute and chronic heart f
 
 window.SUMMARIES[51] = {"style": "flow", "map": {"c": "Traumatic brain injury", "b": [
 {"t": "Grades and the goal", "l": ["Mild 13-15, moderate 9-12, severe 8 or less", "The goal is to prevent the physiological derangement that leads to secondary brain injury"]},
-{"t": "Table 51-1, the targets", "l": ["Oximetry 90% or more, PaO2 above 60, PaCO2 35-45", "Systolic above 100, ICP 20-25, PbtO2 15 or more, CPP 60 or more", "pH 7.35-7.45, glucose 80-180, sodium 135-145", "INR 1.4 or less, platelets 75 thousand or more, hemoglobin 8 or more, temperature 36-38"]},
+{"t": "the table, the targets", "l": ["Oximetry 90% or more, PaO2 above 60, PaCO2 35-45", "Systolic above 100, ICP 20-25, PbtO2 15 or more, CPP 60 or more", "pH 7.35-7.45, glucose 80-180, sodium 135-145", "INR 1.4 or less, platelets 75 thousand or more, hemoglobin 8 or more, temperature 36-38"]},
 {"t": "Airway", "l": ["Intubate at a score of 8 or less", "Short acting agents, because the neurological assessment is temporal", "Propofol is strongly recommended; succinylcholine and rocuronium for induction"]},
 {"t": "Breathing", "l": ["PaO2 100 or more and saturation 90% or more", "PaCO2 35-40", "No hyperventilation in the first 24 hours, cerebral blood flow is critically low", "Brief hyperventilation only for herniation or refractory pressure, with jugular venous oxygen"]},
 {"t": "Circulation and volume", "l": ["Systolic 100 or more; normal saline first; norepinephrine if CPP under 60 despite volume", "Euvolemia, CVP 5-7, invasive monitoring in severe injury", "Volume is not withheld for fear of edema, and hypervolemia is avoided because of ARDS"]},
@@ -5404,7 +5404,7 @@ window.SUMMARIES[51] = {"style": "flow", "map": {"c": "Traumatic brain injury", 
 {"t": "Seizures, tracheostomy, Berne-Norwood", "l": ["Seizures are immediate, early 0-7 days, or late beyond 7 days", "VISAGE 3 or more predicts weaning; tracheostomy within 7 days", "Berne-Norwood moderate: hematoma above 8 cm, contusion above 2 cm, multiple contusions, progression at 24 h, SAH with abnormal CTA", "High risk: progression at 72 h, craniotomy, ICP monitor"]},
 {"t": "Sodium, glucose, nutrition", "l": ["Sodium 135-145 normally, 145-160 with hypertonic saline for pressure", "Glucose 80-180, monitored often once fed, regular insulin first", "Enteral within 24 hours, basal calories by day 5 and not later than day 7", "Parenteral nutrition cautiously, because of the glucose load"]},
 {"t": "Surgery and sympathetic activity", "l": ["No non-emergent general anesthesia in moderate or severe injury until stable", "Emergency surgery keeps systolic above 100 and PaO2 100 or more with saturation 90%", "Propranolol 20 mg every 8 h up to 240 mg a day for a rate under 100", "Clonidine, dexmedetomidine, fentanyl as alternatives"]},
-{"t": "Figure 51-1, the survey", "l": ["Airway and C-spine, breathing, circulation, disability, exposure, adjuncts", "Ventilation 6-8 mL/kg with PEEP 5; fluid 2.5-3 L a day of normal saline, no dextrose saline", "Urine output above 250 mL/hr needs a specific gravity, and sodium under 135 suggests SIADH or salt wasting", "Steroid: no high dose; hydrocortisone 50 mg every 6 h only in induced hypopituitarism"]},
+{"t": "the figure, the survey", "l": ["Airway and C-spine, breathing, circulation, disability, exposure, adjuncts", "Ventilation 6-8 mL/kg with PEEP 5; fluid 2.5-3 L a day of normal saline, no dextrose saline", "Urine output above 250 mL/hr needs a specific gravity, and sodium under 135 suggests SIADH or salt wasting", "Steroid: no high dose; hydrocortisone 50 mg every 6 h only in induced hypopituitarism"]},
 {"t": "ICP monitoring and the tiers", "l": ["Monitor a severe injury with an abnormal CT, or a normal CT with two of age above 40, posturing, systolic under 90", "Treat 22 or more; CPP 60-70; head up 30 degrees; temperature 36-37, no prophylactic hypothermia", "Tier 1: CSF drainage and osmotherapy to sodium 145-150", "Tier 2 within 60 min: repeat CT, sodium 155-160, RASS minus 5, paralysis, CPP above 70, PbtO2 above 20", "Tier 3: repeat CT, craniectomy, mild hypothermia 35-36, barbiturate coma"]},
 {"t": "Surgery by lesion", "l": ["Epidural: above 30 cm3, or acute with score under 9 and anisocoria; monitor under 5 mm shift with score above 8", "Subdural: above 10 mm or 5 mm shift regardless of score; smaller if the score drops 2 points, pupils fixed, or ICP above 20", "Intraparenchymal: refractory pressure, above 20 cm3 with 5 mm shift in score 6-8, or above 50 cm3", "SAH with score under 9: ventriculostomy; posterior fossa distortion or hydrocephalus: evacuate"]}
 ]}, "blocks": [
@@ -5444,7 +5444,7 @@ window.SUMMARIES[53] = {"style": "flow", "map": {"c": "Acute ischemic stroke and
 ]}, "blocks": [
 {"h": "Time decides the branch", "flow": ["Under 6 h: alteplase if under 4.5 h, then angiography and thrombectomy", "6-24 h: angiography with perfusion, DAWN or DEFUSE 3", "Over 24 h: standard care by etiology"]},
 {"h": "The numbers", "flow": ["185/110 before, 180/105 after", "0.9 mg/kg, max 90 mg", "4 h no catheters; 24 h no antithrombotics", "Glucose 140-180; LDL under 70"]},
-{"h": "Secondary prevention, Figure 53-3", "flow": ["Non-cardioembolic: dual antiplatelet for 90 days if NIHSS 3 or less within 24 h or ABCD2 4 or more, else single", "Atrial fibrillation: warfarin for moderate-severe mitral stenosis or mechanical valve, otherwise a direct oral anticoagulant", "Sinus rhythm: antiplatelet, warfarin for a mechanical valve", "Left ventricular or atrial thrombus: warfarin; antiphospholipid syndrome and congenital heart disease: warfarin", "Carotid stenosis 50% or more: consider endarterectomy"]}
+{"h": "Secondary prevention, the figure", "flow": ["Non-cardioembolic: dual antiplatelet for 90 days if NIHSS 3 or less within 24 h or ABCD2 4 or more, else single", "Atrial fibrillation: warfarin for moderate-severe mitral stenosis or mechanical valve, otherwise a direct oral anticoagulant", "Sinus rhythm: antiplatelet, warfarin for a mechanical valve", "Left ventricular or atrial thrombus: warfarin; antiphospholipid syndrome and congenital heart disease: warfarin", "Carotid stenosis 50% or more: consider endarterectomy"]}
 ]};
 
 
@@ -5479,7 +5479,7 @@ window.SUMMARIES[55] = {"style": "flow", "map": {"c": "Intracerebral hemorrhage"
 
 
 window.SUMMARIES[56] = {"style": "flow", "map": {"c": "Status epilepticus", "b": [
-{"t": "Definitions", "l": ["2012: 5 minutes continuous, or recurrent without recovery", "2021 EEG terminology: 10 minutes continuous, or 20% of 60 minutes", "Figure 56-1 draws the whole pathway"]},
+{"t": "Definitions", "l": ["2012: 5 minutes continuous, or recurrent without recovery", "2021 EEG terminology: 10 minutes continuous, or 20% of 60 minutes", "the figure draws the whole pathway"]},
 {"t": "Causes", "l": ["Acute: metabolic, infection, CNS infection, stroke, trauma, drug toxicity or withdrawal, non compliance, hypoxia, cardiac arrest", "Chronic: pre-existing epilepsy, withdrawal, alcoholism, CNS tumor, organ failure", "Threshold-lowering drugs: theophylline, carbapenems, cefepime, fluoroquinolones, isoniazid, antidepressants, lithium, cyclosporin"]},
 {"t": "Complications", "l": ["Hyperthermia, lactic acidosis, neurogenic pulmonary edema", "Rhabdomyolysis and AKI, hyperkalemia, aspiration, hypertension, glucose swings", "Cardiac, respiratory, neuronal damage and cerebral edema with raised ICP"]},
 {"t": "Workup", "l": ["All: CT brain, CBC, calcium, magnesium, glucose, EEG monitor", "Selected: MRI, lumbar puncture, toxicology, liver function, troponin, drug level"]},
@@ -5489,7 +5489,7 @@ window.SUMMARIES[56] = {"style": "flow", "map": {"c": "Status epilepticus", "b":
 {"t": "Refractory and superrefractory", "l": ["Midazolam, propofol, pentobarbital infusions", "Wean after 24-48 hours of seizure freedom", "Ketamine and trial alternatives: ketogenic diet, resection, steroids, plasmapheresis or IVIG, VNS or DBS"]},
 {"t": "Drug cautions", "l": ["Propofol above 80 mcg/kg/min over 48 h risks infusion syndrome", "Phenytoin only in saline, purple glove syndrome", "Valproate: hyperammonemia, pancreatitis, hepatotoxicity, caution in head injury", "Midazolam causes tachyphylaxis; topiramate has no IV form"]}
 ]}, "blocks": [
-{"h": "The four phases of Figure 56-1", "flow": ["ABCDE", "Emergent: benzodiazepine", "Urgent: antiseizure drug", "Refractory: continuous infusion", "Superrefractory: ketamine and alternatives"]},
+{"h": "The four phases of the figure", "flow": ["ABCDE", "Emergent: benzodiazepine", "Urgent: antiseizure drug", "Refractory: continuous infusion", "Superrefractory: ketamine and alternatives"]},
 {"h": "The numbers", "flow": ["5 minutes and 10 minutes define status", "Lorazepam 0.1 mg/kg max 4 mg", "Fosphenytoin 20, valproate 40, levetiracetam 60 mg/kg", "Wean after 24-48 hours of seizure freedom"]}
 ]};
 

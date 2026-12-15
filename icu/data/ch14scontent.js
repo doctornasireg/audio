@@ -1,4 +1,4 @@
-/* Chapter 14 - COPD management, built from the book pages 128 to 133 (printed page numbers).
+/* Chapter 14 - COPD management, built from the pages 128 to 133 (printed page numbers).
    The initial ventilator setting is printed on page 129: rate 12, I:E 1:4 to 1:6, plateau 28 or less, PEEP 5 or less.
    The late phase is on page 130 and the weaning section of the chapter ends on page 133. */
 
@@ -25,14 +25,14 @@ window.CH14S_DEFS = [
 
 window.CH14S_RECALL = [
   { q: "What are the three cardinal symptoms that define an acute exacerbation of COPD?",
-    a: "Cough increases in frequency and severity, sputum production increases in volume or changes character, and dyspnea increases. An acute change in one or more of them is what the book calls an acute exacerbation." },
+    a: "Cough increases in frequency and severity, sputum production increases in volume or changes character, and dyspnea increases. An acute change in one or more of them is what the chapter calls an acute exacerbation." },
   { q: "Which diagnostic tests does the chapter ask for?",
     a: "Assess oxygen saturation with continuous pulse oximetry. Obtain an arterial blood gas in all patients with severe COPD exacerbation. Obtain a portable chest radiograph and look for signs of pneumonia, acute heart failure or pneumothorax. Obtain a complete blood count, electrolytes including sodium, potassium, chloride and bicarbonate, BUN and creatinine, and also cardiac troponin, BNP or NT-proBNP if the diagnosis is uncertain. Obtain an ECG and look for arrhythmia, ischemia or cor pulmonale." },
   { q: "What are the criteria for ICU admission?",
-    a: "Patients with high-risk comorbidities, which the book lists as pneumonia, cardiac arrhythmia, heart failure, diabetes mellitus, renal failure and liver failure; hemodynamic instability; and the need for frequent nebulizer treatments or monitoring." },
+    a: "Patients with high-risk comorbidities, which the chapter lists as pneumonia, cardiac arrhythmia, heart failure, diabetes mellitus, renal failure and liver failure; hemodynamic instability; and the need for frequent nebulizer treatments or monitoring." },
   { q: "What is the oxygen target and what must never be missed?",
     a: "Target a pulse oxygen saturation of 88 to 92% or a PaO2 of 60 to 70 mm Hg, and a Venturi mask can be useful for titrating FiO2. Adequate oxygenation must be assured, even if it leads to acute hypercapnia." },
-  { q: "Why does the book say a high FiO2 is usually not needed?",
+  { q: "Why does the chapter say a high FiO2 is usually not needed?",
     a: "A high FiO2 is not required to correct the hypoxemia associated with most exacerbations of COPD. Inability to correct hypoxemia with a relatively low FiO2, for example 4 L per minute by nasal cannula or 35% by mask, should prompt consideration of pulmonary emboli, acute respiratory distress syndrome, pulmonary edema or severe pneumonia." },
   { q: "What is the pharmacologic management of an exacerbation?",
     a: "Inhaled beta agonist: albuterol 2.5 mg diluted to 3 mL via nebulizer, or 4 to 8 inhalations. Inhaled anticholinergic agent: ipratropium 500 micrograms via nebulizer, or 4 to 8 inhalations from a metered dose inhaler every four hours. Intravenous glucocorticoid, for example methylprednisolone 60 to 125 mg intravenously, repeated every 6 to 12 hours, for 5 to 14 days, and at the end of the course it may be discontinued rather than tapered if the patient has substantially recovered." },
@@ -45,26 +45,26 @@ window.CH14S_RECALL = [
   { q: "How do you tell that NIV is failing?",
     a: "Obtain an arterial blood gas after two hours of NIV and compare it with baseline. Worsening or unimproved gas exchange and a pH below 7.25 are indications for invasive ventilation." },
   { q: "What is the objective in the early phase of invasive ventilation, and what must not be done?",
-    a: "The objective, when the patient is passive, is to prevent dynamic hyperinflation, and the book says do not attempt to normalize blood gases at an early stage." },
+    a: "The objective, when the patient is passive, is to prevent dynamic hyperinflation, and the chapter says do not attempt to normalize blood gases at an early stage." },
   { q: "What are the initial ventilator settings in the early phase?",
     a: "Tidal volume of around 6 to 8 mL per kg, respiratory rate 12 breaths per minute, constant inspiratory flow 60 to 90 L per minute, I:E from 1:4 to 1:6, plateau pressure 28 cmH2O or less, and a low level of PEEP of 5 cmH2O or less. Monitor autoPEEP using an inspiratory or expiratory hold." },
   { q: "What is the objective in the late phase and how are the settings changed?",
     a: "When the patient starts to take spontaneous breaths, the objective is to minimize work of breathing and limit ineffective triggering. Switch the patient to pressure support mode and apply moderate PEEP, which is about 80% of the intrinsic PEEP. In a patient with ineffective triggering, minimize the pressure support so the tidal volume falls to about 6 mL per kg, and increase expiratory sensitivity to shorten the inspiratory time and prolong expiration." },
-  { q: "Walk through Figure 14-1, the ventilation of the COPD patient.",
+  { q: "Walk through the figure, the ventilation of the COPD patient.",
     a: "Acute respiratory failure: if NIV is contraindicated or NIV fails, start invasive ventilation. Volume controlled ventilation, avoiding dynamic hyperinflation and not attempting to normalize blood gases, with low tidal volume, prolonged expiratory time, low PEEP and a measured plateau: tidal volume 6 mL/kg, rate 10 to 12, I:E 1:4 to 1:6, PEEP 5 cmH2O or less, pause 0.2 to 0.5 seconds. Monitor expiratory flow to detect hyperinflation, since expiratory flow does not return to zero, and use an inspiratory hold to measure intrinsic PEEP. Then pressure support or assisted control ventilation with a moderate level of PEEP, monitoring ineffective triggering, daily assessment of readiness to wean and consideration of NIV to facilitate weaning, then weaning." },
   { q: "What is the difference between facilitative and preventive NIV?",
     a: "Facilitative NIV is non-invasive ventilation used in a patient who repeatedly failed a spontaneous breathing trial. Preventive NIV is non-invasive ventilation used immediately after extubation to prevent the occurrence of respiratory failure." },
-  { q: "What else does the chapter add about weaning, and what does Figure 14-2 show?",
-    a: "High flow nasal oxygen can be used between NIV sessions. Figure 14-2 runs from a spontaneous breathing trial: if it is successful, NIV as a preventive strategy; if not, NIV as a facilitative strategy; then close monitoring of clinical signs and blood gas analysis; if acute respiratory failure develops and the patient was on NIV, intubate, and if he was not on NIV, use therapeutic NIV and intubate on persistent failure." }
+  { q: "What else does the chapter add about weaning, and what does the figure show?",
+    a: "High flow nasal oxygen can be used between NIV sessions. the figure runs from a spontaneous breathing trial: if it is successful, NIV as a preventive strategy; if not, NIV as a facilitative strategy; then close monitoring of clinical signs and blood gas analysis; if acute respiratory failure develops and the patient was on NIV, intubate, and if he was not on NIV, use therapeutic NIV and intubate on persistent failure." }
 ];
 
 window.CH14S_MCQS = [
   { q: "What oxygen saturation is targeted in a COPD exacerbation?",
     o: ["88 to 92%", "94 to 98%", "80 to 85%", "Above 98%"], a: 0,
     why: "The target is a pulse oxygen saturation of 88 to 92% or a PaO2 of 60 to 70 mm Hg." },
-  { q: "Oxygenation is adequate but the PaCO2 rises. What does the book say?",
+  { q: "Oxygenation is adequate but the PaCO2 rises. What does the chapter say?",
     o: ["Adequate oxygenation must be assured even if it leads to acute hypercapnia", "Reduce the oxygen until the CO2 falls", "Intubate at once", "Stop oxygen entirely"], a: 0,
-    why: "The book states that adequate oxygenation, meaning a saturation of 88 to 92%, must be assured even if it leads to acute hypercapnia." },
+    why: "The chapter states that adequate oxygenation, meaning a saturation of 88 to 92%, must be assured even if it leads to acute hypercapnia." },
   { q: "Hypoxemia is not corrected on 4 L/min by nasal cannula. What should you consider?",
     o: ["Pulmonary emboli, ARDS, pulmonary edema or severe pneumonia", "That the oximeter is wrong", "That oxygen is contraindicated", "Nothing, this is expected"], a: 0,
     why: "Inability to correct hypoxemia with a relatively low FiO2 should prompt consideration of those four diagnoses." },
@@ -98,16 +98,16 @@ window.CH14S_MCQS = [
   { q: "What is the objective in the early passive phase of ventilation?",
     o: ["Prevent dynamic hyperinflation", "Normalize the blood gases", "Achieve a PaCO2 of 40", "Use the highest possible PEEP"], a: 0,
     why: "Prevent dynamic hyperinflation, and do not attempt to normalize blood gases at an early stage." },
-  { q: "Which initial setting matches the book for COPD?",
+  { q: "Which initial setting matches the chapter for COPD?",
     o: ["Tidal volume 6 to 8 mL/kg, rate 12, I:E 1:4 to 1:6, PEEP 5 or less, plateau 28 or less", "Tidal volume 10 mL/kg, rate 20, PEEP 10", "Tidal volume 4 mL/kg, rate 30, PEEP 15", "Pressure support 20 with PEEP 12"], a: 0,
     why: "Tidal volume around 6 to 8 mL/kg, rate 12, constant flow 60 to 90 L/min, I:E 1:4 to 1:6, plateau 28 cmH2O or less and PEEP 5 or less." },
   { q: "How is autoPEEP monitored?",
     o: ["With an inspiratory or expiratory hold", "With the peak pressure alone", "With the saturation", "With a chest radiograph"], a: 0,
-    why: "The book asks for an inspiratory or expiratory hold, and Figure 14-1 shows expiratory flow that does not return to zero." },
+    why: "The chapter asks for an inspiratory or expiratory hold, and the figure shows expiratory flow that does not return to zero." },
   { q: "In the late phase, what PEEP is applied?",
     o: ["About 80% of the intrinsic PEEP", "5 cmH2O fixed", "20 cmH2O", "No PEEP at all"], a: 0,
     why: "Apply moderate PEEP, which is about 80% of the intrinsic PEEP, and switch to pressure support." },
-  { q: "A patient on pressure support has ineffective triggering. What does the book advise?",
+  { q: "A patient on pressure support has ineffective triggering. What does the chapter advise?",
     o: ["Minimize the support so tidal volume is about 6 mL/kg and raise expiratory sensitivity", "Raise the support", "Lower the expiratory sensitivity", "Increase the PEEP to 15"], a: 0,
     why: "Minimize the pressure support to bring the tidal volume to about 6 mL/kg, and increase expiratory sensitivity to shorten inspiration and prolong expiration." },
   { q: "What is preventive NIV?",
@@ -127,7 +127,7 @@ window.CH14S_CASE = {
   steps: [
     { q: "Step 1. What oxygen target do you set, and what would you accept as a cost of reaching it?",
       o: [
-        {"t": "A saturation of 88 to 92% or a PaO2 of 60 to 70 mm Hg, and acute hypercapnia is acceptable if that is what it takes", "ok": true, "why": "Correct. The book's target is 88 to 92% or PaO2 60 to 70 mm Hg, and adequate oxygenation must be assured even if it leads to acute hypercapnia."},
+        {"t": "A saturation of 88 to 92% or a PaO2 of 60 to 70 mm Hg, and acute hypercapnia is acceptable if that is what it takes", "ok": true, "why": "Correct. The chapter's target is 88 to 92% or PaO2 60 to 70 mm Hg, and adequate oxygenation must be assured even if it leads to acute hypercapnia."},
         {"t": "A saturation of 98%, whatever the CO2 does", "why": "Wrong. That is far above the COPD target and risks more hypercapnia without benefit."},
         {"t": "No oxygen at all, because of the CO2", "why": "Wrong. He is hypoxemic at 82% and adequate oxygenation must be assured."},
         {"t": "A saturation of 85%, to protect the CO2", "why": "Wrong. 85% is below the target range and is not adequate oxygenation."}
@@ -141,7 +141,7 @@ window.CH14S_CASE = {
       ]},
     { q: "Step 3. Which drug treatment do you start?",
       o: [
-        {"t": "Albuterol 2.5 mg in 3 mL by nebulizer, ipratropium 500 micrograms every four hours, and intravenous methylprednisolone 60 to 125 mg every 6 to 12 hours", "ok": true, "why": "Correct. Those are the three agents the book gives, with steroids for 5 to 14 days."},
+        {"t": "Albuterol 2.5 mg in 3 mL by nebulizer, ipratropium 500 micrograms every four hours, and intravenous methylprednisolone 60 to 125 mg every 6 to 12 hours", "ok": true, "why": "Correct. Those are the three agents the chapter gives, with steroids for 5 to 14 days."},
         {"t": "Nebulized magnesium added to salbutamol", "why": "Wrong. Nebulized magnesium had no effect when added to nebulized salbutamol."},
         {"t": "Aminophylline infusion", "why": "Wrong. Aminophylline failed to show efficacy beyond that of an inhaled bronchodilator."},
         {"t": "N-acetylcysteine for the sputum", "why": "Wrong. N-acetylcysteine may worsen bronchospasm."}
@@ -164,10 +164,10 @@ window.CH14S_CASE = {
       o: [
         {"t": "Tidal volume 6 to 8 mL/kg, rate 12, I:E 1:4 to 1:6, PEEP 5 or less, plateau 28 or less, and do not chase a normal blood gas", "ok": true, "why": "Correct. The objective is to prevent dynamic hyperinflation, not to normalize the gases, and autoPEEP is watched with a hold."},
         {"t": "Tidal volume 10 mL/kg and a rate of 20 to bring the CO2 down fast", "why": "Wrong. That risks dynamic hyperinflation, which is the thing the chapter tells you to prevent."},
-        {"t": "PEEP 12 to recruit the lung", "why": "Wrong. The book asks for PEEP of 5 cmH2O or less in this phase."},
+        {"t": "PEEP 12 to recruit the lung", "why": "Wrong. The chapter asks for PEEP of 5 cmH2O or less in this phase."},
         {"t": "Shorten the expiratory time to fit more breaths", "why": "Wrong. The expiratory time is prolonged, I:E 1:4 to 1:6, so the lung can empty."}
       ]},
-    { q: "Step 7. He starts triggering and the team switches to pressure support. What do you watch, and what does the book do about ineffective triggering?",
+    { q: "Step 7. He starts triggering and the team switches to pressure support. What do you watch, and what does the chapter do about ineffective triggering?",
       o: [
         {"t": "Minimize the support so the tidal volume is about 6 mL/kg, raise expiratory sensitivity, keep PEEP at about 80% of the intrinsic PEEP, and assess readiness to wean daily", "ok": true, "why": "Correct. Those are the late-phase moves, with daily readiness to wean and NIV considered to facilitate weaning."},
         {"t": "Raise the support until he stops triggering altogether", "why": "Wrong. The aim is to minimize work of breathing while limiting ineffective triggering, not to over-support him."},

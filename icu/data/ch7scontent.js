@@ -1,6 +1,6 @@
-/* Chapter 7 - Cardiogenic shock, built from the book pages 76 to 80 (printed page numbers).
-   The definition and the volume-status lines are on page 76; VTI is on page 78; Figures 7-1 and 7-2 on 77 and 79.
-   Definitions are the book's own sentences, word for word, with the page they come from. */
+/* Chapter 7 - Cardiogenic shock, built from the pages 76 to 80 (printed page numbers).
+   The definition and the volume-status lines are on page 76; VTI is on page 78; the figure and 7-2 on 77 and 79.
+   Definitions are the chapter's own sentences, word for word, with the page they come from. */
 
 window.CH7S_DEFS = [
   { term: "Cardiogenic shock", page: "p76",
@@ -18,7 +18,7 @@ window.CH7S_DEFS = [
 window.CH7S_RECALL = [
   { q: "What are the clinical criteria for cardiogenic shock?",
     a: "Systolic blood pressure below 90 mmHg for 30 minutes or more, or support to maintain systolic pressure at 90 mmHg or more, together with end-organ hypoperfusion: altered mental status, cold clammy skin extremities, urine output under 30 mL/h, or lactate 2 mmol/L or more." },
-  { q: "How do the four boxes of Figure 28 differ in volume status and peripheral circulation?",
+  { q: "How do the four boxes of the figure differ in volume status and peripheral circulation?",
     a: "Wet and cold is classic cardiogenic shock: cardiac index down, SVR up, PCWP up. Dry and cold is euvolemic cardiogenic shock: cardiac index down, SVR up, PCWP unchanged. Wet and warm is vasodilatory cardiogenic or mixed shock: cardiac index down, SVR down or unchanged, PCWP up. Dry and warm is vasodilatory shock, not cardiogenic: cardiac index up, SVR down, PCWP down." },
   { q: "What is assessed on echocardiography and lung ultrasound in cardiogenic shock?",
     a: "Left ventricular function, right ventricular function, cardiac output by measuring the velocity time integral where VTI under 15 cm denotes low cardiac output, and lung congestion using lung ultrasound or chest x-ray, where diffuse B lines denote lung congestion." },
@@ -32,7 +32,7 @@ window.CH7S_RECALL = [
     a: "Reperfusion therapy, followed by hemodynamic assessment and hemodynamic management." },
   { q: "What lines are inserted for hemodynamic assessment?",
     a: "An arterial line to monitor invasive blood pressure, and a central line, followed by echocardiography and lung ultrasound." },
-  { q: "Walk the Figure 29 pathway from shock to treatment.",
+  { q: "Walk the the figure pathway from shock to treatment.",
     a: "Cardiogenic shock, then arterial and central lines, then echocardiography, then assessment of cardiac output by VTI and of lung water by lung ultrasound. If VTI is under 15 cm with no sign of excess lung water, that is euvolemic cardiogenic shock, and preload responsiveness is assessed. If the patient is spontaneously breathing, has cardiac arrhythmia or a low tidal volume under 8 mL/kg, a mini fluid challenge or passive leg raising is used; otherwise pulse pressure variation, stroke volume variation or respiratory variation of IVC or SVC. A positive test leads to a fluid bolus of 300 to 500 mL over 15 to 30 minutes, a negative test to noradrenaline. Both lead to a target mean arterial pressure of 60 to 65 mmHg. Low cardiac output with signs of excess lung water is classic cardiogenic shock and goes straight to noradrenaline and the same pressure target." },
   { q: "What is assessed after the pressure target is reached, and what follows each result?",
     a: "The adequacy of tissue perfusion: urine output, capillary refill time, skin mottling score, lactate and ScvO2. Good perfusion means observe. Poor perfusion means add inotropic support, dobutamine or levosimendan, and persistent hypoperfusion means mechanical support with V-A ECMO." },
@@ -96,7 +96,7 @@ window.CH7S_CASE = {
         {"t": "V-A ECMO as the first step", "why": "Wrong. ECMO is for persistent hypoperfusion despite inotropic therapy."},
         {"t": "Dobutamine before any reperfusion", "why": "Wrong. Reperfusion therapy comes first in this chapter's management."}
       ]},
-    { q: "Step 2. Which box of Figure 28 does he fill?",
+    { q: "Step 2. Which box of the figure does he fill?",
       o: [
         {"t": "Dry and cold: euvolemic cardiogenic shock, cardiac index down, SVR up, PCWP unchanged", "ok": true, "why": "Correct. No B lines means no congestion, and cold extremities with a hypodynamic left ventricle is euvolemic cardiogenic shock."},
         {"t": "Wet and cold: classic cardiogenic shock", "why": "Wrong. Classic cardiogenic shock is congested, and he has no B lines."},

@@ -1,5 +1,5 @@
-/* Chapter 20 - Gastro-intestinal hemorrhage protocol, built from the book pages 182 to 184.
-   Definitions are the book's own sentences. */
+/* Chapter 20 - Gastro-intestinal hemorrhage protocol, built from the pages 182 to 184.
+   Definitions are the chapter's own sentences. */
 
 window.CH20S_DEFS = [
   { term: "Gastro-intestinal bleeding", page: "p182",
@@ -88,7 +88,7 @@ window.CH20S_MCQS = [
     why: "Airway protection by elective intubation in exsanguinating bleeding or delirium; conscious patients get nasal cannula oxygen." },
   { q: "Why is the patient kept nil orally?",
     o: ["Because urgent endoscopy or intubation may be needed if bleeding repeats", "To rest the stomach for a week", "To allow a CT scan", "Because oral fluids worsen the bleed"], a: 0,
-    why: "That is the reason the book gives." },
+    why: "That is the reason the chapter gives." },
   { q: "Why is the initial hemoglobin unreliable?",
     o: ["It may be falsely high from hemoconcentration", "It is always falsely low", "It falls only after 24 hours", "It cannot be measured in shock"], a: 0,
     why: "Initial levels may be falsely high and underestimate true blood loss due to hemoconcentration." },
@@ -145,7 +145,7 @@ window.CH20S_CASE = {
   steps: [
     { q: "Step 1. How severe is this bleeding, and what does the examination show?",
       o: [
-        {"t": "Severe: resting tachycardia above 100 with hypotension under 100, plus a postural pulse rise of 20 or more and a systolic drop of 20 or more", "ok": true, "why": "Correct. All three features of the book's instability picture are present."},
+        {"t": "Severe: resting tachycardia above 100 with hypotension under 100, plus a postural pulse rise of 20 or more and a systolic drop of 20 or more", "ok": true, "why": "Correct. All three features of the chapter's instability picture are present."},
         {"t": "Mild, because he is fully conscious", "why": "Wrong. Consciousness does not measure blood loss, and the vital signs are unstable."},
         {"t": "Severe only because the hemoglobin will be low", "why": "Wrong. The first hemoglobin may be falsely high from hemoconcentration."},
         {"t": "Moderate, because the pressure recovers on lying down", "why": "Wrong. The postural change is itself one of the signs of significant bleeding."}

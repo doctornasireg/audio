@@ -64,7 +64,7 @@
   }
   function starEl(pages) {
     var s = el('span', 'star', '\u2605');
-    s.title = pages && pages.length ? 'Additional material, printed page ' + pages.join(', ') : 'Additional material';
+    s.title = 'Additional material';
     return s;
   }
 
@@ -248,8 +248,8 @@
 
     var c1 = el('div', 'card aboutcard');
     c1.appendChild(el('h2', null, 'What this app is'));
-    c1.appendChild(el('p', null, 'A study app for critical care, built chapter by chapter: a recorded voice explanation, the definitions of the chapter, recall questions, multiple-choice questions and a step-by-step patient-decision case. Each part is written to be studied on its own, then revised without the book open.'));
-    c1.appendChild(el('p', null, 'Chapters marked with a star carry additional material, and the printed page each part comes from is shown with it.'));
+    c1.appendChild(el('p', null, 'A study app for critical care, built chapter by chapter: a recorded voice explanation, the definitions of the chapter, recall questions, multiple-choice questions and a step-by-step patient-decision case. Each part is written to be studied on its own.'));
+    c1.appendChild(el('p', null, 'Chapters marked with a star carry additional material.'));
     app.appendChild(c1);
 
     var c2 = el('div', 'card aboutcard');
@@ -499,7 +499,6 @@
       var b = el('div', 'def');
       b.appendChild(el('strong', null, esc(d.term)));
       b.appendChild(el('p', null, esc(d.text)));
-      if (d.page) b.appendChild(el('span', 'pg', esc(d.page)));
       c.appendChild(b);
     });
     return c;
@@ -744,7 +743,7 @@
     var h = el('h3', null, esc(label));
     if (pages) h.appendChild(starEl(pages));
     body.appendChild(h);
-    if (sub) body.appendChild(el('span', 'sub', sub + (pages ? ' \u00B7 printed p. ' + pages.join(', ') : '')));
+    if (sub) body.appendChild(el('span', 'sub', sub));
     b.appendChild(body);
     b.appendChild(el('span', 'chev', '\u203A'));
     b.addEventListener('click', function () { location.hash = href; });

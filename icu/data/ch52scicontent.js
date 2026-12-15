@@ -1,4 +1,4 @@
-/* Chapter 52 - Acute spinal cord injury. Built from the book's pages 456 to 458. Globals are prefixed CH52SCI. */
+/* Chapter 52 - Acute spinal cord injury. Built from the chapter's pages 456 to 458. Globals are prefixed CH52SCI. */
 
 window.CH52SCI_DEFS = [
   { term: "The initial management", page: "p456",

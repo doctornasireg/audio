@@ -1,5 +1,5 @@
-/* Chapter 63 - Critical care ultrasound. Built from the book's own tables and figures on pages 549, 550, 551, 552, 553 and 555.
-   The chapter is carried by its tables and figures, so every definition here is a line the book prints in them. */
+/* Chapter 63 - Critical care ultrasound. Built from the chapter's own tables and figures on pages 549, 550, 551, 552, 553 and 555.
+   The chapter is carried by its tables and figures, so every definition here is a line the chapter prints in them. */
 
 window.CH63S_DEFS = [
   { term: "Right ventricular size, normal", page: "p549",
@@ -73,7 +73,7 @@ window.CH63S_RECALL = [
     a: "Inspiration increases right ventricular filling and decreases left ventricular filling; expiration decreases right ventricular filling and increases left ventricular filling." },
   { q: "How is a shock state identified before the ultrasound is even used?",
     a: "A systolic pressure below 90 mmHg, a mean arterial pressure below 65 mmHg, or a shock index above 0.9 in trauma, with organ dysfunction, increased capillary refill time, and with or without hyperlactatemia." },
-  { q: "Walk the shock algorithm in Figure 63-1 from the first question to the last.",
+  { q: "Walk the shock algorithm in the figure from the first question to the last.",
     a: "Cardiac tamponade first: right atrial systolic collapse, right ventricular diastolic collapse and a distended inferior vena cava mean obstructive shock. Then right ventricular strain: a dilated right ventricle, a paradoxical septum and a distended vena cava mean obstructive shock. Then a left ventricular ejection fraction below 40 per cent: a wet lung with a velocity time integral below 15 cm means cardiogenic shock, and a dry lung with a velocity time integral of 18 cm or more means septic cardiomyopathy. Then normal left ventricular function: free fluid on the trauma scan with a collapsed vena cava means hypovolemic shock, and a search for a source of sepsis with a variable sized vena cava means septic shock." },
   { q: "Explain the heart-lung interaction the fluid responsiveness test relies on.",
     a: "Positive pressure ventilation lowers right ventricular preload and raises left ventricular preload during inspiration, and reverses both during expiration, so the stroke volume changes cyclically with the ventilator." },
@@ -83,7 +83,7 @@ window.CH63S_RECALL = [
     a: "A low heart rate to respiratory rate ratio, an irregular heart rate, mechanical ventilation with a low tidal volume, increased abdominal pressure, an open thorax, and spontaneous breathing." },
   { q: "Walk the two preload challenges and their cut-offs.",
     a: "The passive leg raising test, from the semi-recumbent position, assessing the stroke volume change in 60 to 90 seconds, with a velocity time integral of 10 per cent or more. And the mini fluid challenge, 150 ml infused over 60 seconds, with a velocity time integral of 12 per cent or more." },
-  { q: "Walk the inferior vena cava sizes that open the fluid question in Figure 63-3.",
+  { q: "Walk the inferior vena cava sizes that open the fluid question in the figure.",
     a: "Collapsed below 1.5 cm means give fluid. Normal 1.5 to 2.5 cm goes to the ventilation question: if intubated and passive, give fluid; if triggering, or if not intubated, it is intermediate. Distended and non-varying above 2.5 cm means no fluid, with the exception of tamponade and pulmonary hypertension, which may still be fluid responders." },
   { q: "What distensibility figure is used in that figure?",
     a: "A distensibility above 18 per cent." },

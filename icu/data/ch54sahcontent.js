@@ -166,7 +166,7 @@ window.CH54SAH_RECALL = [
   "a": "Any of: thunderclap headache, age 40 or more, neck pain or stiffness, witnessed loss of consciousness, onset during exertion, limited or painful neck flexion."
  },
  {
-  "q": "Walk the diagnostic pathway of Figure 54-2.",
+  "q": "Walk the diagnostic pathway of the figure.",
   "a": "Non-contrast CT for all. Positive: CT angiography or digital subtraction angiography. Under 6 hours without a new deficit and a negative CT: workup at physician discretion. Over 6 hours or a new deficit with a negative CT: lumbar puncture, and xanthochromia sends the patient to angiography."
  },
  {
@@ -206,7 +206,7 @@ window.CH54SAH_RECALL = [
   "a": "Hyponatremia from inappropriate antidiuretic hormone or cerebral salt wasting treated with fludrocortisone; heparin, low molecular weight heparin or fondaparinux 48 to 72 hours after securing the aneurysm; glucose and temperature control; screening for anxiety and depression; amantadine and modafinil for coma."
  },
  {
-  "q": "Walk Figure 54-3 from top to bottom.",
+  "q": "Walk the figure from top to bottom.",
   "a": "Prevent early brain injury. Rebleeding: blood pressure below 160 to 180 mmHg with a mean arterial pressure above 65, emergent reversal of anticoagulants, and antifibrinolytics that may decrease rebleeding without changing functional outcome. Hydrocephalus: decrease the intracranial pressure, with an external ventricular drain in symptomatic hydrocephalus. Seizures: anticonvulsant prophylaxis in high risk for less than 7 days, and avoid phenytoin. Prevent delayed brain injury. Nimodipine 60 mg every 4 hours avoiding a fall in blood pressure, euvolemia, and no prophylactic hemodynamic augmentation. Treat vasospasm by elevating the blood pressure with euvolemia, and by an intra-arterial vasodilator with or without angioplasty. Supportive care: venous thromboembolism prophylaxis once the aneurysm is secured, fludrocortisone for hyponatremia, normothermia with antipyretic and glucose control, a multimodal headache approach with acetaminophen, opioids, a non-steroidal anti-inflammatory drug after aneurysm control and dexamethasone, and amantadine or modafinil as neurostimulants."
  }
 ];

@@ -151,7 +151,7 @@ window.CH57PSA_MCQS = [
    "All"
   ],
   "a": 0,
-  "why": "Per the book."
+  "why": "Per the chapter."
  },
  {
   "q": "It occurs after the injury within:",
@@ -162,7 +162,7 @@ window.CH57PSA_MCQS = [
    "Years"
   ],
   "a": 0,
-  "why": "Per the book."
+  "why": "Per the chapter."
  },
  {
   "q": "An episode lasts:",
@@ -239,7 +239,7 @@ window.CH57PSA_MCQS = [
    "20 mg every 4 hours"
   ],
   "a": 0,
-  "why": "Per the book."
+  "why": "Per the chapter."
  },
  {
   "q": "Propranolol maximum per day is:",
@@ -261,7 +261,7 @@ window.CH57PSA_MCQS = [
    "5 mg per kg"
   ],
   "a": 0,
-  "why": "Per the book."
+  "why": "Per the chapter."
  },
  {
   "q": "The blood pressure goal is a systolic below:",
@@ -283,7 +283,7 @@ window.CH57PSA_MCQS = [
    "80"
   ],
   "a": 0,
-  "why": "Per the book."
+  "why": "Per the chapter."
  },
  {
   "q": "Midazolam for the syndrome is:",
@@ -305,7 +305,7 @@ window.CH57PSA_MCQS = [
    "Anemia"
   ],
   "a": 0,
-  "why": "Per the book."
+  "why": "Per the chapter."
  },
  {
   "q": "Baclofen is a GABA B agonist given:",
@@ -371,7 +371,7 @@ window.CH57PSA_MCQS = [
    "Heart failure"
   ],
   "a": 0,
-  "why": "Per the book."
+  "why": "Per the chapter."
  },
  {
   "q": "Dantrolene is contraindicated in:",
@@ -382,7 +382,7 @@ window.CH57PSA_MCQS = [
    "Epilepsy"
   ],
   "a": 0,
-  "why": "Per the book."
+  "why": "Per the chapter."
  },
  {
   "q": "Dantrolene maximum per day is:",
@@ -467,15 +467,15 @@ window.CH57PSA_CASE = {
     },
     {
      "t": "Digoxin and amiodarone",
-     "why": "Wrong. The book starts with morphine and a beta blocker."
+     "why": "Wrong. The chapter starts with morphine and a beta blocker."
     },
     {
      "t": "Insulin and glucose",
-     "why": "Wrong. The book starts with morphine and a beta blocker."
+     "why": "Wrong. The chapter starts with morphine and a beta blocker."
     },
     {
      "t": "Nitroglycerin infusion",
-     "why": "Wrong. The book starts with morphine and a beta blocker."
+     "why": "Wrong. The chapter starts with morphine and a beta blocker."
     }
    ]
   },
@@ -489,15 +489,15 @@ window.CH57PSA_CASE = {
     },
     {
      "t": "Labetalol at a higher dose",
-     "why": "Wrong. In asthma the book uses the alpha adrenergic agonists."
+     "why": "Wrong. In asthma the chapter uses the alpha adrenergic agonists."
     },
     {
      "t": "Dantrolene",
-     "why": "Wrong. In asthma the book uses the alpha adrenergic agonists."
+     "why": "Wrong. In asthma the chapter uses the alpha adrenergic agonists."
     },
     {
      "t": "Metoclopramide",
-     "why": "Wrong. In asthma the book uses the alpha adrenergic agonists."
+     "why": "Wrong. In asthma the chapter uses the alpha adrenergic agonists."
     }
    ]
   }

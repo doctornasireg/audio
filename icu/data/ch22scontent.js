@@ -1,5 +1,5 @@
-/* Chapter 22 - Fever in critically ill patients, built from the book pages 194, 195, 196 and Figure 22-1 on 197.
-   Definitions are the book's own sentences. */
+/* Chapter 22 - Fever in critically ill patients, built from the pages 194, 195, 196 and the figure on 197.
+   Definitions are the chapter's own sentences. */
 
 window.CH22S_DEFS = [
   { term: "What counts as fever in the ICU", page: "p194",
@@ -63,9 +63,9 @@ window.CH22S_RECALL = [
     a: "Subarachnoid hemorrhage, intracranial hemorrhage with ventricular extension, and traumatic brain injury. It responds poorly to an antipyretic, there is subarachnoid and/or intraventricular hemorrhage, and the diagnosis is mainly by exclusion." },
   { q: "List the other non-infectious causes of fever.",
     a: "Blood products, intravenous contrast, immunoglobulins and albumin; blood in the cerebrospinal fluid and a pontine bleed; acute respiratory distress syndrome, pulmonary emboli, fat emboli and pericarditis; ischemic gut, pancreatitis and acalculous cholecystitis; adrenal insufficiency, thyroid storm and gout; postoperative fever within 48 hours and postprocedure fever after bronchoscopy; thrombophlebitis, decubitus ulcer, hematoma and deep venous thrombosis." },
-  { q: "Walk Figure 22-1, the non-infectious column.",
+  { q: "Walk the figure, the non-infectious column.",
     a: "Brain hemorrhage, acute respiratory distress syndrome, acute pancreatitis, drug-induced fever, blood and blood products, and venous thrombosis." },
-  { q: "Walk the infectious sites of Figure 22-1 with their investigation.",
+  { q: "Walk the infectious sites of the figure with their investigation.",
     a: "Sinusitis with a CT of the sinuses; device infection with the insertion site and echocardiography; abdominal infection with CT and ultrasound; skin and soft tissue infection by clinical exam with ultrasound or CT; CNS infection with lumbar puncture, CT and MRI; pneumonia or empyema with chest x-ray, CT chest and lung ultrasound; endocarditis with echocardiography; genitourinary infection with x-ray and ultrasound; joint infection with x-ray and ultrasound." }
 ];
 
@@ -93,13 +93,13 @@ window.CH22S_MCQS = [
     why: "For abdominal pain or recent abdominal instrumentation." },
   { q: "What is done when the infection source is unidentified?",
     o: ["CT of the sinuses with removal of all nasal tubes", "PET scan", "Repeat blood cultures only", "Lumbar puncture in everyone"], a: 0,
-    why: "That is the book's step for an unidentified source." },
+    why: "That is the chapter's step for an unidentified source." },
   { q: "What should not be cultured?",
     o: ["Skin overlying a wound", "The wound itself", "Pleural fluid", "Urine"], a: 0,
     why: "The wound is opened and sampled; skin overlying it should not be cultured." },
   { q: "What is sent in suspected CNS infection?",
     o: ["CSF for Gram stain, culture, glucose, protein and cell count with differential", "CSF culture only", "Blood cultures only", "CT only"], a: 0,
-    why: "That is the full list the book gives." },
+    why: "That is the full list the chapter gives." },
   { q: "Which drug class most commonly causes drug fever?",
     o: ["Antimicrobials", "Antiepileptics", "Antihypertensives", "Immunologics"], a: 0,
     why: "Antimicrobials are the most common class." },
@@ -133,7 +133,7 @@ window.CH22S_MCQS = [
   { q: "Which is listed as a non-infectious cause after a procedure?",
     o: ["Bronchoscopy", "Appendicectomy", "Dialysis", "Intubation"], a: 0,
     why: "Postprocedure fever after bronchoscopy." },
-  { q: "In Figure 22-1, which investigation goes with endocarditis?",
+  { q: "In the figure, which investigation goes with endocarditis?",
     o: ["Echocardiography", "CT chest", "Lumbar puncture", "Ultrasound of the joint"], a: 0,
     why: "Echocardiography, the same test used for a device infection." }
 ];
@@ -147,7 +147,7 @@ window.CH22S_CASE = {
   steps: [
     { q: "Step 1. Is this fever worth a full evaluation, and what is the first principle?",
       o: [
-        {"t": "Yes, 38.9 is above the 38.3 threshold, and the approach must be systematic and guided by clinical findings", "ok": true, "why": "Correct. That is the book's threshold and its principle."},
+        {"t": "Yes, 38.9 is above the 38.3 threshold, and the approach must be systematic and guided by clinical findings", "ok": true, "why": "Correct. That is the chapter's threshold and its principle."},
         {"t": "No, only a temperature above 39.5 counts", "why": "Wrong. The threshold is 38.3 degrees C."},
         {"t": "Yes, but the first step is to start another antibiotic blindly", "why": "Wrong. The approach is systematic, guided by clinical findings and cultures."},
         {"t": "No, because he is already on meropenem", "why": "Wrong. Fever on antibiotics still needs full evaluation."}
@@ -163,7 +163,7 @@ window.CH22S_CASE = {
       o: [
         {"t": "A portable AP chest radiograph or lung ultrasound, and quantitative cultures by bronchoscopy or catheter lavage if pneumonia is suspected", "ok": true, "why": "Correct. Pleural fluid is cultured if an adjacent infiltrate or infection is suspected."},
         {"t": "CT chest with contrast in every febrile ventilated patient", "why": "Wrong. The first step is the portable film or lung ultrasound."},
-        {"t": "Sputum culture alone", "why": "Wrong. Quantitative cultures by bronchoscopy or catheter lavage are the book's line."},
+        {"t": "Sputum culture alone", "why": "Wrong. Quantitative cultures by bronchoscopy or catheter lavage are the chapter's line."},
         {"t": "No respiratory workup, because the line is the obvious source", "why": "Wrong. Both sites are worked up; the ventilator associated pneumonia is on the list of causes."}
       ]},
     { q: "Step 4. What is done about his lines and tubes?",
@@ -182,17 +182,17 @@ window.CH22S_CASE = {
       ]},
     { q: "Step 6. Which non-infectious causes must also be on the list for a postoperative ICU patient?",
       o: [
-        {"t": "Postoperative fever within 48 hours, blood products and contrast, venous thrombosis, a hematoma, acalculous cholecystitis, and adrenal insufficiency", "ok": true, "why": "Correct. All of those are in the book's non-infectious list, and Figure 22-1 puts venous thrombosis and blood products in the same column."},
+        {"t": "Postoperative fever within 48 hours, blood products and contrast, venous thrombosis, a hematoma, acalculous cholecystitis, and adrenal insufficiency", "ok": true, "why": "Correct. All of those are in the chapter's non-infectious list, and the figure puts venous thrombosis and blood products in the same column."},
         {"t": "Only infection can cause fever after surgery", "why": "Wrong. The chapter is largely about the non-infectious causes."},
         {"t": "Neurogenic fever from a subarachnoid hemorrhage", "why": "Wrong. That needs a brain injury, and his diagnosis is mainly by exclusion."},
         {"t": "Gout and thyroid storm only", "why": "Wrong. Those are two of the metabolic causes, not the whole list."}
       ]},
     { q: "Step 7. The urine dipstick is positive and he has urinary symptoms. What is the right step?",
       o: [
-        {"t": "Send urine for microscopic exam, Gram stain and culture, since he is a high risk patient with signs of urinary infection", "ok": true, "why": "Correct. That is the book's urinary step, and it belongs in the same systematic pass."},
-        {"t": "Treat on the dipstick alone without a culture", "why": "Wrong. Microscopy, Gram stain and culture are the book's step."},
+        {"t": "Send urine for microscopic exam, Gram stain and culture, since he is a high risk patient with signs of urinary infection", "ok": true, "why": "Correct. That is the chapter's urinary step, and it belongs in the same systematic pass."},
+        {"t": "Treat on the dipstick alone without a culture", "why": "Wrong. Microscopy, Gram stain and culture are the chapter's step."},
         {"t": "Ignore it because the chest is the source", "why": "Wrong. Every site on the list is worked up in the same pass."},
-        {"t": "Change the urinary catheter and culture the tip", "why": "Wrong. That is not the urinary step the book gives."}
+        {"t": "Change the urinary catheter and culture the tip", "why": "Wrong. That is not the urinary step the chapter gives."}
       ]}
   ]
 };

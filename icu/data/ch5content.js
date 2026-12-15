@@ -1,6 +1,6 @@
 /* Chapter 5 - Hospital acquired and ventilator associated pneumonia, chapter 26 of the 3rd edition,
    pages 234 to 239. Everything here is printed in the 3rd edition; nothing is merged from the older
-   edition, so nothing in this chapter carries a star. Definitions are the book's own sentences,
+   edition, so nothing in this chapter carries a star. Definitions are the chapter's own sentences,
    word for word, with the page they come from. */
 
 window.CH5_DEFS = [
@@ -59,7 +59,7 @@ window.CH5_MCQS = [
     why: "The gram-negative MDR list is prior antibiotic use in the last 90 days, more than 5 days hospital stay prior to VAP, previous colonization with MDR, local ecology with more than 25% MDR pathogens, ARDS before VAP, and renal replacement therapy before VAP." },
   { q: "When is MRSA coverage added in the empirical regimen according to the chapter text?",
     o: ["For every patient with HAP", "When more than 25% of S. aureus isolates are MRSA", "Only when the blood culture grows MRSA", "When the patient has had ARDS"], a: 1,
-    why: "In the MDR risk situations the chapter adds MRSA coverage if more than 25% of S. aureus isolates are MRSA. Figure 26-3 uses the unit figures of more than 10 to 20% of S. aureus isolates being methicillin resistant, or an unknown prevalence." },
+    why: "In the MDR risk situations the chapter adds MRSA coverage if more than 25% of S. aureus isolates are MRSA. the figure uses the unit figures of more than 10 to 20% of S. aureus isolates being methicillin resistant, or an unknown prevalence." },
   { q: "A patient has a risk factor for MDR and septic shock. Which regimen does the chapter give?",
     o: ["Monotherapy with ertapenem", "A single broad-spectrum agent active against more than 90% of gram-negative pathogens", "A dual antipseudomonal regimen, with Acinetobacter and ESBL cover if prevalent in the antibiogram", "Vancomycin alone"], a: 2,
     why: "With an MDR risk factor and a high risk of mortality such as septic shock, the chapter gives a dual antipseudomonal regimen, including Acinetobacter species and ESBL-producing Enterobacteriaceae cover if prevalent, plus MRSA coverage if more than 25% of S. aureus isolates are MRSA." },
@@ -113,7 +113,7 @@ window.CH5_CASE = {
       ]},
     { q: "Step 5. Does he also need MRSA coverage?",
       o: [
-        {"t": "Yes: IV antibiotics in the previous 90 days, and more than 20% of the unit's S. aureus isolates are methicillin resistant", "ok": true, "why": "Correct. Figure 26-3 lists IV antibiotics in the previous 90 days, a unit where more than 10 to 20% of S. aureus isolates are methicillin resistant, and a unit where the MRSA prevalence is unknown."},
+        {"t": "Yes: IV antibiotics in the previous 90 days, and more than 20% of the unit's S. aureus isolates are methicillin resistant", "ok": true, "why": "Correct. the figure lists IV antibiotics in the previous 90 days, a unit where more than 10 to 20% of S. aureus isolates are methicillin resistant, and a unit where the MRSA prevalence is unknown."},
         {"t": "No, MRSA cover is never empirical", "why": "Wrong. The chapter adds MRSA coverage empirically when the risk factors are present."},
         {"t": "Only after the sputum culture grows MRSA", "why": "Wrong. That would be targeted therapy. The empirical regimen covers MRSA when the risk factors are there."},
         {"t": "Only if he has a skin lesion", "why": "Wrong. A skin lesion is on the CAP chapter's MRSA list, not on the HAP and VAP list."}
@@ -121,7 +121,7 @@ window.CH5_CASE = {
     { q: "Step 6. He has an MDR risk factor and septic shock. Which empirical regimen matches the chapter?",
       o: [
         {"t": "Ertapenem monotherapy", "why": "Wrong. Monotherapy is for the patient with no risk factor for MDR."},
-        {"t": "A dual antipseudomonal regimen plus an anti-MRSA agent", "ok": true, "why": "Correct. With an MDR risk factor and a high risk of mortality such as septic shock, the chapter gives a dual antipseudomonal regimen including Acinetobacter and ESBL cover if prevalent, with MRSA coverage. Figure 26-3 pairs a beta-lactam antipseudomonal with a non-beta-lactam one, and adds vancomycin, linezolid or teicoplanin."},
+        {"t": "A dual antipseudomonal regimen plus an anti-MRSA agent", "ok": true, "why": "Correct. With an MDR risk factor and a high risk of mortality such as septic shock, the chapter gives a dual antipseudomonal regimen including Acinetobacter and ESBL cover if prevalent, with MRSA coverage. the figure pairs a beta-lactam antipseudomonal with a non-beta-lactam one, and adds vancomycin, linezolid or teicoplanin."},
         {"t": "A single broad-spectrum agent active against more than 90% of gram-negative pathogens", "why": "Wrong. That is for an MDR risk factor with no risk of mortality. He is in septic shock."},
         {"t": "Vancomycin alone", "why": "Wrong. Vancomycin covers MRSA and not the gram-negative organisms, and he needs antipseudomonal cover."}
       ]},

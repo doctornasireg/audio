@@ -1,5 +1,5 @@
-/* Chapter 11 - Acute respiratory failure management, built from the book pages 100 to 107.
-   Definitions are the book's own sentences, word for word, with the page they come from. */
+/* Chapter 11 - Acute respiratory failure management, built from the pages 100 to 107.
+   Definitions are the chapter's own sentences, word for word, with the page they come from. */
 
 window.CH11S_DEFS = [
   { term: "Non-invasive ventilation", page: "p106",
@@ -17,7 +17,7 @@ window.CH11S_DEFS = [
 ];
 
 window.CH11S_RECALL = [
-  { q: "What are the first two questions of Figure 11-1, and what does each answer do?",
+  { q: "What are the first two questions of the figure, and what does each answer do?",
     a: "The first question is whether the patient needs immediate intubation: if yes, intubate. If no, the second question is whether the patient is at risk of type II hypercapnic respiratory failure, and the answer sets the target saturation and the pathway." },
   { q: "Walk through the pathway for the patient at risk of type II hypercapnic respiratory failure.",
     a: "The target SpO2 is 90 to 92%. If the SpO2 is 88% or more on room air, continue monitoring. If it is below 88% on room air, start low FiO2, for example Venturi 28% or nasal 1 to 2 litres per minute, and withdraw an arterial blood gas after 30 minutes. If the pH is 7.3 or more, continue oxygen therapy; if the pH is below 7.30 with a PaCO2 above 45 mm Hg, start non-invasive ventilation. Evaluate the patient for improvement in clinical and laboratory markers, and intubate if the patient deteriorates." },
@@ -27,9 +27,9 @@ window.CH11S_RECALL = [
     a: "Cardiac or respiratory arrest; tachypnea or bradypnea with respiratory fatigue or impending arrest; acute respiratory acidosis; refractory hypoxemia; inability to protect the airway associated with depressed levels of consciousness; shock associated with excessive respiratory work; inability to clear secretions with impaired gas exchange or excessive respiratory work; and newly diagnosed neuromuscular disease." },
   { q: "Which patients are at risk of hypercapnic respiratory failure?",
     a: "Moderate to severe COPD, severe chest wall or spine disease such as kyphoscoliosis, severe obesity, cystic fibrosis, and bronchiectasis." },
-  { q: "Walk through Table 11-1, oxygen therapy in the critically ill patient.",
+  { q: "Walk through the table, oxygen therapy in the critically ill patient.",
     a: "Conditions that may benefit from a high SpO2 of 100% are pneumothorax, carbon monoxide poisoning and sickle cell disease. Conditions that may not get benefit from oxygen supplementation are metabolic and renal disorder, where most do not require oxygen and tachypnea may be due to acidosis; severe anemia, where most anemic patients do not require oxygen therapy; and patients with minor pulmonary embolism, who are not hypoxemic and do not require oxygen. Conditions that may be harmed by oxygen supplementation are non-hypoxemic patients, acute coronary syndrome, acute stroke, poisoning with bleomycin, and the fetus when the mother is not hypoxemic." },
-  { q: "Walk through Table 11-2, the non-invasive oxygen strategies guideline.",
+  { q: "Walk through the table, the non-invasive oxygen strategies guideline.",
     a: "Acute hypoxemic respiratory failure: high flow nasal oxygen is preferred over conventional oxygen therapy, and high flow nasal oxygen is preferred over non-invasive ventilation. Postoperative patient at low risk of respiratory complication: either conventional oxygen therapy or high flow nasal oxygen. Postoperative patient at high risk of respiratory complication: either non-invasive ventilation or high flow nasal oxygen. Post extubation in a non-surgical patient at low risk of extubation failure: high flow nasal oxygen over conventional oxygen therapy. Post extubation in a non-surgical patient at high risk of extubation failure: either non-invasive ventilation or high flow nasal oxygen. Acute hypercapnic respiratory failure: a trial of non-invasive ventilation before high flow nasal oxygen." },
   { q: "What is the algorithm for clinical use of high flow nasal oxygen?",
     a: "The patient has an SpO2 below 94% with a face mask at 10 litres or more and or respiratory distress. Check for the criteria of need of intubation; if the criteria are met, intubate, and if they are not met, start high flow nasal oxygen." },
@@ -37,15 +37,15 @@ window.CH11S_RECALL = [
     a: "Adjust FiO2 to keep the SpO2 between 90% and 97%, keep the flow rate at 40 to 60 litres per minute, and monitor the ROX index at 2, 6 and 12 hours. A ROX index of 4.88 or more after 2, 6 and 12 hours is a sign of clinical success, less likely to be intubated. A ROX index below 2.85 at 2 hours, below 3.47 at 6 hours and below 3.85 at 12 hours is a sign of failure and the need for intubation. A ROX index between 2.85 and 4.87 at 2 hours, 3.47 and 4.87 at 6 hours and 3.85 and 4.87 at 12 hours is borderline: increase support, flow and or FiO2, and re-evaluate the dynamic ROX index after 30 minutes." },
   { q: "How do you wean a patient from high flow nasal oxygen?",
     a: "First decrease FiO2 to keep the SpO2 at 90% to 97%. When the FiO2 is below 40%, decrease the flow rate by 5 litres per minute every 2 hours. When the flow rate is below 30 litres per minute and the FiO2 is 0.3 or less, stop high flow nasal oxygen and switch to a Venturi mask." },
-  { q: "Walk through Figure 11-3, the high flow nasal oxygen protocol.",
+  { q: "Walk through the figure, the high flow nasal oxygen protocol.",
     a: "Start at a flow of 60 litres per minute and adjust FiO2 to keep the SpO2 at 90% to 97%, then calculate the ROX index at 2, 6 and 12 hours. Below 2.85 at 2 hours, below 3.47 at 6 hours and below 3.85 at 12 hours, consider intubation. In the borderline band, increase support and re-evaluate in 30 minutes; if the change in ROX is 0.5 or more, continue monitoring, and if it is below 0.5, consider intubation. Weaning runs the flow from 60 down to 30 litres per minute, with FiO2 from 100% down to 30%, decreasing the flow rate by 5 litres per minute every 2 hours while monitoring the respiratory rate and breathing pattern, then removing high flow and starting Venturi at 10 litres per minute." },
-  { q: "Walk through Table 11-3, the indications and contraindications of non-invasive ventilation.",
+  { q: "Walk through the table, the indications and contraindications of non-invasive ventilation.",
     a: "Indicated: COPD exacerbation with a pH below 7.35 and a PaCO2 above 45 mm Hg; cardiogenic pulmonary edema; acute respiratory failure in the immunocompromised; acute respiratory failure in the postoperative setting; acute respiratory failure following chest trauma; and preventing respiratory failure post-extubation in a high-risk patient. Not recommended: a COPD patient with hypercapnia who is not acidotic; acute respiratory failure due to asthma; de novo acute respiratory failure, for example pneumonia; preventing respiratory failure post extubation in a non-high-risk patient; and treatment of respiratory failure that develops post extubation. Contraindicated: apnea; unable to cooperate; acute stroke; need for airway protection from coma, seizure or vomiting; acute circulatory failure; copious secretions; and recent facial, esophageal or gastric surgery." },
   { q: "How is non-invasive ventilation started and titrated, and what is optimal?",
     a: "For a patient with respiratory acidosis the initial settings are pressure support 7 to 10 cm H2O and PEEP 5 to 8 cm H2O. For a patient with hypoxemia the initial settings are CPAP or PEEP 5 to 8 cm H2O. Optimal NIV is the lowest pressure and lowest FiO2 that achieve an SaO2 of 90% or a PaO2 of 60 mm Hg without further clinical deterioration." },
   { q: "What predicts failure of non-invasive ventilation?",
     a: "An SpO2 to FiO2 ratio below 120 or a worsening trend; a PaO2 to FiO2 ratio below 150 to 200 or a worsening trend; an exhaled tidal volume after 1 hour of NIV of 9.5 mL per kg or more; and a HACOR score after 1 hour of NIV of 5 or more." },
-  { q: "Walk through Figure 11-4, the non-invasive ventilation protocol.",
+  { q: "Walk through the figure, the non-invasive ventilation protocol.",
     a: "The patient is sorted into indicated, not recommended and contraindicated. If NIV is contraindicated and intubation is indicated, intubate. Otherwise choose the appropriate interface, face mask or helmet, and the appropriate mode, pressure support or CPAP. A face mask allows PEEP to recruit lung and pressure support to unload the respiratory muscle, and it allows monitoring of tidal volume, but it brings air leak, difficult cough, pressure ulcer and poor tolerability. A helmet allows the same recruitment and unloading with good tolerability, but the tidal volume cannot be measured and upper limb edema with venous thrombosis can occur. With pressure support the settings are 7 to 10 cm H2O with PEEP 5 to 8 cm H2O for a face mask, and 10 to 12 cm H2O with PEEP 10 to 12 cm H2O for a helmet. With CPAP the settings are PEEP 5 to 8 cm H2O for a face mask and 10 to 12 cm H2O for a helmet. If the patient fails, intubate; if there is high air leak or poor comfort, or the goal is not achieved, optimize the interface and the mode." }
 ];
 
@@ -74,10 +74,10 @@ window.CH11S_MCQS = [
   { q: "Which patient may be harmed by oxygen supplementation?",
     o: ["A patient with a pneumothorax", "A patient with sickle cell disease", "A non-hypoxemic patient", "A patient with carbon monoxide poisoning"], a: 2,
     why: "Oxygen may be harmful in non-hypoxemic patients, acute coronary syndrome, acute stroke, bleomycin poisoning, and the fetus when the mother is not hypoxemic." },
-  { q: "In acute hypoxemic respiratory failure, which modality does Table 11-2 prefer?",
+  { q: "In acute hypoxemic respiratory failure, which modality does the table prefer?",
     o: ["Conventional oxygen therapy", "High flow nasal oxygen over both conventional oxygen and non-invasive ventilation", "Non-invasive ventilation", "Intubation"], a: 1,
     why: "High flow nasal oxygen is preferred over conventional oxygen therapy and over non-invasive ventilation." },
-  { q: "In acute hypercapnic respiratory failure, what does Table 11-2 recommend?",
+  { q: "In acute hypercapnic respiratory failure, what does the table recommend?",
     o: ["A trial of non-invasive ventilation before high flow nasal oxygen", "High flow nasal oxygen alone", "Conventional oxygen therapy", "Immediate intubation"], a: 0,
     why: "A trial of non-invasive ventilation comes before high flow nasal oxygen." },
   { q: "At what point does a patient qualify for high flow nasal oxygen in the algorithm?",

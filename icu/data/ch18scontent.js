@@ -1,5 +1,5 @@
-/* Chapter 18 - Acute liver failure, built from the book pages 162 to 169, including Figure 18-1 on page 168.
-   Definitions are the book's own sentences. */
+/* Chapter 18 - Acute liver failure, built from the pages 162 to 169, including the figure on page 168.
+   Definitions are the chapter's own sentences. */
 
 window.CH18S_DEFS = [
   { term: "Acute liver failure", page: "p162",
@@ -12,13 +12,13 @@ window.CH18S_DEFS = [
     text: "ALF is classified according to the interval the time from jaundice to encephalopathy. Hyperacute: interval of jaundice to encephalopathy of 7 days or less. Acute: interval of jaundice to encephalopathy from 8 to 28 days. Subacute: interval of jaundice to encephalopathy more than 28 days" },
   { term: "The transplant-free survival trigger", page: "p165",
     text: "The Acute Liver Failure Study Group (ALFSG) prognostic index that can be calculated using the app. If transplant free survival is less than 80%, the patient should be transferred to transplant center" },
-  { term: "King's College criteria, acetaminophen", page: "p165, Table 18-3",
+  { term: "King's College criteria, acetaminophen", page: "p165, the table",
     text: "Acetaminophen-induced liver failure: arterial pH less than 7.3 OR all of the following: PT more than 100 sec (INR more than 6.5), creatinine more than 3.4 mg/dl, grade 3 or 4 encephalopathy" },
-  { term: "King's College criteria, non-acetaminophen", page: "p165, Table 18-3",
+  { term: "King's College criteria, non-acetaminophen", page: "p165, the table",
     text: "Non-acetaminophen-induced liver failure: PT more than 100 sec (INR more than 6.5) OR any 3 of the following: NANB or drug toxicity; time from jaundice to encephalopathy less than 7 days; age less than 10 years or more than 40 years; PT more than 50 sec (INR more than 3.5); bilirubin level more than 17.4 mg/dl" },
-  { term: "Oral N-acetylcysteine", page: "p165, Table 18-4",
+  { term: "Oral N-acetylcysteine", page: "p165, the table",
     text: "Indications: known or suspected APAP overdose. Consider in selected patients with non-APAP ALF with grade 1 to 2 encephalopathy. Loading dose: 140 mg/kg. Subsequent doses: 70 mg/kg every 4 h for up to 72 h" },
-  { term: "Intravenous N-acetylcysteine", page: "p165, Table 18-4",
+  { term: "Intravenous N-acetylcysteine", page: "p165, the table",
     text: "Preferred over oral NAC if functional ileus, pregnant, short gut, or gastrointestinal intolerance to oral formulation. Dose 1: loading dose 150 mg/kg NAC in 200 ml D5W over 1 h. Dose 2: 50 mg/kg NAC in 500 ml D5W over 4 h. Dose 3: 125 mg/kg NAC in 1000 ml D5W over 19 h. Dose 4 and 5: 150 mg/kg NAC in 1000 ml D5W over 24 h. IV NAC is contraindicated in patients with known sulfa allergy" }
 ];
 
@@ -31,7 +31,7 @@ window.CH18S_RECALL = [
     a: "The onset of hepatic encephalopathy and coagulopathy within 26 weeks of jaundice in a patient without pre-existing liver disease." },
   { q: "Walk the three classes by the interval from jaundice to encephalopathy.",
     a: "Hyperacute is 7 days or less, acute is 8 to 28 days, and subacute is more than 28 days." },
-  { q: "What separates the three classes in Table 18-1?",
+  { q: "What separates the three classes in the table?",
     a: "Time from jaundice to encephalopathy is 0 to 1 week, 1 to 4 weeks and 4 to 12 weeks. Coagulopathy is most severe in the hyperacute class and mildest in the subacute, jaundice is the other way round, intracranial hemorrhage is most likely in the hyperacute class and least in the subacute, survival without transplantation goes from good to moderate to poor, and the typical causes are acetaminophen with hepatitis A and E, then hepatitis B, then non-acetaminophen drug toxicity." },
   { q: "How is acetaminophen liver failure investigated and treated?",
     a: "Serum APAP level, blood ethanol level, urine ethyl glucuronide and a urine drug screen. Treatment is intravenous or oral NAC for up to 72 hours, with ipecac syrup and activated charcoal if it was a single time point ingestion within 12 hours." },
@@ -59,7 +59,7 @@ window.CH18S_RECALL = [
     a: "For a known or suspected paracetamol overdose, and considered in selected non-paracetamol patients with grade 1 to 2 encephalopathy. Loading dose 140 mg/kg, then 70 mg/kg every 4 hours for up to 72 hours, with compazine or ondansetron prophylaxis or treatment because 10 to 20% develop nausea or vomiting." },
   { q: "How is intravenous N-acetylcysteine given, and when is it preferred?",
     a: "It is preferred over the oral route with a functional ileus, in pregnancy, with a short gut, or with gastrointestinal intolerance to the oral form. Dose 1 is 150 mg/kg in 200 ml of dextrose 5% over 1 hour, dose 2 is 50 mg/kg in 500 ml over 4 hours, dose 3 is 125 mg/kg in 1000 ml over 19 hours, and doses 4 and 5 are 150 mg/kg in 1000 ml over 24 hours each. It is contraindicated with a known sulfa allergy." },
-  { q: "Walk Figure 18-1, the management of acute liver failure.",
+  { q: "Walk the figure, the management of acute liver failure.",
     a: "The criteria are acute onset of jaundice to encephalopathy within 26 weeks, hepatic encephalopathy, coagulopathy with an INR above 1.5, and no history of chronic liver disease. Then three arms run in parallel. Severity is identified with the King's College criteria and the Acute Liver Failure Prognostic app, and meeting transplant criteria or a transplant free survival below 80% means transfer to a transplant centre. Etiology is identified as drugs and toxins, viral, ischemia, Budd-Chiari or others, each with its workup and its treatment. Complications are identified as cerebral edema, hypoglycemia, infection, coagulopathy and multiorgan dysfunction. General measures are an arterial line, ammonia withdrawn every 12 hours, glucose fingerstick every 2 hours with a dextrose infusion, infection surveillance at admission and every 2 to 3 days, pre-emptive antibiotics avoiding aminoglycosides, and an antifungal if there is unexplained hypotension or worsening status. For grade III or IV encephalopathy, a CT brain excludes central causes, mannitol 0.5 to 1 g/kg or hypertonic saline is given, intracranial pressure monitoring is considered, renal replacement therapy is considered if ammonia is above 150 micromol/L, and the mean arterial pressure is kept above 65 mmHg." }
 ];
 
@@ -72,7 +72,7 @@ window.CH18S_MCQS = [
     why: "Hyperacute is 7 days or less, acute is 8 to 28 days, subacute is more than 28 days." },
   { q: "Which class carries the poorest survival without transplantation?",
     o: ["Subacute", "Hyperacute", "Acute", "All the same"], a: 0,
-    why: "Table 18-1: survival is good in the hyperacute, moderate in the acute, poor in the subacute." },
+    why: "the table: survival is good in the hyperacute, moderate in the acute, poor in the subacute." },
   { q: "Which class has the most severe coagulopathy?",
     o: ["Hyperacute", "Acute", "Subacute", "None"], a: 0,
     why: "Coagulopathy is +++ in the hyperacute, ++ acute, + subacute; jaundice runs the other way." },
@@ -121,16 +121,16 @@ window.CH18S_MCQS = [
   { q: "In whom is intravenous NAC contraindicated?",
     o: ["Known sulfa allergy", "Pregnancy", "Ileus", "Short gut"], a: 0,
     why: "Known sulfa allergy; pregnancy and ileus are reasons to prefer it." },
-  { q: "In Figure 18-1, at what ammonia level is renal replacement therapy considered?",
+  { q: "In the figure, at what ammonia level is renal replacement therapy considered?",
     o: ["Above 150 micromol/L", "Above 50 micromol/L", "Above 300 micromol/L", "Any level"], a: 0,
     why: "Consider RRT if ammonia is above 150 micromol/L." },
-  { q: "In Figure 18-1, what mannitol dose is used for raised intracranial tension?",
+  { q: "In the figure, what mannitol dose is used for raised intracranial tension?",
     o: ["0.5 to 1 g/kg", "0.1 g/kg", "2 g/kg", "5 g/kg"], a: 0,
     why: "Mannitol 0.5 to 1 g/kg or hypertonic saline, for grade III or IV encephalopathy." },
-  { q: "In Figure 18-1, what mean arterial pressure is kept?",
+  { q: "In the figure, what mean arterial pressure is kept?",
     o: ["Above 65 mmHg", "Above 90 mmHg", "Between 50 and 60", "Above 100 mmHg"], a: 0,
     why: "Monitor hypotension and keep the mean arterial pressure above 65 mmHg." },
-  { q: "Which antibiotic class is avoided in the pre-emptive regimen of Figure 18-1?",
+  { q: "Which antibiotic class is avoided in the pre-emptive regimen of the figure?",
     o: ["Aminoglycosides", "Carbapenems", "Penicillins", "Macrolides"], a: 0,
     why: "Pre-emptive broad-spectrum antibiotics, avoiding aminoglycosides." }
 ];
@@ -144,7 +144,7 @@ window.CH18S_CASE = {
   steps: [
     { q: "Step 1. Does she meet the definition of acute liver failure?",
       o: [
-        {"t": "Yes: encephalopathy and coagulopathy within 26 weeks of jaundice in a liver without pre-existing disease", "ok": true, "why": "Correct. That is the book's definition, and she has jaundice, encephalopathy and an INR of 4.2."},
+        {"t": "Yes: encephalopathy and coagulopathy within 26 weeks of jaundice in a liver without pre-existing disease", "ok": true, "why": "Correct. That is the chapter's definition, and she has jaundice, encephalopathy and an INR of 4.2."},
         {"t": "No, because she has no cirrhosis", "why": "Wrong. Acute liver failure is defined in a previously healthy liver."},
         {"t": "No, because the bilirubin is under 17.4 mg/dl", "why": "Wrong. That number is a transplant criterion, not the definition."},
         {"t": "Yes, but only if a biopsy confirms necrosis", "why": "Wrong. The definition is clinical."}
@@ -154,7 +154,7 @@ window.CH18S_CASE = {
         {"t": "Hyperacute if the interval from jaundice to encephalopathy is 7 days or less", "ok": true, "why": "Correct. The classes are set by that interval: 7 days or less, 8 to 28 days, more than 28 days."},
         {"t": "Subacute, because she took the tablets 3 days ago", "why": "Wrong. Subacute is more than 28 days."},
         {"t": "Acute, because paracetamol is an acute toxin", "why": "Wrong. The class is set by the interval to encephalopathy, not by the drug."},
-        {"t": "The classes do not apply to paracetamol", "why": "Wrong. Table 18-1 lists acetaminophen as the typical hyperacute cause."}
+        {"t": "The classes do not apply to paracetamol", "why": "Wrong. the table lists acetaminophen as the typical hyperacute cause."}
       ]},
     { q: "Step 3. What is the first specific treatment?",
       o: [
@@ -168,7 +168,7 @@ window.CH18S_CASE = {
         {"t": "Intravenous NAC, because gastrointestinal intolerance to the oral form is a reason to prefer it", "ok": true, "why": "Correct. Functional ileus, pregnancy, short gut and oral intolerance all point to the intravenous route."},
         {"t": "Oral NAC, because it is always first line", "why": "Wrong. Oral intolerance is one of the four reasons to prefer intravenous."},
         {"t": "No NAC at all", "why": "Wrong. NAC is the specific treatment."},
-        {"t": "Rectal NAC", "why": "Wrong. The book gives only oral and intravenous routes."}
+        {"t": "Rectal NAC", "why": "Wrong. The chapter gives only oral and intravenous routes."}
       ]},
     { q: "Step 5. What is the intravenous loading dose?",
       o: [
@@ -184,7 +184,7 @@ window.CH18S_CASE = {
         {"t": "Yes, because the bilirubin is above 6 mg/dl", "why": "Wrong. That is not one of the acetaminophen criteria."},
         {"t": "Yes, because she took an overdose", "why": "Wrong. The criteria are the listed measurements, not the ingestion."}
       ]},
-    { q: "Step 7. She deteriorates to grade III encephalopathy. What does Figure 18-1 direct?",
+    { q: "Step 7. She deteriorates to grade III encephalopathy. What does the figure direct?",
       o: [
         {"t": "CT brain to exclude central causes, mannitol 0.5 to 1 g/kg or hypertonic saline, consider intracranial pressure monitoring, consider renal replacement if ammonia is above 150 micromol/L, and keep the mean arterial pressure above 65 mmHg", "ok": true, "why": "Correct. That is the high intracranial tension arm of the figure."},
         {"t": "Lumbar puncture to measure pressure", "why": "Wrong. The figure directs a CT brain, not a lumbar puncture."},

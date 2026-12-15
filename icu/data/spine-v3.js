@@ -1,5 +1,5 @@
-/* ICU for Study book spine, read from the book's own table of contents (front matter pages 6 to 9).
-   16 sections, 63 chapters, chapter numbers and start pages exactly as the book prints them,
+/* ICU for Study book spine, read from the chapter's own table of contents (front matter pages 6 to 9).
+   16 sections, 63 chapters, chapter numbers and start pages exactly as the chapter prints them,
    plus section 17, added by his ruling: the six topics this edition does not print, kept as they are and starred as old only.
    This is the spine the app runs on: window.SPINE_V3_ON at the foot of this file is true, and
    app.js reads these sections instead of window.SECTIONS. Chapter titles, numbers and start pages
@@ -116,4 +116,4 @@ window.SPINE_V3 = {
   ] },
   ]
 };
-window.SPINE_V3_ON = true;    // flipped on: the app now runs on the book's own chapter numbering
+window.SPINE_V3_ON = true;    // flipped on: the app now runs on the chapter's own chapter numbering

@@ -1,5 +1,5 @@
 /* Chapter 37 - Prophylaxis of venous thromboembolism.
-   Built from the book's pages 300 to 306. Globals are prefixed CH37VTE. */
+   Built from the chapter's pages 300 to 306. Globals are prefixed CH37VTE. */
 
 window.CH37VTE_DEFS = [
   { term: "The principle", page: "p300",
@@ -54,7 +54,7 @@ window.CH37VTE_DEFS = [
     text: "IPC should be used upon hospital admission. VTE prophylaxis with UFH at least 24 h after an aneurysm has been secured by surgical approach or by coiling" },
   { term: "The surgical protocol ladder", page: "p303",
     text: "In patients with low risk of VTE (Caprini score, 1-2) should receive IPC. In patients with moderate to moderate risk of VTE (Caprini score 3-4) with no active bleeding or at high risk of bleeding should receive either pharmacological or mechanical prophylaxis" },
-  { term: "Table 37-5, the four rows", page: "p304",
+  { term: "the table, the four rows", page: "p304",
     text: "0: Very low VTE Risk, early and frequent ambulation. 1-2: Low VTE Risk, mechanical prophylaxis. 3-4: Moderate VTE Risk and Low Bleed Risk, pharmacologic prophylaxis. ≥ 5: High VTE Risk and Low Bleed Risk (<7), mechanical AND pharmacologic prophylaxis" },
   { term: "Orthopedic surgery, the five choices", page: "p304",
     text: "In patients undergoing total hip arthroplasty (THA), total knee arthroplasty (TKA), or hip fracture surgery (HFS) should receive one of the following agents: LMWH or UFH, fondaparinux, warfarin, new oral anticoagulant, aspirin" },
@@ -76,7 +76,7 @@ window.CH37VTE_DEFS = [
     text: "For patients undergoing total hip replacement or hip fracture surgery, thromboprophylaxis should be extended beyond 10 days and up to 35 days after surgery" },
   { term: "Enoxaparin in renal impairment", page: "p306",
     text: "Enoxaparin: Cr Cl ≥ 30 ml/min 40 mg SC once daily, Cr Cl < 30 ml/min 30 mg SC once daily" },
-  { term: "The heparin doses of Table 37-7", page: "p306",
+  { term: "The heparin doses of the table", page: "p306",
     text: "Heparin: 5000 units SC BID or TDS, and 7500 units TDS for weight > 100 kg" },
   { term: "The new oral anticoagulants in renal impairment", page: "p306",
     text: "NOAC are not recommended in patients with Cr Cl < 30 ml/min" }
@@ -89,7 +89,7 @@ window.CH37VTE_RECALL = [
     a: "The Padua prediction score in medically ill patients, where 4 points or more is high risk, and the Caprini score in surgical patients, where 5 or more is high risk." },
   { q: "What does a D-dimer alone tell you?",
     a: "A D-dimer higher than 2 times the upper normal limit of the assay identifies patients at high VTE risk." },
-  { q: "Which bleeding score does the book use, and what number is high risk?",
+  { q: "Which bleeding score does the chapter use, and what number is high risk?",
     a: "The IMPROVE bleed score, which has been recently validated for evaluation of bleeding risk, and 7 or more indicates high bleeding risk." },
   { q: "When is a pharmacological method preferred, and when is mechanical prophylaxis used routinely?",
     a: "Pharmacological methods are preferred when the thromboembolic risk is high and the bleeding risk is low, and intermittent pneumatic compression is used routinely when pharmacological prophylaxis is contraindicated because of high bleeding risk." },
@@ -107,7 +107,7 @@ window.CH37VTE_RECALL = [
     a: "Active peptic ulcer 4.5, platelet count less than 50 and bleeding in the 3 months before admission 4 each, age 85 or more 3.5, and ICU or CCU admission, severe renal failure with a GFR below 30, and hepatic failure with an INR above 1.5 at 2.5 each." },
   { q: "Walk the four steps of the medical prophylaxis protocol.",
     a: "Assess every patient on ICU admission for the risk of thrombosis and the risk of bleeding, and then daily; a Padua score below 4 gets no prophylaxis; a Padua score of 4 or more gets pharmacological prophylaxis; and a high VTE risk with active bleeding or a bleeding score of 7 or more gets mechanical prophylaxis alone until the bleeding risk decreases." },
-  { q: "What does the book say about ultrasound screening for DVT?",
+  { q: "What does the chapter say about ultrasound screening for DVT?",
     a: "Routine use of ultrasound to screen for DVT is not recommended." },
   { q: "What is used in severe renal insufficiency?",
     a: "Low dose unfractionated heparin, dalteparin, or a reduced dose of low molecular weight heparin." },
@@ -119,7 +119,7 @@ window.CH37VTE_RECALL = [
     a: "Intermittent pneumatic compression from admission; low molecular weight heparin or unfractionated heparin could be added after 48 hours if the hematoma is stable and there is no ongoing coagulopathy; and the compression is preferred to be continued after pharmacological prophylaxis starts." },
   { q: "Walk the aneurysmal subarachnoid hemorrhage advice.",
     a: "Intermittent pneumatic compression from admission, and VTE prophylaxis with unfractionated heparin at least 24 hours after the aneurysm has been secured by surgical approach or by coiling." },
-  { q: "Walk the surgical protocol ladder of Table 37-5.",
+  { q: "Walk the surgical protocol ladder of the table.",
     a: "Zero points is very low risk and gets early and frequent ambulation; 1 to 2 points is low risk and gets mechanical prophylaxis; 3 to 4 points is moderate risk with a low bleed risk and gets pharmacologic prophylaxis; and 5 or more points is high risk with a low bleed risk and gets mechanical and pharmacologic prophylaxis together." },
   { q: "Walk the five agents accepted in hip and knee arthroplasty and hip fracture surgery.",
     a: "Low molecular weight heparin or unfractionated heparin, fondaparinux, warfarin, a new oral anticoagulant, or aspirin; and recent European guidelines suggest aspirin alone instead of the other pharmacologic agents." },
@@ -135,7 +135,7 @@ window.CH37VTE_RECALL = [
     a: "Intermittent pneumatic compression within 24 hours of the injury, and low molecular weight heparin or unfractionated heparin 48 hours after injury or neurosurgical intervention, once a head CT scan shows stability of the brain injuries." },
   { q: "Walk the three durations.",
     a: "Moderate risk patients after major general and abdominal-pelvic surgery continue until hospital discharge; major cancer surgery or previous VTE continues for up to 28 days; and total hip replacement or hip fracture surgery extends beyond 10 days and up to 35 days." },
-  { q: "Walk the heparin dosing of Table 37-7.",
+  { q: "Walk the heparin dosing of the table.",
     a: "5000 units subcutaneously twice or three times daily, rising to 7500 units three times daily when the weight is above 100 kilograms." }
 ];
 
@@ -178,7 +178,7 @@ window.CH37VTE_MCQS = [
     why: "They sit in a separate 1 point row marked for women only." },
   { q: "Which item carries the highest bleeding risk score?",
     o: ["Active peptic ulcer at 4.5", "Platelet count less than 50 at 4", "ICU admission at 2.5", "Current cancer at 2"], a: 0,
-    why: "It is the top row of Table 37-3." },
+    why: "It is the top row of the table." },
   { q: "What does a platelet count under 50 score on the bleeding risk score?",
     o: ["4", "2.5", "3.5", "4.5"], a: 0,
     why: "The same as bleeding in the 3 months before admission." },
@@ -214,7 +214,7 @@ window.CH37VTE_MCQS = [
     why: "Zero points gets early and frequent ambulation." },
   { q: "What does the surgical protocol give for Caprini 5 or more with a low bleed risk?",
     o: ["Mechanical and pharmacologic prophylaxis together", "Mechanical alone", "Pharmacologic alone", "Ambulation only"], a: 0,
-    why: "That is the top row of Table 37-5." },
+    why: "That is the top row of the table." },
   { q: "Which agents are accepted in hip and knee arthroplasty?",
     o: ["LMWH or UFH, fondaparinux, warfarin, a new oral anticoagulant, or aspirin", "Aspirin only", "Warfarin only", "Fondaparinux only"], a: 0,
     why: "And recent European guidelines suggest aspirin alone instead of the others." },
@@ -241,8 +241,8 @@ window.CH37VTE_MCQS = [
     why: "Hip replacement and hip fracture surgery extend beyond 10 days and up to 35 days." },
   { q: "How long is prophylaxis continued after hip replacement or hip fracture surgery?",
     o: ["Beyond 10 days and up to 35 days", "Up to 28 days", "Until discharge", "5 days"], a: 0,
-    why: "That is the third duration in the book's list." },
-  { q: "What enoxaparin dose does Table 37-7 give for a patient above 100 kg with a clearance of 30 or more?",
+    why: "That is the third duration in the chapter's list." },
+  { q: "What enoxaparin dose does the table give for a patient above 100 kg with a clearance of 30 or more?",
     o: ["40 mg subcutaneously every 12 hours", "40 mg once daily", "30 mg once daily", "Not recommended"], a: 0,
     why: "Above 100 kg with a clearance below 30 it is not recommended." }
 ];
@@ -271,13 +271,13 @@ window.CH37VTE_CASE = {
       o: [
         {"t": "Enoxaparin 40 mg subcutaneously once daily, because her clearance is 30 or more", "ok": true, "why": "Correct. Below a clearance of 30 the dose falls to 30 mg once daily."},
         {"t": "Enoxaparin 30 mg once daily", "why": "Wrong. That is the dose for a clearance below 30."},
-        {"t": "Fondaparinux, which is the safest in renal impairment", "why": "Wrong. Fondaparinux is avoided below a clearance of 30, and the book's choice for severe renal insufficiency is low dose unfractionated heparin, dalteparin or reduced dose LMWH."},
+        {"t": "Fondaparinux, which is the safest in renal impairment", "why": "Wrong. Fondaparinux is avoided below a clearance of 30, and the chapter's choice for severe renal insufficiency is low dose unfractionated heparin, dalteparin or reduced dose LMWH."},
         {"t": "Rivaroxaban 10 mg once daily", "why": "Wrong. New oral anticoagulants are not recommended below a clearance of 30, and this is prophylaxis in a medical patient."}
       ]},
     { q: "Step 4. A junior asks for a daily ultrasound to screen for DVT. What do you say?",
       o: [
         {"t": "No: routine use of ultrasound to screen for DVT is not recommended", "ok": true, "why": "Correct. The protocol prints that line in capitals."},
-        {"t": "Yes, daily, because she is high risk", "why": "Wrong. The book says routine screening ultrasound is not recommended."},
+        {"t": "Yes, daily, because she is high risk", "why": "Wrong. The chapter says routine screening ultrasound is not recommended."},
         {"t": "Yes, but only weekly", "why": "Wrong. No routine screening at all."},
         {"t": "Only if the D-dimer rises", "why": "Wrong. The D-dimer is used to identify risk, not to trigger screening ultrasound."}
       ]},
@@ -305,7 +305,7 @@ window.CH37VTE_CASE = {
   ]
 };
 
-/* Figure 37-1, the algorithm page (book page 307), added as its own set. */
+/* the figure, the algorithm page (book page 307), added as its own set. */
 window.CH37VTE_DEFS.push(
   { term: "Risk assessment by population, medical", page: "p307",
     text: "Medical without liver cirrhosis: High risk of VTE Padua ≥ 4, High risk of bleeding IMPROVE ≥ 2" },
@@ -329,27 +329,27 @@ window.CH37VTE_DEFS.push(
     text: "Duration of prophylaxis: medical patient till hospital discharge, critically ill till hospital discharge, surgical patient 28 days, orthopedic patient 35 days" }
 );
 window.CH37VTE_RECALL.push(
-  { q: "Walk the risk assessment table of Figure 37-1, population by population.",
+  { q: "Walk the risk assessment table of the figure, population by population.",
     a: "Medical without liver cirrhosis: Padua 4 or more for VTE and an IMPROVE score of 2 or more for bleeding. Medical with liver cirrhosis: Padua 4 or more, and thrombocytopenia below 50000 or an IMPROVE score of 7 or more. Critically ill: almost all ICU patients are at high risk. Surgical: Caprini 5 or more. Orthopedic: total hip, total knee and hip fracture. Trauma: an AIS of 3 or more, an ISS of 10 or more, head trauma, spine trauma, multiple extremity fracture, and pelvic fracture." },
-  { q: "Walk the algorithm of Figure 37-1 from the top.",
+  { q: "Walk the algorithm of the figure from the top.",
     a: "VTE risk first: low risk means patient mobilization, high risk means look at the bleeding risk. Bleeding risk high means mechanical prophylaxis, bleeding risk low means pharmacological prophylaxis. Then the weight question: a BMI of 40 or more or a weight of 100 kg or more, and then the creatinine clearance, which decides between heparin, enoxaparin and fondaparinux at the doses the figure prints." },
   { q: "What doses does the figure give for the patient above 100 kg with a clearance below 30, and with a clearance of 30 or more?",
     a: "Below 30 it gives heparin subcutaneously 7500 IU every 8 hours. At 30 or more it gives enoxaparin 40 mg every 12 hours, fondaparinux 2.5 mg every 24 hours, or heparin subcutaneously 7500 IU every 8 hours." },
   { q: "What doses does the figure give for the patient without the weight branch?",
     a: "With a clearance below 30, enoxaparin 30 mg every 24 hours or heparin 5000 subcutaneously every 8 to 12 hours; with a clearance of 30 or more, enoxaparin 40 mg every 24 hours, fondaparinux 2.5 mg every 24 hours, or heparin subcutaneously 5000 IU every 8 to 12 hours." },
-  { q: "Walk the duration row of Figure 37-1.",
+  { q: "Walk the duration row of the figure.",
     a: "Medical patient until hospital discharge, critically ill until hospital discharge, surgical patient 28 days, orthopedic patient 35 days, and trauma: 6 weeks from the last surgical intervention for lower extremity or pelvic injury, 3 months for spinal cord injury, and 6 weeks for a spine fracture." },
   { q: "Which agent list does the figure give for each population?",
     a: "The medical and the critically ill patient get LMWH such as enoxaparin, fondaparinux or unfractionated heparin; the surgical and the trauma patient get the same three; and the orthopedic patient gets LMWH, fondaparinux, unfractionated heparin, warfarin, a new oral anticoagulant or aspirin." }
 );
 window.CH37VTE_MCQS.push(
-  { q: "According to Figure 37-1, what does a low VTE risk lead to?",
+  { q: "According to the figure, what does a low VTE risk lead to?",
     o: ["Patient mobilization", "Mechanical prophylaxis", "Pharmacological prophylaxis", "No action and no assessment"], a: 0,
     why: "High risk leads to the bleeding risk question instead." },
-  { q: "According to Figure 37-1, what does a high bleeding risk lead to?",
+  { q: "According to the figure, what does a high bleeding risk lead to?",
     o: ["Mechanical prophylaxis", "Pharmacological prophylaxis", "Mobilization", "Warfarin"], a: 0,
     why: "A low bleeding risk leads to pharmacological prophylaxis." },
-  { q: "Which trauma scores put the patient at high VTE risk in Figure 37-1?",
+  { q: "Which trauma scores put the patient at high VTE risk in the figure?",
     o: ["AIS 3 or more and ISS 10 or more", "AIS 1 or more and ISS 5 or more", "GCS below 8", "Caprini 3 or more"], a: 0,
     why: "Alongside head trauma, spine trauma, multiple extremity fracture and pelvic fracture." },
   { q: "What IMPROVE score marks high bleeding risk in the medical population row?",

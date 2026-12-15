@@ -1,39 +1,39 @@
-/* Chapter 12 - Invasive mechanical ventilation, built from the book pages 109 to 116.
-   Definitions are the book's own sentences, word for word, with the page they come from. */
+/* Chapter 12 - Invasive mechanical ventilation, built from the pages 109 to 116.
+   Definitions are the chapter's own sentences, word for word, with the page they come from. */
 
 window.CH12S_DEFS = [
   { term: "Pressure", page: "p110",
-    text: "The force required to move the gases against resistance (Figure 12-1)" },
+    text: "The force required to move the gases against resistance (the figure)" },
   { term: "Peak pressure", page: "p110",
-    text: "The total pressure needed to push a volume of gases into the lung. It depends on airway resistance (Figure 12-1)" },
+    text: "The total pressure needed to push a volume of gases into the lung. It depends on airway resistance (the figure)" },
   { term: "Plateau pressure", page: "p110",
-    text: "The pressure at the end of inspiration when there is no flow in the circuit. It reflects alveolar pressure (Figure 12-1)" },
+    text: "The pressure at the end of inspiration when there is no flow in the circuit. It reflects alveolar pressure (the figure)" },
   { term: "PEEP", page: "p110",
-    text: "Positive end expiratory pressure is the pressure applied by ventilator at the end of each breath (Figure 12-1)" },
+    text: "Positive end expiratory pressure is the pressure applied by ventilator at the end of each breath (the figure)" },
   { term: "Driving pressure", page: "p110",
-    text: "Driving pressure is the pressure required for alveolar opening. It is the difference between plateau pressure and PEEP (Figure 12-1)" },
+    text: "Driving pressure is the pressure required for alveolar opening. It is the difference between plateau pressure and PEEP (the figure)" },
   { term: "Compliance", page: "p110",
-    text: "The measure of lung distensibility. It is the change in volume per unit change in pressure (Figure 12-1)" },
+    text: "The measure of lung distensibility. It is the change in volume per unit change in pressure (the figure)" },
   { term: "Resistance", page: "p110",
-    text: "Is the force that tends to oppose gas movement (Figure 12-1)" },
+    text: "Is the force that tends to oppose gas movement (the figure)" },
   { term: "Time constant", page: "p110",
-    text: "The change of volume over time. The time required by the lung to inflate or deflate (Figure 12-1)" },
+    text: "The change of volume over time. The time required by the lung to inflate or deflate (the figure)" },
   { term: "APRV", page: "p115",
     text: "APRV is a form of CPAP in which 2 pressures are set: pressure high (P high) and pressure low (P low)" }
 ];
 
 window.CH12S_RECALL = [
-  { q: "How does the chapter introduce positive pressure ventilation, and what does Table 12-1 define?",
-    a: "A simple way to think of positive pressure ventilation is blowing air down a straw into a balloon: air flows down the pressure gradient and fills the balloon. Table 12-1 defines the equations of lung mechanics: pressure, peak pressure, plateau pressure, PEEP, driving pressure, mean airway pressure, volume, tidal volume, minute volume, dead space, alveolar ventilation, flow, resistance, compliance, dynamic compliance, static compliance and the time constant." },
-  { q: "Walk through the pressures of Table 12-1 and the normal value of each.",
+  { q: "How does the chapter introduce positive pressure ventilation, and what does the table define?",
+    a: "A simple way to think of positive pressure ventilation is blowing air down a straw into a balloon: air flows down the pressure gradient and fills the balloon. the table defines the equations of lung mechanics: pressure, peak pressure, plateau pressure, PEEP, driving pressure, mean airway pressure, volume, tidal volume, minute volume, dead space, alveolar ventilation, flow, resistance, compliance, dynamic compliance, static compliance and the time constant." },
+  { q: "Walk through the pressures of the table and the normal value of each.",
     a: "Pressure is the force required to move the gases against resistance. Peak pressure is the total pressure needed to push a volume of gases into the lung and depends on airway resistance, so it is high with high resistance. Plateau pressure is the pressure at the end of inspiration when there is no flow, it reflects alveolar pressure, and it is high with low compliance. PEEP is the pressure applied by the ventilator at the end of each breath and is adjusted to provide best oxygenation. Driving pressure is plateau pressure minus PEEP, and the target is below 15 cm H2O." },
-  { q: "What are the volumes and flows of Table 12-1?",
+  { q: "What are the volumes and flows of the table?",
     a: "Volume is the amount of gas delivered to the lung at a given pressure, flow times time. Tidal volume is the volume inspired or expired in a single breath, 4 to 8 mL per kg of predicted body weight. Minute volume is the volume inspired or expired in a minute, tidal volume times respiratory rate. Dead space is the part of the tidal volume that does not take part in gas exchange, 2 mL per kg of body weight. Alveolar ventilation is the proportion of tidal volume reaching perfused alveoli each minute, respiratory rate times tidal volume minus dead space. Flow is the movement of gas per unit time, volume over time." },
   { q: "How are resistance and compliance defined, and what are their normal values?",
     a: "Resistance is the force that tends to oppose gas movement, peak pressure minus plateau pressure divided by flow, and normal is below 5 cm H2O per litre per second. Compliance is the measure of lung distensibility, the change in volume per unit change in pressure. Dynamic compliance is the measurement of the total system compliance in the presence of flow, tidal volume divided by peak pressure minus PEEP, normal 30 to 40 mL per cm H2O. Static compliance is the measurement of lung and chest wall compliance at zero flow, tidal volume divided by plateau pressure minus PEEP, normal 50 to 100 mL per cm H2O." },
   { q: "What is the time constant, and what happens after one, two and three of them?",
     a: "The time constant is the change of volume over time, the time required by the lung to inflate or deflate, and it is resistance times compliance, normal 0.5 to 0.7 seconds. After one time constant 63% of the volume change is complete, after two 86.5% is complete, and after three 95% is complete. Expiratory time should be at least three expiratory time constants long to avoid autoPEEP." },
-  { q: "What does Figure 12-1 show about pressure, flow and volume?",
+  { q: "What does the figure show about pressure, flow and volume?",
     a: "Pressure is the force required to push the gas into the lung, flow is the speed of the gas that fills the lung, and volume is the amount of gas that fills the lung. The equation of motion says total pressure equals pressure to overcome resistance, which is resistance times flow, plus pressure to overcome alveolar compliance, which is volume over compliance. The figure also shows peak pressure, plateau pressure, driving pressure as plateau minus PEEP, and PEEP as the pressure at the end of each breath, with time constants in different lung conditions: normal 0.68, ARDS 0.29, COPD 1.01, mixed 0.64." },
   { q: "What are the phases of a breath, and what does each one determine?",
     a: "The trigger is the mechanism that determines how the ventilator starts inspiration, the limit is the mechanism that determines when to stop pushing gas flow into the lung, and the cycle is the mechanism that determines how the ventilator ends the inspiration." },
@@ -43,9 +43,9 @@ window.CH12S_RECALL = [
     a: "Flow limited means a fixed flow is delivered over a set time interval so a known tidal volume is delivered, also called flow-controlled or volume-controlled mode. Pressure limited means a fixed pressure is delivered over a set time interval and the volume varies with the lung mechanics. Time cycled means cycling after the preset time is achieved. Flow cycled means the ventilator switches from inspiration to expiration when the inspiratory flow drops to a preset level in percent; flow cycle is only available in pressure support mode, the default preset level is 25%, so the ventilator cycles when flow drops to 25% of peak flow, some machines allow adjusting it with expiratory trigger sensitivity, and the inspiratory time and tidal volume are inversely proportional to expiratory trigger sensitivity." },
   { q: "How are ventilator breaths classified?",
     a: "Breaths can be controlled, assisted or spontaneous, depending on the combination of trigger and cycle. A controlled breath is machine or time triggered and machine or time cycled. An assisted breath is patient triggered by pressure or flow and machine or time cycled. A spontaneous breath is patient triggered and patient flow cycled." },
-  { q: "Walk through the five modes of Figure 12-3.",
+  { q: "Walk through the five modes of the figure.",
     a: "Volume controlled: machine or time triggered and patient triggered as an assisted cycle, flow or volume limited, machine or time cycled, with tidal volume 4 to 8 mL per kg, rate 10 to 20, PEEP 5 to 10, FiO2 0.3 to 1.0, peak pressure monitored and kept below 30 cm H2O, plateau pressure below 15, and expiratory time three times the time constant. Pressure controlled: machine or time and patient triggered, pressure limited, machine or time cycled, with inspiratory pressure 10 to 30 cm H2O, rate 10 to 20, PEEP 5 to 10, FiO2 0.3 to 1.0, tidal volume monitored at 4 to 8 mL per kg. Pressure support: patient triggered, pressure limited, flow cycled, with support 5 to 15 cm H2O, PEEP 5 to 10, FiO2 0.3 to 1.0, and the rate should be under 30. SIMV volume plus pressure support and SIMV pressure plus pressure support combine a controlled or assisted cycle with a spontaneous breath, with support 5 to 15 cm H2O and expiratory trigger sensitivity 10 to 60%." },
-  { q: "What does Figure 12-4 show about setting and monitoring in volume control and pressure control?",
+  { q: "What does the figure show about setting and monitoring in volume control and pressure control?",
     a: "In volume control the physician sets tidal volume, for example 380 mL at 4 to 8 mL per kg, rate 20, inspiratory time 1 second, PEEP 5 and FiO2 0.4, and the monitor shows peak pressure 20, plateau pressure 15, rate 20 and expiratory time 0.6 seconds, with the peak to plateau difference above 5 meaning high resistance and expiratory time needing to be three times the time constant. In pressure control the physician sets the control pressure, for example 15 cm H2O, rate 20, inspiratory time 1 second, PEEP 5 and FiO2 0.4, and the monitor shows peak pressure 20, tidal volume 380 mL, rate 20 and expiratory time 0.6 seconds." },
   { q: "What is APRV and how does it work?",
     a: "APRV is a form of CPAP in which two pressures are set, pressure high and pressure low. The time spent at the higher pressure is T high and the time at the lower pressure is T low. APRV delivers tidal volume through a brief transition from pressure high to pressure low and back to pressure high, the patient breathes spontaneously throughout the cycle, and the frequency is 60 divided by the sum of T high and T low." },
@@ -169,8 +169,8 @@ window.CH12S_CASE = {
   ]
 };
 
-/* Additions read from printed page 109 (Table 12-1): the quantities the table defines that
-   this chapter did not carry as definitions yet. The sentences are the book's own words. */
+/* Additions read from printed page 109 (the table): the quantities the table defines that
+   this chapter did not carry as definitions yet. The sentences are the chapter's own words. */
 window.CH12S_DEFS.push(
   { term: "Volume", page: "p109", text: "Volume is the amount of gas delivered to lung at given pressure" },
   { term: "Tidal volume", page: "p109", text: "Tidal volume is the volume of air inspired or expired in a single breath" },

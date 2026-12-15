@@ -33,13 +33,13 @@ window.CH13S_MCQS.push(
   { q: "What did the ART trial show about the recruitment maneuver?",
     o: ["A significant increase in mortality in patients undergoing recruitment maneuver", "A significant fall in mortality", "No effect on mortality but better oxygenation", "It shortened ventilation by four days"], a: 0,
     why: "That is why the maneuver is kept for very selected cases as a rescue therapy." },
-  { q: "In Figure 42, how is the optimum PEEP set in the compliance arm?",
+  { q: "In the figure, how is the optimum PEEP set in the compliance arm?",
     o: ["Maximum compliance plus 2 cmH2O", "The PEEP where the plateau is 30", "PEEP 20 always", "The PEEP where the SpO2 falls by 1%"], a: 0,
     why: "In the saturation arm it is 2 cmH2O above the PEEP where the SpO2 drops more than 1%, and in the PaO2 arm 2 above the PEEP where the PaO2 drops more than 10%." },
-  { q: "Which driving pressure does Figure 43 recommend?",
+  { q: "Which driving pressure does the figure recommend?",
     o: ["Below 15 cmH2O", "Below 30 cmH2O", "Below 5 cmH2O", "Above 15 cmH2O"], a: 0,
-    why: "Figure 43 puts a driving pressure below 15 cmH2O, with a plateau below 30 and a tidal volume of 6 mL/kg predicted body weight, in the recommended column." },
-  { q: "Which patients does Figure 43 send to an ECMO centre?",
+    why: "the figure puts a driving pressure below 15 cmH2O, with a plateau below 30 and a tidal volume of 6 mL/kg predicted body weight, in the recommended column." },
+  { q: "Which patients does the figure send to an ECMO centre?",
     o: ["Potentially reversible respiratory failure with a pH below 7.2, a Murray score of 2 to 5, FiO2 not above 0.8 for 7 days and plateau not above 30 for 7 days", "Every patient with a PaO2/FiO2 below 150", "Every patient on a plateau above 30", "Only patients under 40 years"], a: 0,
     why: "Those five criteria are printed with the referral box." }
 );
@@ -69,7 +69,7 @@ window.CH15S_MCQS.push(
   { q: "Which respiratory rate counts as stable in a successful trial?",
     o: ["30 to 35 per minute, or a change below 50%", "Below 20 per minute only", "Above 35 per minute", "Any rate if the gases are acceptable"], a: 0,
     why: "The printed criteria pair the rate with a change of less than 50%." },
-  { q: "In Figure 49, what happens when the PaCO2 after a successful trial is above 45 mmHg?",
+  { q: "In the figure, what happens when the PaCO2 after a successful trial is above 45 mmHg?",
     o: ["The patient is extubated to non-invasive ventilation", "The patient stays intubated for 24 hours", "The trial is repeated", "The patient is extubated to high flow only"], a: 0,
     why: "The high risk of failure strategy extubates to non-invasive ventilation when the PaCO2 is above 45 mmHg." }
 );

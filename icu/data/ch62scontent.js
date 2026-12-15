@@ -1,5 +1,5 @@
-/* Chapter 62 - Critical care oncology, built from the book pages 538, 539, 540, 541, 542, 543 and 544.
-   Definitions are the book's own sentences. */
+/* Chapter 62 - Critical care oncology, built from the pages 538, 539, 540, 541, 542, 543 and 544.
+   Definitions are the chapter's own sentences. */
 
 window.CH62S_DEFS = [
   { term: "Cancer in the ICU", page: "p538",

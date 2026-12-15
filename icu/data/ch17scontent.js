@@ -1,20 +1,20 @@
-/* Chapter 17 - Acid base disturbance, built from the book pages 155 to 159.
-   Definitions are the book's own sentences and tables. */
+/* Chapter 17 - Acid base disturbance, built from the pages 155 to 159.
+   Definitions are the chapter's own sentences and tables. */
 
 window.CH17S_DEFS = [
   { term: "Acidemia and alkalemia", page: "p155",
     text: "Acidemia: pH less than 7.35. Alkalemia: pH more than 7.45" },
   { term: "The primary process", page: "p155",
     text: "Acidemia with PCO2 more than 44 mmHg means respiratory acidosis. Acidemia with HCO3 less than 22 mmol/L means metabolic acidosis. Alkalemia with PCO2 less than 35 mmHg means respiratory alkalosis. Alkalemia with HCO3 more than 26 mmol/L means metabolic alkalosis" },
-  { term: "Anion gap", page: "p156, Table 17-1",
+  { term: "Anion gap", page: "p156, the table",
     text: "Anion gap. Check the anion gap. This helps narrow down the differential diagnosis. AG equals Na minus (Cl plus HCO3). Corrected AG equals anion gap plus 0.25 times (normal albumin minus measured albumin)" },
-  { term: "Delta ratio", page: "p156, Table 17-1",
+  { term: "Delta ratio", page: "p156, the table",
     text: "Delta gap: delta AG divided by delta HCO3. Ratio equals delta AG divided by delta HCO3 equals anion gap minus 12 over 24 minus HCO3. If more than 2, an associated metabolic alkalosis is present. If less than 1, an associated narrow-anion gap metabolic acidosis is present" },
-  { term: "Urinary anion gap", page: "p156, Table 17-1",
+  { term: "Urinary anion gap", page: "p156, the table",
     text: "Calculation of urinary anion gap (UAG) is relevant in hyperchloremic metabolic acidosis. UAG equals (Na plus K) minus Cl. Negative UAG: bowel loss of bicarbonate. Positive UAG: renal loss of bicarbonate" },
-  { term: "Osmolal gap", page: "p156, Table 17-1",
+  { term: "Osmolal gap", page: "p156, the table",
     text: "Measured osmolality minus calculated osmolality. Measured osmolality equals (2 times Na) plus glucose over 18 plus BUN over 2.8. Osmolal gap more than 10 indicates toxin ingestion" },
-  { term: "Winter's formula", page: "p156, Table 17-1",
+  { term: "Winter's formula", page: "p156, the table",
     text: "If the primary condition is a metabolic disorder apply Winter's formula. If primary condition is metabolic acidosis: predicted PCO2 equals (1.5 times HCO3) plus 8, plus or minus 2. If the primary condition is metabolic alkalosis: predicted PCO2 equals (0.7 times HCO3) plus 21, plus or minus 2" },
   { term: "Compensation times", page: "p155",
     text: "Respiratory system compensates for metabolic process within minutes. Renal system compensates for respiratory process with hours or days" }
@@ -51,7 +51,7 @@ window.CH17S_RECALL = [
     a: "In acute respiratory acidosis the bicarbonate rises by 1 mEq/L for every 10 mmHg rise in carbon dioxide, calculated as 24 plus PCO2 minus 40 over 10. In chronic respiratory acidosis it rises by 4 mEq/L for every 10 mmHg, calculated as 24 plus PCO2 minus 40 over 10 times 4." },
   { q: "What is the metabolic compensation in acute and chronic respiratory alkalosis?",
     a: "In acute respiratory alkalosis the bicarbonate falls by 2 mEq/L for every 10 mmHg fall in carbon dioxide, calculated as 24 minus 40 minus PCO2 over 10 times 2. In chronic respiratory alkalosis it also falls by 2 mEq/L for every 10 mmHg, calculated as 24 minus 40 minus PCO2 over 10 times 5." },
-  { q: "Walk through Figure 17-2, the approach to interpretation.",
+  { q: "Walk through the figure, the approach to interpretation.",
     a: "Step one establishes the primary disorder from the pH: acidemia below 7.35 with PCO2 above 45 is respiratory acidosis and with HCO3 below 22 is metabolic acidosis; alkalemia above 7.45 with PCO2 below 36 is respiratory alkalosis and with HCO3 above 26 is metabolic alkalosis. Step two assesses the adequacy of compensation, using the expected PCO2 of 1.5 times HCO3 plus 8 for metabolic acidosis and 0.7 times HCO3 plus 21 for metabolic alkalosis, and the acute and chronic bicarbonate formulas for the respiratory disorders. Step three calculates the anion gap, where a gap of 12 or less with bicarbonate below 22 is a normal anion gap metabolic acidosis and leads to the urinary anion gap, and a gap above 12 leads to the delta ratio: below 1 combined, 1 to 2 pure high anion gap acidosis, above 2 with metabolic alkalosis. Lactate above 2 points to tissue hypoxia such as shock, anemia or seizure, and other branches are sepsis, liver disease, linezolid and B1 deficiency for lactate, ketones for diabetic ketoacidosis, starvation and alcoholic ketoacidosis, renal failure, and the osmolal gap." }
 ];
 
@@ -73,7 +73,7 @@ window.CH17S_MCQS = [
     why: "Sodium minus the sum of chloride and bicarbonate; sodium plus potassium minus chloride is the urinary anion gap." },
   { q: "What does the corrected anion gap add?",
     o: ["0.25 times (normal albumin minus measured albumin)", "2.5 times the albumin", "The phosphate", "Nothing, it is the same value"], a: 0,
-    why: "That is the correction in Table 17-1." },
+    why: "That is the correction in the table." },
   { q: "A high anion gap metabolic acidosis with normal lactate, ketones and renal function. What next?",
     o: ["Check the osmolal gap", "Check the urinary anion gap", "Calculate the delta ratio only", "Nothing further"], a: 0,
     why: "If all are normal, check the osmolal gap; above 10 indicates toxin ingestion." },
@@ -116,10 +116,10 @@ window.CH17S_MCQS = [
   { q: "In acute respiratory alkalosis, how much does bicarbonate fall per 10 mmHg of carbon dioxide?",
     o: ["2 mEq/L", "4 mEq/L", "5 mEq/L", "1 mEq/L"], a: 0,
     why: "2 mEq/L acutely, and 2 mEq/L per 10 mmHg in the chronic formula multiplied by 5." },
-  { q: "In Figure 17-2, what follows an anion gap of 12 or less with bicarbonate below 22?",
+  { q: "In the figure, what follows an anion gap of 12 or less with bicarbonate below 22?",
     o: ["Calculate the urinary anion gap", "Calculate the delta ratio", "Check the osmolal gap first", "Nothing"], a: 0,
     why: "A gap of 12 or less with bicarbonate below 22 is a normal anion gap acidosis, and the urinary anion gap follows; the delta ratio follows a gap above 12." },
-  { q: "In Figure 17-2, a lactate above 2 points to what?",
+  { q: "In the figure, a lactate above 2 points to what?",
     o: ["Tissue hypoxia such as shock, anemia or seizure", "Diabetic ketoacidosis", "Renal failure", "Toxin ingestion"], a: 0,
     why: "Lactate above 2 means tissue hypoxia, with sepsis, liver disease, linezolid and B1 deficiency also on that branch." }
 ];
@@ -161,7 +161,7 @@ window.CH17S_CASE = {
       ]},
     { q: "Step 5. What cause does her picture point to?",
       o: [
-        {"t": "Diabetic ketoacidosis, since the ketones are positive", "ok": true, "why": "Correct. In Figure 17-2 the ketone branch leads to diabetic ketoacidosis, starvation and alcoholic ketoacidosis."},
+        {"t": "Diabetic ketoacidosis, since the ketones are positive", "ok": true, "why": "Correct. In the figure the ketone branch leads to diabetic ketoacidosis, starvation and alcoholic ketoacidosis."},
         {"t": "Lactic acidosis from tissue hypoxia", "why": "Wrong. That branch is taken when lactate is above 2, and her ketones are positive."},
         {"t": "Renal failure", "why": "Wrong. Her renal function is not the branch the ketones point to."},
         {"t": "Toxin ingestion", "why": "Wrong. That is the osmolal gap branch, used when the gap is high and lactate, ketones and renal function are normal."}
@@ -183,8 +183,8 @@ window.CH17S_CASE = {
   ]
 };
 
-/* The same thresholds as the book's own Figure 17-2 on printed page 158, kept beside the
+/* The same thresholds as the chapter's own the figure on printed page 158, kept beside the
    text on page 155 rather than merged into it. */
 window.CH17S_DEFS.push(
-  { term: "The thresholds in Figure 17-2", page: "p158, Figure 17-2",
+  { term: "The thresholds in the figure", page: "p158, the figure",
     text: "Acidemia pH < 7.35. PCO2 >45 mmHg. HCO3 <22 mmol/L. Alkalemia pH > 7.45. PCO2 <36 mmHg. HCO3 >26 mmol/L. Serum anion gap=Na-(Cl+HCO3)=12. Anion gap \u2264 12. Anion gap > 12." });

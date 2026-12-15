@@ -43,7 +43,7 @@ window.CH55ICH_DEFS = [
  {
   "term": "Blood pressure management",
   "page": "p481",
-  "text": "Keep the systolic blood pressure at 140 mmHg or less. Figure 55-1 gives a target systolic of 130 to 140 mmHg, with labetalol or nicardipine, and nitroprusside as the alternative."
+  "text": "Keep the systolic blood pressure at 140 mmHg or less. the figure gives a target systolic of 130 to 140 mmHg, with labetalol or nicardipine, and nitroprusside as the alternative."
  },
  {
   "term": "Labetalol and nicardipine",
@@ -63,7 +63,7 @@ window.CH55ICH_DEFS = [
  {
   "term": "Warfarin reversal by dose",
   "page": "p482",
-  "text": "Decide on the target INR, convert the INR to percent functional prothrombin complex with Table 55-4, and calculate the dose: the target in percent prothrombin complex minus the current level in percent, times the weight in kg, equals the mL of fresh frozen plasma or the international units of prothrombin complex concentrate needed."
+  "text": "Decide on the target INR, convert the INR to percent functional prothrombin complex with the table, and calculate the dose: the target in percent prothrombin complex minus the current level in percent, times the weight in kg, equals the mL of fresh frozen plasma or the international units of prothrombin complex concentrate needed."
  },
  {
   "term": "The worked example",
@@ -134,7 +134,7 @@ window.CH55ICH_RECALL = [
  },
  {
   "q": "What is the blood pressure target and which agents?",
-  "a": "Systolic 140 mmHg or less, 130 to 140 in the figure. Labetalol or nicardipine, with clevidipine, nitroprusside and phentolamine in Table 55-2; nitroprusside is the alternative in Figure 55-1."
+  "a": "Systolic 140 mmHg or less, 130 to 140 in the figure. Labetalol or nicardipine, with clevidipine, nitroprusside and phentolamine in the table; nitroprusside is the alternative in the figure."
  },
  {
   "q": "Walk the warfarin reversal.",
@@ -270,10 +270,10 @@ window.CH55ICH_MCQS = [
    "160"
   ],
   "a": 0,
-  "why": "Figure 55-1 gives 130 to 140."
+  "why": "the figure gives 130 to 140."
  },
  {
-  "q": "The alternative agent in Figure 55-1 is:",
+  "q": "The alternative agent in the figure is:",
   "o": [
    "Nitroprusside",
    "Furosemide",

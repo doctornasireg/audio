@@ -1,12 +1,12 @@
 /* Chapter 3 - the patient-decision case.
    One ICU patient with CAP. The learner decides at each step; a wrong choice explains why it is wrong
-   against the chapter. Every step is anchored to the chapter pages: severity to Table 1 (p15),
-   risk to Table 2 (p16), regimen to Table 3 (p16), and the sequence to Figure 3 (p17). */
+   against the chapter. Every step is anchored to the chapter pages: severity to the table (p15),
+   risk to the table (p16), regimen to the table (p16), and the sequence to the figure (p17). */
 
 /* Chapter 3 - the patient-decision case.
    One ICU patient with CAP. The learner decides at each step; a wrong choice explains why it is wrong
-   against the chapter. The sequence follows Figure 23-2 (book p232) the way the voice does: severity to
-   Table 25-3 (p228), the culture question and the 90 day question to Figure 23-2, then the antiviral.
+   against the chapter. The sequence follows the figure (book p232) the way the voice does: severity to
+   the table (p228), the culture question and the 90 day question to the figure, then the antiviral.
    The last step is the risk-group algorithm and its doses, which carry the star and page 16. */
 
 window.CH3_CASE = {
@@ -34,19 +34,19 @@ window.CH3_CASE = {
       ]},
     { q: "Step 3. Where should he be managed?",
       o: [
-        {"t": "A general ward bed", "why": "Wrong. A patient on vasopressors for septic shock needs ICU care. Figure 23-2 also separates severe disease, which carries the ICU icon, from non-severe disease on the ward."},
+        {"t": "A general ward bed", "why": "Wrong. A patient on vasopressors for septic shock needs ICU care. the figure also separates severe disease, which carries the ICU icon, from non-severe disease on the ward."},
         {"t": "Home on oral antibiotics", "why": "Wrong. CURB-65 puts 0 to 2 points as outpatient, and he is far beyond that: he is confused, breathing 34 a minute, hypotensive and hypoxic."},
         {"t": "Intensive care unit", "ok": true, "why": "Correct. He is in septic shock on vasopressors, which makes him severe CAP by the ATS criteria, and the chapter says the ATS criteria identify the patients who need ICU admission."},
         {"t": "Discharge after one dose of antibiotic", "why": "Wrong. Nothing in the chapter supports treating severe CAP outside hospital."}
       ]},
-    { q: "Step 4. Which investigations does Figure 23-2 put at this point?",
+    { q: "Step 4. Which investigations does the figure put at this point?",
       o: [
         {"t": "No investigations, start antibiotics and stop there", "why": "Wrong. The figure puts the investigation step before the therapy choice."},
         {"t": "Bronchoscopy first in every patient", "why": "Wrong. Bronchoscopy is not on this figure. It is reserved for a large volume particulate aspirate in aspiration pneumonia."},
         {"t": "CT chest before any culture", "why": "Wrong. The figure asks for cultures, not for imaging."},
         {"t": "Gram stain, nasal swab, sputum culture, blood culture, and molecular PCR if available", "ok": true, "why": "Correct. That is the investigation step printed on the figure before the therapy boxes."}
       ]},
-    { q: "Step 5. He has had no respiratory culture in the past year. What is the next question Figure 23-2 asks?",
+    { q: "Step 5. He has had no respiratory culture in the past year. What is the next question the figure asks?",
       o: [
         {"t": "Was he hospitalized and did he receive IV antibiotics in the last 90 days?", "ok": true, "why": "Correct. With no positive culture for MRSA or Pseudomonas, the figure moves to the previous hospitalization and IV antibiotic question."},
         {"t": "Is he over 65 years old?", "why": "Wrong. Age belongs to the scores, not to this branch of the figure."},
@@ -76,7 +76,7 @@ window.CH3_CASE = {
       ]},
     { old: true, q: "Step 9. The chapter also carries an algorithm that starts from the risk group instead of the culture. In that algorithm, which group is he in, and what does it give?",
       o: [
-        {"t": "No risk group: ertapenem 1 g every 24 hours plus one macrolide or quinolone, here azithromycin 500 mg every 24 hours", "ok": true, "why": "Correct. He has none of the Pseudomonas risk factors and none of the MRSA risk factors in Table 2, so he falls in the no risk group, and Table 3 gives ertapenem 1 g/24 h plus one of the four macrolides or quinolones."},
+        {"t": "No risk group: ertapenem 1 g every 24 hours plus one macrolide or quinolone, here azithromycin 500 mg every 24 hours", "ok": true, "why": "Correct. He has none of the Pseudomonas risk factors and none of the MRSA risk factors in the table, so he falls in the no risk group, and the table gives ertapenem 1 g/24 h plus one of the four macrolides or quinolones."},
         {"t": "Pseudomonas risk group: cefepime plus a macrolide", "why": "Wrong. He has no prior antimicrobials in the last 3 months, no recent hospitalization as the old table counts it for Pseudomonas risk, no structural lung disease, no immunosuppression and no prior Pseudomonas isolation."},
         {"t": "MRSA risk group: add vancomycin", "why": "Wrong. He has no prior MRSA, no skin lesion, no injecting drug use, no necrotizing or cavitary pneumonia, no empyema and no gross hemoptysis."},
         {"t": "Both risk groups, so cover everything", "why": "Wrong. Covering both without a risk factor is not what the table says, and it exposes him to unnecessary antibiotics."}

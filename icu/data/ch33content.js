@@ -1,5 +1,5 @@
 /* Chapter 33 - Specific types of infections, pages 271 to 277.
-   Definitions are the book's own sentences, word for word, with the page they come from.
+   Definitions are the chapter's own sentences, word for word, with the page they come from.
    Nothing is merged from the photographed pages yet, so nothing in this chapter carries a star. */
 
 window.CH33_DEFS = [

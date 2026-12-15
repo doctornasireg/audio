@@ -16,7 +16,7 @@ window.CH24_DEFS = [
   { term: "Uncomplicated urinary tract infection", page: "p219",
     text: "Infection causing local bladder signs and symptoms without fever, other signs of systemic infection, or findings suggestive of kidney involvement." },
   { term: "Supplementary, not from this chapter's pages", page: "",
-    text: "The four definitions below are not printed on pages 212 to 225 of the book; they are kept here as a supplementary block." },
+    text: "The four definitions below are not printed on pages 212 to 225 of the chapter; they are kept here as a supplementary block." },
   { term: "Multidrug resistant gram negative bacteria (MDR-GNB)", page: "",
     text: "Multidrug resistance gram negative bacteria (MDR-GNB) is defined as an isolate that is non-susceptible to at least one agent in at least three antimicrobial categories, which are potentially active against the respective GNB." },
   { term: "Extensively drug resistance (XDR)", page: "",

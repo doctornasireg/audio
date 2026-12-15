@@ -68,7 +68,7 @@ window.CH59PR_DEFS = [
  {
   "term": "The two criteria the figure adds",
   "page": "p505",
-  "text": "Figure 59-1 adds status myoclonus at 72 hours or less, and diffuse anoxic injury on brain CT or MRI, to the list of criteria, and gives observe and re-evaluate when fewer than two are present."
+  "text": "the figure adds status myoclonus at 72 hours or less, and diffuse anoxic injury on brain CT or MRI, to the list of criteria, and gives observe and re-evaluate when fewer than two are present."
  },
  {
   "term": "The complications of targeted temperature management",
@@ -91,7 +91,7 @@ window.CH59PR_DEFS = [
   "text": "Fentanyl 50 micrograms as a bolus, increase the basal sedation with propofol or midazolam, and give a bolus of a neuromuscular blocking agent followed by a continuous infusion if needed."
  },
  {
-  "term": "The phases of Figure 59-1",
+  "term": "The phases of the figure",
   "page": "p505",
   "text": "Immediate treatment, diagnostic investigation with 12-lead ECG, echocardiography, coronary angiography and CT brain with CT angiography, prognostic investigation with the pupillary reflex, EEG and somatosensory evoked potentials, neuron specific enolase and MRI brain, then intensive care management and prognostication."
  }
@@ -215,7 +215,7 @@ window.CH59PR_MCQS = [
    "It is not avoided"
   ],
   "a": 0,
-  "why": "Per the book."
+  "why": "Per the chapter."
  },
  {
   "q": "Emergent catheterization is indicated for:",
@@ -237,7 +237,7 @@ window.CH59PR_MCQS = [
    "Coronary angiography"
   ],
   "a": 0,
-  "why": "Per Figure 59-1."
+  "why": "Per the figure."
  },
  {
   "q": "The glucose target is:",
@@ -259,7 +259,7 @@ window.CH59PR_MCQS = [
    "100"
   ],
   "a": 0,
-  "why": "Per the book."
+  "why": "Per the chapter."
  },
  {
   "q": "Enteral feeding during cooling is:",
@@ -281,7 +281,7 @@ window.CH59PR_MCQS = [
    "Midazolam infusion"
   ],
   "a": 0,
-  "why": "Per the book."
+  "why": "Per the chapter."
  },
  {
   "q": "The urine output target is:",
@@ -325,7 +325,7 @@ window.CH59PR_MCQS = [
    "Given with antibiotics"
   ],
   "a": 0,
-  "why": "Per the book."
+  "why": "Per the chapter."
  },
  {
   "q": "Multimodality prognostication is indicated by:",
@@ -336,7 +336,7 @@ window.CH59PR_MCQS = [
    "Ventricular fibrillation"
   ],
   "a": 0,
-  "why": "Per the book."
+  "why": "Per the chapter."
  },
  {
   "q": "A poor outcome needs how many criteria?",
@@ -391,7 +391,7 @@ window.CH59PR_MCQS = [
    "Peaked T waves only"
   ],
   "a": 0,
-  "why": "Per the book."
+  "why": "Per the chapter."
  },
  {
   "q": "Which laboratory finding should be corrected?",
@@ -435,7 +435,7 @@ window.CH59PR_MCQS = [
    "Irrelevant"
   ],
   "a": 0,
-  "why": "Per the book."
+  "why": "Per the chapter."
  }
 ];
 window.CH59PR_CASE = {

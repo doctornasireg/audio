@@ -1,5 +1,5 @@
 /* Chapter 4 - Fluid resuscitation, the fluid responsiveness part, built from the PDF pages 35 to 50. Two definitions carry no page number because the sentence could not be found on the pages the PDF has: page 36 is missing from the scan.
-   Definitions are the book's own sentences, word for word, with the page they come from. */
+   Definitions are the chapter's own sentences, word for word, with the page they come from. */
 
 window.CH4S_DEFS = [
   { term: "Fluid responsiveness", page: "",

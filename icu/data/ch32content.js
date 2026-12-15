@@ -1,5 +1,5 @@
 /* Chapter 32 - Respiratory viral infection in critically ill patients, pages 266 to 270.
-   Definitions are the book's own sentences, word for word, with the page they come from.
+   Definitions are the chapter's own sentences, word for word, with the page they come from.
    The chapter is mostly tables of regimens, so the recall questions carry them. */
 
 window.CH32_DEFS = [

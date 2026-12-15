@@ -1,5 +1,5 @@
-/* Chapter 21 - Acute pancreatitis, built from the book pages 186, 187, 189, 190 and Figure 21-1 on 191.
-   Definitions are the book's own sentences. */
+/* Chapter 21 - Acute pancreatitis, built from the pages 186, 187, 189, 190 and the figure on 191.
+   Definitions are the chapter's own sentences. */
 
 window.CH21S_DEFS = [
   { term: "Acute pancreatitis", page: "p186",
@@ -8,13 +8,13 @@ window.CH21S_DEFS = [
     text: "It is diagnosed if 2 or more of the following features are identified: Abdominal pain characteristic of AP. Serum amylase (or lipase) 3 times the upper limit of normal or more. Characteristic findings on ultrasonography or CT" },
   { term: "Triglycerides as a cause", page: "p186",
     text: "In absence of gall stone, serum triglycerides over 1000 mg/dl indicates its etiology" },
-  { term: "Mild acute pancreatitis", page: "p186, Table 21-1",
+  { term: "Mild acute pancreatitis", page: "p186, the table",
     text: "Mild acute pancreatitis: no organ failure, and no local or systemic complication" },
-  { term: "Moderately severe acute pancreatitis", page: "p186, Table 21-1",
+  { term: "Moderately severe acute pancreatitis", page: "p186, the table",
     text: "Moderately severe acute pancreatitis: transient organ failure (less than 48 hours), and local or systemic complications without persistent organ failure" },
-  { term: "Severe acute pancreatitis", page: "p186, Table 21-1",
+  { term: "Severe acute pancreatitis", page: "p186, the table",
     text: "Severe acute pancreatitis: persistent single or multiple organ failure more than 48 hours. Severe pancreatitis can be defined as persistent single or multiple organ failure more than 48 hours" },
-  { term: "Organ failure by the Modified Marshall Score", page: "p187, Table 21-2",
+  { term: "Organ failure by the Modified Marshall Score", page: "p187, the table",
     text: "A score of at least 2 for each organ defines organ failure" },
   { term: "Fluid management", page: "p189",
     text: "Type of fluid: Ringer lactate or Ringer acetate. Amount of fluid: total fluid in first 24 h: between 3 and 4 L, not to exceed 4 L. Rate of infusion: initial loading 10 ml/kg in patient with hypovolemia followed by 1.5 ml/kg/hr. Monitoring: urine output more than 0.5 mL/kg/h, hematocrit 25% to 35%, drop in BUN" },
@@ -63,7 +63,7 @@ window.CH21S_RECALL = [
     a: "A pressure above 20 mmHg with new onset organ failure. Management is digestive tract suction, drainage of peritoneal effusion, limitation of fluid load, deepened sedation, and in some cases neuromuscular blockade." },
   { q: "Which analgesia is used, and which is avoided?",
     a: "Morphine sulphate 0.1 mg/kg, or fentanyl 0.5 to 2 microgram/kg/hr which may be safer with renal impairment. A non-steroidal anti-inflammatory drug should not be used with acute kidney injury." },
-  { q: "What does the book say about feeding?",
+  { q: "What does the chapter say about feeding?",
     a: "Enteral nutrition is recommended over parenteral in severe acute pancreatitis, but early enteral nutrition in the first 24 to 48 hours is not recommended for reducing mortality. With gut intolerance or a contraindication to enteral feeding, intravenous glutamine can be started at 0.2 g/kg/day." },
   { q: "In which six situations is enteral nutrition delayed?",
     a: "Uncontrolled shock, uncontrolled hypoxemia, acidosis, uncontrolled upper gastrointestinal hemorrhage, bowel ischemia, and intra-abdominal hypertension." },
@@ -133,7 +133,7 @@ window.CH21S_MCQS = [
     why: "An initial loading of 10 ml/kg in hypovolemia, then 1.5 ml/kg/hr." },
   { q: "Which monitoring targets are given?",
     o: ["Urine output above 0.5 ml/kg/h, hematocrit 25 to 35%, falling blood urea nitrogen", "Central venous pressure 8 to 12", "Urine output above 2 ml/kg/h", "Hematocrit above 44%"], a: 0,
-    why: "Those are the book's three monitoring points." },
+    why: "Those are the chapter's three monitoring points." },
   { q: "How often is intra-abdominal pressure checked in severe disease?",
     o: ["Every 4 to 6 hours", "Every 24 hours", "Once on admission", "Every hour"], a: 0,
     why: "Every 4 to 6 hours in moderately severe or severe acute pancreatitis." },
@@ -199,7 +199,7 @@ window.CH21S_CASE = {
     { q: "Step 3. How much fluid in the first 24 hours, and at what rate?",
       o: [
         {"t": "3 to 4 litres total, not above 4, with a 10 ml/kg loading dose for hypovolemia then 1.5 ml/kg/hr of Ringer lactate", "ok": true, "why": "Correct. She is hypovolemic by pulse, pressure and urine output, so she gets the loading dose first."},
-        {"t": "As much as it takes to keep the pressure above 100", "why": "Wrong. The book caps the first 24 hours at 4 litres."},
+        {"t": "As much as it takes to keep the pressure above 100", "why": "Wrong. The chapter caps the first 24 hours at 4 litres."},
         {"t": "1 litre in 24 hours", "why": "Wrong. That is too little; the range is 3 to 4 litres."},
         {"t": "Normal saline at 3 ml/kg/hr for 48 hours", "why": "Wrong. The fluid is Ringer lactate or Ringer acetate at 1.5 ml/kg/hr after loading."}
       ]},
@@ -207,19 +207,19 @@ window.CH21S_CASE = {
       o: [
         {"t": "Morphine 0.1 mg/kg, or fentanyl 0.5 to 2 microgram/kg/hr which may be safer with renal impairment, and no NSAID", "ok": true, "why": "Correct. A non-steroidal anti-inflammatory drug should not be used with acute kidney injury."},
         {"t": "An NSAID, because it avoids opioids", "why": "Wrong. NSAIDs are avoided with acute kidney injury."},
-        {"t": "Pethidine only", "why": "Wrong. It is not in the book's analgesia lines."},
+        {"t": "Pethidine only", "why": "Wrong. It is not in the chapter's analgesia lines."},
         {"t": "No analgesia until the creatinine is normal", "why": "Wrong. Analgesia is part of management, with the renal-safe choice."}
       ]},
     { q: "Step 5. Her hematocrit is 48% and urea 34. What do these mean for prognosis?",
       o: [
-        {"t": "Hematocrit above 44% is an independent risk factor for pancreatic necrosis, and urea above 20 mg/dl is an independent predictor of mortality", "ok": true, "why": "Correct. Both are the book's own laboratory criteria, and the BISAP is at least 2 here with age, urea and SIRS."},
+        {"t": "Hematocrit above 44% is an independent risk factor for pancreatic necrosis, and urea above 20 mg/dl is an independent predictor of mortality", "ok": true, "why": "Correct. Both are the chapter's own laboratory criteria, and the BISAP is at least 2 here with age, urea and SIRS."},
         {"t": "They mean nothing until a CT is done", "why": "Wrong. Both are listed laboratory criteria of severity and prognosis."},
         {"t": "They mean she needs immediate surgery", "why": "Wrong. Surgery has specific indications, none present here."},
         {"t": "They mean she has infected necrosis", "why": "Wrong. Infection needs sepsis with gas on CT and a raised procalcitonin."}
       ]},
     { q: "Step 6. When should she be fed, and what is not recommended?",
       o: [
-        {"t": "Enteral nutrition rather than parenteral, but not early within the first 24 to 48 hours for the purpose of reducing mortality", "ok": true, "why": "Correct. That is exactly the book's position."},
+        {"t": "Enteral nutrition rather than parenteral, but not early within the first 24 to 48 hours for the purpose of reducing mortality", "ok": true, "why": "Correct. That is exactly the chapter's position."},
         {"t": "Total parenteral nutrition from day one", "why": "Wrong. Enteral is recommended over parenteral in severe disease."},
         {"t": "Enteral feeding within 6 hours to protect the gut", "why": "Wrong. Early enteral in the first 24 to 48 hours is not recommended in view of reducing mortality."},
         {"t": "No feeding for a week", "why": "Wrong. Enteral nutrition is recommended, just not early for mortality benefit."}
@@ -229,7 +229,7 @@ window.CH21S_CASE = {
         {"t": "Treat as infected necrosis: antibiotics, a carbapenem because she is severely ill, an antifungal if she does not respond, and CT guided percutaneous or endoscopic transluminal drainage", "ok": true, "why": "Correct. Aminoglycosides do not penetrate pancreatic tissue and quinolones are avoided for resistance."},
         {"t": "Start prophylactic antibiotics and observe", "why": "Wrong. Prophylaxis is not routine, and this is established infection needing treatment and drainage."},
         {"t": "Aminoglycoside plus a quinolone", "why": "Wrong. Aminoglycosides do not penetrate pancreatic tissue and quinolones are avoided."},
-        {"t": "Immediate open necrosectomy", "why": "Wrong. The book's drainage route is percutaneous or endoscopic transluminal; surgery has other indications."}
+        {"t": "Immediate open necrosectomy", "why": "Wrong. The chapter's drainage route is percutaneous or endoscopic transluminal; surgery has other indications."}
       ]}
   ]
 };

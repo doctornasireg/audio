@@ -1,5 +1,5 @@
-/* Chapter 9 - Anaphylactic shock, built from the book pages 86 to 88 (printed page numbers).
-   The definition and Table 9-1 criteria are on page 86; Figure 9-1 is on page 87; page 88 is the reference list. */
+/* Chapter 9 - Anaphylactic shock, built from the pages 86 to 88 (printed page numbers).
+   The definition and the table criteria are on page 86; the figure is on page 87; page 88 is the reference list. */
 
 window.CH9_DEFS = [
   { term: "When anaphylaxis is highly likely", page: "p86",
@@ -42,7 +42,7 @@ window.CH9_RECALL = [
 window.CH9_MCQS = [
   { q: "How many criteria can make anaphylaxis highly likely?",
     o: ["One of three", "Two of four", "Three of five", "Any two of the table"], a: 0,
-    why: "Anaphylaxis is highly likely when any one of the three criteria in Table 18 is fulfilled." },
+    why: "Anaphylaxis is highly likely when any one of the three criteria in the table is fulfilled." },
   { q: "Which combination fulfils the first criterion?",
     o: ["Skin involvement alone", "Skin or mucosal involvement plus respiratory compromise or reduced blood pressure with end-organ dysfunction", "Two gastrointestinal symptoms alone", "Reduced blood pressure alone after any exposure"], a: 1,
     why: "The first criterion needs acute onset with skin, mucosal or both, and at least one of respiratory compromise or reduced blood pressure with end-organ dysfunction." },

@@ -1,5 +1,5 @@
 /* Chapter 5 - Sepsis management, built from the PDF pages 51 to 62.
-   Definitions are the book's own sentences, word for word, with the page they come from. */
+   Definitions are the chapter's own sentences, word for word, with the page they come from. */
 
 window.CH5S_DEFS = [
   { term: "Sepsis", page: "p51",

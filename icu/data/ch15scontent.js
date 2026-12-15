@@ -1,5 +1,5 @@
-/* Chapter 15 - Weaning and liberation from mechanical ventilation, built from the book pages 135 to 138.
-   Definitions are the book's own sentences, with the page they come from.
+/* Chapter 15 - Weaning and liberation from mechanical ventilation, built from the pages 135 to 138.
+   Definitions are the chapter's own sentences, with the page they come from.
    The chapter's opening page is not in the scan: the text here starts where the held pages start. */
 
 window.CH15S_DEFS = [
@@ -16,14 +16,14 @@ window.CH15S_DEFS = [
   { term: "Cuff leak test threshold", page: "p136",
     text: "Cuff leak volume less than 110 ml or less than 12 to 24% of delivered tidal volume is the threshold of absence of leak (decrease airway patency)" },
   { term: "Weaning failure", page: "p136",
-    text: "In difficult weaning, ABCDE approach is easy to identify the causes of weaning failure (Figure 15-2)" }
+    text: "In difficult weaning, ABCDE approach is easy to identify the causes of weaning failure (the figure)" }
 ];
 
 window.CH15S_RECALL = [
   { q: "What is a spontaneous breathing trial for?",
     a: "A spontaneous breathing trial is to assess whether the respiratory mechanics are favorable enough to consider liberation from ventilation." },
   { q: "What does the SBT screen require before you start?",
-    a: "No agitation, SpO2 more than 88%, FiO2 0.5 or less, PEEP 8 or less, and no or minimal vasopressor. The same list appears in Figure 15-1 with the addition of no myocardial ischemia." },
+    a: "No agitation, SpO2 more than 88%, FiO2 0.5 or less, PEEP 8 or less, and no or minimal vasopressor. The same list appears in the figure with the addition of no myocardial ischemia." },
   { q: "What are the two ways to run an SBT, and what is the advantage of the pressure support way?",
     a: "The SBT can be conducted either by ventilator or by T-piece. The pressure support method uses PS of 5 to 7 cmH2O plus a low PEEP level of 5 cmH2O, and its advantage is patient safety, because the patient is not disconnected from the ventilator and the tidal volume and respiratory rate are monitored. The T-piece delivers oxygen enriched gas at a high flow rate through a horizontal arm of the T-shaped circuit." },
   { q: "How long does an SBT last?",
@@ -41,12 +41,12 @@ window.CH15S_RECALL = [
   { q: "Walk through the cough leak test.",
     a: "Change to volume-controlled mode, deflate the cuff of the endotracheal tube, measure the difference between inspired and expired tidal volume over 6 breaths, average the lowest 3 tidal volumes, and subtract expired from inspired tidal volume. A cuff leak volume below 110 mL, or below 12 to 24% of the delivered tidal volume, is the threshold of absence of leak, which means decreased airway patency." },
   { q: "What do you do when there is no cuff leak?",
-    a: "Give methylprednisolone 60 mg, and extubate the patient 4 to 6 hours after the steroid. Figure 15-1 puts the steroid 4 to 6 hours before extubation." },
+    a: "Give methylprednisolone 60 mg, and extubate the patient 4 to 6 hours after the steroid. the figure puts the steroid 4 to 6 hours before extubation." },
   { q: "Which patients are at high risk of post-extubation respiratory failure?",
     a: "Age above 65 years, co-existing COPD, congestive heart failure, and hypercapnia during the SBT. NIV or HFNO is recommended for a patient at high risk of post-extubation weaning failure." },
   { q: "How is post-extubation stridor managed?",
     a: "Nebulized epinephrine, intravenous methylprednisolone, and CPAP or HFNO." },
-  { q: "Walk through Figure 15-1, the weaning protocol.",
+  { q: "Walk through the figure, the weaning protocol.",
     a: "Every 24 hours the patient is screened for a spontaneous awakening trial, with safety screening for no active seizure, no alcohol withdrawal, no agitation, no paralytics, no myocardial ischemia and normal intracranial pressure. If it fails, restart sedation at half dose. If it passes, perform the SAT; failure means anxiety, agitation or pain, respiratory rate above 35, saturation below 88%, respiratory distress or acute cardiac arrhythmia, and the loop restarts. Then screen for the SBT with no agitation, saturation 88% or more, FiO2 0.5 or less, PEEP below 8 cmH2O, no myocardial ischemia and no or minimal vasopressor. Perform the SBT; failure means full ventilatory support and the loop restarts. If it passes, consider extubation and assess the patient's risk: high risk for extubation failure means NIV or HFNC, and high risk for laryngeal edema means a cough leak test, with a steroid 4 to 6 hours before extubation when the leak is absent." },
   { q: "What does the A of the ABCDE approach cover?",
     a: "Airway and lung. Increased resistance comes from airway obstruction, meaning a sputum plug, tracheomalacia or stenosis, and asthma or COPD. Decreased compliance comes from the chest wall, meaning pleural fluid, ascites or obesity, and from lung compliance, meaning auto-PEEP, alveolar filling with pus or edema, and alveolar collapse. The diagnostic is a peak to plateau difference above 5 to 10 cmH2O for increased resistance, and a high peak with a high plateau for decreased compliance, with chest X-ray, lung ultrasound and bronchoscope as the advanced tools." },
@@ -58,7 +58,7 @@ window.CH15S_RECALL = [
     a: "Impaired neurological status, poor cough, increased secretion, a high APACHE score at the time of weaning, a positive fluid balance, and the high risk for failure population: age above 65 years, chronic respiratory disease and chronic cardiac disease." },
   { q: "What makes a patient ready to wean, clinically and objectively?",
     a: "Clinically: resolution of the acute phase of the disease for which the patient was intubated, an adequate cough, and absence of excessive tracheobronchial secretion. Objectively: PaO2 above 60 mmHg with PEEP of 8 cmH2O or less and FiO2 of 0.5 or less, PaO2/FiO2 above 200, SaO2 of 90% or more, respiratory rate below 30 per minute, pH and PaCO2 appropriate for the patient's baseline respiratory status, hemodynamic stability with minimal or no vasopressor or inotrope and no evidence of myocardial ischemia, heart rate below 140 beats per minute, and the patient arousable or a Glasgow coma scale of 13 or more." },
-  { q: "Walk through Figure 49, the weaning strategy for the high risk for failure population.",
+  { q: "Walk through the figure, the weaning strategy for the high risk for failure population.",
     a: "The high risk population is the patient older than 65 years with chronic respiratory and/or cardiac disease. If the patient is not ready, re-assess after 24 hours. A trial is successful when it is tolerated for 2 hours with an RSBI below 105, and, if available, no significant change of BNP below 20% or ScvO2 below 4.5% or E/E below 14.5. A successful trial leads to extubation, and when the arterial gases after the trial show a PaCO2 above 45 mmHg the patient is extubated to non-invasive ventilation. An unsuccessful trial is terminated." },
   { q: "What does the chapter say about patient-ventilator dyssynchrony?",
     a: "The choice of rescue therapy should be based on equipment availability and clinician expertise, and if the therapy does not result in improved oxygenation it should be abandoned." },
@@ -78,7 +78,7 @@ window.CH15S_MCQS = [
     why: "The pressure support method keeps the patient connected so tidal volume and rate are monitored; the T-piece disconnects to a T-shaped circuit." },
   { q: "How long should an SBT last?",
     o: ["30 to 120 minutes", "5 to 10 minutes", "6 hours", "24 hours"], a: 0,
-    why: "The book gives 30 to 120 minutes." },
+    why: "The chapter gives 30 to 120 minutes." },
   { q: "Which is an objective SBT failure criterion?",
     o: ["Respiratory rate above 35 per minute", "Agitation", "Diaphoresis", "Increased accessory muscle activity"], a: 0,
     why: "The objective list is gases, rate, heart rate, blood pressure and arrhythmia; agitation, diaphoresis and accessory muscle use are subjective." },
@@ -91,7 +91,7 @@ window.CH15S_MCQS = [
   { q: "After a failed SBT, how long before repeating it?",
     o: ["24 hours", "1 hour", "6 hours", "A week"], a: 0,
     why: "Return the ventilator to the previously tolerated level or higher, wait 24 hours, and wean PS down by 2 cmH2O at a time." },
-  { q: "At what pressure support does the book repeat the SBT during weaning?",
+  { q: "At what pressure support does the chapter repeat the SBT during weaning?",
     o: ["10 cmH2O", "5 cmH2O", "15 cmH2O", "20 cmH2O"], a: 0,
     why: "PS is reduced by 2 cmH2O steps, and once it reaches 10 cmH2O the SBT is repeated until the patient can be extubated." },
   { q: "Which patient is at high risk of laryngeal edema?",
@@ -112,7 +112,7 @@ window.CH15S_MCQS = [
   { q: "How is post-extubation stridor treated?",
     o: ["Nebulized epinephrine, intravenous methylprednisolone, and CPAP or HFNO", "Immediate re-intubation in every case", "Antibiotics", "Diuretics"], a: 0,
     why: "Nebulized epinephrine, intravenous methylprednisolone, and CPAP or HFNO." },
-  { q: "In Figure 15-1, what follows a failed spontaneous awakening trial?",
+  { q: "In the figure, what follows a failed spontaneous awakening trial?",
     o: ["Restart sedation at half dose", "Extubate", "Start full ventilatory support", "Repeat in 30 minutes"], a: 0,
     why: "A failed SAT restarts sedation at half dose; a failed SBT means full ventilatory support." },
   { q: "Which screening tool appears in the A of the ABCDE approach?",
@@ -162,8 +162,8 @@ window.CH15S_CASE = {
       ]},
     { q: "Step 4. What do you do after the failed trial?",
       o: [
-        {"t": "Return the ventilator to the previously tolerated level or higher, wait 24 hours, and wean the pressure support down by 2 cmH2O steps to 10 before repeating", "ok": true, "why": "Correct. Those are the book's four moves after failure."},
-        {"t": "Repeat the trial in one hour at the same support", "why": "Wrong. The book waits 24 hours."},
+        {"t": "Return the ventilator to the previously tolerated level or higher, wait 24 hours, and wean the pressure support down by 2 cmH2O steps to 10 before repeating", "ok": true, "why": "Correct. Those are the chapter's four moves after failure."},
+        {"t": "Repeat the trial in one hour at the same support", "why": "Wrong. The chapter waits 24 hours."},
         {"t": "Wean the support by 5 cmH2O at a time", "why": "Wrong. The steps are 2 cmH2O."},
         {"t": "Tracheostomy now", "why": "Wrong. Tracheostomy is not what the chapter asks for at this point."}
       ]},
@@ -181,7 +181,7 @@ window.CH15S_CASE = {
         {"t": "Repeat the test with the cuff inflated", "why": "Wrong. The test requires a deflated cuff."},
         {"t": "Cancel extubation permanently", "why": "Wrong. The steroid and a 4 to 6 hour wait is the route to extubation."}
       ]},
-    { q: "Step 7. She is extubated and within two hours becomes distressed with a rising CO2. Which of her features predicted this, and what support does the book recommend?",
+    { q: "Step 7. She is extubated and within two hours becomes distressed with a rising CO2. Which of her features predicted this, and what support does the chapter recommend?",
       o: [
         {"t": "Age above 65 and co-existing COPD predicted it, and NIV or HFNO is recommended for a patient at high risk of post-extubation failure", "ok": true, "why": "Correct. Those two are on the high-risk list, and NIV or HFNO is the recommendation."},
         {"t": "Nothing predicted it, so she needs immediate re-intubation without a trial of support", "why": "Wrong. Age and COPD are on the list, and NIV or HFNO comes first for a high-risk patient."},
