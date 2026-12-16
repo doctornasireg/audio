@@ -48,7 +48,7 @@ window.CH2S_RECALL = [
   { q: "What does the driving pressure figure say about CVP, pulse pressure and diastolic pressure?",
     a: "CVP reflects cardiac preload and the function of the right ventricle. Pulse pressure, systolic minus diastolic, at 40 mm Hg or more indicates an adequate stroke volume, and a pulse pressure below 25% of the systolic pressure indicates a low stroke volume. Diastolic pressure is a marker of arterial tone, and a diastolic pressure below 50 mm Hg indicates vasodilatation." },
   { q: "What is the perfusion pressure, and how is the organ perfusion pressure written for each organ?",
-    a: "The perfusion pressure is mean arterial pressure minus CVP or intra-abdominal pressure, and it is the main determinant of organ perfusion. For the brain it is MAP minus CVP or ICP; for the heart it is diastolic arterial pressure minus CVP; for the kidney it is MAP minus CVP or intra-abdominal pressure; and for the liver it is MAP minus CVP or intra-abdominal pressure, whichever pressure is higher." }
+    a: "The perfusion pressure is mean arterial pressure minus CVP or intra-abdominal pressure, and it is the main determinant of organ perfusion. For the brain it is MAP minus CVP or ICP; for the heart it is diastolic arterial pressure minus CVP; for the kidney it is MAP minus CVP or intra-abdominal pressure; and for the gut it is MAP minus CVP or intra-abdominal pressure, whichever pressure is higher." }
 ];
 
 window.CH2S_MCQS = [
@@ -99,7 +99,7 @@ window.CH2S_MCQS = [
     why: "The perfusion pressure is MAP minus CVP or intra-abdominal pressure, and it is the main determinant of organ perfusion." },
   { q: "What is the perfusion pressure of the heart?",
     o: ["MAP minus CVP", "Diastolic arterial pressure minus CVP", "MAP minus ICP", "Systolic pressure minus ICP"], a: 1,
-    why: "For the heart the perfusion pressure is diastolic arterial pressure minus CVP; the brain is MAP minus CVP or ICP, and the kidney and liver are MAP minus CVP or intra-abdominal pressure." }
+    why: "For the heart the perfusion pressure is diastolic arterial pressure minus CVP; the brain is MAP minus CVP or ICP, and the kidney and gut are MAP minus CVP or intra-abdominal pressure." }
 ];
 
 window.CH2S_CASE = {
