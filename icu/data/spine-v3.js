@@ -106,7 +106,7 @@ window.SPINE_V3 = {
   { n: 16, title: "Critical care ultrasound", page: 547, chapters: [
     { num: 63, id: "ultrasound", title: "Critical care ultrasound", page: 548 },
   ] },
-  { n: 17, title: "Topics not in the 3rd edition", page: null, chapters: [
+  { n: 17, title: "Additional material", page: null, chapters: [
     { num: 64, id: "cpr", title: "Cardiopulmonary resuscitation", page: null, oldOnly: true },
     { num: 65, id: "stress-ulcer-prophylaxis", title: "Stress ulcer prophylaxis", page: null, oldOnly: true },
     { num: 66, id: "intra-abdominal-hypertension", title: "Intra-abdominal hypertension", page: null, oldOnly: true },
