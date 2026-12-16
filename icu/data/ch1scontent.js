@@ -135,7 +135,7 @@ window.CH1S_CASE = {
         {"t": "Is the sedation being stopped before extubation today", "why": "Wrong. That is not the question the plan asks."},
         {"t": "Is the sedation charted hourly", "why": "Wrong. Charting is not the item."}
       ]},
-    { q: "Step 6. Which two general plan items concern lines and tubes?",
+    { q: "Step 6. Which two general plan items ask whether something can be removed or stopped?",
       o: [
         {"t": "Indwelling catheter, asking whether the central line or Foley can be removed, and de-escalate antibiotic", "ok": true, "why": "Correct. The indwelling catheter item asks can we remove the central venous line or Foley catheter, and the de-escalate antibiotic item asks whether the antibiotic can be narrowed or stopped."},
         {"t": "Head elevation and ulcer prophylaxis", "why": "Wrong. Those concern positioning and stress ulcer prevention."},
