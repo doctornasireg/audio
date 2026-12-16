@@ -9,8 +9,8 @@ window.U3L5 = {
   short: 'المعالم التاريخية',
   hasMap: true,
   ready: false,
-  video: 'media/u3l5_p0.mp4',
-  videoParts: ['media/u3l5_s1.mp4', 'media/u3l5_s2.mp4', 'media/u3l5_s3.mp4', 'media/u3l5_s4.mp4', 'media/u3l5_s5.mp4'],
+  video: 'media/u3l5_v2.mp4',
+  videoParts: ['media/u3l5_v2.mp4'],
   sections: [
     { id: 'r1', name: 'المعالم التاريخية في مصر', page: 181 , img: 'img/u3l5_c1.jpg' },
     { id: 'r2', name: 'نماذج من معالمنا', page: 182 , img: 'img/u3l5_c4.jpg' },
