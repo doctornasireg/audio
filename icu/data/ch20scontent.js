@@ -133,7 +133,10 @@ window.CH20S_MCQS = [
     why: "Rescue TIPS should be done." },
   { q: "When may aspirin be reintroduced after bleeding is controlled?",
     o: ["3 days after control of bleeding", "Immediately", "After 4 weeks", "Never"], a: 0,
-    why: "For secondary prophylaxis, aspirin could be reintroduced 3 days after control of bleeding." }
+    why: "For secondary prophylaxis, aspirin could be reintroduced 3 days after control of bleeding." },
+  { q: "Which statement separates prophylaxis from the treatment of active upper GI bleeding?",
+    o: ["Prophylaxis is IV ranitidine 50 mg every 8 hours, while active upper GI bleeding is treated with a proton pump inhibitor, and there is no role for an H2 blocker in a bleeding ulcer", "Prophylaxis is a pump inhibitor infusion, while active bleeding is treated with ranitidine", "Both are treated with ranitidine", "Neither is treated with any acid suppression"], a: 0,
+    why: "Prophylaxis has its own protocol, where the drug is ranitidine; in a bleeding ulcer there is no role for an H2 blocker, somatostatin or octreotide." },
 ];
 
 window.CH20S_CASE = {
