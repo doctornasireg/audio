@@ -162,7 +162,7 @@ window.CONTENT = {
        voice: "media/ch17b.mp3", dur: "4:33",
         merged: {defs: [155, 156, 158], recall: [155, 156, 157, 158, 159], mcqs: [155, 156, 157, 158, 159]} },
   18: { status: "built", star: true, defs: "CH18S_DEFS", recall: "CH18S_RECALL", mcqs: "CH18S_MCQS", case: "CH18S_CASE",
-       voice: "media/ch18b.mp3", dur: "6:20",
+       voice: "media/ch18b.mp3", dur: "6:43",
         merged: {defs: [162, 165], recall: [161, 162, 163, 164, 165, 166, 167, 168, 169], mcqs: [161, 162, 163, 164, 165, 166, 167, 168, 169]} },
   19: { status: "built", star: true, voice: "media/ch19b.mp3", dur: "8:39", defs: "CH19S_DEFS", recall: "CH19S_RECALL", mcqs: "CH19S_MCQS", case: "CH19S_CASE",
         merged: {defs: [170, 171, 174, 175, 177, 179], recall: [170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181], mcqs: [170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181]} },
