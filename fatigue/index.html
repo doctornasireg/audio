@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1220" />
+  <meta name="description" content="بروتوتايب تقديري لقياس الإرهاق الذهني والتركيز من كاميرا الجهاز — كل المعالجة على الجهاز." />
+  <title>مؤشر الإرهاق والتركيز — بروتوتايب</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="head">
+    <div>
+      <h1>مؤشر الإرهاق الذهني والتركيز</h1>
+      <p class="sub">قياس تقديري من كاميرا الجهاز — كل المعالجة على جهازك، مفيش فيديو بيطلع لأي سيرفر</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="stage-wrap">
+      <div class="stage" id="stage">
+        <video id="video" playsinline muted autoplay></video>
+        <canvas id="overlay"></canvas>
+        <div class="badge" id="modelBadge">النموذج: جاري التحميل…</div>
+        <div class="calib" id="calibOverlay" hidden>
+          <div class="calib-box">
+            <h2 id="calibTitle">معايرة عتبة العين</h2>
+            <p id="calibText">انظر ناحية الكاميرا وافتح عينيك بشكل طبيعي. هقيس شكل عينك المفتوحة وأضبط العتبة على مقاسك.</p>
+            <div class="calib-progress"><i id="calibBar"></i></div>
+            <p class="calib-live" id="calibLive">EAR: —</p>
+            <div class="calib-actions">
+              <button type="button" id="calibCancel" class="btn ghost">إلغاء</button>
+              <button type="button" id="calibAccept" class="btn primary" hidden>اعتماد العتبة</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="status" class="status info" role="status" aria-live="polite">جاهز — اضغط «تشغيل الكاميرا»</div>
+    </section>
+
+    <section class="controls">
+      <button type="button" id="startBtn" class="btn primary">تشغيل الكاميرا</button>
+      <button type="button" id="stopBtn" class="btn" hidden>إيقاف</button>
+      <button type="button" id="calibBtn" class="btn" disabled>معايرة العين</button>
+      <button type="button" id="resetBtn" class="btn">تصفير</button>
+      <button type="button" id="soundBtn" class="btn ghost" aria-pressed="true">الصوت: مفعّل</button>
+    </section>
+
+    <section class="gauges">
+      <div class="gauge" id="fatigueGauge">
+        <div class="num"><span id="fatigueVal">—</span><span class="pct">%</span></div>
+        <div class="label">مؤشر الإرهاق</div>
+        <div class="bar"><i id="fatigueBar"></i></div>
+      </div>
+      <div class="gauge focus" id="focusGauge">
+        <div class="num"><span id="focusVal">—</span><span class="pct">%</span></div>
+        <div class="label">مؤشر التركيز</div>
+        <div class="bar"><i id="focusBar"></i></div>
+      </div>
+    </section>
+
+    <section class="cards">
+      <div class="card">
+        <span class="k">نسبة فتح العين (EAR)</span>
+        <span class="v" id="earVal">—</span>
+        <span class="hint" id="earHint">العتبة: —</span>
+      </div>
+      <div class="card">
+        <span class="k">رمشات / دقيقة</span>
+        <span class="v" id="bpmVal">—</span>
+        <span class="hint">المعدل المعتاد 12–20</span>
+      </div>
+      <div class="card">
+        <span class="k">إغلاق العين الحالي</span>
+        <span class="v" id="closureVal">—</span>
+        <span class="hint" id="closureHint">أطول إغلاق: —</span>
+      </div>
+      <div class="card">
+        <span class="k">PERCLOS</span>
+        <span class="v" id="perclosVal">—</span>
+        <span class="hint">نسبة وقت الإغلاق في آخر دقيقة</span>
+      </div>
+    </section>
+
+    <p class="diag" id="diag">—</p>
+
+    <details class="panel" id="settingsPanel">
+      <summary>الإعدادات والعتبات</summary>
+      <div class="field">
+        <label for="setThreshold">عتبة إغلاق العين (EAR) <b id="setThresholdVal">—</b></label>
+        <input type="range" id="setThreshold" min="0.10" max="0.35" step="0.005" />
+        <p class="hint">القيمة الأقل = العين تُحسب مقفولة بسهولة أكبر. الأفضل تسيبها على نتيجة المعايرة، وتعدّلها بس لو الرمش مش بيتحسب أو بيتحسب غلط.</p>
+        <button type="button" id="thresholdAuto" class="btn small ghost">رجوع لعتبة المعايرة</button>
+      </div>
+      <div class="field">
+        <label for="setAlert">حد التنبيه لمؤشر الإرهاق <b id="setAlertVal">—</b></label>
+        <input type="range" id="setAlert" min="40" max="90" step="1" />
+      </div>
+      <div class="field">
+        <label for="setClosure">مدة إغلاق العين اللي تُعتبر نعاس <b id="setClosureVal">—</b></label>
+        <input type="range" id="setClosure" min="800" max="4000" step="100" />
+      </div>
+      <button type="button" id="defaultsBtn" class="btn small ghost">استعادة القيم الافتراضية</button>
+    </details>
+
+    <details class="panel">
+      <summary>كيف يُحسب المؤشر؟</summary>
+      <ul class="method">
+        <li><b>EAR</b> = المسافة الرأسية بين جفنين مقسومة على العرض الأفقي للعين. بيقل لما العين تقفل.</li>
+        <li><b>الرمش</b> = إغلاق بين 60 و600 مللي ثانية. المعدل محسوب على آخر دقيقة.</li>
+        <li><b>PERCLOS</b> = نسبة الوقت اللي كانت العين مقفولة فيه خلال آخر دقيقة (مقياس مشهور للنعاس).</li>
+        <li><b>مؤشر الإرهاق</b> = مجموع مرجّح لـ PERCLOS (35%)، انحراف معدل الرمش (25%)، عدد الإغلاقات الطويلة (25%)، وانخفاض EAR عن خط الأساس (15%)، مع تنعيم زمني.</li>
+        <li><b>مؤشر التركيز</b> = مشتق من الإرهاق + نسبة وجود الوجه + ثبات اتجاه النظر.</li>
+      </ul>
+      <p class="hint">كل الأرقام قابلة للتعديل من <code>js/config.js</code> في مكان واحد.</p>
+    </details>
+
+    <footer class="note">
+      <b>حدود الاستخدام:</b> ده بروتوتايب تقديري بيعتمد على كاميرا وإضاءة ووضعية الجهاز، ومش جهاز طبي ولا بديل عن تشخيص أو استشارة مختص.
+      لو حسيت بإجهاد أو نعاس حقيقي، خد راحة — مش المؤشر اللي هيقولك.
+    </footer>
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
