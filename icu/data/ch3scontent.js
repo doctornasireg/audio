@@ -139,3 +139,103 @@ window.CH3S_CASE = {
       ]}
   ]
 };
+
+
+/* Chapter 3 - the tables and figures on the chapter's pages, written out as text.
+   Figure 3-1: definition and types of shock. Table 3-1: Mottling score. Figure 3-2: CRT method.
+   Figure 3-3: clinical approach. Figure 3-4: ultrasound approach. Figure 3-5: management algorithm. */
+window.CH3S_TABLES = [
+  { t: "Figure 3-1: Definition and types of shock",
+    steps: [
+      { h: "Shock = arterial hypotension + tissue hypoperfusion",
+        items: [
+          "Brain: altered mental status",
+          "Heart: tachycardia",
+          "Kidney: oliguria, metabolic acidosis",
+          "Skin: mottled, clammy"
+        ] },
+      { h: "Obstructive shock, 2%",
+        items: ["Obstruction of great vessels or heart itself"] },
+      { h: "Cardiogenic shock, 16%",
+        items: ["Critical reduction of pump function"] },
+      { h: "Hypovolemic shock, 16%",
+        items: [
+          "Loss of plasma volume: critical reduction of plasma volume without hemorrhage, as in vomiting, diarrhea and diabetes insipidus",
+          "Loss of blood volume: acute hemorrhage without soft tissue injury, as in GIT bleeding; acute hemorrhage with soft tissue injury, as in trauma"
+        ] },
+      { h: "Distributive shock, 66%",
+        items: [
+          "Septic shock: persistent hypotension requiring administration of a vasopressor to keep MAP above 65 mmHg with lactate above 2 mmol/L",
+          "Non-septic, anaphylactic: caused by histamine release",
+          "Non-septic, neurogenic: caused by imbalance between the sympathetic and parasympathetic systems"
+        ] }
+    ] },
+  { t: "Table 3-1: Mottling score",
+    head: ["Score", "Description"],
+    rows: [
+      ["0", "No mottling"],
+      ["1", "Coin size, localized to the centre of the knee"],
+      ["2", "Mottling does not exceed the superior edge of the kneecap"],
+      ["3", "Mottling does not exceed the middle thigh"],
+      ["4", "Mottling does not exceed beyond the fold of the groin"],
+      ["5", "Mottling exceeds beyond the fold of the groin"]
+    ] },
+  { t: "Figure 3-2: Standardized method for CRT measurement",
+    steps: [
+      { h: "How to measure the capillary refill time",
+        items: [
+          "Put the patient in the supine position with the upper extremities at the level of the heart",
+          "Compress the fingertip with a microscopy slide for 10 seconds",
+          "Measure the skin perfusion with a stopwatch",
+          "Normal CRT is less than 3 seconds"
+        ] }
+    ] },
+  { t: "Figure 3-3: Clinical approach for shock diagnosis",
+    head: ["Type", "Neck vein", "CVP", "Lung water", "Auscultation", "Other"],
+    rows: [
+      ["Obstructive", "Distended", "High", "Dry lung", "Normal lung exam", "Wells score, venous duplex, D-dimer"],
+      ["Cardiogenic", "Distended", "High", "Wet lung", "Crepitation", "History of cardiac disease, ECG, troponin"],
+      ["Hypovolemic", "Collapsed", "Low", "Dry lung", "Normal lung exam", "History of trauma, vomiting, diarrhea, FAST exam"],
+      ["Distributive", "Normal", "Variable", "Variable", "Normal unless pneumonia is present", "Signs of infection, high CRP and PCT"]
+    ] },
+  { t: "Figure 3-4: Ultrasound-guided approach for shock diagnosis",
+    steps: [
+      { h: "First, exclude obstructive shock",
+        items: [
+          "Cardiac tamponade: pericardial effusion, right atrium systolic collapse with or without right ventricle diastolic collapse, distended IVC",
+          "Right ventricular strain in pulmonary embolism or tension pneumothorax: dilated RV, paradoxical septal movement, distended IVC"
+        ] },
+      { h: "Second, is left ventricular function poor",
+        items: [
+          "Cardiogenic shock: ejection fraction below 40%, VTI below 15 cm means low cardiac output, lung ultrasound shows bilateral B-lines of 3 or more per intercostal space",
+          "Septic cardiomyopathy: VTI 18 cm or more means high cardiac output, lung ultrasound shows absent B-lines"
+        ] },
+      { h: "Third, the patient with normal left ventricular function",
+        items: [
+          "Hypovolemic shock: hyperdynamic left ventricle, collapsed IVC, abdominal ultrasound to evaluate a hemorrhagic focus (FAST)",
+          "Distributive shock: IVC size is variable, and search for the source of sepsis"
+        ] }
+    ] },
+  { t: "Figure 3-5: Management of shock",
+    steps: [
+      { h: "Restore perfusion pressure, MAP 65 mmHg or more",
+        items: [
+          "Distributive shock: fluid and vasopressor",
+          "Hypovolemic shock: fluid",
+          "Cardiogenic shock: fluid removal",
+          "Obstructive shock: fluid removal and treatment of the cause"
+        ] },
+      { h: "Assess adequacy of tissue perfusion: CRT and lactate every 2 hours",
+        items: [
+          "Adequate means lactate decreased by 20% or more, or CRT below 3 seconds: start vasopressor weaning",
+          "Inadequate: fluid if fluid responsive, blood transfusion in anemia, inotropic support in cardiac dysfunction, escalate norepinephrine in a patient with high CVP to maintain perfusion pressure, then reassess peripheral perfusion and lactate"
+        ] },
+      { h: "Treatment of the cause",
+        items: [
+          "Distributive shock: source control, antibiotics",
+          "Hypovolemic shock: control of hemorrhage and bleeding",
+          "Cardiogenic shock: coronary revascularization",
+          "Obstructive shock: thrombolysis in pulmonary embolism"
+        ] }
+    ] }
+];
