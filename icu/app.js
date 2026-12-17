@@ -222,12 +222,8 @@
     var ab = el('button', 'back', 'About \u00B7 Contact');
     ab.type = 'button';
     ab.addEventListener('click', function () { location.hash = '#/about'; });
-    var am = el('button', 'back', 'About me');
-    am.type = 'button';
-    am.addEventListener('click', function () { location.hash = '#/aboutme'; });
     row.appendChild(me);
     row.appendChild(ab);
-    row.appendChild(am);
     app.appendChild(row);
   }
 
@@ -575,6 +571,14 @@
     items.forEach(function (it) {
       var b = el('div', 'tbl');
       b.appendChild(el('h3', null, esc(it.t)));
+      if (it.keys && it.keys.length) {
+        var kb = el('div', 'figkeys');
+        kb.appendChild(el('div', 'kh', 'Numbers that change the decision'));
+        var kul = el('ul', 'figlist');
+        it.keys.forEach(function (x) { kul.appendChild(el('li', null, esc(x))); });
+        kb.appendChild(kul);
+        b.appendChild(kb);
+      }
       if (it.head && it.rows) {
         var w = el('div', 'tw');
         var t = el('table', 'tt');

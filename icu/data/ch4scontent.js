@@ -157,208 +157,211 @@ window.CH4S_MCQS.push(
 );
 
 
-/* Chapter 4 - the tables and figures on the chapter's pages, written out as text.
-   Figure 4-1: dynamic indices. Figure 4-2: tests that mimic a fluid challenge.
-   Figure 4-3: selection of the test. Table 4-1: responsiveness, tolerance and overload.
-   Figure 4-4: VExUS. */
+/* Chapter 4 - Tables & Charts.
+   Same numbers as the book's figures and tables, but built for a phone: the numbers
+   that change a decision first, then the flow as numbered steps you can follow standing up. */
 window.CH4S_TABLES = [
-  { t: "Figure 4-1: Dynamic indices that use positive pressure ventilation",
+  { t: "Figure 4-1: The dynamic indices, and the numbers that make them positive",
+    keys: [
+      "Pulse pressure variation 13% or more = fluid responsive",
+      "Stroke volume variation 14% or more = fluid responsive",
+      "Inferior vena cava distensibility above 18% of the minimum diameter, or above 12% of the mean = fluid responsive",
+      "Aortic velocity variation above 12% = fluid responsive",
+      "Heart rate to respiratory rate ratio below 3.6: pulse pressure variation is useless"
+    ],
     steps: [
-      { h: "Pulse pressure variation",
+      { h: "What each index measures",
         items: [
-          "The difference between the maximum and minimum pulse pressure divided by their means over a single mechanical breath",
-          "13% or more is a specific and sensitive indicator of preload responsiveness"
+          "Pulse pressure variation: maximum minus minimum pulse pressure, divided by their means, over one mechanical breath",
+          "Stroke volume variation: maximum minus minimum stroke volume, divided by their means, over one mechanical breath",
+          "Inferior vena cava distensibility: maximum minus minimum diameter, over the minimum diameter, or over the mean diameter",
+          "Aortic velocity variation: maximum minus minimum aortic velocity, divided by their means"
         ] },
-      { h: "Stroke volume variation",
+      { h: "Before you trust any of them, check the conditions",
         items: [
-          "The difference between the maximum and minimum stroke volume divided by their means over a single mechanical breath",
-          "14% or more is a specific and sensitive indicator of preload responsiveness"
-        ] },
-      { h: "Inferior vena cava distensibility index",
-        items: [
-          "Maximum diameter minus minimum diameter, divided by the minimum diameter: more than 18% indicates fluid responsiveness",
-          "Maximum diameter minus minimum diameter, divided by the mean diameter: more than 12% indicates fluid responsiveness"
-        ] },
-      { h: "Aortic velocity variation",
-        items: [
-          "Maximum aortic velocity minus minimum aortic velocity, divided by their means",
-          "More than 12% indicates fluid responsiveness"
-        ] },
-      { h: "LIMITS: the conditions that preclude dynamic indices",
-        items: [
-          "Low heart rate to respiratory rate ratio, as in extreme bradycardia or high frequency oscillation; pulse pressure variation becomes negligible when the ratio falls below 3.6",
+          "Heart rate to respiratory rate ratio below 3.6, as in extreme bradycardia or high frequency oscillation: the pulse pressure variation becomes negligible",
           "Irregular heart rate: only the inferior vena cava distensibility index can be used",
-          "Mechanical ventilation with a tidal volume below 8 mL/kg",
-          "Increased abdominal pressure",
-          "Thorax open",
-          "Spontaneous breathing"
+          "Tidal volume below 8 mL/kg: the index is not reliable",
+          "Increased abdominal pressure: the index is not reliable",
+          "Thorax open: the index is not reliable",
+          "Spontaneous breathing: the index is not reliable"
         ] }
     ] },
-  { t: "Figure 4-2: Fluid responsiveness using tests that mimic a fluid challenge",
+  { t: "Figure 4-2: The two tests that mimic a fluid challenge",
+    keys: [
+      "Passive leg raising, read at 60 to 90 seconds: cardiac output 10% or more, end-tidal CO2 5% or more, perfusion index 9% or more, pulse pressure 10% or more, capillary refill time 27% or more, velocity time integral 10% or more",
+      "Pulse pressure variation falling by 1% also counts as positive",
+      "Mini-fluid challenge, read at 60 seconds: 100 to 150 mL of fluid, then continuous cardiac output 5% or more, or velocity time integral 10% or more"
+    ],
     steps: [
-      { h: "Passive leg raising",
+      { h: "Passive leg raising: how to do it",
         items: [
-          "Tilt the patient from a 45 degree semi-recumbent head up position to a 45 degree leg up position",
-          "Assess the change in stroke volume in 60 to 90 seconds",
-          "The Trendelenburg position is an alternative when passive leg raising is difficult to apply: in the operating room, in the prone position, and on ECMO"
+          "Start from 45 degrees head up, semi-recumbent",
+          "Tilt to 45 degrees legs up",
+          "Read the stroke volume change within 60 to 90 seconds",
+          "If raising the legs is not possible, the Trendelenburg position is the alternative: in the operating room, in the prone position, and on ECMO"
         ] },
-      { h: "Assessing the stroke volume change during passive leg raising",
+      { h: "When passive leg raising gives a false negative",
         items: [
-          "Hemodynamic monitor: cardiac output 10% or more, end-tidal CO2 5% or more, perfusion index 9% or more, pulse pressure variation falls by 1%",
-          "Ultrasound: velocity time integral 10% or more",
-          "Clinical assessment: pulse pressure 10% or more, capillary refill time 27% or more"
+          "Intra-abdominal hypertension",
+          "Venous compression stockings"
         ] },
-      { h: "Where passive leg raising can be used, and its limitation",
+      { h: "Where each test still works",
         items: [
-          "Can be used with a low tidal volume, low lung compliance, spontaneous breathing and cardiac arrhythmia",
-          "False negative results occur in intra-abdominal hypertension and with venous compression stockings"
-        ] },
-      { h: "Mini-fluid challenge",
-        items: [
-          "Infuse 100 to 150 mL of fluid and assess the change in stroke volume in 60 seconds",
-          "Hemodynamic monitor: continuous cardiac output 5% or more",
-          "Ultrasound: velocity time integral 10% or more",
-          "Can be used with a low tidal volume, low lung compliance, spontaneous breathing, cardiac arrhythmia and intra-abdominal hypertension, and needs a precise monitor"
+          "Passive leg raising: low tidal volume, low lung compliance, spontaneous breathing, cardiac arrhythmia",
+          "Mini-fluid challenge: the same four, and intra-abdominal hypertension too, but it needs a precise monitor"
         ] }
     ] },
-  { t: "Figure 4-3: Selection of the type of fluid responsiveness test",
+  { t: "Figure 4-3: Which test to use, in one question",
+    keys: [
+      "Tidal volume 8 mL/kg, no spontaneous effort, sinus rhythm: all the dynamic indices are valid",
+      "Any of those three missing: skip the dynamic indices and use passive leg raising, the mini-fluid challenge, the end expiratory occlusion test or the velocity time integral"
+    ],
     steps: [
-      { h: "Indication for fluid administration",
+      { h: "The patient in front of you",
         items: ["Hypotension, hypoperfusion, low cardiac output, tachycardia"] },
-      { h: "Ask whether the patient is mechanically ventilated with a tidal volume of 8 mL/kg, with no spontaneous breathing activity, and in sinus rhythm",
+      { h: "Mechanically ventilated at 8 mL/kg, no spontaneous breathing, sinus rhythm?",
         items: [
-          "If yes, dynamic indices can be used: with a cardiac output monitor, pulse pressure variation, stroke volume variation, the end expiratory occlusion test, passive leg raising and the mini-fluid challenge; with ultrasound, the inferior vena cava distensibility, aortic velocity variation and passive leg raising with the velocity time integral; clinically, passive leg raising with pulse pressure and passive leg raising with capillary refill time",
-          "If no, use the tests that do not need a regular rhythm: with a cardiac output monitor, the end expiratory occlusion test, passive leg raising and the mini-fluid challenge; with ultrasound, passive leg raising with the velocity time integral; clinically, passive leg raising with pulse pressure and passive leg raising with capillary refill time"
+          "Yes, with a cardiac output monitor: pulse pressure variation, stroke volume variation, end expiratory occlusion test, passive leg raising, mini-fluid challenge",
+          "Yes, with ultrasound: inferior vena cava distensibility, aortic velocity variation, passive leg raising with the velocity time integral",
+          "Yes, at the bedside with no machine: passive leg raising with pulse pressure, passive leg raising with capillary refill time",
+          "No, with a cardiac output monitor: end expiratory occlusion test, passive leg raising, mini-fluid challenge",
+          "No, with ultrasound: passive leg raising with the velocity time integral",
+          "No, at the bedside: passive leg raising with pulse pressure, passive leg raising with capillary refill time"
         ] }
     ] },
-  { t: "Table 4-1: Differences between fluid responsiveness, fluid tolerance and fluid overload",
-    head: ["Characteristics", "Fluid responsiveness", "Fluid tolerance", "Fluid overload"],
-    rows: [
-      ["Definition", "Cardiac output rises 10% or more after a fluid challenge", "Degree to which the patient can tolerate fluid administration", "Global fluid accumulation after resuscitation"],
-      ["When to use", "During resuscitation", "During resuscitation", "After resuscitation"],
-      ["Adequate use", "To resolve tissue hypoperfusion", "Modify resuscitation strategy, avoid fluid and use a vasopressor", "Remove excess fluid from the body"],
-      ["Inadequate use", "Give fluid for all fluid responsive patient", "Assume fluid intolerance occurs only in fluid unresponsive", "Inadequate timing and intensity of de-resuscitation"]
-    ] },
-  { t: "Figure 4-4: Venous excess ultrasound score, VExUS",
+  { t: "Table 4-1, rebuilt: three questions, not four columns",
+    keys: [
+      "Responsive: cardiac output up 10% or more after the fluid challenge",
+      "Overload: more than 10% of baseline body weight, or at least 5 kg",
+      "Fluid tolerance is read during the challenge, not after the resuscitation"
+    ],
     steps: [
-      { h: "Which four organs are examined",
+      { h: "1. Will this fluid raise the cardiac output? Fluid responsiveness",
         items: [
-          "Inferior vena cava",
-          "Liver, hepatic vein",
-          "Gut, portal vein",
-          "Kidney, renal vein"
+          "Ask it during resuscitation",
+          "If yes: give fluid, and the aim is to resolve tissue hypoperfusion",
+          "The mistake to avoid: giving fluid to every patient who is responsive"
         ] },
-      { h: "Step 1: inferior vena cava diameter",
+      { h: "2. Can this patient take the fluid without organ dysfunction? Fluid tolerance",
         items: [
-          "Below 2 cm: grade 0, no congestion",
-          "2 cm or more: proceed to steps 2 to 4"
+          "Ask it during resuscitation, at the fluid challenge itself",
+          "If not tolerated: change the plan, avoid more fluid and use a vasopressor",
+          "The mistake to avoid: assuming intolerance happens only in the unresponsive patient"
         ] },
-      { h: "Step 2: hepatic vein Doppler",
+      { h: "3. Has the fluid already accumulated? Fluid overload",
         items: [
-          "Normal: S larger than D",
-          "Mildly abnormal: S smaller than D",
-          "Severely abnormal: S wave reversal"
-        ] },
-      { h: "Step 3: portal vein Doppler",
-        items: [
-          "Normal: pulsatility index below 30%",
-          "Mildly abnormal: pulsatility index 30 to 50%",
-          "Severely abnormal: pulsatility index above 50%"
-        ] },
-      { h: "Step 4: renal vein Doppler",
-        items: [
-          "Normal: continuous monophasic flow",
-          "Mildly abnormal: biphasic flow",
-          "Severely abnormal: interrupted, only the D wave"
-        ] },
-      { h: "Grading",
-        items: [
-          "Grade 0, no congestion: IVC below 2 cm",
-          "Grade 1, mild congestion: IVC 2 cm or more with any combination of normal or mildly abnormal patterns",
-          "Grade 2, moderate congestion: IVC 2 cm or more with one severely abnormal pattern",
-          "Grade 3, severe congestion: IVC 2 cm or more with two or more severely abnormal patterns"
-        ] }
-    ] }
-];
-
-/* Chapter 4 - the rest of the chapter's figures, from the book pages 45 to 49. */
-window.CH4S_TABLES_2 = [
-  { t: "Figure 4-5: Fluid resuscitation in shock",
-    steps: [
-      { h: "Starting point",
-        items: [
-          "A patient with shock and/or signs of hypoperfusion: hypotension, delayed capillary refill time, high lactate",
-          "The context on the left of the figure: trauma, a history of vomiting or diarrhea, a burn, and early sepsis or septic shock"
-        ] },
-      { h: "Hypovolemic or a clear cause of fluid and/or blood loss",
-        items: [
-          "Start fluid loading",
-          "Fluid protocol: fluid loading 20 to 30 mL/kg over 1 to 2 hours",
-          "Repeated fluid boluses of 4 mL/kg every 10 minutes, total 1 to 2 liters",
-          "There is no need to assess fluid responsiveness at this stage"
-        ] },
-      { h: "Patient euvolemic or hypervolemic",
-        items: [
-          "Includes septic shock after receiving initial fluid resuscitation, and other causes of shock such as cardiogenic and obstructive",
-          "Here the fluid responsiveness assessment comes before the bolus"
-        ] },
-      { h: "Persistent tissue hypoperfusion with or without hypotension",
-        items: [
-          "Assess fluid responsiveness",
-          "If responsive: fluid bolus of 4 mL/kg in 10 minutes",
-          "If not responsive: move to an alternative intervention"
-        ] },
-      { h: "Then assess fluid effectiveness and tolerance",
-        items: [
-          "Cardiac output rises with minimal change in central venous pressure, lung water and venous stasis: optimal response, fluid administration can be continued",
-          "No change in cardiac output with minimal change in central venous pressure, lung water and venous stasis: uncertain response, fluid administration can be continued",
-          "Cardiac output rises with a significant increase in central venous pressure above 3 mmHg, lung water and venous stasis: uncertain benefit, be cautious with further fluid administration",
-          "No change in cardiac output with a significant increase in central venous pressure, lung water and venous stasis: fluid not tolerated, stop fluid administration"
+          "Ask it after resuscitation",
+          "If present: remove the excess fluid from the body",
+          "The mistake to avoid: a de-resuscitation that starts late or stops early"
         ] }
     ] },
-  { t: "Figure 4-6: IVC-guided fluid resuscitation",
+  { t: "Figure 4-4: VExUS, four organs and four grades",
+    keys: [
+      "Inferior vena cava below 2 cm = grade 0, stop here",
+      "Hepatic vein: S smaller than D is mild, S reversed is severe",
+      "Portal vein pulsatility: above 30% mild, above 50% severe",
+      "Renal vein: biphasic is mild, interrupted with only the D wave is severe",
+      "One severely abnormal organ = grade 2, two or more = grade 3"
+    ],
     steps: [
-      { h: "Will fluid help? Check the inferior vena cava",
+      { h: "Step 1: the inferior vena cava",
+        items: ["Below 2 cm: no congestion, grade 0", "2 cm or more: go to the other three organs"] },
+      { h: "Step 2: the liver, through the hepatic vein",
+        items: ["Normal: S larger than D", "Mild: S smaller than D", "Severe: S wave reversal"] },
+      { h: "Step 3: the gut, through the portal vein",
+        items: ["Normal: pulsatility index below 30%", "Mild: 30 to 50%", "Severe: above 50%"] },
+      { h: "Step 4: the kidney, through the renal vein",
+        items: ["Normal: continuous monophasic flow", "Mild: biphasic flow", "Severe: interrupted, only the D wave"] },
+      { h: "The grade you report",
+        items: [
+          "Grade 0: no congestion",
+          "Grade 1, mild: IVC 2 cm or more with normal or mildly abnormal patterns only",
+          "Grade 2, moderate: IVC 2 cm or more with one severely abnormal pattern",
+          "Grade 3, severe: IVC 2 cm or more with two or more severely abnormal patterns"
+        ] }
+    ] },
+  { t: "Figure 4-5: The resuscitation sequence, step by step",
+    keys: [
+      "Fluid loading 20 to 30 mL/kg over 1 to 2 hours",
+      "Repeated boluses 4 mL/kg every 10 minutes, total 1 to 2 liters",
+      "Fluid challenge 4 mL/kg over 10 minutes",
+      "A central venous pressure rise above 3 mmHg with the bolus means the fluid is not tolerated"
+    ],
+    steps: [
+      { h: "1. Is there a clear cause of fluid or blood loss?",
+        items: [
+          "Trauma, vomiting or diarrhea, a burn, early sepsis or septic shock",
+          "If yes: fluid loading now, and do not stop to test responsiveness at this stage",
+          "If the patient is euvolemic or hypervolemic, including septic shock after initial fluid and cardiogenic or obstructive shock: test before you give"
+        ] },
+      { h: "2. Still hypoperfused, with or without hypotension",
+        items: [
+          "Test fluid responsiveness",
+          "Responsive: a fluid bolus of 4 mL/kg over 10 minutes",
+          "Not responsive: stop pushing fluid and move to another intervention"
+        ] },
+      { h: "3. After the bolus, read the cardiac output and the tolerance together",
+        items: [
+          "Cardiac output up, minimal change in central venous pressure, lung water and venous stasis: optimal response, continue",
+          "Cardiac output unchanged, minimal change: uncertain response, you may continue",
+          "Cardiac output up, central venous pressure up more than 3 mmHg or lung water or venous stasis: uncertain benefit, be cautious",
+          "Cardiac output unchanged, central venous pressure up more than 3 mmHg or lung water or venous stasis: not tolerated, stop the fluid"
+        ] }
+    ] },
+  { t: "Figure 4-6: IVC-guided resuscitation, two checks",
+    keys: [
+      "IVC under 1.5 cm: give fluid",
+      "IVC 1.5 to 2.5 cm: the answer depends on intubation and distensibility",
+      "IVC over 2.5 cm and non-varying: no fluid, unless tamponade or pulmonary hypertension",
+      "Distensibility above 18% in the ventilated patient: give fluid"
+    ],
+    steps: [
+      { h: "Check 1: will fluid help? Look at the inferior vena cava",
         items: [
           "Collapsed, under 1.5 cm: give fluid",
-          "Normal, 1.5 to 2.5 cm: go on to the next step",
-          "Distended and no variation, over 2.5 cm and non-varying: no fluid",
-          "The exception is tamponade and pulmonary hypertension, where the patient may still be a fluid responder"
+          "Normal, 1.5 to 2.5 cm: go on",
+          "Distended and non-varying, over 2.5 cm: no fluid",
+          "Tamponade and pulmonary hypertension are the exception: the patient may still be a fluid responder"
         ] },
-      { h: "Normal inferior vena cava, 1.5 to 2.5 cm",
+      { h: "The 1.5 to 2.5 cm patient",
         items: [
-          "If intubated: look at the passive and triggering phases, and give fluid when the distensibility is above 18%",
-          "If not intubated: an intermediate answer"
+          "Intubated: look at the passive and triggering phases, give fluid if the distensibility is above 18%",
+          "Not intubated: an intermediate answer, so go to the second check"
         ] },
-      { h: "Are fluids safe? Check the lungs",
+      { h: "Check 2: are fluids safe? Look at the lungs",
         items: [
           "A lines: likely safe, give fluid",
           "Consolidation: likely safe, give fluid",
           "Some B lines: caution, consider fluid",
-          "Diffuse bilateral B lines: no, hold fluid"
+          "Diffuse bilateral B lines: hold fluid"
         ] }
     ] },
   { t: "Figure 4-7: Vascular pedicle width on the chest radiograph",
     steps: [
-      { h: "What the figure shows",
+      { h: "What the figure compares",
         items: [
-          "Two chest radiographs are compared by the width of the vascular pedicle",
+          "The width of the vascular pedicle on two chest radiographs",
           "A: a patient with normal blood volume",
-          "B: a patient with volume overload, where the vascular pedicle is wider"
+          "B: a patient with volume overload, where the pedicle is wider"
         ] }
     ] },
-  { t: "Figure 4-8: The ROSE concept of fluid therapy",
+  { t: "Figure 4-8: The ROSE phases, with the clock and the balance",
+    keys: [
+      "Minutes: resuscitation, balance positive",
+      "Hours: optimization, balance neutral",
+      "Days: stabilization, balance neutral to negative",
+      "Up to weeks: evacuation, balance negative",
+      "Evacuation is the only phase where you remove fluid: diuretics or ultrafiltration, guided by lung ultrasound"
+    ],
     head: ["", "Resuscitation", "Optimization", "Stabilization", "Evacuation"],
     rows: [
       ["Goal", "Shock reversal", "Maintain tissue perfusion", "Zero to negative fluid balance", "Fluid accumulation reversal and edema resolution"],
-      ["Time", "Minutes", "Hours", "Days", "Up to weeks"],
-      ["Target", "Maintain adequate mean arterial pressure and diastolic pressure", "Maintain macro and microcirculatory variables, for example capillary refill time, central venous oxygen saturation and lactate", "Weaning of vasopressors with stable hemodynamics", "Return to chronic values of pressure and flow, and P/F ratio"],
-      ["Treatment", "Fluid boluses 20 to 30 mL/kg, with or without vasopressors", "Repeated fluid challenges with or without vasopressors, with or without inotropes", "Maintenance fluid plus decrease of vasopressor support", "Diuretics or ultrafiltration; lung ultrasound can guide deresuscitation"],
-      ["Balance", "Positive", "Neutral", "Neutral to negative", "Negative"],
-      ["Monitoring", "Arterial pressure, capillary refill time, lactate, echocardiography", "Capillary refill time, lactate, central venous oxygen saturation, venous to arterial CO2 gap, echocardiography, fluid responsiveness", "Maintain existing monitor, assess venous stasis", "Arterial pressure, lactate, fluid responsiveness, tissue perfusion"]
+      ["Target", "Adequate mean arterial pressure and diastolic pressure", "Macro and microcirculatory variables: capillary refill time, central venous oxygen saturation, lactate", "Weaning of vasopressors with stable hemodynamics", "Return to chronic values of pressure and flow, and P/F ratio"],
+      ["Treatment", "Fluid boluses 20 to 30 mL/kg, with or without vasopressors", "Repeated fluid challenges, with or without vasopressors and inotropes", "Maintenance fluid plus decrease of vasopressor support", "Diuretics or ultrafiltration; lung ultrasound can guide deresuscitation"],
+      ["Monitoring", "Arterial pressure, capillary refill time, lactate, echocardiography", "Capillary refill time, lactate, central venous oxygen saturation, venous to arterial CO2 gap, echocardiography, fluid responsiveness", "Existing monitor, assess venous stasis", "Arterial pressure, lactate, fluid responsiveness, tissue perfusion"]
     ] }
 ];
-window.CH4S_TABLES = window.CH4S_TABLES.concat(window.CH4S_TABLES_2);
 
 /* Chapter 4 - recall items added from the book pages 42 to 49. */
 window.CH4S_RECALL_2 = [
