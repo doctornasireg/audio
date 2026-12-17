@@ -32,7 +32,7 @@ window.CH4S_RECALL = [
   { q: "How is passive leg raising done, and what counts as positive?",
     a: "The patient is tilted from a 45 degree semi-recumbent head up position to a 45 degree leg up position. Stroke volume is measured before and 1 minute after, and an increment of 10% suggests fluid responsiveness. Cardiac output must be measured not only before and during the manoeuvre but also after the patient is moved back to the semi-recumbent position, and pain, cough, discomfort and awakening can provoke adrenergic stimulation and cause a mistaken interpretation." },
   { q: "What is the mini-fluid challenge?",
-    a: "The infusion of 4 mL/kg over 5 minutes, with stroke volume measured before and 1 minute after, and an increment of 10% suggests fluid responsiveness." },
+    a: "The infusion of 100 to 150 mL over 1 minute, with stroke volume measured before and 1 minute after, and an increment of 10% suggests fluid responsiveness." },
   { q: "How is a fluid challenge assessed?",
     a: "By direct measurement of stroke volume using a continuous cardiac output monitor, or by measurement of the velocity time integral using echocardiography pulsed Doppler over the subaortic area." },
   { q: "What does a pulse pressure response show, and when does it fail?",
@@ -71,8 +71,8 @@ window.CH4S_MCQS = [
     o: ["5%", "10%", "13%", "20%"], a: 1,
     why: "An increment of 10% suggests fluid responsiveness, and the same threshold applies to the mini-fluid challenge." },
   { q: "What is the mini-fluid challenge?",
-    o: ["4 mL/kg over 5 minutes", "4 mL/kg over 30 minutes", "10 mL/kg over 5 minutes", "500 mL over 15 minutes"], a: 0,
-    why: "It is the infusion of 4 mL/kg over 5 minutes, with stroke volume measured before and 1 minute after." },
+    o: ["100 to 150 mL over 1 minute", "4 mL/kg over 5 minutes", "10 mL/kg over 5 minutes", "500 mL over 15 minutes"], a: 0,
+    why: "It is the infusion of 100 to 150 mL over 1 minute, with stroke volume measured before and 1 minute after." },
   { q: "How is the velocity time integral measured for a fluid challenge?",
     o: ["Echocardiography pulsed Doppler over the subaortic area", "Pulmonary artery catheter thermodilution", "Arterial line waveform only", "Central venous pressure trend"], a: 0,
     why: "Measurement of the velocity time integral uses echocardiography pulsed Doppler over the subaortic area, or a continuous cardiac output monitor for direct stroke volume." },
@@ -125,7 +125,7 @@ window.CH4S_CASE = {
         {"t": "It can provoke adrenergic stimulation and cause a mistaken interpretation of the cardiac output change", "ok": true, "why": "Correct. Pain, cough, discomfort and awakening could provoke adrenergic stimulation, resulting in mistaken interpretation of cardiac output changes."},
         {"t": "It makes the test more reliable", "why": "Wrong. It is a source of error, not of reliability."},
         {"t": "It has no effect at all", "why": "Wrong. The chapter lists it as a cause of mistaken interpretation."},
-        {"t": "It converts the test into a mini-fluid challenge", "why": "Wrong. The mini-fluid challenge is a separate test with 4 mL/kg over 5 minutes."}
+        {"t": "It converts the test into a mini-fluid challenge", "why": "Wrong. The mini-fluid challenge is a separate test with 100 to 150 mL over 1 minute."}
       ]},
     { q: "Step 6. Repeated properly, stroke volume rises by 14%. What does that mean, and what do you do?",
       o: [
@@ -155,3 +155,128 @@ window.CH4S_MCQS.push(
     a: 0,
     why: "The chapter says to assess both fluid responsiveness and fluid tolerance before fluid administration." }
 );
+
+
+/* Chapter 4 - the tables and figures on the chapter's pages, written out as text.
+   Figure 4-1: dynamic indices. Figure 4-2: tests that mimic a fluid challenge.
+   Figure 4-3: selection of the test. Table 4-1: responsiveness, tolerance and overload.
+   Figure 4-4: VExUS. */
+window.CH4S_TABLES = [
+  { t: "Figure 4-1: Dynamic indices that use positive pressure ventilation",
+    steps: [
+      { h: "Pulse pressure variation",
+        items: [
+          "The difference between the maximum and minimum pulse pressure divided by their means over a single mechanical breath",
+          "13% or more is a specific and sensitive indicator of preload responsiveness"
+        ] },
+      { h: "Stroke volume variation",
+        items: [
+          "The difference between the maximum and minimum stroke volume divided by their means over a single mechanical breath",
+          "14% or more is a specific and sensitive indicator of preload responsiveness"
+        ] },
+      { h: "Inferior vena cava distensibility index",
+        items: [
+          "Maximum diameter minus minimum diameter, divided by the minimum diameter: more than 18% indicates fluid responsiveness",
+          "Maximum diameter minus minimum diameter, divided by the mean diameter: more than 12% indicates fluid responsiveness"
+        ] },
+      { h: "Aortic velocity variation",
+        items: [
+          "Maximum aortic velocity minus minimum aortic velocity, divided by their means",
+          "More than 12% indicates fluid responsiveness"
+        ] },
+      { h: "LIMITS: the conditions that preclude dynamic indices",
+        items: [
+          "Low heart rate to respiratory rate ratio, as in extreme bradycardia or high frequency oscillation; pulse pressure variation becomes negligible when the ratio falls below 3.6",
+          "Irregular heart rate: only the inferior vena cava distensibility index can be used",
+          "Mechanical ventilation with a tidal volume below 8 mL/kg",
+          "Increased abdominal pressure",
+          "Thorax open",
+          "Spontaneous breathing"
+        ] }
+    ] },
+  { t: "Figure 4-2: Fluid responsiveness using tests that mimic a fluid challenge",
+    steps: [
+      { h: "Passive leg raising",
+        items: [
+          "Tilt the patient from a 45 degree semi-recumbent head up position to a 45 degree leg up position",
+          "Assess the change in stroke volume in 60 to 90 seconds",
+          "The Trendelenburg position is an alternative when passive leg raising is difficult to apply: in the operating room, in the prone position, and on ECMO"
+        ] },
+      { h: "Assessing the stroke volume change during passive leg raising",
+        items: [
+          "Hemodynamic monitor: cardiac output 10% or more, end-tidal CO2 5% or more, perfusion index 9% or more, pulse pressure variation falls by 1%",
+          "Ultrasound: velocity time integral 10% or more",
+          "Clinical assessment: pulse pressure 10% or more, capillary refill time 27% or more"
+        ] },
+      { h: "Where passive leg raising can be used, and its limitation",
+        items: [
+          "Can be used with a low tidal volume, low lung compliance, spontaneous breathing and cardiac arrhythmia",
+          "False negative results occur in intra-abdominal hypertension and with venous compression stockings"
+        ] },
+      { h: "Mini-fluid challenge",
+        items: [
+          "Infuse 100 to 150 mL of fluid and assess the change in stroke volume in 60 seconds",
+          "Hemodynamic monitor: continuous cardiac output 5% or more",
+          "Ultrasound: velocity time integral 10% or more",
+          "Can be used with a low tidal volume, low lung compliance, spontaneous breathing, cardiac arrhythmia and intra-abdominal hypertension, and needs a precise monitor"
+        ] }
+    ] },
+  { t: "Figure 4-3: Selection of the type of fluid responsiveness test",
+    steps: [
+      { h: "Indication for fluid administration",
+        items: ["Hypotension, hypoperfusion, low cardiac output, tachycardia"] },
+      { h: "Ask whether the patient is mechanically ventilated with a tidal volume of 8 mL/kg, with no spontaneous breathing activity, and in sinus rhythm",
+        items: [
+          "If yes, dynamic indices can be used: with a cardiac output monitor, pulse pressure variation, stroke volume variation, the end expiratory occlusion test, passive leg raising and the mini-fluid challenge; with ultrasound, the inferior vena cava distensibility, aortic velocity variation and passive leg raising with the velocity time integral; clinically, passive leg raising with pulse pressure and passive leg raising with capillary refill time",
+          "If no, use the tests that do not need a regular rhythm: with a cardiac output monitor, the end expiratory occlusion test, passive leg raising and the mini-fluid challenge; with ultrasound, passive leg raising with the velocity time integral; clinically, passive leg raising with pulse pressure and passive leg raising with capillary refill time"
+        ] }
+    ] },
+  { t: "Table 4-1: Differences between fluid responsiveness, fluid tolerance and fluid overload",
+    head: ["Characteristics", "Fluid responsiveness", "Fluid tolerance", "Fluid overload"],
+    rows: [
+      ["Definition", "Cardiac output rises 10% or more after a fluid challenge", "Degree to which the patient can tolerate fluid administration", "Global fluid accumulation after resuscitation"],
+      ["When to use", "During resuscitation", "During resuscitation", "After resuscitation"],
+      ["Adequate use", "To resolve tissue hypoperfusion", "Modify resuscitation strategy, avoid fluid and use a vasopressor", "Remove excess fluid from the body"],
+      ["Inadequate use", "Give fluid for all fluid responsive patient", "Assume fluid intolerance occurs only in fluid unresponsive", "Inadequate timing and intensity of de-resuscitation"]
+    ] },
+  { t: "Figure 4-4: Venous excess ultrasound score, VExUS",
+    steps: [
+      { h: "Which four organs are examined",
+        items: [
+          "Inferior vena cava",
+          "Liver, hepatic vein",
+          "Gut, portal vein",
+          "Kidney, renal vein"
+        ] },
+      { h: "Step 1: inferior vena cava diameter",
+        items: [
+          "Below 2 cm: grade 0, no congestion",
+          "2 cm or more: proceed to steps 2 to 4"
+        ] },
+      { h: "Step 2: hepatic vein Doppler",
+        items: [
+          "Normal: S larger than D",
+          "Mildly abnormal: S smaller than D",
+          "Severely abnormal: S wave reversal"
+        ] },
+      { h: "Step 3: portal vein Doppler",
+        items: [
+          "Normal: pulsatility index below 30%",
+          "Mildly abnormal: pulsatility index 30 to 50%",
+          "Severely abnormal: pulsatility index above 50%"
+        ] },
+      { h: "Step 4: renal vein Doppler",
+        items: [
+          "Normal: continuous monophasic flow",
+          "Mildly abnormal: biphasic flow",
+          "Severely abnormal: interrupted, only the D wave"
+        ] },
+      { h: "Grading",
+        items: [
+          "Grade 0, no congestion: IVC below 2 cm",
+          "Grade 1, mild congestion: IVC 2 cm or more with any combination of normal or mildly abnormal patterns",
+          "Grade 2, moderate congestion: IVC 2 cm or more with one severely abnormal pattern",
+          "Grade 3, severe congestion: IVC 2 cm or more with two or more severely abnormal patterns"
+        ] }
+    ] }
+];

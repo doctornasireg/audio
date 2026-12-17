@@ -103,7 +103,7 @@ window.CONTENT = {
        merged: {defs: [12, 15], recall: [12, 13, 14, 15], mcqs: [12, 13, 14, 15]} },
   5: { status: "built", star: true, voice: "media/ch11.mp3", dur: "9:11", defs: "CH5S_DEFS", recall: "CH5S_RECALL", mcqs: "CH5S_MCQS", case: "CH5S_CASE",
        merged: {defs: [51, 54], recall: [51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62], mcqs: [51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62]} },
-  4: { status: "built", star: true, defs: "CH4S_DEFS", recall: "CH4S_RECALL", mcqs: "CH4S_MCQS", case: "CH4S_CASE",
+  4: { status: "built", star: true, defs: "CH4S_DEFS", recall: "CH4S_RECALL", mcqs: "CH4S_MCQS", case: "CH4S_CASE", tables: "CH4S_TABLES",
        voice: "media/ch04c.mp3", dur: "5:25",
        merged: {defs: [36, 39], recall: [35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50], mcqs: [35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50]} },
   7: { status: "built", star: true, defs: "CH7S_DEFS", recall: "CH7S_RECALL", mcqs: "CH7S_MCQS", case: "CH7S_CASE",
