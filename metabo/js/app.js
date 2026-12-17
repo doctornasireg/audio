@@ -91,6 +91,7 @@ function currentConnText() {
 /* ---------- الجلسة ---------- */
 
 function startSession() {
+  if (state.demoOn) demo.reset(); // كل جلسة محاكاة بتبدأ منحنى جديد
   state.sessionSamples = [];
   state.sessionStart = Date.now();
   state.recording = true;

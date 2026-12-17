@@ -1,5 +1,5 @@
 // كاش التطبيق. غيّر الرقم في CACHE مع كل نشر عشان الأجهزة تسحب النسخة الجديدة.
-const CACHE = 'metabo-v1';
+const CACHE = 'metabo-v2';
 
 const ASSETS = [
   './',

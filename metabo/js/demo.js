@@ -31,17 +31,23 @@ export class DemoSource extends EventTarget {
     this.timer = null;
   }
 
+  // جلسة جديدة = منحنى جديد من الأول، عشان تشوف الاستجابة بتبدأ منين
+  reset() {
+    this.startedAt = Date.now();
+    this.t = 0;
+  }
+
   // منحنى استجابة بعد الوجبة: الغاز بينزل تدريجياً، الحرارة تعلى شوية،
   // الرطوبة بتتنفس مع النفس. نفس شكل البيانات الحقيقية.
   tick() {
     this.t += CONFIG.demo.tickMs / 1000;
     const t = this.t;
 
-    const ramp = 1 - Math.exp(-t / 240);            // الاستجابة بتظهر في أول 4-8 دقايق
+    const ramp = 1 - Math.exp(-t / 180);            // الاستجابة بتظهر في أول 3-6 دقايق
     const drift = Math.sin(t / 300) * 0.02;         // انحراف بطيء للحساس
     const noise = (Math.random() - 0.5) * 0.03;
 
-    const gas = CONFIG.demo.gasKOhm * (1 - 0.22 * ramp + drift + noise);
+    const gas = CONFIG.demo.gasKOhm * (1 - 0.28 * ramp + drift + noise);
     const temp = CONFIG.demo.tempC + 0.7 * ramp + (Math.random() - 0.5) * 0.06;
     const hum = CONFIG.demo.humPct + 1.1 * Math.sin(t / 38) + 1.6 * ramp + (Math.random() - 0.5) * 0.5;
 
