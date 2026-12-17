@@ -739,6 +739,7 @@
   /* A table only becomes blocks when it genuinely cannot fit: a matrix that is a
      few pixels too wide stays a grid and scrolls inside its card instead. */
   function applyStack(root) {
+    window.__cv2runs = (window.__cv2runs || 0) + 1;
     var narrow = window.matchMedia && window.matchMedia('(max-width:560px)').matches;
     var list = root.querySelectorAll('table[data-rt]');
     var i;
@@ -760,7 +761,11 @@
     var cv2t = null;
     var cv2kick = function () {
       clearTimeout(cv2t);
-      cv2t = setTimeout(function () { applyStack(document); }, 60);
+      cv2t = setTimeout(function () {
+        applyStack(document);
+        setTimeout(function () { applyStack(document); }, 150);
+        setTimeout(function () { applyStack(document); }, 500);
+      }, 60);
     };
     window.addEventListener('resize', cv2kick);
     window.addEventListener('hashchange', cv2kick);
