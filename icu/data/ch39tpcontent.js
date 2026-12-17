@@ -120,7 +120,7 @@ window.CH39TP_DEFS = [
 window.CH39TP_RECALL = [
   { q: "What platelet count defines thrombocytopenia, and how common is it in intensive care?",
     a: "A platelet count under 100,000 per microlitre, and it is seen in 20 to 50 per cent of ICU patients." },
-  { q: "Walk the four groups of causes on page 328.",
+  { q: "Walk the four groups of causes.",
     a: "Pseudothrombocytopenia and dilutional thrombocytopenia; increased platelet clearance; increased platelet sequestration from cirrhosis and portal hypertension." },
   { q: "Walk the increased clearance group.",
     a: "Sepsis, which is the major cause; consumptive coagulopathy from liver failure, HELLP syndrome and abruption placentae; microangiopathic hemolytic anemia, meaning TTP and HUS; immune thrombocytopenias, meaning idiopathic, heparin induced and drug induced." },
@@ -165,7 +165,7 @@ window.CH39TP_MCQS = [
     why: "The chapter says so in the clearance group." },
   { q: "Which mechanism explains thrombocytopenia in cirrhosis with portal hypertension?",
     o: ["Increased platelet sequestration", "Dilution", "Pseudothrombocytopenia", "Bone marrow depression"], a: 0,
-    why: "It is the fourth group of causes on page 328." },
+    why: "It is the fourth group of causes." },
   { q: "Which drug class in the table includes phenytoin and carbamazepine?",
     o: ["Anticonvulsants", "Diuretics", "Antimicrobials", "Others"], a: 0,
     why: "Furosemide and thiazides are the diuretics." },

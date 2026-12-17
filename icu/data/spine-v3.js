@@ -107,12 +107,7 @@ window.SPINE_V3 = {
     { num: 63, id: "ultrasound", title: "Critical care ultrasound", page: 548 },
   ] },
   { n: 17, title: "Additional material", page: null, chapters: [
-    { num: 64, id: "cpr", title: "Cardiopulmonary resuscitation", page: null, oldOnly: true },
     { num: 65, id: "stress-ulcer-prophylaxis", title: "Stress ulcer prophylaxis", page: null, oldOnly: true },
-    { num: 66, id: "intra-abdominal-hypertension", title: "Intra-abdominal hypertension", page: null, oldOnly: true },
-    { num: 67, id: "obstetric-critical-care", title: "Obstetric critical care", page: null, oldOnly: true },
-    { num: 68, id: "pediatric-critical-care", title: "Pediatric critical care", page: null, oldOnly: true },
-    { num: 69, id: "pharmacotherapy", title: "Pharmacotherapy", page: null, oldOnly: true },
   ] },
   ]
 };

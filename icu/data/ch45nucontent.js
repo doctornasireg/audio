@@ -315,7 +315,7 @@ window.CH45NU_CASE = {
       ]},
     { q: "Step 6. On day 3 her phosphate falls from 1.10 to 0.52 mmol/L. What does that mean and what do you do?",
       o: [
-        {"t": "Refeeding syndrome: the level is below 0.65 and the fall is more than 0.16 within 72 hours, so restrict energy for 48 hours, replace electrolytes and give thiamine", "ok": true, "why": "Correct. That is the refeeding monitor in the figure and the definition on page 383, with thiamine 200 to 300 mg a day in her risk group."},
+        {"t": "Refeeding syndrome: the level is below 0.65 and the fall is more than 0.16 within 72 hours, so restrict energy for 48 hours, replace electrolytes and give thiamine", "ok": true, "why": "Correct. That is the refeeding monitor in the figure and the definition in the chapter, with thiamine 200 to 300 mg a day in her risk group."},
         {"t": "Nothing, because 0.52 mmol/L is acceptable during feeding", "why": "Wrong. The threshold is 0.65 mmol/L, and a fall of more than 0.16 mmol/L also counts."},
         {"t": "Increase the feeding rate to correct the phosphate", "why": "Wrong. Energy is restricted for 48 hours."},
         {"t": "Stop feeding and start hemodialysis", "why": "Wrong. Dialysis is not the response to refeeding hypophosphatemia."}

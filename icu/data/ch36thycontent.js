@@ -208,7 +208,7 @@ window.CH36TH_MCQS = [
     why: "The gut panel lists those four." },
   { q: "Which neurological symptoms does the figure list?",
     o: ["Delirium, restlessness, convulsion and coma", "Lethargy and memory loss", "Headache only", "Tremor and ataxia"], a: 0,
-    why: "Lethargy and memory loss belong to the hypothyroid list on page 294." }
+    why: "Lethargy and memory loss belong to the hypothyroid list in the chapter." }
 ];
 
 window.CH36TH_CASE = {

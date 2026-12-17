@@ -148,7 +148,7 @@ window.CH37VTE_MCQS = [
     why: "Caprini's high risk threshold is 5 or more." },
   { q: "What Caprini score means high VTE risk?",
     o: ["5 or more", "4 or more", "3 or more", "10 or more"], a: 0,
-    why: "The two thresholds are printed together on page 300." },
+    why: "The two thresholds are printed together in the chapter." },
   { q: "What bleeding score means high bleeding risk?",
     o: ["7 or more", "4 or more", "5 or more", "10 or more"], a: 0,
     why: "The IMPROVE bleed score of 7 or more indicates high bleeding risk." },

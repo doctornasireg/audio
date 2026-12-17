@@ -98,7 +98,7 @@ window.CH47AF_DEFS = [
   { term: "the table, digoxin", page: "p405",
     text: "Digoxin 0.5 mg i.v. bolus, or 0.75-1.5 mg over 24 hours in divided doses, then 0.0625-0.25 mg orally daily. High plasma levels are associated with increased mortality, so check renal function before starting and adapt the dose in chronic kidney disease." },
   { term: "the table, the beta blockers", page: "p405",
-    text: "the table lists four beta blockers for rate control in AF: metoprolol, bisoprolol, atenolol and carvedilol. The numbers printed in the intravenous and the oral columns of this table contradict each other in this printing, so no dose is given here. The table itself is on page 405 of the chapter." },
+    text: "the table lists four beta blockers for rate control in AF: metoprolol, bisoprolol, atenolol and carvedilol. The numbers printed in the intravenous and the oral columns of this table contradict each other in this printing, so no dose is given here. The table itself is in the chapter." },
   { term: "the table, amiodarone", page: "p406",
     text: "Amiodarone 300 mg i.v. diluted in 250 mL of 5% dextrose over 30-60 min, preferably via central venous cannula, followed by 900-1200 mg i.v. over 24 hours diluted in 500-1000 mL via a central venous cannula; orally 200 mg daily after loading 3 times 200 mg daily over 4 weeks, then 200 mg daily. In thyroid disease, only if no other options." },
   { term: "the figure, the first split", page: "p407",
