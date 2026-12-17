@@ -6,8 +6,8 @@ window.U2L4 = {
   short: 'الدرس ٤',
   hasMap: false,
   ready: true,
-  video: 'media/u2l4_p0.mp4',
-  videoParts: ['media/u2l4_p0.mp4', 'media/u2l4_p1.mp4'],
+  video: 'media/u2l4_v3.mp4',
+  videoParts: ['media/u2l4_v3.mp4'],
   sections: [
     { id: 'r1', name: 'تخطيط المدن في الماضي' },
     { id: 'r2', name: 'تخطيط المدن في الحاضر' },
