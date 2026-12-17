@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c1622">
+<meta name="description" content="مؤشر استرشادي تجريبي للاستجابة بعد الوجبة من قراءات جهاز التنفس (BME680) عبر البلوتوث">
+<title>مؤشر الاستجابة بعد الوجبة</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="demoBanner" class="banner hidden" role="status">
+  <strong>وضع المحاكاة</strong>
+  <span>القراءات هنا مولّدة من التطبيق نفسه، مش من الجهاز. الأرقام للشكل والتجربة بس.</span>
+</div>
+
+<header class="topbar">
+  <div class="titles">
+    <h1>مؤشر الاستجابة بعد الوجبة</h1>
+    <p class="sub">نموذج تجريبي — مؤشر استرشادي، مش تشخيص طبي</p>
+  </div>
+  <span id="statusPill" class="pill pill-idle">غير متصل</span>
+</header>
+
+<main>
+
+  <!-- مؤشر -->
+  <section class="card index-card">
+    <div class="index-top">
+      <div class="gauge" id="gauge">
+        <div class="gauge-inner">
+          <span id="indexValue">—</span>
+          <small>من 100</small>
+        </div>
+      </div>
+      <div class="index-text">
+        <h2 id="indexBand">لسه مفيش قراءة كفاية</h2>
+        <p id="indexHint" class="muted">ابدأ قياس، أو جرّب الوضع التجريبي لو الجهاز مش معاك.</p>
+        <p class="tiny">المؤشر بيقارن قراءات الجلسة بخط الأساس بتاعك. تجريبي واسترشادي، ومش بديل عن أي قياس طبي.</p>
+      </div>
+    </div>
+    <ul class="parts" id="parts">
+      <li><span>انخفاض مقاومة الغاز</span><i><b data-part="gasDrop"></b></i></li>
+      <li><span>سرعة التغير</span><i><b data-part="gasSlope"></b></i></li>
+      <li><span>تذبذب القراءة</span><i><b data-part="variability"></b></i></li>
+      <li><span>الحرارة والرطوبة</span><i><b data-part="climate"></b></i></li>
+    </ul>
+  </section>
+
+  <!-- الجلسة -->
+  <section class="card">
+    <h2 class="card-title">الجلسة</h2>
+
+    <div class="field">
+      <label for="sessionType">نوع القياس</label>
+      <select id="sessionType">
+        <option value="before">قبل الأكل</option>
+        <option value="after" selected>بعد الوجبة (30–60 دقيقة)</option>
+        <option value="fasting">أثناء الصيام</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="mealName">اسم الوجبة (اختياري)</label>
+      <input id="mealName" type="text" maxlength="60" placeholder="مثال: فول وبيض، أو رز وفراخ">
+    </div>
+
+    <div class="session-row">
+      <button id="startBtn" class="btn btn-primary">ابدأ قياس</button>
+      <button id="resetBtn" class="btn">تصفير وبدء قياس جديد</button>
+    </div>
+
+    <dl class="facts">
+      <div><dt>مدة الجلسة</dt><dd id="factDuration">—</dd></div>
+      <div><dt>عدد القراءات</dt><dd id="factSamples">0</dd></div>
+      <div><dt>آخر قراءة</dt><dd id="factLast">—</dd></div>
+    </dl>
+    <p id="sessionNote" class="tiny"></p>
+  </section>
+
+  <!-- خط الأساس -->
+  <section class="card">
+    <h2 class="card-title">خط الأساس</h2>
+    <p class="muted small">خط الأساس هو حالتك الطبيعية: قياس وانت صايم أو قبل الأكل، دقيقتين على الأقل. كل المؤشر بيتحسب بالنسبة له.</p>
+    <dl class="facts">
+      <div><dt>غاز</dt><dd id="baseGas">—</dd></div>
+      <div><dt>حرارة</dt><dd id="baseTemp">—</dd></div>
+      <div><dt>رطوبة</dt><dd id="baseHum">—</dd></div>
+      <div><dt>مسجّل</dt><dd id="baseWhen">—</dd></div>
+    </dl>
+    <div class="session-row">
+      <button id="baselineBtn" class="btn">خد خط الأساس من آخر دقيقتين</button>
+    </div>
+    <p id="baselineNote" class="tiny"></p>
+  </section>
+
+  <!-- الرسم -->
+  <section class="card">
+    <h2 class="card-title">المنحنى الزمني</h2>
+    <div class="chart-wrap">
+      <canvas id="chart" height="220"></canvas>
+      <p id="chartEmpty" class="chart-empty">مفيش بيانات لسه. ابدأ قياس أو شغّل الوضع التجريبي.</p>
+    </div>
+    <div class="legend">
+      <button class="lg lg-gas on" data-series="gas"><i></i> الغاز (kΩ)</button>
+      <button class="lg lg-temp" data-series="temp"><i></i> الحرارة (°C)</button>
+      <button class="lg lg-hum" data-series="hum"><i></i> الرطوبة (%)</button>
+    </div>
+  </section>
+
+  <!-- الاتصال -->
+  <section class="card">
+    <h2 class="card-title">الجهاز</h2>
+    <div class="conn-row">
+      <button id="connectBtn" class="btn btn-primary">اتصل بالجهاز</button>
+      <button id="demoBtn" class="btn">تشغيل الوضع التجريبي</button>
+    </div>
+    <p id="connState" class="muted small">مش متصل بأي جهاز.</p>
+    <p id="connError" class="error small hidden"></p>
+    <details class="more">
+      <summary>طريقة التشغيل والقيود</summary>
+      <div class="more-body">
+        <p><strong>أندرويد:</strong> افتح الصفحة في Chrome، اضغط «اتصل بالجهاز»، واختار <span class="mono">MetaboBreath_Device</span>. لازم البلوتوث والموقع يكونوا مفتوحين.</p>
+        <p><strong>آيفون:</strong> Web Bluetooth مش مدعوم في Safari، فالوضع التجريبي هو المتاح على الآيفون. تطبيق الموبايل (مجلد <span class="mono">native/</span>) هو طريق الآيفون بعد كده.</p>
+        <p><strong>البروتوكول:</strong> الجهاز بيبعت JSON كل ثانية على الخاصية <span class="mono">beb5483e…</span> بالشكل <span class="mono">{"temp":27.4,"hum":55.1,"gas":48.20}</span>. الغاز بالمقاومة (kΩ): لما الـVOC تزيد، المقاومة تقل.</p>
+        <p><strong>القيود:</strong> ده بروتوتايب. مفيش معايرة للجهاز، ومفيش تحكم في الهواء الداخل، والحرارة والرطوبة بتأثروا على حساس الغاز. المؤشر للمقارنة بين جلساتك بنفسك، مش حكم على وجبة ولا تشخيص.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- السجل -->
+  <section class="card">
+    <div class="card-head">
+      <h2 class="card-title">السجل</h2>
+      <button id="clearHistory" class="link-btn">مسح الكل</button>
+    </div>
+    <ul id="history" class="history"></ul>
+    <p id="historyEmpty" class="muted small">مفيش جلسات محفوظة. كل جلسة بتتحفظ هنا على الموبايل بس.</p>
+  </section>
+
+  <p class="foot tiny">
+    كل الحسابات بتحصل على جهازك. مفيش أي بيانات بتترفع لأي سيرفر.
+    <span class="mono">v<span id="appVersion">1</span></span>
+  </p>
+
+</main>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
