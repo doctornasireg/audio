@@ -1071,7 +1071,7 @@ function sectionsPage(lessonId) {
   h(`<div class="top"><h1>أجزاء الدرس</h1><button class="btn alt small" id="back">رجوع ↩</button></div>
   <p>${videoSrcs(lessonId).length ? 'اضغط على أي جزء، والفيديو بتاعه هيشتغل من مكانه.' : 'اضغط على أي جزء، وهنشغله من مكانه بالظبط.'}</p>
   <div class="secs">${SECTIONS.map(s => `<button class="sectile" data-sec="${s.id}">
-      <img src="${s.img}" alt=""><span>${esc(s.name)}</span></button>`).join('')}</div>`);
+      ${s.img ? `<img src="${esc(s.img)}" alt="">` : '<span class="sectph"></span>'}<span>${esc(s.name)}</span></button>`).join('')}</div>`);
   document.getElementById('back').onclick = () => intro(lessonId);
   document.querySelectorAll('[data-sec]').forEach(b => b.onclick = () => {
     const pick = videoPartFor(lessonId, b.dataset.sec);
@@ -1090,7 +1090,7 @@ function sectionsOverlay() {
   if (PLAY) PLAY.pause();
   ov.className = 'ovpage'; ov.style.display = 'block';
   ov.innerHTML = `<div class="idxhead"><h2>أجزاء الدرس</h2><button class="btn alt small" id="xidx">رجوع للشرح ▶</button><button class="btn alt small" id="xquit">خروج من الدرس</button></div>
-    <div class="secs">${SECTIONS.map(s => `<button class="sectile" data-sec="${s.id}"><img src="${s.img}" alt=""><span>${esc(s.name)}</span></button>`).join('')}</div>`;
+    <div class="secs">${SECTIONS.map(s => `<button class="sectile" data-sec="${s.id}">${s.img ? `<img src="${esc(s.img)}" alt="">` : '<span class="sectph"></span>'}<span>${esc(s.name)}</span></button>`).join('')}</div>`;
   document.getElementById('xquit').onclick = async () => { if (await appConfirm('تخرج من الدرس؟', 'أيوه، اخرج', 'لأ، كمّل')) { stopAllAudio(); home(); } };
   document.getElementById('xidx').onclick = () => {
     ov.style.display = 'none'; ov.className = 'overlay';
