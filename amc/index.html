@@ -69,7 +69,15 @@ function render(screen,arg){const el=document.getElementById('app');window.scrol
    '<div class="card" onclick="go(\'eth\')"><h3>Ethics</h3><div class="sub">30 cards · 20 questions · voice notes · summaries</div></div>'+
    '<div class="card" onclick="go(\'bio\')"><h3>Biostatistics</h3><div class="sub">46 cards · 31 questions · voice notes · summaries</div></div>'+
    '<div class="card" onclick="go(\'oph\')"><h3>Ophthalmology</h3><div class="sub">43 cards · 33 questions · voice notes · summaries</div></div>'+
+   '<div class="card" onclick="go(\'about\')"><h3>About me</h3><div class="sub">Contact details</div></div>'+
    '<p class="small" dir="ltr" style="text-align:left">Audio is in Egyptian Arabic. Any section still being prepared says “Coming soon”.</p>';return}
+ if(screen==='about'){setBar('About me');el.innerHTML='<div class="big" dir="ltr" style="text-align:left">About me</div>'+
+   '<div class="card" style="cursor:default"><h3 dir="ltr" style="text-align:left">Dr. Abdelnaser Elmasry</h3>'
+   +'<div class="sub" dir="ltr" style="text-align:left">AMC MCQ preparation</div></div>'+
+   '<div class="card" style="cursor:default"><h3 dir="ltr" style="text-align:left">Email</h3>'
+   +'<div class="sub" dir="ltr" style="text-align:left"><a href="mailto:abdulnasir_ali@yahoo.com" style="color:var(--gold);text-decoration:none">abdulnasir_ali@yahoo.com</a></div></div>'+
+   '<div class="card" style="cursor:default"><h3 dir="ltr" style="text-align:left">WhatsApp</h3>'
+   +'<div class="sub" dir="ltr" style="text-align:left"><a href="https://wa.me/201226605742" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none">+20 122 660 5742</a></div></div>';return}
  if(screen==='psy'){setBar(PSY_NAME);let h='<div class="big">All Psychiatry</div>'+
    '<button class="btn gold" onclick="go(\'cards\',{title:\'All cards\',list:A.all.cards})">Review cards — 95</button>'+
    '<button class="btn gold" onclick="go(\'quiz\',{title:\'امتحان شامل\',list:A.all.questions})">Mock exam — 41 questions</button>'+
