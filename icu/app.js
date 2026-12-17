@@ -1124,7 +1124,7 @@
       var line = pts.length ? pts.map(function (k) { return (PART_TITLES[k] || k).toLowerCase() + ' × ' + c.parts[k]; }).join(' · ') : 'answered, nothing else opened yet';
       if (pts.length || (c.mcq && c.mcq.total)) card.appendChild(el('p', null, line));
       if (c.mcq && c.mcq.total) card.appendChild(el('p', null, 'MCQs: ' + c.mcq.right + ' right of ' + c.mcq.total + (c.mcq.rounds > 1 ? ' over ' + c.mcq.rounds + ' rounds' : '')));
-      card.appendChild(el('p', null, 'Last opened ' + String(c.last || c.first || '').slice(0, 10)));
+      card.appendChild(el('p', null, 'Last activity ' + String(c.last || c.first || '').slice(0, 10)));
       app.appendChild(card);
     });
 
