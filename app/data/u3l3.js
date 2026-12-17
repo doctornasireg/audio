@@ -10,7 +10,7 @@ window.U3L3 = {
   hasMap: true,
   ready: true,
   video: 'media/u3l3_p0.mp4',
-  videoParts: [],
+  videoParts: ['media/u3l3_p0.mp4', 'media/u3l3_p1.mp4'],
   sections: [
     { id: 'r1', name: 'أشكال سطح الأرض في مصر', page: 156, img: 'img/u3l3_c1.jpg' },
     { id: 'r2', name: 'الأراضي المرتفعة', page: 157, img: 'img/u3l3_c3.jpg' },
