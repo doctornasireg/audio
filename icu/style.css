@@ -246,11 +246,26 @@ table.tt tr:last-child td{border-bottom:0}
 .pick.tiles .scard:nth-child(3n+2){--d:1.4}
 .pick.tiles .scard:nth-child(3n+3){--d:1.8}
 
-/* Press and hold a tile: a short preview, with a way to continue in. */
-.peekwrap{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;
-  background:rgba(18,33,43,.28);-webkit-backdrop-filter:blur(1px);backdrop-filter:blur(1px)}
-.peeksheet{width:100%;max-width:760px;margin:0 auto;background:#fbfaf6;border-radius:20px 20px 0 0;
-  padding:16px 16px 20px;box-shadow:0 -10px 30px rgba(18,33,43,.25)}
-.peekh{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:#8a6a3f;font-weight:800}
-.peekl{margin:9px 0 0;font-size:.9rem;line-height:1.5;color:#2b3d49}
-.peeka{display:flex;gap:10px;margin-top:15px}
+/* Home screen: the same soft-relief tiles as a chapter, one icon per section. */
+.pick.home{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pick.home .scard{position:relative;flex-direction:column;align-items:flex-start;gap:0;min-height:132px;padding:13px 13px 12px;
+  background:linear-gradient(145deg,#ffffff,#f0ede4);border:0;border-radius:18px;
+  box-shadow:6px 6px 14px rgba(160,150,130,.30),-6px -6px 14px rgba(255,255,255,.95),inset 0 1px 0 rgba(255,255,255,.9);
+  transform:translate3d(calc(var(--tx,0px) * var(--d,1)),calc(var(--ty,0px) * var(--d,1)),0)}
+.pick.home .scard:active{background:linear-gradient(145deg,#fbfaf6,#eeebe2);
+  box-shadow:inset 4px 4px 9px rgba(160,150,130,.38),inset -4px -4px 9px rgba(255,255,255,.95)}
+.pick.home .ticon{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  color:#2c4a63;margin-bottom:10px;background:linear-gradient(145deg,#eceade,#fbfaf6);
+  box-shadow:inset 2px 2px 4px rgba(160,150,130,.45),inset -2px -2px 4px rgba(255,255,255,.95)}
+.pick.home .ticon svg{width:19px;height:19px}
+.pick.home .snum{position:absolute;top:13px;right:13px;font-size:.68rem;font-weight:800;letter-spacing:.1em;color:#a3b0bb}
+.pick.home .scard .body{width:100%;flex:none}
+.pick.home .scard h3{font-size:.92rem;line-height:1.24}
+.pick.home .scard .sub{font-size:.76rem;margin-top:5px;line-height:1.3}
+.pick.home .chev{display:none}
+.pick.home .scard.wide{grid-column:1 / -1;flex-direction:row;align-items:center;gap:12px;min-height:0;padding:13px 14px}
+.pick.home .scard.wide .ticon{margin-bottom:0;flex:0 0 34px}
+.pick.home .scard.wide .body{width:auto}
+.pick.home .scard.wide h3{font-size:.98rem}
+.pick.home .scard:nth-child(3n+2){--d:1.4}
+.pick.home .scard:nth-child(3n+3){--d:1.8}

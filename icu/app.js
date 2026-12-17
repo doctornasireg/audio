@@ -181,6 +181,26 @@
     return null;
   }
 
+  var SECTION_ICONS = {
+    1: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.4 20.4h15.2"/><path d="M6.6 20.4V6.2a2 2 0 0 1 2-2h6.8a2 2 0 0 1 2 2v14.2"/><path d="M10.6 11.6h4.2"/><path d="M12.7 9.5v4.2"/></svg>',
+    2: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.6v4.4l3 2"/><path d="M12 3.8v1.6M20.2 12h-1.6M12 20.2v-1.6M3.8 12h1.6"/></svg>',
+    3: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.8v6.4"/><path d="M12 10.2c-.9-1.9-2.8-3-4.7-2.4-1.7.5-2.7 2.2-2.7 4.2v3.4c0 1.9 1.4 3.2 3.2 3.2 2.3 0 4.2-1.9 4.2-4.2z"/><path d="M12 10.2c.9-1.9 2.8-3 4.7-2.4 1.7.5 2.7 2.2 2.7 4.2v3.4c0 1.9-1.4 3.2-3.2 3.2-2.3 0-4.2-1.9-4.2-4.2z"/></svg>',
+    4: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.6c3.1 3.6 5.6 6.4 5.6 9.2A5.6 5.6 0 0 1 12 18.4a5.6 5.6 0 0 1-5.6-5.6c0-2.8 2.5-5.6 5.6-9.2z"/><path d="M10.4 12.2h3.2"/></svg>',
+    5: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.6 6.4h12.8a1.8 1.8 0 0 1 1.8 1.8v2.4a1.8 1.8 0 0 1-1.8 1.8H8.2a1.8 1.8 0 0 0-1.8 1.8v2.4a1.8 1.8 0 0 0 1.8 1.8h10.2"/><path d="M5.6 6.4V4.2"/></svg>',
+    6: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.6 5.2 6.2v5.4c0 4 2.9 7.3 6.8 8.8 3.9-1.5 6.8-4.8 6.8-8.8V6.2z"/><path d="M12 9.2v5.2M9.4 11.8h5.2"/></svg>',
+    7: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.2 3.8h5.6M10.4 3.8v4.4L6.6 16a3.4 3.4 0 0 0 3 5h4.8a3.4 3.4 0 0 0 3-5l-3.8-7.8V3.8"/><path d="M7.8 14.6h8.4"/></svg>',
+    8: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.4" y="3.6" width="7.2" height="16.8" rx="3.6"/><circle cx="12" cy="10.2" r="2.1" fill="currentColor" stroke="none"/></svg>',
+    9: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.8c3.4 4 6.2 7.1 6.2 10.2A6.2 6.2 0 0 1 12 20.2a6.2 6.2 0 0 1-6.2-6.2C5.8 10.9 8.6 7.8 12 3.8z"/><path d="M9.4 13.6c.6 1.4 1.5 2.2 2.6 2.2s2-.8 2.6-2.2"/></svg>',
+    10: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3.8h8v3.6l-1.4 2v8.4A2.4 2.4 0 0 1 12.2 20H11.8a2.4 2.4 0 0 1-2.4-2.2V9.4L8 7.4z"/><path d="M8 12.4h8"/></svg>',
+    11: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19.6S4.4 15 4.4 9.6a4.2 4.2 0 0 1 7.6-2.4 4.2 4.2 0 0 1 7.6 2.4c0 5.4-7.6 10-7.6 10z"/><path d="M5.6 12h3l1.4-2.6 1.8 4.6 1.4-2h4.2"/></svg>',
+    12: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.6"/><path d="M12 9.4V6.2M12 14.6v3.2M9.4 12H6.2M14.6 12h3.2"/><circle cx="12" cy="4.6" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="19.4" r="1.1" fill="currentColor" stroke="none"/><circle cx="4.6" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="19.4" cy="12" r="1.1" fill="currentColor" stroke="none"/></svg>',
+    13: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.8c3.4 4.2 6 7 6 9.9a6 6 0 0 1-12 0c0-2.9 2.6-5.7 6-9.9z"/><path d="M12 18.2c-1.8 0-3-1.2-3-2.8 0-1.4 1.2-2.4 3-4 1.8 1.6 3 2.6 3 4 0 1.6-1.2 2.8-3 2.8z"/></svg>',
+    14: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4z"/><path d="M16.6 6.4h.01M19.4 9.2h.01"/></svg>',
+    15: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7.8"/><circle cx="10.2" cy="10" r="2.1"/><circle cx="14.6" cy="14.2" r="1.5"/></svg>',
+    16: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.8" y="3.6" width="6.4" height="5.6" rx="2"/><path d="M12 9.2v2.6"/><path d="M6.8 14.6a6.2 6.2 0 0 0 10.4 0"/><path d="M9.4 18.4a2.8 2.8 0 0 0 5.2 0"/></svg>',
+    rev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.9l2.5 5.1 5.6.8-4 4 .9 5.6-5-2.7-5 2.7.9-5.6-4-4 5.6-.8z"/></svg>'
+  };
+
   function header(sub) {
     var top = el('div', 'top');
     var brand = el('div', 'brand');
@@ -193,10 +213,17 @@
     return top;
   }
 
-  function pickCard(num, title, sub, href) {
+  function pickCard(num, title, sub, href, icon) {
     var b = el('button', 'scard');
     b.type = 'button';
-    b.appendChild(el('span', 'n', String(num)));
+    if (icon) {
+      var ic = el('div', 'ticon');
+      ic.innerHTML = icon;
+      b.appendChild(ic);
+      b.appendChild(el('span', 'snum', String(num)));
+    } else {
+      b.appendChild(el('span', 'n', String(num)));
+    }
     var body = el('div', 'body');
     body.appendChild(el('h3', null, esc(title)));
     body.appendChild(el('span', 'sub', sub));
@@ -259,19 +286,21 @@
     app.innerHTML = '';
     app.appendChild(header(S.length + ' sections \u00B7 ' + total + ' chapters'));
     app.appendChild(authorBlock());
-    var pick = el('div', 'pick');
+    var pick = el('div', 'pick home');
     S.forEach(function (s) {
       var href = s.chapters.length === 1 ? ('#/c/' + s.chapters[0].num) : ('#/s/' + s.n);
-      pick.appendChild(pickCard(s.n, s.title, s.chapters.length + (s.chapters.length === 1 ? ' chapter' : ' chapters'), href));
+      pick.appendChild(pickCard(s.n, s.title, s.chapters.length + (s.chapters.length === 1 ? ' chapter' : ' chapters'), href, SECTION_ICONS[s.n]));
     });
     var revb = el('button', 'scard');
     revb.type = 'button';
-    revb.appendChild(el('span', 'n', '\u2605'));
+    revb.className = 'scard wide';
+    var ric = el('div', 'ticon');
+    ric.innerHTML = SECTION_ICONS.rev;
+    revb.appendChild(ric);
     var rbody = el('div', 'body');
     rbody.appendChild(el('h3', null, 'Exam night revision'));
     rbody.appendChild(el('span', 'sub', 'One page per chapter'));
     revb.appendChild(rbody);
-    revb.appendChild(el('span', 'chev', '\u203A'));
     revb.addEventListener('click', function () { location.hash = '#/rev'; });
     pick.appendChild(revb);
     app.appendChild(pick);
@@ -907,7 +936,6 @@
     var b = el('button', 'scard');
     b.type = 'button';
     if (part) {
-      b.setAttribute('data-part', part);
       var ic = el('div', 'ticon');
       ic.innerHTML = PART_ICONS[part] || PART_ICONS.summary;
       b.appendChild(ic);
@@ -973,7 +1001,6 @@
     });
     if (!list.length) pick.appendChild(el('p', 'note', 'Nothing is built for this chapter yet.'));
     app.appendChild(pick);
-    setupChapterTiles(pick, num, rec);
   }
 
   function partScreen(num, part) {
@@ -1228,88 +1255,6 @@
     tables: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.6" y="5" width="16.8" height="14" rx="2"/><path d="M3.6 10h16.8M9.6 10v9M15 10v9"/></svg>'
   };
 
-  function firstLine(s, max) {
-    s = String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
-    max = max || 120;
-    return s.length > max ? s.slice(0, max - 1).replace(/[\s,.;:]+$/, '') + '\u2026' : s;
-  }
-
-  function partPreview(num, rec, part) {
-    var lines = [];
-    try {
-      if (part === 'summary') {
-        var sum = (window.SUMMARIES || {})[num];
-        var b = sum && sum.blocks && sum.blocks[0];
-        if (b) {
-          if (b.flow && b.flow.length) lines.push(firstLine(b.flow[0]));
-          else if (b.groups && b.groups.length) lines.push(firstLine(b.groups[0].t + ': ' + (b.groups[0].chips || []).join(', ')));
-          else if (b.callouts && b.callouts.length) lines.push(firstLine(b.callouts[0].t + ': ' + b.callouts[0].d));
-        }
-      } else if (part === 'voice') {
-        lines.push(rec.dur ? 'Recorded voice, ' + rec.dur : 'Recorded voice');
-      } else if (part === 'tables') {
-        var v2 = rec.tables && window.CHARTS_V2 && window.CHARTS_V2[rec.tables];
-        var arr = v2 ? v2.items : (rec.tables && window[rec.tables]);
-        if (arr && arr.length) {
-          lines.push(arr.length + ' tables and figures');
-          var m = v2 ? String(arr[0].html || '').match(/<h2[^>]*>([\s\S]*?)<\/h2>/) : null;
-          if (m) lines.push(firstLine(m[1].replace(/<[^>]+>/g, '')));
-        }
-      } else if (part === 'recall') {
-        var r = window[rec.recall] || [];
-        if (r.length) { lines.push(r.length + ' questions'); if (r[0].q) lines.push(firstLine(r[0].q)); }
-      } else if (part === 'defs') {
-        var d = window[rec.defs] || [];
-        if (d.length) {
-          lines.push(d.length + ' terms');
-          if (d[0].term) lines.push(firstLine(d[0].term, 80));
-          if (d[0].text) lines.push(firstLine(d[0].text));
-        }
-      } else if (part === 'mcqs') {
-        var q = window[rec.mcqs] || [];
-        if (q.length) { lines.push(q.length + ' questions'); if (q[0].q) lines.push(firstLine(q[0].q)); }
-      } else if (part === 'case') {
-        var cs = window[rec.case] || [];
-        if (cs.length) {
-          lines.push('Step by step');
-          var f = cs[0];
-          var t = typeof f === 'string' ? f : (f.q || f.t || f.title || f.step || f.text || '');
-          if (t) lines.push(firstLine(t));
-        }
-      }
-    } catch (err) {}
-    if (!lines.length) lines.push('Opens ' + (PART_TITLES[part] || 'this part'));
-    return lines.slice(0, 3);
-  }
-
-  function closePeek() {
-    var old = document.getElementById('peek');
-    if (old && old.parentNode) old.parentNode.removeChild(old);
-  }
-
-  function openPeek(num, rec, part) {
-    closePeek();
-    var wrap = el('div', 'peekwrap');
-    wrap.id = 'peek';
-    var sheet = el('div', 'peeksheet');
-    var body = partPreview(num, rec, part).map(function (l) {
-      return '<p class="peekl">' + esc(l) + '</p>';
-    }).join('');
-    sheet.innerHTML = '<div class="peekh">' + esc(PART_TITLES[part] || part) + '</div>' + body +
-      '<div class="peeka"><button class="btn small peekopen" type="button">Open</button>' +
-      '<button class="btn alt small peekclose" type="button">Close</button></div>';
-    wrap.appendChild(sheet);
-    document.body.appendChild(wrap);
-    sheet.querySelector('.peekopen').addEventListener('click', function () {
-      closePeek();
-      location.hash = '#/c/' + num + '/' + part;
-    });
-    sheet.querySelector('.peekclose').addEventListener('click', closePeek);
-    wrap.addEventListener('click', function (e) { if (e.target === wrap) closePeek(); });
-    document.addEventListener('keydown', escClose);
-    function escClose(e) { if (e.key === 'Escape') { closePeek(); document.removeEventListener('keydown', escClose); } }
-  }
-
   // Tilt: the whole chapter grid shifts a few pixels with the phone's orientation.
   // Armed by the first tap anywhere, because iOS only grants motion access on a gesture.
   var tiltArmed = false, tiltOn = false;
@@ -1353,38 +1298,6 @@
     } else {
       start();
     }
-  }
-
-  function setupChapterTiles(pick, num, rec) {
-    var timer = null, sx = 0, sy = 0, fired = false, cur = null;
-    function clear() { if (timer) { clearTimeout(timer); timer = null; } cur = null; }
-    pick.addEventListener('pointerdown', function (e) {
-      if (e.button != null && e.button !== 0) return;
-      var b = e.target.closest ? e.target.closest('.scard') : null;
-      if (!b) return;
-      var part = b.getAttribute('data-part');
-      if (!part) return;
-      fired = false;
-      cur = part; sx = e.clientX; sy = e.clientY;
-      timer = setTimeout(function () {
-        timer = null;
-        if (!cur) return;
-        fired = true;
-        try { if (navigator.vibrate) navigator.vibrate(8); } catch (err) {}
-        openPeek(num, rec, cur);
-      }, 450);
-    });
-    pick.addEventListener('pointermove', function (e) {
-      if (!cur) return;
-      if (Math.abs(e.clientX - sx) > 10 || Math.abs(e.clientY - sy) > 10) clear();
-    });
-    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) {
-      pick.addEventListener(ev, function () { clear(); });
-    });
-    window.addEventListener('scroll', clear, { passive: true });
-    pick.addEventListener('click', function (e) {
-      if (fired) { e.preventDefault(); e.stopPropagation(); fired = false; }
-    }, true);
   }
 
   function route() {
