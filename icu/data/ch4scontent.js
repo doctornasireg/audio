@@ -359,3 +359,24 @@ window.CH4S_TABLES_2 = [
     ] }
 ];
 window.CH4S_TABLES = window.CH4S_TABLES.concat(window.CH4S_TABLES_2);
+
+/* Chapter 4 - recall items added from the book pages 42 to 49. */
+window.CH4S_RECALL_2 = [
+  { q: "What is fluid tolerance, and when is it assessed?",
+    a: "Fluid tolerance is the degree to which a patient can tolerate administration of fluids without causation of organ dysfunction. It is assessed during the fluid challenge to avoid fluid overload." },
+  { q: "How is tolerance of the left side to fluid loading assessed?",
+    a: "By left atrial pressure using mitral inflow and tissue Doppler: in a patient with preserved ejection fraction, E/E' of 14 or more indicates high left atrial pressure, and in a patient with impaired contractility, E/A above 2. Also by pulmonary congestion: oxygenation status using PaO2/FiO2, and lung ultrasound with the presence of B lines." },
+  { q: "How is tolerance of the right side to fluid loading assessed?",
+    a: "By the dynamic change in central venous pressure during volume loading: an increase of 3 to 5 mmHg, which is 4 to 7 cmH2O, after a fluid challenge, or a central venous pressure reaching 15 mmHg, may limit the use of a second fluid bolus. Also by venous congestion using the venous excess ultrasound score, which evaluates four organs: the inferior vena cava, the liver through the hepatic vein, the gut through the portal vein, and the kidney through the renal vein." },
+  { q: "What is fluid overload, and how can it be estimated?",
+    a: "Fluid overload is an increase in the patient's baseline body weight of more than 10%, or at least 5 kg. It can be estimated by the change in daily body weight, the cumulative fluid balance, or bio-electrical impedance analysis with body composition." },
+  { q: "What is fluid accumulation syndrome?",
+    a: "The presence of any percentage of fluid overload plus evidence of organ or system function deterioration, for example a pleural effusion that is at least moderate, or an intra-abdominal pressure above 15 mmHg." },
+  { q: "What is deresuscitation, and when should it start?",
+    a: "Deresuscitation is active fluid removal in patients with fluid overload using drugs and/or ultrafiltration. It should be started after patient stabilization." },
+  { q: "Which drugs are used for deresuscitation, and when is albumin used?",
+    a: "Different classes of diuretics can be used, for example loop diuretics, thiazide and spironolactone. Albumin may be used during deresuscitation when the albumin level is below 3 g/dL." },
+  { q: "What does the book say about the choice of fluid for resuscitation?",
+    a: "Crystalloid fluids should be used for first line therapy, and in most patients buffered salt solutions seem to offer benefits over normal saline. Albumin administration might be beneficial in patients with sepsis, cirrhosis or infections, but albumin in a hypotonic carrier fluid is contraindicated in patients with acute traumatic brain injury. Synthetic colloids, notably hydroxyethyl starch and gelatins, should not be used in patients with sepsis and septic shock, owing to their unacceptable safety profiles and lack of proven benefits over crystalloids." }
+];
+window.CH4S_RECALL = window.CH4S_RECALL.concat(window.CH4S_RECALL_2);
