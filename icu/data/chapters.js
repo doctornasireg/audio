@@ -95,7 +95,7 @@ window.CONTENT = {
      Chapter 5 (Hospital acquired and ventilator associated pneumonia, book chapter 26): voice 5:48, media/ch05.mp3.
      No transcripts anywhere: the chapter page is a menu of Voice, Recall questions, Definitions, MCQs, Patient case.
      merged.* lists the old-book pages a part carries, and puts the star on that part. */
-  8: { status: "built", star: true, defs: "CH8S_DEFS", recall: "CH8S_RECALL", mcqs: "CH8S_MCQS", case: "CH8S_CASE",
+  8: { status: "built", star: true, defs: "CH8S_DEFS", recall: "CH8S_RECALL", mcqs: "CH8S_MCQS", case: "CH8S_CASE", tables: "CH8_TABLES",
        voice: "media/ch08b.mp3", dur: "4:23",
        merged: {defs: [81, 82], recall: [81, 82, 83, 84, 85], mcqs: [81, 82, 83, 84, 85]} },
   1: { status: "built", star: true, defs: "CH1S_DEFS", recall: "CH1S_RECALL", mcqs: "CH1S_MCQS", case: "CH1S_CASE", tables: "CH1S_TABLES",
@@ -106,7 +106,7 @@ window.CONTENT = {
   4: { status: "built", star: true, defs: "CH4S_DEFS", recall: "CH4S_RECALL", mcqs: "CH4S_MCQS", case: "CH4S_CASE", tables: "CH4S_TABLES",
        voice: "media/ch04c.mp3", dur: "5:25",
        merged: {defs: [36, 39], recall: [35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50], mcqs: [35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50]} },
-  7: { status: "built", star: true, defs: "CH7S_DEFS", recall: "CH7S_RECALL", mcqs: "CH7S_MCQS", case: "CH7S_CASE",
+  7: { status: "built", star: true, defs: "CH7S_DEFS", recall: "CH7S_RECALL", mcqs: "CH7S_MCQS", case: "CH7S_CASE", tables: "CH7_TABLES",
        voice: "media/ch07c.mp3", dur: "5:03",
        merged: {defs: [76, 78], recall: [74, 76, 77, 78, 79, 80], mcqs: [74, 76, 77, 78, 79, 80]} },
   9: { status: "built", star: true, defs: "CH9_DEFS", recall: "CH9_RECALL", mcqs: "CH9_MCQS", case: "CH9_CASE",
