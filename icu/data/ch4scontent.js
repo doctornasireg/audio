@@ -280,3 +280,82 @@ window.CH4S_TABLES = [
         ] }
     ] }
 ];
+
+/* Chapter 4 - the rest of the chapter's figures, from the book pages 45 to 49. */
+window.CH4S_TABLES_2 = [
+  { t: "Figure 4-5: Fluid resuscitation in shock",
+    steps: [
+      { h: "Starting point",
+        items: [
+          "A patient with shock and/or signs of hypoperfusion: hypotension, delayed capillary refill time, high lactate",
+          "The context on the left of the figure: trauma, a history of vomiting or diarrhea, a burn, and early sepsis or septic shock"
+        ] },
+      { h: "Hypovolemic or a clear cause of fluid and/or blood loss",
+        items: [
+          "Start fluid loading",
+          "Fluid protocol: fluid loading 20 to 30 mL/kg over 1 to 2 hours",
+          "Repeated fluid boluses of 4 mL/kg every 10 minutes, total 1 to 2 liters",
+          "There is no need to assess fluid responsiveness at this stage"
+        ] },
+      { h: "Patient euvolemic or hypervolemic",
+        items: [
+          "Includes septic shock after receiving initial fluid resuscitation, and other causes of shock such as cardiogenic and obstructive",
+          "Here the fluid responsiveness assessment comes before the bolus"
+        ] },
+      { h: "Persistent tissue hypoperfusion with or without hypotension",
+        items: [
+          "Assess fluid responsiveness",
+          "If responsive: fluid bolus of 4 mL/kg in 10 minutes",
+          "If not responsive: move to an alternative intervention"
+        ] },
+      { h: "Then assess fluid effectiveness and tolerance",
+        items: [
+          "Cardiac output rises with minimal change in central venous pressure, lung water and venous stasis: optimal response, fluid administration can be continued",
+          "No change in cardiac output with minimal change in central venous pressure, lung water and venous stasis: uncertain response, fluid administration can be continued",
+          "Cardiac output rises with a significant increase in central venous pressure above 3 mmHg, lung water and venous stasis: uncertain benefit, be cautious with further fluid administration",
+          "No change in cardiac output with a significant increase in central venous pressure, lung water and venous stasis: fluid not tolerated, stop fluid administration"
+        ] }
+    ] },
+  { t: "Figure 4-6: IVC-guided fluid resuscitation",
+    steps: [
+      { h: "Will fluid help? Check the inferior vena cava",
+        items: [
+          "Collapsed, under 1.5 cm: give fluid",
+          "Normal, 1.5 to 2.5 cm: go on to the next step",
+          "Distended and no variation, over 2.5 cm and non-varying: no fluid",
+          "The exception is tamponade and pulmonary hypertension, where the patient may still be a fluid responder"
+        ] },
+      { h: "Normal inferior vena cava, 1.5 to 2.5 cm",
+        items: [
+          "If intubated: look at the passive and triggering phases, and give fluid when the distensibility is above 18%",
+          "If not intubated: an intermediate answer"
+        ] },
+      { h: "Are fluids safe? Check the lungs",
+        items: [
+          "A lines: likely safe, give fluid",
+          "Consolidation: likely safe, give fluid",
+          "Some B lines: caution, consider fluid",
+          "Diffuse bilateral B lines: no, hold fluid"
+        ] }
+    ] },
+  { t: "Figure 4-7: Vascular pedicle width on the chest radiograph",
+    steps: [
+      { h: "What the figure shows",
+        items: [
+          "Two chest radiographs are compared by the width of the vascular pedicle",
+          "A: a patient with normal blood volume",
+          "B: a patient with volume overload, where the vascular pedicle is wider"
+        ] }
+    ] },
+  { t: "Figure 4-8: The ROSE concept of fluid therapy",
+    head: ["", "Resuscitation", "Optimization", "Stabilization", "Evacuation"],
+    rows: [
+      ["Goal", "Shock reversal", "Maintain tissue perfusion", "Zero to negative fluid balance", "Fluid accumulation reversal and edema resolution"],
+      ["Time", "Minutes", "Hours", "Days", "Up to weeks"],
+      ["Target", "Maintain adequate mean arterial pressure and diastolic pressure", "Maintain macro and microcirculatory variables, for example capillary refill time, central venous oxygen saturation and lactate", "Weaning of vasopressors with stable hemodynamics", "Return to chronic values of pressure and flow, and P/F ratio"],
+      ["Treatment", "Fluid boluses 20 to 30 mL/kg, with or without vasopressors", "Repeated fluid challenges with or without vasopressors, with or without inotropes", "Maintenance fluid plus decrease of vasopressor support", "Diuretics or ultrafiltration; lung ultrasound can guide deresuscitation"],
+      ["Balance", "Positive", "Neutral", "Neutral to negative", "Negative"],
+      ["Monitoring", "Arterial pressure, capillary refill time, lactate, echocardiography", "Capillary refill time, lactate, central venous oxygen saturation, venous to arterial CO2 gap, echocardiography, fluid responsiveness", "Maintain existing monitor, assess venous stasis", "Arterial pressure, lactate, fluid responsiveness, tissue perfusion"]
+    ] }
+];
+window.CH4S_TABLES = window.CH4S_TABLES.concat(window.CH4S_TABLES_2);
