@@ -329,5 +329,6 @@ table.tt tr:last-child td{border-bottom:0}
 /* narrow screens: wide tables scroll inside their card instead of pushing the page sideways */
 @media (max-width:560px){
   .cv2x .card{overflow-x:auto;-webkit-overflow-scrolling:touch}
-  .cv2x table{font-size:10.5px}
+  .cv2x table{font-size:10px}
+  .cv2x th,.cv2x td{padding:4px 4px;white-space:normal}
 }
