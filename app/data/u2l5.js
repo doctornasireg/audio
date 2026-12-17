@@ -9,8 +9,8 @@ window.U2L5 = {
   videoParts: ['media/u2l5_p0.mp4', 'media/u2l5_p1.mp4'],
   sections: [
     { id: 'r1', name: 'محافظات مصر', page: 110 },
-    { id: 'r2', name: 'عاصمة مصر', page: 111 },
-    { id: 'r3', name: 'العاصمة الإدارية الجديدة', page: 112 },
+    { id: 'r2', name: 'عاصمة مصر', page: 111, img: 'img/u2l5_c4.jpg' },
+    { id: 'r3', name: 'العاصمة الإدارية الجديدة', page: 112, img: 'img/u2l5_c6.jpg' },
     { id: 'r4', name: 'شعار المحافظة والعيد القومي', page: 112 }
   ],
   cards: {

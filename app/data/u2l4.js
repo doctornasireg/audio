@@ -10,10 +10,10 @@ window.U2L4 = {
   videoParts: ['media/u2l4_v3.mp4'],
   sections: [
     { id: 'r1', name: 'تخطيط المدن في الماضي' },
-    { id: 'r2', name: 'تخطيط المدن في الحاضر' },
-    { id: 'r3', name: 'ملامح الحياة في المستقبل' },
-    { id: 'r4', name: 'الطاقة الشمسية' },
-    { id: 'r5', name: 'دورنا وقيم الماضي' }
+    { id: 'r2', name: 'تخطيط المدن في الحاضر', img: 'img/u2l4_c2.jpg' },
+    { id: 'r3', name: 'ملامح الحياة في المستقبل', img: 'img/u2l4_c4.jpg' },
+    { id: 'r4', name: 'الطاقة الشمسية', img: 'img/u2l4_c7.jpg' },
+    { id: 'r5', name: 'دورنا وقيم الماضي', img: 'img/u2l4_c9.jpg' },
   ],
   cards: {
     c1: { sec: 'r1', title: 'أخيتاتون: مدينة القدماء', lines: [
