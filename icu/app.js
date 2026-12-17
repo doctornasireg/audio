@@ -657,6 +657,85 @@
     return c;
   }
 
+  /* Phone widths: wide tables become stacked blocks instead of scrolling sideways.
+     Labels are attached at render time; only the CSS below 560px changes the layout. */
+  function stackWideTables(root) {
+    var tables = root.querySelectorAll('table');
+    for (var t = 0; t < tables.length; t++) {
+      var tb = tables[t];
+      var rows = tb.rows;
+      if (!rows || !rows.length) continue;
+      var hdrRows = [];
+      var i, j;
+      for (i = 0; i < rows.length; i++) {
+        var hasTh = false;
+        for (j = 0; j < rows[i].cells.length; j++) if (rows[i].cells[j].tagName === 'TH') hasTh = true;
+        if (hasTh) hdrRows.push(i);
+        else break;
+      }
+      if (!hdrRows.length) continue;
+      var hdr = {};
+      var occ = {};
+      var colCount = 0;
+      for (var h = 0; h < hdrRows.length; h++) {
+        var ri = hdrRows[h];
+        var c = 0;
+        for (j = 0; j < rows[ri].cells.length; j++) {
+          while (occ[ri + ':' + c]) c++;
+          var cell = rows[ri].cells[j];
+          var cs = cell.colSpan || 1, rs = cell.rowSpan || 1;
+          var txt = (cell.textContent || '').replace(/\s+/g, ' ').trim();
+          for (var rr = 0; rr < rs; rr++) {
+            for (var cc = 0; cc < cs; cc++) {
+              occ[(ri + rr) + ':' + (c + cc)] = 1;
+              hdr[(ri + rr) + ':' + (c + cc)] = txt;
+            }
+          }
+          c += cs;
+          if (c > colCount) colCount = c;
+        }
+      }
+      if (colCount < 4) continue;
+      var labels = [];
+      for (j = 0; j < colCount; j++) {
+        var parts = [];
+        for (h = 0; h < hdrRows.length; h++) {
+          var v = hdr[hdrRows[h] + ':' + j];
+          if (v && parts.indexOf(v) < 0) parts.push(v);
+        }
+        labels[j] = parts.join(' / ');
+      }
+      tb.classList.add('rt');
+      for (h = 0; h < hdrRows.length; h++) rows[hdrRows[h]].classList.add('rt-head');
+      var body = {};
+      for (i = 0; i < rows.length; i++) {
+        if (hdrRows.indexOf(i) >= 0) continue;
+        var col = 0;
+        var groupRow = true;
+        for (j = 0; j < rows[i].cells.length; j++) {
+          if ((rows[i].cells[j].colSpan || 1) < colCount) { groupRow = false; break; }
+        }
+        if (groupRow) rows[i].classList.add('rt-group');
+        for (j = 0; j < rows[i].cells.length; j++) {
+          while (body[i + ':' + col]) col++;
+          var td = rows[i].cells[j];
+          var tcs = td.colSpan || 1, trs = td.rowSpan || 1;
+          var lab = labels[col] || '';
+          if (tcs > 1) {
+            var ps = [];
+            for (var k = 0; k < tcs; k++) if (labels[col + k]) ps.push(labels[col + k]);
+            lab = ps.join(' / ');
+          }
+          if (lab) td.setAttribute('data-label', lab);
+          if (j > 0) td.classList.add('rt-c');
+          else if (!groupRow) td.classList.add('rt-h');
+          for (var r2 = 0; r2 < trs; r2++) for (var c2 = 0; c2 < tcs; c2++) body[(i + r2) + ':' + (col + c2)] = 1;
+          col += tcs;
+        }
+      }
+    }
+  }
+
   function tablesCard(rec) {
     var c = el('div', 'card');
     c.appendChild(el('h2', null, 'Tables & Charts'));
@@ -672,6 +751,7 @@
       v2.items.forEach(function (it) {
         var bb = el('div', 'tbl');
         bb.innerHTML = '<div class="cv2x">' + it.html + '</div>';
+        stackWideTables(bb);
         c.appendChild(bb);
       });
       return c;
