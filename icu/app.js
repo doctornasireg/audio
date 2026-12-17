@@ -973,7 +973,6 @@
       }
     }
 
-    markChapter(num);
     var rec = C[num] || {};
     var pick = el('div', 'pick');
     var list = parts(rec, num);
@@ -998,7 +997,7 @@
     head.appendChild(el('h1', null, PART_TITLES[part]));
     app.appendChild(head);
 
-    markPart(num, part);
+    if (part === 'summary' || part === 'voice') markPart(num, part);
     if (part === 'summary') { summaryCards(num).forEach(function (x) { app.appendChild(x); }); return; }
     if (part === 'voice') app.appendChild(voiceCard(rec, num));
     else if (part === 'defs') app.appendChild(defsCard(rec));
@@ -1111,8 +1110,8 @@
     }
     c0.appendChild(el('h2', null, 'Code: ' + esc(userCode())));
     c0.appendChild(el('p', null, nums.length
-      ? nums.length + ' chapter' + (nums.length === 1 ? '' : 's') + ' opened. The record below is saved under this code.'
-      : 'Nothing recorded yet under this code. Open a chapter and it will show here.'));
+      ? nums.length + ' chapter' + (nums.length === 1 ? '' : 's') + ' with activity. The record below is saved under this code.'
+      : 'Nothing recorded yet under this code. Listening to a chapter\u2019s voice, opening its summary or answering its MCQs will show here.'));
     c0.appendChild(el('p', null, 'This code is tied to this device. To use it on another phone or tablet, ask Dr. Abdelnaser Elmasry to release it.'));
     app.appendChild(c0);
 
@@ -1122,8 +1121,8 @@
       var card = el('div', 'card');
       card.appendChild(el('h2', null, 'Chapter ' + n + (f ? ' · ' + esc(f.chapter.title) : '')));
       var pts = Object.keys(c.parts || {});
-      var line = pts.length ? pts.map(function (k) { return (PART_TITLES[k] || k).toLowerCase() + ' × ' + c.parts[k]; }).join(' · ') : 'opened, nothing opened inside yet';
-      card.appendChild(el('p', null, line));
+      var line = pts.length ? pts.map(function (k) { return (PART_TITLES[k] || k).toLowerCase() + ' × ' + c.parts[k]; }).join(' · ') : 'answered, nothing else opened yet';
+      if (pts.length || (c.mcq && c.mcq.total)) card.appendChild(el('p', null, line));
       if (c.mcq && c.mcq.total) card.appendChild(el('p', null, 'MCQs: ' + c.mcq.right + ' right of ' + c.mcq.total + (c.mcq.rounds > 1 ? ' over ' + c.mcq.rounds + ' rounds' : '')));
       card.appendChild(el('p', null, 'Last opened ' + String(c.last || c.first || '').slice(0, 10)));
       app.appendChild(card);
