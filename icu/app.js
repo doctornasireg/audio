@@ -566,6 +566,22 @@
   function tablesCard(rec) {
     var c = el('div', 'card');
     c.appendChild(el('h2', null, 'Tables & Charts'));
+    var v2 = rec.tables && window.CHARTS_V2 && window.CHARTS_V2[rec.tables];
+    if (v2) {
+      var sid = 'cv2s-' + rec.tables;
+      if (!document.getElementById(sid)) {
+        var stl = document.createElement('style');
+        stl.id = sid;
+        stl.textContent = v2.css;
+        document.head.appendChild(stl);
+      }
+      v2.items.forEach(function (it) {
+        var bb = el('div', 'tbl');
+        bb.innerHTML = '<div class="cv2x">' + it.html + '</div>';
+        c.appendChild(bb);
+      });
+      return c;
+    }
     var items = rec.tables && window[rec.tables];
     if (!items || !items.length) { c.appendChild(el('p', null, 'Not built yet.')); return c; }
     items.forEach(function (it) {
