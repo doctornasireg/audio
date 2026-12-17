@@ -151,3 +151,87 @@ window.CH1S_CASE = {
       ]}
   ]
 };
+
+
+/* Chapter 1 - the tables and figures on the chapter's pages, written out as text.
+   Figure 1-1: Admission criteria. Figure 1-2: Plan upon admission to ICU. */
+window.CH1S_TABLES = [
+  { t: "Figure 1-1: Admission criteria",
+    steps: [
+      { h: "Organ dysfunction",
+        items: [
+          "Brain: acute stroke with altered mental status; intracranial hemorrhage with potential for herniation; acute subarachnoid hemorrhage; meningitis; status epilepticus; severe traumatic brain injuries",
+          "Cardiovascular system: acute myocardial infarction; cardiogenic shock; congestive heart failure; hypertensive emergencies; cardiac arrest; cardiac tamponade; complex arrhythmia; heart block",
+          "Respiratory system: acute respiratory failure requiring ventilatory support; pulmonary embolism; massive hemoptysis",
+          "Gastro-intestinal system: life-threatening GIT bleeding; fulminant hepatic failure; chronic liver failure with grade III/IV encephalopathy; severe pancreatitis",
+          "Endocrine: diabetic ketoacidosis; thyroid storm or myxedema coma; severe hypercalcemia with altered mental status; hypo or hypernatremia with seizures, altered mental status; hypo or hyperkalemia with disrhythmias or muscle weakness; hypophosphatemia with muscle weakness",
+          "Sepsis: sepsis or septic shock requires hemodynamic or ventilatory support"
+        ] },
+      { h: "Trauma, injuries",
+        items: [
+          "Multisystem trauma",
+          "Severe traumatic brain injury (GCS < 8)",
+          "Cervical spinal cord injury",
+          "Severe pulmonary contusion",
+          "Facial or neck trauma with threatened airway",
+          "Pelvic fracture with retroperitoneal hematoma",
+          "Blunt cardiac trauma with hypotension",
+          "Severe burn (20% TBSA)",
+          "Solid organ injuries (grade III and IV)"
+        ] },
+      { h: "Trauma, problems",
+        items: [
+          "Respiratory failure requiring mechanical ventilation",
+          "Ongoing shock",
+          "Massive blood or fluid resuscitation",
+          "Base deficit > 5",
+          "Hypothermia",
+          "Seizures",
+          "Pregnancy"
+        ] },
+      { h: "Postoperative",
+        items: [
+          "Patients require hemodynamic support",
+          "Patients require postoperative ventilatory support",
+          "Patients need close monitoring"
+        ] }
+    ] },
+  { t: "Figure 1-2: Plan upon admission to ICU",
+    steps: [
+      { h: "Step 1: stabilization",
+        items: [
+          "Airway, intubated: check tube position, set initial ventilatory setting",
+          "Airway, non-intubated: check sign of airway obstruction, check indication for intubation",
+          "Breathing: auscultation, oxygen saturation, blood gases",
+          "Circulation: blood pressure, capillary refill time, ensure vascular access"
+        ] },
+      { h: "Step 2: systematic organ review",
+        items: [
+          "History, medical and surgical, with clinical examination",
+          "Laboratory investigation",
+          "Radiological investigation",
+          "Together they confirm the admitting diagnosis, give risk stratification by APACHE or SOFA score, and review the other systems affected"
+        ] },
+      { h: "Step 3: plan of care, the general plan",
+        items: [
+          "Feeding and fluid: what feed or diet is the patient receiving",
+          "Analgesia: is pain control adequate",
+          "Sedation: is sedation being minimized as possible",
+          "Thromboprophylaxis: is the patient receiving thromboprophylaxis",
+          "Head elevation: is the head of the bed elevated at least 30 degrees",
+          "Ulcer prophylaxis: does the patient require ulcer prophylaxis",
+          "Glycemic control: is the glycemic control adequate",
+          "Bowel care: any abdominal distension or paralytic ileus",
+          "Indwelling catheter: can we remove the central venous line or Foley catheter",
+          "De-escalate antibiotic: can the antibiotic be narrowed or stopped"
+        ] },
+      { h: "Step 3: plan of care, the specific plan",
+        items: [
+          "Define the reason for ICU admission",
+          "Define the goal for ICU care",
+          "Revise the plan daily",
+          "Communicate the plan with the family",
+          "Plan when to discharge the patient"
+        ] }
+    ] }
+];

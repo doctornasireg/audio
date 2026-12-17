@@ -196,3 +196,18 @@ ul.sl li { margin:4px 0; line-height:1.45; }
   font:inherit;font-size:1.1rem;letter-spacing:2px;text-transform:uppercase;background:#fff;color:var(--ink)}
 .codeinput:focus{outline:2px solid var(--ink-2);outline-offset:1px}
 .linkrow{display:flex;gap:10px;justify-content:center;margin:6px 0 10px;flex-wrap:wrap}
+
+/* ---------- tables & charts ---------- */
+.tbl{border-top:1px solid var(--line);padding-top:14px;margin-top:12px}
+.tbl:first-of-type{border-top:0;margin-top:4px;padding-top:0}
+.tbl h3{margin:0 0 8px;font-size:.98rem;color:#123b4f}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px}
+table.tt{border-collapse:collapse;width:100%;font-size:.86rem}
+table.tt th,table.tt td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top;line-height:1.45}
+table.tt th{background:#eef3f5;font-weight:700;font-size:.8rem}
+table.tt tr:last-child td{border-bottom:0}
+.figsteps{margin:6px 0 0;padding-left:20px;font-size:.9rem;line-height:1.6}
+.figsteps>li{margin:0 0 12px}
+.figh{font-weight:700;font-size:.92rem;margin-bottom:4px;color:#123b4f}
+.figlist{margin:2px 0 0;padding-left:18px;font-size:.87rem;line-height:1.55;color:#2b3a44}
+.figlist li{margin:4px 0}

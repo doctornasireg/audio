@@ -528,6 +528,49 @@
     return c;
   }
 
+  function tablesCard(rec) {
+    var c = el('div', 'card');
+    c.appendChild(el('h2', null, 'Tables & Charts'));
+    var items = rec.tables && window[rec.tables];
+    if (!items || !items.length) { c.appendChild(el('p', null, 'Not built yet.')); return c; }
+    items.forEach(function (it) {
+      var b = el('div', 'tbl');
+      b.appendChild(el('h3', null, esc(it.t)));
+      if (it.head && it.rows) {
+        var w = el('div', 'tw');
+        var t = el('table', 'tt');
+        var thead = el('thead');
+        var tr = el('tr');
+        it.head.forEach(function (h) { tr.appendChild(el('th', null, esc(h))); });
+        thead.appendChild(tr);
+        t.appendChild(thead);
+        var tb = el('tbody');
+        it.rows.forEach(function (r) {
+          var x = el('tr');
+          r.forEach(function (cell) { x.appendChild(el('td', null, esc(cell))); });
+          tb.appendChild(x);
+        });
+        t.appendChild(tb);
+        w.appendChild(t);
+        b.appendChild(w);
+      }
+      if (it.steps) {
+        var ol = el('ol', 'figsteps');
+        it.steps.forEach(function (st) {
+          var li = el('li');
+          li.appendChild(el('div', 'figh', esc(st.h)));
+          var ul = el('ul', 'figlist');
+          (st.items || []).forEach(function (x) { ul.appendChild(el('li', null, esc(x))); });
+          li.appendChild(ul);
+          ol.appendChild(li);
+        });
+        b.appendChild(ol);
+      }
+      c.appendChild(b);
+    });
+    return c;
+  }
+
   function mcqsCard(rec, num) {
     var c = el('div', 'card');
     c.appendChild(el('h2', null, 'MCQs'));
@@ -756,7 +799,8 @@
     defs: 'Definitions',
     recall: 'Recall questions',
     mcqs: 'MCQs',
-    case: 'Patient-decision case'
+    case: 'Patient-decision case',
+    tables: 'Tables & Charts'
   };
 
   function parts(rec, num) {
@@ -767,6 +811,7 @@
     if (rec.defs && window[rec.defs]) out.push(['defs', window[rec.defs].length + ' terms']);
     if (rec.mcqs && window[rec.mcqs]) out.push(['mcqs', window[rec.mcqs].length + ' questions']);
     if (rec.case && window[rec.case]) out.push(['case', 'Step by step']);
+    if (rec.tables && window[rec.tables]) out.push(['tables', window[rec.tables].length + ' tables and figures']);
     return out;
   }
 
@@ -831,6 +876,7 @@
     if (part === 'voice') app.appendChild(voiceCard(rec, num));
     else if (part === 'defs') app.appendChild(defsCard(rec));
     else if (part === 'recall') app.appendChild(recallCard(rec));
+    else if (part === 'tables') app.appendChild(tablesCard(rec));
     else if (part === 'mcqs') app.appendChild(mcqsCard(rec, num));
     else app.appendChild(caseCard(rec, num));
   }

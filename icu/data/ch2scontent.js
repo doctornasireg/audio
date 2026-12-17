@@ -179,3 +179,61 @@ window.CH2S_MCQS.push(
     a: 0,
     why: "A high central venous pressure above 12 mmHg is associated with impaired kidney and gut function, and it is unreliable as a predictor of fluid responsiveness." }
 );
+
+
+/* Chapter 2 - the tables and figures on the chapter's pages, written out as text.
+   Table 2-1: Organ specific perfusion pressure. Table 2-2: Mixed venous oxygen saturation
+   and adequacy of oxygen delivery. Figure 2-1: Hemodynamic determinants of tissue oxygenation. */
+window.CH2S_TABLES = [
+  { t: "Table 2-1: Organ specific perfusion pressure",
+    head: ["Organ", "Perfusion pressure"],
+    rows: [
+      ["Brain", "MAP - (CVP or ICP)"],
+      ["Heart", "DAP - CVP"],
+      ["Kidney", "MAP - (CVP or IAP)"],
+      ["GUT", "MAP - (CVP or IAP)"]
+    ] },
+  { t: "Table 2-2: Mixed venous oxygen saturation and adequacy of oxygen delivery",
+    head: ["SvO2", "Meaning"],
+    rows: [
+      ["> 80%", "Low oxygen extraction, low cell metabolism"],
+      ["65 - 80%", "Normal oxygen delivery"],
+      ["30 - 50%", "Critical oxygen delivery"],
+      ["< 25%", "Cell death"]
+    ] },
+  { t: "Figure 2-1: Hemodynamic determinants of tissue oxygenation",
+    steps: [
+      { h: "Tissue oxygenation",
+        items: [
+          "Oxygen delivery on one side, oxygen consumption on the other"
+        ] },
+      { h: "Macrocirculatory oxygen delivery, DO2",
+        items: [
+          "CaO2 multiplied by cardiac output",
+          "CaO2 from HB and SaO2",
+          "Cardiac output from heart rate and stroke volume",
+          "Stroke volume from preload, inotropy and afterload"
+        ] },
+      { h: "Perfusion pressure",
+        items: [
+          "Inflow pressure minus outflow pressure",
+          "The main determinant of organ perfusion"
+        ] },
+      { h: "Driving pressures in hemodynamic management",
+        items: [
+          "CVP reflects cardiac preload and the function of the right ventricle",
+          "Pulse pressure is systolic minus diastolic; a pulse pressure of 40 mmHg or more indicates an adequate stroke volume, and a pulse pressure below 25% of the systolic pressure indicates a low stroke volume",
+          "Diastolic pressure is a marker of arterial tone; a diastolic pressure below 50 mmHg indicates vasodilatation",
+          "Perfusion pressure is MAP minus CVP or intra-abdominal pressure, the main determinant of organ perfusion",
+          "Organ specific: brain MAP - (CVP or ICP), heart DAP - CVP, kidney and gut MAP - (CVP or IAP), whichever pressure is higher"
+        ] },
+      { h: "Markers of tissue oxygenation",
+        items: [
+          "SvO2, mixed venous oxygen saturation, is hemoglobin saturation in the pulmonary artery, represents the balance between oxygen delivery and oxygen consumption, and is normally 70 to 75%",
+          "ScvO2, central venous oxygen saturation, is hemoglobin saturation in the superior vena cava, drawn from a central catheter placed in the internal jugular or subclavian veins, and is used as a surrogate for SvO2",
+          "SvO2 bands: above 80% low extraction and low cell metabolism, 65 to 80% normal delivery, 30 to 50% critical delivery, below 25% cell death",
+          "PCO2 gap below 6 mmHg indicates inadequate cardiac output, and the gap did not change with anemia and hypoxemia",
+          "Lactate above 2 mmol/L marks anaerobic metabolism; a high lactate with a normal SvO2 and a normal PCO2 gap indicates aerobic causes of hyperlactatemia, with excessive production in sepsis and convulsion, and decreased clearance in liver failure"
+        ] }
+    ] }
+];
