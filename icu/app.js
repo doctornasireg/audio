@@ -206,6 +206,55 @@
     return b;
   }
 
+  function revList() {
+    app.innerHTML = '';
+    var head = el('div', 'head');
+    var back = el('button', 'back', 'Home');
+    back.type = 'button';
+    back.addEventListener('click', function () { location.hash = '#/'; });
+    head.appendChild(back);
+    head.appendChild(el('h1', null, 'Exam night revision'));
+    app.appendChild(head);
+    var list = el('div', 'list');
+    S.forEach(function (s) {
+      s.chapters.forEach(function (ch) {
+        if (!(window.REV && window.REV[ch.num])) return;
+        var b = el('button', 'row');
+        b.type = 'button';
+        b.appendChild(el('span', 'n', String(ch.num)));
+        var bd = el('div', 'body');
+        bd.appendChild(el('h3', null, esc(ch.title)));
+        b.appendChild(bd);
+        b.appendChild(el('span', 'chev', '\u203A'));
+        b.addEventListener('click', function () { location.hash = '#/rev/' + ch.num; });
+        list.appendChild(b);
+      });
+    });
+    if (!list.children.length) list.appendChild(el('p', 'note', 'Not built yet.'));
+    app.appendChild(list);
+  }
+
+  function revPage(num) {
+    app.innerHTML = '';
+    var head = el('div', 'head');
+    var back = el('button', 'back', 'Exam night revision');
+    back.type = 'button';
+    back.addEventListener('click', function () { location.hash = '#/rev'; });
+    head.appendChild(back);
+    app.appendChild(head);
+    var r = window.REV && window.REV[num];
+    if (!r) { app.appendChild(el('p', 'note', 'Not built yet.')); return; }
+    if (!document.getElementById('revcss')) {
+      var stl = document.createElement('style');
+      stl.id = 'revcss';
+      stl.textContent = window.REV_CSS || '';
+      document.head.appendChild(stl);
+    }
+    var d = el('div', 'revx');
+    d.innerHTML = r.html;
+    app.appendChild(d);
+  }
+
   function home() {
     app.innerHTML = '';
     app.appendChild(header(S.length + ' sections \u00B7 ' + total + ' chapters'));
@@ -214,6 +263,16 @@
     S.forEach(function (s) {
       pick.appendChild(pickCard(s.n, s.title, s.chapters.length + (s.chapters.length === 1 ? ' chapter' : ' chapters'), '#/s/' + s.n));
     });
+    var revb = el('button', 'scard');
+    revb.type = 'button';
+    revb.appendChild(el('span', 'n', '\u2605'));
+    var rbody = el('div', 'body');
+    rbody.appendChild(el('h3', null, 'Exam night revision'));
+    rbody.appendChild(el('span', 'sub', 'One page per chapter'));
+    revb.appendChild(rbody);
+    revb.appendChild(el('span', 'chev', '\u203A'));
+    revb.addEventListener('click', function () { location.hash = '#/rev'; });
+    pick.appendChild(revb);
     app.appendChild(pick);
     var row = el('div', 'linkrow');
     var me = el('button', 'back', 'My progress');
@@ -1162,6 +1221,9 @@
     var h = location.hash || '#/';
     if (h === '#/about') return about();
     if (h === '#/aboutme') return aboutme();
+    if (h === '#/rev') return revList();
+    var rm = h.match(/^#\/rev\/(\d+)$/);
+    if (rm) return revPage(Number(rm[1]));
     if (h === '#/me') return progressPage();
     if (h === '#/admin') { if (!isAdmin) return home(); return adminPanel(); }
     if (!userCode() && !codeSkipped()) return codeScreen();
