@@ -224,3 +224,33 @@ table.tt tr:last-child td{border-bottom:0}
 .figkeys .kh{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8a5a00;margin-bottom:5px}
 .figkeys .figlist{margin:0;padding-left:18px}
 .figkeys .figlist li{font-size:14px;line-height:1.45;margin:3px 0}
+
+/* Chapter screen: soft-relief part tiles. Tiles carry a tiny device-orientation offset
+   (--tx/--ty) so the depth moves with the phone; nothing else moves. */
+.pick.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pick.tiles .scard{flex-direction:column;align-items:flex-start;gap:0;min-height:138px;padding:13px 13px 12px;
+  background:linear-gradient(145deg,#ffffff,#f0ede4);border:0;border-radius:18px;
+  box-shadow:6px 6px 14px rgba(160,150,130,.30),-6px -6px 14px rgba(255,255,255,.95),inset 0 1px 0 rgba(255,255,255,.9);
+  transform:translate3d(calc(var(--tx,0px) * var(--d,1)),calc(var(--ty,0px) * var(--d,1)),0);
+  touch-action:pan-y;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.pick.tiles .scard:active{background:linear-gradient(145deg,#fbfaf6,#eeebe2);
+  box-shadow:inset 4px 4px 9px rgba(160,150,130,.38),inset -4px -4px 9px rgba(255,255,255,.95)}
+.pick.tiles .ticon{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  color:#2c4a63;margin-bottom:10px;background:linear-gradient(145deg,#eceade,#fbfaf6);
+  box-shadow:inset 2px 2px 4px rgba(160,150,130,.45),inset -2px -2px 4px rgba(255,255,255,.95)}
+.pick.tiles .ticon svg{width:19px;height:19px}
+.pick.tiles .scard .body{width:100%;flex:none}
+.pick.tiles .scard h3{font-size:.95rem;line-height:1.22}
+.pick.tiles .scard .sub{font-size:.78rem;margin-top:4px;line-height:1.35}
+.pick.tiles .chev{display:none}
+.pick.tiles .scard:nth-child(3n+2){--d:1.4}
+.pick.tiles .scard:nth-child(3n+3){--d:1.8}
+
+/* Press and hold a tile: a short preview, with a way to continue in. */
+.peekwrap{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;
+  background:rgba(18,33,43,.28);-webkit-backdrop-filter:blur(1px);backdrop-filter:blur(1px)}
+.peeksheet{width:100%;max-width:760px;margin:0 auto;background:#fbfaf6;border-radius:20px 20px 0 0;
+  padding:16px 16px 20px;box-shadow:0 -10px 30px rgba(18,33,43,.25)}
+.peekh{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:#8a6a3f;font-weight:800}
+.peekl{margin:9px 0 0;font-size:.9rem;line-height:1.5;color:#2b3d49}
+.peeka{display:flex;gap:10px;margin-top:15px}

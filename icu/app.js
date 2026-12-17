@@ -903,9 +903,15 @@
     return [mapCard, textCard];
   }
 
-  function menuBtn(label, sub, href, pages) {
+  function menuBtn(label, sub, href, pages, part) {
     var b = el('button', 'scard');
     b.type = 'button';
+    if (part) {
+      b.setAttribute('data-part', part);
+      var ic = el('div', 'ticon');
+      ic.innerHTML = PART_ICONS[part] || PART_ICONS.summary;
+      b.appendChild(ic);
+    }
     var body = el('div', 'body');
     var h = el('h3', null, esc(label));
     if (pages) h.appendChild(starEl(pages));
@@ -960,13 +966,14 @@
     app.appendChild(t);
 
     var rec = C[num] || {};
-    var pick = el('div', 'pick');
+    var pick = el('div', 'pick tiles');
     var list = parts(rec, num);
     list.forEach(function (p) {
-      pick.appendChild(menuBtn(PART_TITLES[p[0]], p[1], '#/c/' + num + '/' + p[0], rec.star ? mergedPages(rec, p[0]) : null));
+      pick.appendChild(menuBtn(PART_TITLES[p[0]], p[1], '#/c/' + num + '/' + p[0], rec.star ? mergedPages(rec, p[0]) : null, p[0]));
     });
     if (!list.length) pick.appendChild(el('p', 'note', 'Nothing is built for this chapter yet.'));
     app.appendChild(pick);
+    setupChapterTiles(pick, num, rec);
   }
 
   function partScreen(num, part) {
@@ -1211,6 +1218,175 @@
   }
 
 
+  var PART_ICONS = {
+    summary: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="2.6"/><circle cx="4.8" cy="5.6" r="1.8"/><circle cx="4.8" cy="18.4" r="1.8"/><circle cx="19.2" cy="12" r="1.8"/><path d="M6.4 6.6 9.7 10.4M6.4 17.4 9.7 13.6M14.6 12h2.8"/></svg>',
+    voice: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 12h1.6"/><path d="M7.4 7.6v8.8"/><path d="M11.6 4.6v14.8"/><path d="M15.8 8.4v7.2"/><path d="M20 10.8h1.2"/></svg>',
+    recall: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4.6" y="6.8" width="10.6" height="13" rx="2"/><path d="M8 4.6h9.2a2.2 2.2 0 0 1 2.2 2.2v10.4"/><path d="M10.2 11.4a1.6 1.6 0 1 1 2.2 1.5c-.5.2-.7.6-.7 1.1"/><path d="M11.7 16.6h.01"/></svg>',
+    defs: '<svg viewBox="0 0 24 24" fill="none"><text x="12" y="16.4" text-anchor="middle" font-family="Georgia,serif" font-size="12.5" fill="currentColor">Aa</text></svg>',
+    mcqs: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.4 6.6l1.7 1.7 3-3.2"/><path d="M12.4 7h7.2"/><path d="M4.4 13.1l1.7 1.7 3-3.2"/><path d="M12.4 13.5h7.2"/><path d="M4.4 19.6l1.7 1.7 3-3.2"/><path d="M12.4 20h7.2"/></svg>',
+    case: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.9" cy="3.4" r="1.1" fill="currentColor" stroke="none"/><circle cx="14.1" cy="3.4" r="1.1" fill="currentColor" stroke="none"/><path d="M5.9 4.2v5.4a4.1 4.1 0 0 0 8.2 0V4.2"/><path d="M10 13.6v1.5a4.1 4.1 0 0 0 8.2 0v-1.5"/><circle cx="18.1" cy="11.4" r="2.2"/></svg>',
+    tables: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.6" y="5" width="16.8" height="14" rx="2"/><path d="M3.6 10h16.8M9.6 10v9M15 10v9"/></svg>'
+  };
+
+  function firstLine(s, max) {
+    s = String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
+    max = max || 120;
+    return s.length > max ? s.slice(0, max - 1).replace(/[\s,.;:]+$/, '') + '\u2026' : s;
+  }
+
+  function partPreview(num, rec, part) {
+    var lines = [];
+    try {
+      if (part === 'summary') {
+        var sum = (window.SUMMARIES || {})[num];
+        var b = sum && sum.blocks && sum.blocks[0];
+        if (b) {
+          if (b.flow && b.flow.length) lines.push(firstLine(b.flow[0]));
+          else if (b.groups && b.groups.length) lines.push(firstLine(b.groups[0].t + ': ' + (b.groups[0].chips || []).join(', ')));
+          else if (b.callouts && b.callouts.length) lines.push(firstLine(b.callouts[0].t + ': ' + b.callouts[0].d));
+        }
+      } else if (part === 'voice') {
+        lines.push(rec.dur ? 'Recorded voice, ' + rec.dur : 'Recorded voice');
+      } else if (part === 'tables') {
+        var v2 = rec.tables && window.CHARTS_V2 && window.CHARTS_V2[rec.tables];
+        var arr = v2 ? v2.items : (rec.tables && window[rec.tables]);
+        if (arr && arr.length) {
+          lines.push(arr.length + ' tables and figures');
+          var m = v2 ? String(arr[0].html || '').match(/<h2[^>]*>([\s\S]*?)<\/h2>/) : null;
+          if (m) lines.push(firstLine(m[1].replace(/<[^>]+>/g, '')));
+        }
+      } else if (part === 'recall') {
+        var r = window[rec.recall] || [];
+        if (r.length) { lines.push(r.length + ' questions'); if (r[0].q) lines.push(firstLine(r[0].q)); }
+      } else if (part === 'defs') {
+        var d = window[rec.defs] || [];
+        if (d.length) {
+          lines.push(d.length + ' terms');
+          if (d[0].term) lines.push(firstLine(d[0].term, 80));
+          if (d[0].text) lines.push(firstLine(d[0].text));
+        }
+      } else if (part === 'mcqs') {
+        var q = window[rec.mcqs] || [];
+        if (q.length) { lines.push(q.length + ' questions'); if (q[0].q) lines.push(firstLine(q[0].q)); }
+      } else if (part === 'case') {
+        var cs = window[rec.case] || [];
+        if (cs.length) {
+          lines.push('Step by step');
+          var f = cs[0];
+          var t = typeof f === 'string' ? f : (f.q || f.t || f.title || f.step || f.text || '');
+          if (t) lines.push(firstLine(t));
+        }
+      }
+    } catch (err) {}
+    if (!lines.length) lines.push('Opens ' + (PART_TITLES[part] || 'this part'));
+    return lines.slice(0, 3);
+  }
+
+  function closePeek() {
+    var old = document.getElementById('peek');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+  }
+
+  function openPeek(num, rec, part) {
+    closePeek();
+    var wrap = el('div', 'peekwrap');
+    wrap.id = 'peek';
+    var sheet = el('div', 'peeksheet');
+    var body = partPreview(num, rec, part).map(function (l) {
+      return '<p class="peekl">' + esc(l) + '</p>';
+    }).join('');
+    sheet.innerHTML = '<div class="peekh">' + esc(PART_TITLES[part] || part) + '</div>' + body +
+      '<div class="peeka"><button class="btn small peekopen" type="button">Open</button>' +
+      '<button class="btn alt small peekclose" type="button">Close</button></div>';
+    wrap.appendChild(sheet);
+    document.body.appendChild(wrap);
+    sheet.querySelector('.peekopen').addEventListener('click', function () {
+      closePeek();
+      location.hash = '#/c/' + num + '/' + part;
+    });
+    sheet.querySelector('.peekclose').addEventListener('click', closePeek);
+    wrap.addEventListener('click', function (e) { if (e.target === wrap) closePeek(); });
+    document.addEventListener('keydown', escClose);
+    function escClose(e) { if (e.key === 'Escape') { closePeek(); document.removeEventListener('keydown', escClose); } }
+  }
+
+  // Tilt: the whole chapter grid shifts a few pixels with the phone's orientation.
+  // Armed by the first tap anywhere, because iOS only grants motion access on a gesture.
+  var tiltArmed = false, tiltOn = false;
+  function setupTilt() {
+    if (tiltArmed) return;
+    tiltArmed = true;
+    if (!('DeviceOrientationEvent' in window)) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var root = document.documentElement;
+    var cur = { x: 0, y: 0 }, target = { x: 0, y: 0 }, running = false;
+    function frame() {
+      cur.x += (target.x - cur.x) * 0.2;
+      cur.y += (target.y - cur.y) * 0.2;
+      root.style.setProperty('--tx', Math.round(cur.x) + 'px');
+      root.style.setProperty('--ty', Math.round(cur.y) + 'px');
+      if (Math.abs(target.x - cur.x) < 0.06 && Math.abs(target.y - cur.y) < 0.06) { running = false; return; }
+      requestAnimationFrame(frame);
+    }
+    function onOrient(e) {
+      if (e.beta == null || e.gamma == null) return;
+      target.x = Math.max(-4, Math.min(4, (e.gamma / 45) * 4));
+      target.y = Math.max(-4, Math.min(4, ((e.beta - 45) / 45) * 4));
+      if (!running) { running = true; requestAnimationFrame(frame); }
+    }
+    function start() {
+      if (tiltOn) return;
+      tiltOn = true;
+      window.addEventListener('deviceorientation', onOrient, true);
+    }
+    if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+      var ask = function () {
+        document.removeEventListener('pointerdown', ask, true);
+        document.removeEventListener('touchend', ask, true);
+        try {
+          var r = DeviceOrientationEvent.requestPermission();
+          if (r && typeof r.then === 'function') r.then(function (a) { if (a === 'granted') start(); }).catch(function () {});
+        } catch (err) {}
+      };
+      document.addEventListener('pointerdown', ask, true);
+      document.addEventListener('touchend', ask, true);
+    } else {
+      start();
+    }
+  }
+
+  function setupChapterTiles(pick, num, rec) {
+    var timer = null, sx = 0, sy = 0, fired = false, cur = null;
+    function clear() { if (timer) { clearTimeout(timer); timer = null; } cur = null; }
+    pick.addEventListener('pointerdown', function (e) {
+      if (e.button != null && e.button !== 0) return;
+      var b = e.target.closest ? e.target.closest('.scard') : null;
+      if (!b) return;
+      var part = b.getAttribute('data-part');
+      if (!part) return;
+      fired = false;
+      cur = part; sx = e.clientX; sy = e.clientY;
+      timer = setTimeout(function () {
+        timer = null;
+        if (!cur) return;
+        fired = true;
+        try { if (navigator.vibrate) navigator.vibrate(8); } catch (err) {}
+        openPeek(num, rec, cur);
+      }, 450);
+    });
+    pick.addEventListener('pointermove', function (e) {
+      if (!cur) return;
+      if (Math.abs(e.clientX - sx) > 10 || Math.abs(e.clientY - sy) > 10) clear();
+    });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) {
+      pick.addEventListener(ev, function () { clear(); });
+    });
+    window.addEventListener('scroll', clear, { passive: true });
+    pick.addEventListener('click', function (e) {
+      if (fired) { e.preventDefault(); e.stopPropagation(); fired = false; }
+    }, true);
+  }
+
   function route() {
     var h = location.hash || '#/';
     if (h === '#/about') return about();
@@ -1233,6 +1409,7 @@
 
   window.addEventListener('hashchange', route);
   route();
+  setupTilt();
   verifyOnOpen();
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
