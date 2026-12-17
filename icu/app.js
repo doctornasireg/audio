@@ -705,7 +705,7 @@
         }
         labels[j] = parts.join(' / ');
       }
-      tb.classList.add('rt');
+      tb.setAttribute('data-rt', '1');
       for (h = 0; h < hdrRows.length; h++) rows[hdrRows[h]].classList.add('rt-head');
       var body = {};
       for (i = 0; i < rows.length; i++) {
@@ -736,6 +736,28 @@
     }
   }
 
+  /* A table only becomes blocks when it genuinely cannot fit: a matrix that is a
+     few pixels too wide stays a grid and scrolls inside its card instead. */
+  function applyStack(root) {
+    var narrow = window.matchMedia && window.matchMedia('(max-width:560px)').matches;
+    var list = root.querySelectorAll('table[data-rt]');
+    var i;
+    for (i = 0; i < list.length; i++) list[i].classList.remove('rt');
+    if (!narrow) return;
+    for (i = 0; i < list.length; i++) {
+      var t = list[i];
+      if (t.clientWidth && t.scrollWidth > t.clientWidth * 1.25) t.classList.add('rt');
+    }
+  }
+
+  if (!window.__cv2rt) {
+    window.__cv2rt = 1;
+    window.addEventListener('resize', function () {
+      var nodes = document.querySelectorAll('.cv2x');
+      for (var i = 0; i < nodes.length; i++) applyStack(nodes[i]);
+    });
+  }
+
   function tablesCard(rec) {
     var c = el('div', 'card');
     c.appendChild(el('h2', null, 'Tables & Charts'));
@@ -753,6 +775,7 @@
         bb.innerHTML = '<div class="cv2x">' + it.html + '</div>';
         stackWideTables(bb);
         c.appendChild(bb);
+        (function (node) { requestAnimationFrame(function () { applyStack(node); }); })(c);
       });
       return c;
     }
