@@ -331,6 +331,7 @@ table.tt tr:last-child td{border-bottom:0}
   .cv2x .card{overflow-x:auto;-webkit-overflow-scrolling:touch}
   .cv2x table{font-size:10px}
   .cv2x th,.cv2x td{padding:4px 4px;white-space:normal}
+  .cv2x table.rt-tight th,.cv2x table.rt-tight td{padding:3px 2px;letter-spacing:-0.01em}
 
   /* wide tables read as stacked blocks on a phone: name first, then label and value */
   .cv2x table.rt{display:block;width:100%;font-size:11px;border-collapse:separate;border-spacing:0}

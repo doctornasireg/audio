@@ -742,11 +742,16 @@
     var narrow = window.matchMedia && window.matchMedia('(max-width:560px)').matches;
     var list = root.querySelectorAll('table[data-rt]');
     var i;
-    for (i = 0; i < list.length; i++) list[i].classList.remove('rt');
+    for (i = 0; i < list.length; i++) list[i].classList.remove('rt'), list[i].classList.remove('rt-tight');
     if (!narrow) return;
     for (i = 0; i < list.length; i++) {
       var t = list[i];
-      if (t.clientWidth && t.scrollWidth > t.clientWidth * 1.25) t.classList.add('rt');
+      var box = t.closest('.cv2x') || t.parentElement;
+      var avail = box ? box.clientWidth : 0;
+      if (!avail || !t.scrollWidth) continue;
+      var ratio = t.scrollWidth / avail;
+      if (ratio > 1.25) t.classList.add('rt');
+      else if (ratio > 1.02) t.classList.add('rt-tight');
     }
   }
 
@@ -775,7 +780,7 @@
         bb.innerHTML = '<div class="cv2x">' + it.html + '</div>';
         stackWideTables(bb);
         c.appendChild(bb);
-        (function (node) { requestAnimationFrame(function () { applyStack(node); }); })(c);
+        (function (node) { requestAnimationFrame(function () { applyStack(node); }); setTimeout(function () { applyStack(node); }, 400); })(c);
       });
       return c;
     }
