@@ -222,12 +222,8 @@
     var ab = el('button', 'back', 'About \u00B7 Contact');
     ab.type = 'button';
     ab.addEventListener('click', function () { location.hash = '#/about'; });
-    var am = el('button', 'back', 'About me');
-    am.type = 'button';
-    am.addEventListener('click', function () { location.hash = '#/aboutme'; });
     row.appendChild(me);
     row.appendChild(ab);
-    row.appendChild(am);
     app.appendChild(row);
   }
 
