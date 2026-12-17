@@ -959,20 +959,6 @@
     t.appendChild(el('p', null, esc(f.section.title) + ' \u00B7 Chapter ' + num));
     app.appendChild(t);
 
-    var relNum = window.CH_RELATED && window.CH_RELATED[num];
-    if (relNum) {
-      var rf = findChapter(relNum);
-      if (rf) {
-        var rl = el('p', 'note');
-        rl.appendChild(document.createTextNode('Related chapter: '));
-        var ra = document.createElement('a');
-        ra.href = '#/c/' + relNum;
-        ra.textContent = rf.chapter.title + ' (chapter ' + relNum + ')';
-        rl.appendChild(ra);
-        app.appendChild(rl);
-      }
-    }
-
     var rec = C[num] || {};
     var pick = el('div', 'pick');
     var list = parts(rec, num);

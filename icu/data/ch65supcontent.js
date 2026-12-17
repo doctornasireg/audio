@@ -147,4 +147,3 @@ window.CH65SUP_CASE = {
 
 /* Chapters that point to the stress ulcer prophylaxis chapter. Display only: it adds a line on
    the chapter page and changes no printed sentence or number in any chapter. */
-window.CH_RELATED = { 20: 65, 45: 65, 52: 65, 59: 65 };
