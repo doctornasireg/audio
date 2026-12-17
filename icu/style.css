@@ -181,8 +181,8 @@ ul.sl li { margin:4px 0; line-height:1.45; }
 }
 
 /* ---------- author credit ---------- */
-.byline{position:fixed;left:12px;bottom:9px;font-size:11px;line-height:1;color:var(--muted);opacity:.5;
-  letter-spacing:.2px;pointer-events:none;z-index:5;direction:ltr}
+.byline{position:static;display:block;max-width:760px;margin:0 auto;padding:22px 16px 30px;
+  font-size:11px;line-height:1.4;color:var(--muted);opacity:.5;letter-spacing:.2px;direction:ltr}
 .author{margin:0 0 16px;padding:16px 18px;border:1px solid var(--line);border-radius:16px;
   background:linear-gradient(180deg,#ffffff,#fbf9f3)}
 .author .kicker{display:block;font-size:.68rem;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted)}
