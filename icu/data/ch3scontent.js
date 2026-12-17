@@ -191,12 +191,15 @@ window.CH3S_TABLES = [
         ] }
     ] },
   { t: "Figure 3-3: Clinical approach for shock diagnosis",
-    head: ["Type", "Neck vein", "CVP", "Lung water", "Auscultation", "Other"],
-    rows: [
-      ["Obstructive", "Distended", "High", "Dry lung", "Normal lung exam", "Wells score, venous duplex, D-dimer"],
-      ["Cardiogenic", "Distended", "High", "Wet lung", "Crepitation", "History of cardiac disease, ECG, troponin"],
-      ["Hypovolemic", "Collapsed", "Low", "Dry lung", "Normal lung exam", "History of trauma, vomiting, diarrhea, FAST exam"],
-      ["Distributive", "Normal", "Variable", "Variable", "Normal unless pneumonia is present", "Signs of infection, high CRP and PCT"]
+    steps: [
+      { h: "Obstructive shock",
+        items: ["Distended neck vein", "High CVP", "Dry lung", "Normal lung exam", "Wells score, venous duplex, D-dimer"] },
+      { h: "Cardiogenic shock",
+        items: ["Distended neck vein", "High CVP", "Wet lung", "Crepitation on auscultation", "History of cardiac disease, ECG, troponin"] },
+      { h: "Hypovolemic shock",
+        items: ["Collapsed neck vein", "Low CVP", "Dry lung", "Normal lung exam", "History of trauma, vomiting or diarrhea, FAST exam"] },
+      { h: "Distributive shock",
+        items: ["Normal neck vein", "CVP variable", "Lung water variable", "Normal lung exam unless pneumonia is present", "Signs of infection, high CRP and PCT"] }
     ] },
   { t: "Figure 3-4: Ultrasound-guided approach for shock diagnosis",
     steps: [
