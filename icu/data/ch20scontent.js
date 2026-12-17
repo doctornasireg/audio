@@ -25,7 +25,14 @@ window.CH20S_DEFS = [
   { term: "Vasoactive drugs for varices", page: "p183",
     text: "Terlipressin 2 mg every 4 hours. Somatostatin 250 microgram bolus followed by 250-500 microgram/hr. Octreotide 50 microgram bolus followed by 50 microgram/hr. These drugs are generally given for 5 days" },
   { term: "Antibiotics in variceal bleeding", page: "p183",
-    text: "Intravenous ceftriaxone should be given for all patients with variceal bleeding. In suspected resistance, antibiotics should be based on local antimicrobial sensitivity" }
+    text: "Intravenous ceftriaxone should be given for all patients with variceal bleeding. In suspected resistance, antibiotics should be based on local antimicrobial sensitivity" },
+
+  { term: "Hemoglobin target", page: "p188",
+    text: "Target hemoglobin usually around 7-8 g/dl for otherwise healthy individuals without active bleeding. A target hemoglobin concentration of about 8 g/dl would be appropriate in patients older than 65 years or those with cardiovascular disease" },
+  { term: "INR before endoscopy", page: "p188",
+    text: "INR should be corrected below 2.5 before endoscopy" },
+  { term: "Platelet transfusion in upper GI bleeding", page: "p188",
+    text: "Platelets transfusion should not be used in patients taking antiplatelets in patients presented with upper GI bleeding. No platelets threshold for transfusion in patients with liver cirrhosis presented with thrombocytopenia" },
 ];
 
 window.CH20S_RECALL = [
@@ -64,7 +71,11 @@ window.CH20S_RECALL = [
   { q: "What happens after successful variceal hemostasis without re-bleeding, and what if it fails?",
     a: "Stop the vasoactive drugs after 5 days and start a non-selective beta blocker. If hemostasis fails, or succeeds with re-bleeding, rescue TIPS should be done." },
   { q: "When can aspirin be restarted after a bleed?",
-    a: "For secondary prophylaxis, aspirin could be reintroduced 3 days after control of bleeding." }
+    a: "For secondary prophylaxis, aspirin could be reintroduced 3 days after control of bleeding." },
+
+  { q: "What hemoglobin is targeted, and when is it raised?", a: "A target hemoglobin usually around 7 to 8 g/dl for otherwise healthy individuals without active bleeding. A target of about 8 g/dl is appropriate in patients older than 65 years or those with cardiovascular disease." },
+  { q: "What INR is needed before endoscopy?", a: "INR should be corrected below 2.5 before endoscopy." },
+  { q: "When are platelets given in upper GI bleeding, and when are they not?", a: "Platelets transfusion should not be used in patients taking antiplatelets who present with upper GI bleeding, and there is no platelets threshold for transfusion in patients with liver cirrhosis who present with thrombocytopenia." },
 ];
 
 window.CH20S_MCQS = [
@@ -137,6 +148,12 @@ window.CH20S_MCQS = [
   { q: "Which statement separates prophylaxis from the treatment of active upper GI bleeding?",
     o: ["Prophylaxis is IV ranitidine 50 mg every 8 hours, while active upper GI bleeding is treated with a proton pump inhibitor, and there is no role for an H2 blocker in a bleeding ulcer", "Prophylaxis is a pump inhibitor infusion, while active bleeding is treated with ranitidine", "Both are treated with ranitidine", "Neither is treated with any acid suppression"], a: 0,
     why: "Prophylaxis has its own protocol, where the drug is ranitidine; in a bleeding ulcer there is no role for an H2 blocker, somatostatin or octreotide." },
+
+  { q: "What hemoglobin target applies to an otherwise healthy patient without active bleeding?", o: ["7-8 g/dl","8-10 g/dl","10-12 g/dl","Above 12 g/dl"], a: 0, why: "Target hemoglobin usually around 7-8 g/dl for otherwise healthy individuals without active bleeding." },
+  { q: "Which patient gets a target hemoglobin of about 8 g/dl?", o: ["Every patient with a bleed","Patients older than 65 years or with cardiovascular disease","Patients with cirrhosis only","Patients on aspirin only"], a: 1, why: "A target hemoglobin concentration of about 8 g/dl would be appropriate in patients older than 65 years or those with cardiovascular disease." },
+  { q: "What INR is corrected before endoscopy?", o: ["Below 1.5","Below 2.0","Below 2.5","Below 3.0"], a: 2, why: "INR should be corrected below 2.5 before endoscopy." },
+  { q: "Which patient should not receive platelets?", o: ["A patient on antiplatelets presenting with upper GI bleeding","A patient with cirrhosis and thrombocytopenia","A patient with active variceal bleeding","A patient with a platelet count below 50"], a: 0, why: "Platelets transfusion should not be used in patients taking antiplatelets in patients presented with upper GI bleeding." },
+  { q: "What platelet threshold applies to a cirrhotic patient with thrombocytopenia?", o: ["Below 50","Below 20","Below 10","No threshold"], a: 3, why: "No platelets threshold for transfusion in patients with liver cirrhosis presented with thrombocytopenia." },
 ];
 
 window.CH20S_CASE = {
