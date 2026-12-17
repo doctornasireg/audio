@@ -1,6 +1,7 @@
 /* ICU for Study book spine, read from the chapter's own table of contents (front matter pages 6 to 9).
-   16 sections, 63 chapters, chapter numbers and start pages exactly as the chapter prints them,
-   plus section 17, added by his ruling: the six topics this edition does not print, kept as they are and starred as old only.
+   16 sections, 63 chapters, chapter numbers and start pages exactly as the chapter prints them.
+   Chapter 65, Stress ulcer prophylaxis, sits in the GI section beside chapter 20 by his ruling;
+   the separate Additional material section is gone now that it is empty.
    This is the spine the app runs on: window.SPINE_V3_ON at the foot of this file is true, and
    app.js reads these sections instead of window.SECTIONS. Chapter titles, numbers and start pages
    on screen come from here; the written content for each chapter still comes from window.CONTENT.
@@ -40,6 +41,7 @@ window.SPINE_V3 = {
     { num: 18, id: "acute-liver-failure", title: "Acute liver failure", page: 162 },
     { num: 19, id: "chronic-liver-decompensation", title: "Chronic liver decompensation management", page: 170 },
     { num: 20, id: "gi-hemorrhage", title: "Gastro-intestinal hemorrhage protocol", page: 182 },
+    { num: 65, id: "stress-ulcer-prophylaxis", title: "Stress ulcer prophylaxis", page: null, oldOnly: true },
     { num: 21, id: "pancreatitis", title: "Acute pancreatitis", page: 186 },
   ] },
   { n: 6, title: "Infection in critically ill patients", page: 193, chapters: [
@@ -105,9 +107,6 @@ window.SPINE_V3 = {
   ] },
   { n: 16, title: "Critical care ultrasound", page: 547, chapters: [
     { num: 63, id: "ultrasound", title: "Critical care ultrasound", page: 548 },
-  ] },
-  { n: 17, title: "Additional material", page: null, chapters: [
-    { num: 65, id: "stress-ulcer-prophylaxis", title: "Stress ulcer prophylaxis", page: null, oldOnly: true },
   ] },
   ]
 };
