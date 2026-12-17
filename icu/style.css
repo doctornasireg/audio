@@ -211,3 +211,11 @@ table.tt tr:last-child td{border-bottom:0}
 .figh{font-weight:700;font-size:.92rem;margin-bottom:4px;color:#123b4f}
 .figlist{margin:2px 0 0;padding-left:18px;font-size:.87rem;line-height:1.55;color:#2b3a44}
 .figlist li{margin:4px 0}
+
+/* ---------- about me / contact ---------- */
+.cbtn{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px;
+  padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;
+  text-decoration:none;color:var(--ink);font-size:.94rem;line-height:1.3}
+.cbtn:active{background:#f4f7f8}
+.cbtn .clabel{font-weight:700;color:#123b4f;font-size:.9rem}
+.cbtn .cval{color:#2b3a44;font-size:.9rem;text-align:right;word-break:break-all;direction:ltr}

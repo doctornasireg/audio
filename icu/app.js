@@ -222,8 +222,12 @@
     var ab = el('button', 'back', 'About \u00B7 Contact');
     ab.type = 'button';
     ab.addEventListener('click', function () { location.hash = '#/about'; });
+    var am = el('button', 'back', 'About me');
+    am.type = 'button';
+    am.addEventListener('click', function () { location.hash = '#/aboutme'; });
     row.appendChild(me);
     row.appendChild(ab);
+    row.appendChild(am);
     app.appendChild(row);
   }
 
@@ -233,6 +237,33 @@
     a.appendChild(el('span', 'name', 'Dr. Abdelnaser Elmasry'));
     a.appendChild(el('span', 'role', 'Critical care \u00B7 for study'));
     return a;
+  }
+
+  function aboutme() {
+    app.innerHTML = '';
+    var head = el('div', 'head');
+    var back = el('button', 'back', 'Home');
+    back.type = 'button';
+    back.addEventListener('click', function () { location.hash = '#/'; });
+    head.appendChild(back);
+    head.appendChild(el('h1', null, 'About me'));
+    app.appendChild(head);
+    app.appendChild(authorBlock());
+
+    var c = el('div', 'card aboutcard');
+    c.appendChild(el('h2', null, 'Contact'));
+    var mail = el('a', 'cbtn', '<span class="clabel">Email</span><span class="cval">abdulnasir_ali@yahoo.com</span>');
+    mail.href = 'mailto:abdulnasir_ali@yahoo.com';
+    c.appendChild(mail);
+    var wa = el('a', 'cbtn', '<span class="clabel">WhatsApp</span><span class="cval">+20 122 660 5742</span>');
+    wa.href = 'https://wa.me/201226605742';
+    wa.target = '_blank';
+    wa.rel = 'noopener';
+    c.appendChild(wa);
+    app.appendChild(c);
+
+    var foot = el('p', 'note', 'Designed by Dr. Abdelnaser Elmasry');
+    app.appendChild(foot);
   }
 
   function about() {
@@ -260,6 +291,14 @@
     var c3 = el('div', 'card aboutcard');
     c3.appendChild(el('h2', null, 'Contact'));
     c3.appendChild(el('p', null, 'For anything about this material, contact Dr. Abdelnaser Elmasry.'));
+    var mail2 = el('a', 'cbtn', '<span class="clabel">Email</span><span class="cval">abdulnasir_ali@yahoo.com</span>');
+    mail2.href = 'mailto:abdulnasir_ali@yahoo.com';
+    c3.appendChild(mail2);
+    var wa2 = el('a', 'cbtn', '<span class="clabel">WhatsApp</span><span class="cval">+20 122 660 5742</span>');
+    wa2.href = 'https://wa.me/201226605742';
+    wa2.target = '_blank';
+    wa2.rel = 'noopener';
+    c3.appendChild(wa2);
     app.appendChild(c3);
 
     var foot = el('p', 'note', 'Designed by Dr. Abdelnaser Elmasry');
@@ -1102,6 +1141,7 @@
   function route() {
     var h = location.hash || '#/';
     if (h === '#/about') return about();
+    if (h === '#/aboutme') return aboutme();
     if (h === '#/me') return progressPage();
     if (h === '#/admin') { if (!isAdmin) return home(); return adminPanel(); }
     if (!userCode() && !codeSkipped()) return codeScreen();
