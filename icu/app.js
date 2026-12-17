@@ -757,10 +757,15 @@
 
   if (!window.__cv2rt) {
     window.__cv2rt = 1;
-    window.addEventListener('resize', function () {
-      var nodes = document.querySelectorAll('.cv2x');
-      for (var i = 0; i < nodes.length; i++) applyStack(nodes[i]);
-    });
+    var cv2t = null;
+    var cv2kick = function () {
+      clearTimeout(cv2t);
+      cv2t = setTimeout(function () { applyStack(document); }, 60);
+    };
+    window.addEventListener('resize', cv2kick);
+    window.addEventListener('hashchange', cv2kick);
+    try { new MutationObserver(cv2kick).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
+    cv2kick();
   }
 
   function tablesCard(rec) {
@@ -780,7 +785,6 @@
         bb.innerHTML = '<div class="cv2x">' + it.html + '</div>';
         stackWideTables(bb);
         c.appendChild(bb);
-        (function (node) { requestAnimationFrame(function () { applyStack(node); }); setTimeout(function () { applyStack(node); }, 400); })(c);
       });
       return c;
     }
