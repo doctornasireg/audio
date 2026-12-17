@@ -1,7 +1,9 @@
-/* Bronchopleural fistula, built from the printed pages 141 and 143.
-   The printed page that carries the definition of the fistula did not arrive, so this chapter
-   carries only what those two pages print: the indication for ventilation, the settings,
-   the figure, and the two rules printed beside it. */
+/* Bronchopleural fistula, built from the leaves the app holds: the indication for ventilation,
+   the settings, the figure and the two rules printed beside it.
+   The page that carries the definition of the fistula is not in the scan and its number is
+   unidentified (printed 140 and 141 turned out to be the section 3 reference list), so this
+   chapter deliberately has no Definitions part. If that page ever arrives, it is one small
+   update for this chapter alone. */
 
 window.CH71BP_RECALL = [
   { q: "Is a bronchopleural fistula by itself an indication for mechanical ventilation?",
