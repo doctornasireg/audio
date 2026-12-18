@@ -242,7 +242,16 @@
     head.appendChild(back);
     head.appendChild(el('h1', null, 'Exam night revision'));
     app.appendChild(head);
+    var revHost = el('div', 'list');
+    var revBox = searchField('Search the whole book - a word, a drug, a number', revHost, []);
+    app.appendChild(revBox);
+    app.appendChild(revHost);
     var list = el('div', 'list');
+    revBox.searchInput.addEventListener('input', function () {
+      var hide = revBox.searchInput.value.trim().length >= 2;
+      list.style.display = hide ? 'none' : '';
+      runRow.style.display = hide ? 'none' : '';
+    });
     S.forEach(function (s) {
       s.chapters.forEach(function (ch) {
         if (!(window.REV && window.REV[ch.num])) return;
@@ -259,6 +268,12 @@
     });
     if (!list.children.length) list.appendChild(el('p', 'note', 'Not built yet.'));
     app.appendChild(list);
+    var runRow = el('div', 'linkrow');
+    var runB = el('button', 'back', 'Run-through, chapter by chapter');
+    runB.type = 'button';
+    runB.addEventListener('click', function () { location.hash = '#/night'; });
+    runRow.appendChild(runB);
+    app.appendChild(runRow);
   }
 
   function revPage(num) {
@@ -306,7 +321,7 @@
     rbody.appendChild(el('h3', null, 'Exam night revision'));
     rbody.appendChild(el('span', 'sub', 'Pick chapters and run them one by one'));
     revb.appendChild(rbody);
-    revb.addEventListener('click', function () { location.hash = '#/night'; });
+    revb.addEventListener('click', function () { location.hash = '#/rev'; });
     pick.appendChild(revb);
     app.appendChild(pick);
     var row = el('div', 'linkrow');
