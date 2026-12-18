@@ -13,7 +13,7 @@ export const H = 720;
 export const FPS = 30;
 const AR = 'Cairo, "Segoe UI", system-ui, sans-serif';
 
-const FRAME = { x: 200, y: 88, w: 880, h: 495, r: 26 };
+const FRAME = { x: 200, y: 62, w: 880, h: 458, r: 26 };
 
 const PALETTES = {
   gold: ['#fff6d5', '#f8dc8a', '#d9a521', '#7a5209'],
@@ -233,35 +233,42 @@ function wrap(ctx, text, maxW) {
 
 function drawLine(ctx, text, alpha, t, pal) {
   if (!text || alpha <= 0.002) return;
-  let size = 56;
+  const top = FRAME.y + FRAME.h + 20;
+  const bottom = H - 26;
+  const avail = bottom - top;
+  let size = 60;
+  let lines = [];
+  let lh = 0;
   ctx.save();
   ctx.direction = 'rtl';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  let lines;
   for (;;) {
     ctx.font = `900 ${size}px ${AR}`;
-    lines = wrap(ctx, text, FRAME.w - 60);
-    if (lines.length <= 2 || size <= 34) break;
-    size -= 4;
+    lines = wrap(ctx, text, FRAME.w - 40);
+    lh = size * 1.3;
+    const total = lines.length * lh;
+    if (total <= avail && lines.length <= 3) break;
+    if (size <= 26) break;
+    size -= 2;
   }
-  const lh = size * 1.35;
-  const baseY = FRAME.y + FRAME.h + 66;
+  const total = lines.length * lh;
+  const firstY = top + Math.max(0, (avail - total) / 2) + lh / 2;
   const pulse = 0.8 + 0.2 * Math.sin(t * 2.2);
-  const grad = ctx.createLinearGradient(0, baseY - size, 0, baseY + size);
+  const grad = ctx.createLinearGradient(0, top, 0, bottom);
   grad.addColorStop(0, pal[0]);
   grad.addColorStop(0.5, pal[1]);
   grad.addColorStop(1, pal[2]);
   ctx.globalAlpha = alpha;
   ctx.shadowColor = pal[2];
-  ctx.shadowBlur = 26 * pulse;
+  ctx.shadowBlur = 22 * pulse;
   ctx.fillStyle = grad;
-  lines.forEach((l, i) => ctx.fillText(l, W / 2, baseY + i * lh));
+  lines.forEach((l, i) => ctx.fillText(l, W / 2, firstY + i * lh));
   ctx.shadowBlur = 0;
-  ctx.globalAlpha = alpha * 0.55;
-  ctx.lineWidth = 1.2;
+  ctx.globalAlpha = alpha * 0.5;
+  ctx.lineWidth = 1.1;
   ctx.strokeStyle = pal[0];
-  lines.forEach((l, i) => ctx.strokeText(l, W / 2, baseY + i * lh));
+  lines.forEach((l, i) => ctx.strokeText(l, W / 2, firstY + i * lh));
   ctx.restore();
 }
 
