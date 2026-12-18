@@ -62,7 +62,7 @@ window.SUMMARIES[71] = {
       { t: "Tidal volume", l: ["4 to 8 mL/kg ideal body weight"] },
       { t: "Time and PEEP", l: ["Inspiratory time 0.5 to 0.8 seconds, depending on the leak", "PEEP as low as possible, depending on oxygenation"] },
       { t: "Oxygen against pressure", l: ["A high FiO2 is more desirable than a high pressure", "Permissive hypoxemia accepted", "PaO2 above 50 mmHg"] },
-      { t: "the figure", l: ["Exhaled tidal volume above 75% of the inhaled volume", "Titrate FiO2 for saturation 88% to 95%, then follow the pH", "Below 75%: volume, rate, PEEP, time, pressure, mode"] }
+      { t: "The ventilation figure: the air leak decides", l: ["Exhaled tidal volume above 75% of the inhaled volume", "Titrate FiO2 for saturation 88% to 95%, then follow the pH", "Below 75%: volume, rate, PEEP, time, pressure, mode"] }
     ]
   },
   blocks: [
@@ -78,9 +78,9 @@ window.SUMMARIES[71] = {
         { t: "Volume and time", chips: ["Tidal volume 4 to 8 mL/kg ideal body weight", "Inspiratory time 0.5 to 0.8 seconds, depending on the air leak"] },
         { t: "PEEP and oxygen", chips: ["PEEP as low as possible, depending on oxygenation", "A high FiO2 is more desirable than a high pressure", "Permissive hypoxemia accepted, PaO2 above 50 mmHg"] }
       ] },
-    { h: "the figure, the two branches",
+    { h: "The ventilation figure and its two branches",
       flow: ["Start: CMV A/C, pressure or volume, tidal volume 4 to 8 mL/kg, rate 10 to 20, inspiratory time 0.5 to 0.8 seconds, PEEP 5, FiO2 1.0", "Exhaled tidal volume above 75% of the inhaled: titrate FiO2 for saturation 88% to 95%", "Then the pH: below 7.25 raise the rate, above 7.35 lower it", "Not above 75%: evaluate the changes in tidal volume, rate, PEEP, inspiratory time, airway pressure and mode"] },
-    { h: "Two rules printed beside the figure",
+    { h: "Two rules printed beside the ventilation figure",
       callouts: [
         { t: "Patient-ventilator dyssynchrony", d: "The choice of rescue therapy should be based on equipment availability and clinician expertise. If the therapy does not result in improved oxygenation, it should be abandoned." },
         { t: "When weaning starts", d: "Most patients require a period of rest after intubation, but consideration of the weaning process should begin very soon after intubation. The cause of the initial respiratory failure must be significantly improved or resolved before readiness to wean is considered." }

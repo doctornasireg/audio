@@ -89,7 +89,7 @@ window.CH65SUP_MCQS = [
     why: "Both conditions are printed together." },
   { q: "In the flow chart, a patient with no risk factor at all goes to:",
     o: ["No prophylaxis indicated, and observation for development of risk factors", "Intravenous PPI", "Oral ranitidine", "Endoscopy"], a: 0,
-    why: "That is the first no branch of the figure." },
+    why: "That is the first no branch of the flow chart." },
   { q: "In the flow chart, a patient with a risk factor and evidence of GI bleeding is started on:",
     o: ["Intravenous proton pump inhibitor", "Oral ranitidine", "No prophylaxis", "Observation only"], a: 0,
     why: "Bleeding moves the patient to the intravenous PPI box, not to ranitidine." },
