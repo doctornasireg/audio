@@ -245,7 +245,7 @@
     top.appendChild(back);
     app.appendChild(top);
     var revHost = el('div', 'pick');
-    var revBox = searchField('Search these revision topics', revHost, [], { def: 'page', page: { type: 'revList' } });
+    var revBox = searchField('Search topics', revHost, [], { def: 'page', page: { type: 'revList' } });
     app.appendChild(revBox);
     app.appendChild(revHost);
     var pick = el('div', 'pick home');
@@ -277,7 +277,7 @@
     if (!document.getElementById('revtight')) {
       var t2 = document.createElement('style');
       t2.id = 'revtight';
-      t2.textContent = '.revx .card.tight{padding:10px 12px;margin-bottom:8px}.revx .card.tight h2{font-size:12px;letter-spacing:.04em;margin:0 0 6px}.revx .chips.tight{display:flex;flex-wrap:wrap;gap:5px}.revx .chips.tight .chip{font-size:12.5px;padding:3px 7px;line-height:1.25}.searchhost{display:flex;flex-direction:column;gap:8px;margin-top:10px;width:100%}.searchhost .scard,.searchhost .card{width:100%;max-width:none}.searchrow{display:flex;gap:8px;align-items:center}.searchrow input{flex:1;min-width:0}.searchrow .scopesel{font-size:14px;padding:10px 6px;border-radius:12px;border:2px solid #1F5C4A;background:#FFFFFF;color:#14332A;font-family:inherit;max-width:44%}.revx .card.sheet{padding:11px 13px;margin-bottom:9px}.revx .card.sheet h2{font-size:13px;letter-spacing:.03em;margin:0 0 4px}.revx .card.sheet .gist{font-size:13.5px;color:#14332A;font-weight:700;margin:0 0 5px}.revx ul.tightlist{margin:0;padding-inline-start:16px}.revx ul.tightlist li{font-size:13px;line-height:1.35;margin-bottom:2px}.revx ul.deflist{margin:0;padding-inline-start:16px}.revx ul.deflist li{font-size:12.5px;line-height:1.4;margin-bottom:4px}.revx ul.deflist b{color:#1F5C4A}';
+      t2.textContent = '.revx .card.tight{padding:10px 12px;margin-bottom:8px}.revx .card.tight h2{font-size:12px;letter-spacing:.04em;margin:0 0 6px}.revx .chips.tight{display:flex;flex-wrap:wrap;gap:5px}.revx .chips.tight .chip{font-size:12.5px;padding:3px 7px;line-height:1.25}.searchhost{display:flex;flex-direction:column;gap:8px;margin-top:10px;width:100%}.searchhost .scard,.searchhost .card{width:100%;max-width:none}.searchrow{display:flex;gap:8px;align-items:center}.searchrow input{flex:1;min-width:0}.searchrow .scopesel{font-size:13.5px;padding:10px 4px;border-radius:12px;border:2px solid #1F5C4A;background:#FFFFFF;color:#14332A;font-family:inherit;max-width:40%}.revx .card.sheet{padding:11px 13px;margin-bottom:9px}.revx .card.sheet h2{font-size:13px;letter-spacing:.03em;margin:0 0 4px}.revx .card.sheet .gist{font-size:13.5px;color:#14332A;font-weight:700;margin:0 0 5px}.revx ul.tightlist{margin:0;padding-inline-start:16px}.revx ul.tightlist li{font-size:13px;line-height:1.35;margin-bottom:2px}.revx ul.deflist{margin:0;padding-inline-start:16px}.revx ul.deflist li{font-size:12.5px;line-height:1.4;margin-bottom:4px}.revx ul.deflist b{color:#1F5C4A}';
       document.head.appendChild(t2);
     }
       document.head.appendChild(stl);
@@ -299,7 +299,7 @@
     app.appendChild(header(S.length + ' sections \u00B7 ' + total + ' chapters'));
     app.appendChild(authorBlock());
     var homeHost = el('div', 'pick');
-    var homeBox = searchField('Search the whole book - a word, a drug, a number', homeHost, [], { def: 'chapters' });
+    var homeBox = searchField('Search the book', homeHost, [], { def: 'chapters' });
     app.appendChild(homeBox);
     app.appendChild(homeHost);
     var pick = el('div', 'pick home');
@@ -1601,7 +1601,7 @@
     if (!document.getElementById('searchcss')) {
       var sc = document.createElement('style');
       sc.id = 'searchcss';
-      sc.textContent = '.searchrow{display:flex;gap:8px;align-items:center}.searchrow input{flex:1;min-width:0}.searchrow .scopesel{font-size:14px;padding:10px 6px;border-radius:12px;border:2px solid #1F5C4A;background:#FFFFFF;color:#14332A;font-family:inherit;max-width:44%}';
+      sc.textContent = '.searchrow{display:flex;gap:8px;align-items:center}.searchrow input{flex:1;min-width:0}.searchrow .scopesel{font-size:13.5px;padding:10px 4px;border-radius:12px;border:2px solid #1F5C4A;background:#FFFFFF;color:#14332A;font-family:inherit;max-width:44%}';
       document.head.appendChild(sc);
     }
     host.className = 'searchhost';
