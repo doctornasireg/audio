@@ -3,73 +3,116 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>من فكرة… لفيديو</title>
-<meta name="theme-color" content="#0b0b12" />
+<title>ستوديو — مقدمة سينمائية وفيديو مشاهد</title>
+<meta name="theme-color" content="#07070a" />
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-<div class="glow"></div>
+<div class="aura"></div>
 
 <header class="top">
-  <div class="brand">
-    <span class="dot"></span>
-    <h1>من فكرة… لفيديو</h1>
+  <div class="brand"><span class="spark"></span><h1>ستوديو</h1></div>
+  <p class="sub">فيديو من غير سيرفر ومن غير مفتاح — كل حاجة بتتحسب على جهازك.</p>
+  <div class="tabs">
+    <button class="tab on" data-mode="cine" type="button">سينمائي</button>
+    <button class="tab" data-mode="scenes" type="button">مشاهد</button>
   </div>
-  <p class="sub">اكتب فكرتك بالمصري. البرنامج يقطّعها مشاهد، يجيب صورة لكل مشهد، يحكيها بصوت عربي، ويعمل لك فيديو MP4 تنزّله على الموبايل.</p>
 </header>
 
 <main>
-  <section class="card" id="idea-card">
-    <label class="label" for="idea">فكرتك</label>
-    <textarea id="idea" rows="4" placeholder="مثال: المية بتطلع من البحر بخار، البخار يتجمّع ويعمل سحاب، والسحاب يمطر تاني على الأرض، والنبات يشرب ويكبر."></textarea>
-    <div class="chips" id="chips">
-      <button type="button" class="chip" data-idea="المية بتطلع من البحر بخار، البخار يتجمع ويعمل سحاب، والسحاب يمطر تاني على الأرض، والنبات يشرب ويكبر.">دورة المية</button>
-      <button type="button" class="chip" data-idea="الصحرا مكان واسع وجاف، الشمس بتضرب فيها طول النهار، لكن تحت الرمل في مية مخزونة، والجمل يقدر يعيش أسبوع من غير شرب.">الصحرا</button>
-      <button type="button" class="chip" data-idea="الخلية هي أصغر وحدة في جسم الإنسان، جواها نواة فيها المعلومات، وحواليها غشاء بيحميها، ومجموعة الخلايا بتعمل عضو كامل زي القلب.">الخلية</button>
-    </div>
-    <div class="row">
-      <button class="primary" id="go">طلّع الفيديو</button>
-      <span class="hint" id="hint">مجاني بالكامل · بدون حساب</span>
+  <!-- ===== cinematic ===== -->
+  <section id="cine">
+    <div class="card">
+      <div class="card-head"><h2>الصور</h2><button class="mini" id="swap" type="button">بدّل الترتيب</button></div>
+      <div class="shots">
+        <div class="shot" id="shot1">
+          <span class="ph" id="ph1">صورة ١<em>اضغط واختار من الموبايل</em></span>
+          <img id="img1" alt="" hidden />
+          <b class="no">١</b>
+          <input type="file" accept="image/*" id="file1" />
+        </div>
+        <div class="shot" id="shot2">
+          <span class="ph" id="ph2">صورة ٢<em>اضغط واختار من الموبايل</em></span>
+          <img id="img2" alt="" hidden />
+          <b class="no">٢</b>
+          <input type="file" accept="image/*" id="file2" />
+        </div>
+      </div>
+
+      <label class="label" for="script">السكريبت — سطر للصورة الأولى وسطر للتانية</label>
+      <textarea id="script" rows="3" placeholder="بيتطمن على كل تفصيلة في بيتك&#10;لأن اللي بتحبه يستاهل أحسن حاجة"></textarea>
+
+      <div class="opts">
+        <div class="opt">
+          <span class="label2">اللون</span>
+          <div class="swatches" id="swatches"></div>
+        </div>
+        <div class="opt">
+          <span class="label2">المدة</span>
+          <div class="segs" id="durs">
+            <button type="button" data-d="6">٦ ث</button>
+            <button type="button" data-d="8" class="on">٨ ث</button>
+            <button type="button" data-d="10">١٠ ث</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <button class="primary" id="go">طلّع الفيديو</button>
+        <span class="hint" id="hint">بدون موسيقى ولا تعليق صوتي</span>
+      </div>
     </div>
   </section>
 
-  <section class="card hidden" id="board-card">
-    <div class="card-head">
-      <h2>الستوري بورد</h2>
-      <span class="count" id="board-count"></span>
+  <!-- ===== scenes ===== -->
+  <section id="scenes" class="hidden">
+    <div class="card">
+      <label class="label" for="sc-idea">الفكرة — اكتبها بالمصري</label>
+      <textarea id="sc-idea" rows="4" placeholder="المية بتطلع من البحر بخار، البخار يتجمّع ويعمل سحاب، والسحاب يمطر تاني على الأرض."></textarea>
+      <div class="row">
+        <button class="primary" id="sc-go">جهّز المشاهد</button>
+        <span class="hint">صور حقيقية + تعليق صوتي عربي + كابشن</span>
+      </div>
     </div>
-    <div class="board" id="board"></div>
-    <div class="row">
-      <button class="primary" id="make" disabled>اعمل الفيديو</button>
-      <button class="ghost" id="reset">ابدأ من جديد</button>
+
+    <div class="card hidden" id="sc-board-card">
+      <div class="card-head"><h2>الستوري بورد</h2><span class="count" id="sc-count"></span></div>
+      <div class="board" id="sc-board"></div>
+      <div class="row">
+        <button class="primary" id="sc-make" disabled>اعمل الفيديو</button>
+      </div>
+    </div>
+
+    <div class="card hidden" id="sc-stage">
+      <div class="card-head"><h2>بنشتغل…</h2></div>
+      <ul class="log" id="sc-log"></ul>
+    </div>
+
+    <div class="card hidden" id="sc-result">
+      <div class="card-head"><h2>جاهز</h2><span class="count" id="sc-meta"></span></div>
+      <video id="sc-player" controls playsinline></video>
+      <div class="row"><a class="primary" id="sc-download" download="video.mp4">نزّل الـ MP4</a></div>
     </div>
   </section>
 
+  <!-- ===== shared result ===== -->
   <section class="card hidden" id="stage-card">
-    <div class="card-head">
-      <h2 id="stage-title">بنشتغل…</h2>
-      <span class="count" id="stage-count"></span>
-    </div>
+    <div class="card-head"><h2 id="stage-title">بنشتغل…</h2><span class="count" id="stage-pct"></span></div>
     <div class="bar"><i id="bar-fill"></i></div>
-    <ul class="log" id="log"></ul>
   </section>
 
   <section class="card hidden" id="result-card">
-    <div class="card-head">
-      <h2>الفيديو جاهز</h2>
-      <span class="count" id="result-meta"></span>
-    </div>
-    <video id="player" controls playsinline></video>
+    <div class="card-head"><h2>جاهز</h2><span class="count" id="meta"></span></div>
+    <video id="player" controls playsinline loop></video>
     <div class="row">
-      <a class="primary" id="download" download="video.mp4">نزّل الـ MP4</a>
-      <button class="ghost" id="again">فيديو تاني</button>
+      <a class="primary" id="download" download="intro.mp4">نزّل الـ MP4</a>
+      <button class="ghost" id="again">اعمل واحد تاني</button>
     </div>
-    <p class="fine">الصور من مولّد صور مجاني، والصوت من محرّك نطق عربي مجاني، والتجميع بيحصل جوّا المتصفح على جهازك. لو النت قطع في النص، اضغط «ابدأ من جديد».</p>
   </section>
 </main>
 
-<footer class="foot">الصور من ويكيميديا كومنز بترخيص حر · الصوت من Google · التجميع على جهازك<br>اتعمل بالمصري · بلا مفتاح ولا اشتراك</footer>
+<footer class="foot">الصور والسكريبت بتوعك · التجميع على جهازك<br>mediabunny (MPL-2.0) · خط Cairo (OFL) · صور ويكيميديا كومنز</footer>
 
 <script type="module" src="app.js"></script>
 </body>

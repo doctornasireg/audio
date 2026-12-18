@@ -1,52 +1,171 @@
+import { makeTimeline, renderIntro, previewStill, PALETTE_NAMES } from './lib/brand.js';
 import { splitSegments, translateToEnglish, splitBeats, imagePrompt, pictureFor } from './lib/engine.js';
 import { synthMp3, decodeMp3 } from './lib/tts.js';
 import { renderMp4, mixAudio } from './lib/render.js';
 
 const $ = (id) => document.getElementById(id);
-const ideaEl = $('idea');
-const goBtn = $('go');
-const makeBtn = $('make');
-const resetBtn = $('reset');
-const againBtn = $('again');
-const boardEl = $('board');
-const boardCard = $('board-card');
-const stageCard = $('stage-card');
-const resultCard = $('result-card');
-const logEl = $('log');
-const barFill = $('bar-fill');
-const player = $('player');
-const downloadEl = $('download');
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+/* ---------- mode switch ---------- */
+const panels = { cine: $('cine'), scenes: $('scenes') };
+document.querySelectorAll('.tab').forEach((tab) => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('on', t === tab));
+    const m = tab.dataset.mode;
+    panels.cine.classList.toggle('hidden', m !== 'cine');
+    panels.scenes.classList.toggle('hidden', m !== 'scenes');
+    $('result-card').classList.add('hidden');
+    $('stage-card').classList.add('hidden');
+  });
+});
+
+/* ---------- cinematic mode ---------- */
 const state = {
-  title: '',
-  segments: [],
-  beats: [],
-  scenes: [],
-  blob: null,
-  url: null,
+  img1: null,
+  img2: null,
+  color: 'gold',
+  duration: 8,
   busy: false,
+  url: null,
 };
 
-function logLine(text, kind) {
+function renderSwatches() {
+  const box = $('swatches');
+  box.innerHTML = '';
+  const dots = { gold: '#f7d774', silver: '#dfe6ef', emerald: '#25c281', violet: '#a855f7', blue: '#3b82f6', rose: '#ec4899' };
+  PALETTE_NAMES.forEach((n) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'sw' + (n === state.color ? ' on' : '');
+    b.style.background = dots[n] || '#f7d774';
+    b.title = n;
+    b.addEventListener('click', () => {
+      state.color = n;
+      renderSwatches();
+    });
+    box.appendChild(b);
+  });
+}
+renderSwatches();
+
+document.querySelectorAll('#durs button').forEach((b) => {
+  b.addEventListener('click', () => {
+    state.duration = Number(b.dataset.d);
+    document.querySelectorAll('#durs button').forEach((x) => x.classList.toggle('on', x === b));
+  });
+});
+
+function loadFile(file, which) {
+  if (!file) return;
+  const url = URL.createObjectURL(file);
+  const img = new Image();
+  img.onload = () => {
+    state['img' + which] = img;
+    const el = $('img' + which);
+    el.src = url;
+    el.hidden = false;
+    $('ph' + which).style.display = 'none';
+  };
+  img.src = url;
+}
+
+$('file1').addEventListener('change', (e) => loadFile(e.target.files[0], 1));
+$('file2').addEventListener('change', (e) => loadFile(e.target.files[0], 2));
+$('shot1').addEventListener('click', (e) => { if (e.target.tagName !== 'INPUT') { $('file1').click(); e.preventDefault(); } });
+$('shot2').addEventListener('click', (e) => { if (e.target.tagName !== 'INPUT') { $('file2').click(); e.preventDefault(); } });
+
+$('swap').addEventListener('click', () => {
+  const a = state.img1;
+  state.img1 = state.img2;
+  state.img2 = a;
+  const s1 = $('img1').src, s2 = $('img2').src;
+  const h1 = $('img1').hidden, h2 = $('img2').hidden;
+  $('img1').src = s2; $('img2').src = s1;
+  $('img1').hidden = h2; $('img2').hidden = h1;
+  $('ph1').style.display = h1 ? '' : 'none';
+  $('ph2').style.display = h2 ? '' : 'none';
+});
+
+function splitScript(text) {
+  const raw = String(text || '').trim();
+  if (!raw) return [];
+  let lines = raw.split(/\n+/).map((s) => s.trim()).filter(Boolean);
+  if (lines.length === 1) {
+    const parts = lines[0].split(/(?<=[.!؟…])\s+/).map((s) => s.trim()).filter(Boolean);
+    if (parts.length >= 2) {
+      const mid = Math.ceil(parts.length / 2);
+      lines = [parts.slice(0, mid).join(' '), parts.slice(mid).join(' ')];
+    }
+  }
+  if (lines.length === 1) lines = [lines[0], ''];
+  return lines.slice(0, 2);
+}
+
+function setBar(p) {
+  $('bar-fill').style.width = Math.round(Math.max(0, Math.min(1, p)) * 100) + '%';
+  $('stage-pct').textContent = Math.round(p * 100) + '%';
+}
+
+$('go').addEventListener('click', async () => {
+  if (state.busy) return;
+  const script = splitScript($('script').value);
+  if (!state.img1 || !state.img2) {
+    $('hint').textContent = 'محتاج صورتين';
+    return;
+  }
+  if (!script[0]) {
+    $('hint').textContent = 'اكتب سطر أو سطرين';
+    return;
+  }
+  state.busy = true;
+  $('go').disabled = true;
+  $('result-card').classList.add('hidden');
+  $('stage-card').classList.remove('hidden');
+  $('stage-title').textContent = 'بنعمل المقدمة';
+  setBar(0);
+  try {
+    const tl = makeTimeline({
+      img1: state.img1,
+      img2: state.img2,
+      line1: script[0],
+      line2: script[1] || script[0],
+      color: state.color,
+      logoImg: null,
+    });
+    const blob = await renderIntro(tl, { duration: state.duration, onProgress: setBar });
+    if (state.url) URL.revokeObjectURL(state.url);
+    state.url = URL.createObjectURL(blob);
+    $('player').src = state.url;
+    $('download').href = state.url;
+    $('download').download = 'intro.mp4';
+    $('meta').textContent = (blob.size / 1048576).toFixed(1) + ' ميجا · ' + state.duration + ' ثانية';
+    $('result-card').classList.remove('hidden');
+    $('stage-card').classList.add('hidden');
+    $('result-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } catch (e) {
+    $('stage-title').textContent = 'وقفنا: ' + (e && e.message ? e.message : e);
+  } finally {
+    state.busy = false;
+    $('go').disabled = false;
+  }
+});
+
+$('again').addEventListener('click', () => {
+  $('result-card').classList.add('hidden');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+/* ---------- scenes mode (the narrated explainer) ---------- */
+const sc = { beats: [], segments: [], scenes: [], url: null, busy: false };
+
+function logLine(t) {
+  const el = $('sc-log');
+  if (!el) return;
   const li = document.createElement('li');
-  li.textContent = text;
-  if (kind) li.className = kind;
-  logEl.appendChild(li);
-  return li;
+  li.textContent = t;
+  el.appendChild(li);
 }
 
-function setProgress(p) {
-  barFill.style.width = Math.round(Math.max(0, Math.min(1, p)) * 100) + '%';
-}
-
-function shortTitle(text) {
-  const words = text.replace(/\s+/g, ' ').trim().split(' ');
-  let t = words.slice(0, 7).join(' ');
-  if (words.length > 7) t += '…';
-  return t;
-}
-
-/** Split a segment's narration into n caption chunks, by word count. */
 function captionChunks(text, n) {
   const words = String(text).split(/\s+/).filter(Boolean);
   if (n <= 1 || words.length <= n) return [text];
@@ -58,259 +177,143 @@ function captionChunks(text, n) {
 }
 
 function renderBoard() {
-  boardEl.innerHTML = '';
-  state.beats.forEach((beat, i) => {
+  const board = $('sc-board');
+  board.innerHTML = '';
+  sc.beats.forEach((b, i) => {
     const el = document.createElement('div');
     el.className = 'scene';
-    el.innerHTML = `
-      <div class="thumb loading" id="thumb-${i}"></div>
-      <div class="txt">
-        <div class="cap">${escapeHtml(beat.caption)}</div>
-        <div class="pr">${escapeHtml(beat.prompt)}</div>
-      </div>`;
-    boardEl.appendChild(el);
+    el.innerHTML = `<div class="thumb loading" id="thumb-${i}"></div>
+      <div class="txt"><div class="cap">${esc(b.caption)}</div><div class="pr">${esc(b.prompt.slice(0, 80))}</div></div>`;
+    board.appendChild(el);
   });
-  $('board-count').textContent = state.beats.length + ' مشهد';
+  $('sc-count').textContent = sc.beats.length + ' مشهد';
 }
 
-function escapeHtml(s) {
+function esc(s) {
   return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
-function setThumb(i, img) {
-  const el = $('thumb-' + i);
-  if (!el) return;
-  el.classList.remove('loading');
-  el.innerHTML = '';
-  const im = document.createElement('img');
-  im.src = img.src;
-  el.appendChild(im);
-}
-
-async function buildStoryboard(idea) {
-  state.segments = splitSegments(idea);
-  if (!state.segments.length) throw new Error('مفيش فكرة');
-  state.title = shortTitle(state.segments[0]);
-  state.beats = [];
-
-  let done = 0;
-  for (let si = 0; si < state.segments.length; si++) {
-    const seg = state.segments[si];
-    logLine('بنترجم: ' + seg.slice(0, 34) + '…', 'now');
-    console.log('[stage] translate ' + si);
-    const en = await translateToEnglish(seg);
-    let parts = splitBeats(en);
-    if (!parts.length) parts = [en || seg];
-    const caps = captionChunks(seg, parts.length);
-    parts.forEach((p, k) => {
-      state.beats.push({
-        caption: caps[k] || seg,
-        prompt: en ? imagePrompt(p, state.beats.length, parts.length) : p,
-        search: p,
-        translated: !!en,
-        seg: si,
+$('sc-go').addEventListener('click', async () => {
+  if (sc.busy) return;
+  const idea = $('sc-idea').value.trim();
+  if (!idea) return;
+  sc.busy = true;
+  $('sc-go').disabled = true;
+  $('sc-board-card').classList.remove('hidden');
+  $('sc-result').classList.add('hidden');
+  $('sc-stage').classList.add('hidden');
+  $('sc-log').innerHTML = '';
+  $('sc-board').innerHTML = '';
+  sc.beats = [];
+  sc.segments = splitSegments(idea);
+  try {
+    for (let si = 0; si < sc.segments.length; si++) {
+      const seg = sc.segments[si];
+      logLine('بنترجم: ' + seg.slice(0, 30));
+      const en = await translateToEnglish(seg);
+      let parts = splitBeats(en);
+      if (!parts.length) parts = [en || seg];
+      const caps = captionChunks(seg, parts.length);
+      parts.forEach((p, k) => {
+        sc.beats.push({ caption: caps[k] || seg, prompt: imagePrompt(p, k, parts.length), search: p, seg: si });
       });
-    });
-    done++;
-    setProgress(done / (state.segments.length * 2));
-  }
-  renderBoard();
-}
-
-async function buildImages() {
-  const total = state.beats.length;
-  for (let i = 0; i < total; i++) {
-    const beat = state.beats[i];
-    logLine(`بنجيب صورة ${i + 1} من ${total}…`, 'now');
-    let img = null;
-    for (let attempt = 0; attempt < 2 && !img; attempt++) {
-      try {
-        img = await pictureFor(beat, i + attempt);
-        if (img) console.log('[stage] image ' + i);
-      } catch (e) {}
     }
-    if (!img) {
-      // last resort: a plain gradient card so the video can still be made
-      img = gradientImage();
+    renderBoard();
+    for (let i = 0; i < sc.beats.length; i++) {
+      const b = sc.beats[i];
+      logLine(`صورة ${i + 1} من ${sc.beats.length}`);
+      let img = null;
+      for (let a = 0; a < 2 && !img; a++) {
+        try { img = await pictureFor(b, i + a); } catch (e) {}
+      }
+      b.img = img || fallbackCard(b.caption);
+      const th = $('thumb-' + i);
+      if (th) {
+        th.classList.remove('loading');
+        th.innerHTML = '';
+        const im = document.createElement('img');
+        im.src = b.img.src;
+        th.appendChild(im);
+      }
     }
-    beat.img = img;
-    setThumb(i, img);
-    setProgress(0.5 + ((i + 1) / total) * 0.5);
+    $('sc-make').disabled = false;
+  } catch (e) {
+    logLine('وقفنا: ' + (e && e.message ? e.message : e));
+  } finally {
+    sc.busy = false;
+    $('sc-go').disabled = false;
   }
-}
+});
 
-function gradientImage() {
+function fallbackCard(text) {
   const c = document.createElement('canvas');
   c.width = 1280; c.height = 720;
   const ctx = c.getContext('2d');
   const g = ctx.createLinearGradient(0, 0, 1280, 720);
-  g.addColorStop(0, '#2a1a4a');
-  g.addColorStop(1, '#5b1f43');
-  ctx.fillStyle = g;
-  ctx.fillRect(0, 0, 1280, 720);
+  g.addColorStop(0, '#2a1a4a'); g.addColorStop(1, '#5b1f43');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, 1280, 720);
   const img = new Image();
   img.src = c.toDataURL('image/png');
   return img;
 }
 
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-
-async function narrate() {
-  const total = state.segments.length;
-  for (let i = 0; i < total; i++) {
-    const seg = state.segments[i];
-    logLine(`بنسجّل الصوت ${i + 1} من ${total}…`, 'now');
-    let audio = null;
-    for (let attempt = 0; attempt < 3 && !audio; attempt++) {
-      try {
-        const mp3 = await synthMp3(seg);
-        audio = await decodeMp3(mp3);
-        console.log('[stage] tts ' + i + ' dur=' + audio.duration.toFixed(2));
-      } catch (e) {
-        await sleep(900 * (attempt + 1));
+$('sc-make').addEventListener('click', async () => {
+  if (sc.busy) return;
+  sc.busy = true;
+  $('sc-make').disabled = true;
+  $('sc-stage').classList.remove('hidden');
+  $('sc-log').innerHTML = '';
+  $('sc-result').classList.add('hidden');
+  try {
+    for (let i = 0; i < sc.segments.length; i++) {
+      const seg = sc.segments[i];
+      logLine('بنسجّل الصوت ' + (i + 1) + ' من ' + sc.segments.length);
+      let audio = null;
+      for (let a = 0; a < 3 && !audio; a++) {
+        try { audio = await decodeMp3(await synthMp3(seg)); } catch (e) { await sleep(900); }
       }
+      if (!audio) throw new Error('الصوت مش راضي يشتغل');
+      sc.segments[i] = { text: seg, audio };
     }
-    if (!audio) throw new Error('الصوت مش راضي يشتغل — جرّب تاني بعد شوية');
-    state.segments[i] = { text: seg, audio };
-    setProgress(0.3 + ((i + 1) / total) * 0.2);
-  }
-}
-
-function buildTimeline() {
-  const scenes = [];
-  let t = 0;
-  state.segments.forEach((seg, si) => {
-    const segDur = seg.audio.duration + 0.45;
-    const beats = state.beats.filter((b) => b.seg === si);
-    const n = beats.length || 1;
-    const each = segDur / n;
-    beats.forEach((b, bi) => {
-      const start = t + bi * each;
-      scenes.push({
-        img: b.img,
-        start,
-        dur: each,
-        reverse: (si + bi) % 2 === 1,
-        captions: [{ text: b.caption, start, end: start + each }],
-        audio: bi === 0 ? seg.audio : null,
-        audioStart: bi === 0 ? start : 0,
+    const scenes = [];
+    let t = 0;
+    sc.segments.forEach((seg, si) => {
+      const segDur = seg.audio.duration + 0.45;
+      const beats = sc.beats.filter((b) => b.seg === si);
+      const n = beats.length || 1;
+      const each = segDur / n;
+      beats.forEach((b, bi) => {
+        const start = t + bi * each;
+        scenes.push({
+          img: b.img, start, dur: each, reverse: (si + bi) % 2 === 1,
+          captions: [{ text: b.caption, start, end: start + each }],
+          audio: bi === 0 ? seg.audio : null, audioStart: bi === 0 ? start : 0,
+        });
       });
+      t += segDur;
     });
-    t += segDur;
-  });
-  state.scenes = scenes;
-  return t;
-}
-
-async function makeVideo() {
-  if (state.busy) return;
-  state.busy = true;
-  makeBtn.disabled = true;
-  stageCard.classList.remove('hidden');
-  logEl.innerHTML = '';
-  setProgress(0);
-  $('stage-title').textContent = 'بنسجّل الصوت';
-
-  try {
-    console.log('[stage] narrate start');
-    await narrate();
-    console.log('[stage] narrate done');
-    $('stage-title').textContent = 'بنركّب الفيديو';
-    const total = buildTimeline();
-    console.log('[stage] timeline ' + total.toFixed(1) + 's, scenes=' + state.scenes.length);
-    logLine('بنعمل الفيديو… (' + Math.round(total) + ' ثانية)', 'now');
-    const audioBuffer = mixAudio(state.scenes, total);
-    console.log('[stage] audio mixed ' + audioBuffer.duration.toFixed(1));
+    logLine('بنعمل الفيديو…');
+    const audioBuffer = mixAudio(scenes, t);
     const blob = await renderMp4({
-      timeline: { title: state.title, scenes: state.scenes },
-      audioBuffer,
-      totalDuration: total,
-      onProgress: (p) => setProgress(0.5 + p * 0.5),
+      timeline: { title: sc.segments[0].text.slice(0, 40), scenes },
+      audioBuffer, totalDuration: t,
+      onProgress: (p) => logLine('… ' + Math.round(p * 100) + '%'),
     });
-    console.log('[stage] mp4 ' + blob.size);
-    if (state.url) URL.revokeObjectURL(state.url);
-    state.blob = blob;
-    state.url = URL.createObjectURL(blob);
-    player.src = state.url;
-    downloadEl.href = state.url;
-    downloadEl.download = (state.title.replace(/[^\u0600-\u06FF\w]+/g, '-') || 'video') + '.mp4';
-    $('result-meta').textContent =
-      (blob.size / 1048576).toFixed(1) + ' ميجا · ' + Math.round(total) + ' ثانية';
-    resultCard.classList.remove('hidden');
-    stageCard.classList.add('hidden');
-    logEl.innerHTML = '';
-    setProgress(1);
-    resultCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (sc.url) URL.revokeObjectURL(sc.url);
+    sc.url = URL.createObjectURL(blob);
+    $('sc-player').src = sc.url;
+    $('sc-download').href = sc.url;
+    $('sc-meta').textContent = (blob.size / 1048576).toFixed(1) + ' ميجا · ' + Math.round(t) + ' ثانية';
+    $('sc-result').classList.remove('hidden');
+    $('sc-stage').classList.add('hidden');
+    $('sc-result').scrollIntoView({ behavior: 'smooth', block: 'start' });
   } catch (e) {
-    logLine('حصلت مشكلة: ' + (e && e.message ? e.message : e), 'now');
-    $('stage-title').textContent = 'وقفنا';
+    logLine('وقفنا: ' + (e && e.message ? e.message : e));
   } finally {
-    state.busy = false;
-    makeBtn.disabled = false;
+    sc.busy = false;
+    $('sc-make').disabled = false;
   }
-}
-
-async function start() {
-  const idea = ideaEl.value.trim();
-  if (!idea) {
-    ideaEl.focus();
-    return;
-  }
-  if (state.busy) return;
-  state.busy = true;
-  goBtn.disabled = true;
-  boardCard.classList.remove('hidden');
-  resultCard.classList.add('hidden');
-  stageCard.classList.add('hidden');
-  logEl.innerHTML = '';
-  boardEl.innerHTML = '';
-  state.beats = [];
-  state.segments = [];
-  setProgress(0);
-  try {
-    await buildStoryboard(idea);
-    await buildImages();
-    makeBtn.disabled = false;
-    boardCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  } catch (e) {
-    logLine('حصلت مشكلة: ' + (e && e.message ? e.message : e), 'now');
-    stageCard.classList.remove('hidden');
-    $('stage-title').textContent = 'وقفنا';
-  } finally {
-    state.busy = false;
-    goBtn.disabled = false;
-  }
-}
-
-function reset() {
-  state.beats = [];
-  state.segments = [];
-  state.scenes = [];
-  boardEl.innerHTML = '';
-  logEl.innerHTML = '';
-  boardCard.classList.add('hidden');
-  stageCard.classList.add('hidden');
-  resultCard.classList.add('hidden');
-  makeBtn.disabled = true;
-  setProgress(0);
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-goBtn.addEventListener('click', start);
-makeBtn.addEventListener('click', makeVideo);
-resetBtn.addEventListener('click', reset);
-againBtn.addEventListener('click', () => {
-  reset();
-  ideaEl.focus();
-});
-document.querySelectorAll('.chip').forEach((chip) => {
-  chip.addEventListener('click', () => {
-    ideaEl.value = chip.dataset.idea;
-    ideaEl.focus();
-  });
 });
 
-// warm up the Arabic font so canvas text renders with it
-if (document.fonts && document.fonts.load) {
-  document.fonts.load('700 60px Cairo').catch(() => {});
-}
+if (document.fonts && document.fonts.load) document.fonts.load('900 150px Cairo').catch(() => {});
+window.__app = { makeTimeline, renderIntro, previewStill };
