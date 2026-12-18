@@ -305,6 +305,10 @@
     pick.appendChild(revb);
     app.appendChild(pick);
     var row = el('div', 'linkrow');
+    var srch = el('button', 'back', 'Search');
+    srch.type = 'button';
+    srch.addEventListener('click', function () { location.hash = '#/search'; });
+    row.appendChild(srch);
     var me = el('button', 'back', 'My progress');
     me.type = 'button';
     me.addEventListener('click', function () { location.hash = '#/me'; });
@@ -1471,6 +1475,10 @@
     });
     app.appendChild(list);
     var row = el('div', 'linkrow');
+    var srch2 = el('button', 'back', 'Search');
+    srch2.type = 'button';
+    srch2.addEventListener('click', function () { location.hash = '#/search'; });
+    row.appendChild(srch2);
     var sheets = el('button', 'back', 'One-page sheets');
     sheets.type = 'button';
     sheets.addEventListener('click', function () { location.hash = '#/rev'; });
@@ -1519,6 +1527,116 @@
     }
   }
 
+  // ---- Search across everything the app holds, built locally so it works offline ----
+  var SIDX = null;
+  function stripTags(h) {
+    return String(h || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&')
+      .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&middot;/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+  function buildIndex() {
+    if (SIDX) return SIDX;
+    SIDX = [];
+    var add = function (num, title, part, partTitle, text) {
+      text = stripTags(text);
+      if (text) SIDX.push({ num: num, title: title, part: part, partTitle: partTitle, text: text });
+    };
+    nightOrder().forEach(function (c) {
+      var rec = C[c.num] || {};
+      var sm = window.SUMMARIES && window.SUMMARIES[c.num];
+      if (sm) {
+        var bits = [];
+        if (sm.map) {
+          bits.push(sm.map.c || '');
+          (sm.map.b || []).forEach(function (b) { bits.push((b.t || '') + '. ' + (b.l || []).join('. ')); });
+        }
+        (sm.blocks || []).forEach(function (bl) {
+          bits.push(bl.h || '');
+          (bl.flow || []).forEach(function (x) { bits.push(x); });
+          (bl.groups || []).forEach(function (g) { bits.push((g.t || '') + ': ' + (g.chips || []).join(', ')); });
+        });
+        add(c.num, c.title, 'summary', 'Summary', bits.join('. '));
+      }
+      var each = function (key, part, partTitle, fn) {
+        var arr = key && window[key];
+        if (arr && arr.length) add(c.num, c.title, part, partTitle, arr.map(fn).join('. '));
+      };
+      each(rec.defs, 'defs', 'Definitions', function (d) { return (d.term || '') + ': ' + (d.text || ''); });
+      each(rec.recall, 'recall', 'Recall questions', function (d) { return (d.q || '') + ' ' + (d.a || ''); });
+      each(rec.mcqs, 'mcqs', 'MCQs', function (d) { return (d.q || '') + ' ' + ((d.o || []).join(' ')) + ' ' + (d.why || ''); });
+      each(rec.case, 'case', 'Patient case', function (d) { return (d.q || '') + ' ' + (d.t || '') + ' ' + (d.why || ''); });
+      if (rec.tables && window.CHARTS_V2 && window.CHARTS_V2[rec.tables]) {
+        add(c.num, c.title, 'tables', 'Tables & Charts', window.CHARTS_V2[rec.tables].items.map(function (i) { return i.html; }).join(' '));
+      }
+      if (window.REV && window.REV[c.num]) add(c.num, c.title, 'rev', 'Exam night revision', window.REV[c.num].html);
+    });
+    return SIDX;
+  }
+  function searchRun(q) {
+    q = String(q || '').trim().toLowerCase();
+    if (q.length < 2) return [];
+    var words = q.split(/\s+/).filter(Boolean);
+    var out = [];
+    buildIndex().forEach(function (e) {
+      var t = e.text.toLowerCase();
+      var hit = true;
+      for (var i = 0; i < words.length; i++) { if (t.indexOf(words[i]) < 0) { hit = false; break; } }
+      if (!hit) return;
+      var at = t.indexOf(words[0]);
+      var start = Math.max(0, at - 55);
+      var snip = e.text.slice(start, start + 150);
+      out.push({ e: e, snip: (start > 0 ? '\u2026 ' : '') + snip + (start + 150 < e.text.length ? ' \u2026' : '') });
+    });
+    return out;
+  }
+  function searchPage() {
+    app.innerHTML = '';
+    var head = el('div', 'head');
+    var back = el('button', 'back', 'Home');
+    back.type = 'button';
+    back.addEventListener('click', function () { location.hash = '#/'; });
+    head.appendChild(back);
+    head.appendChild(el('h1', null, 'Search'));
+    app.appendChild(head);
+    var c = el('div', 'card');
+    var inp = document.createElement('input');
+    inp.className = 'codeinput';
+    inp.type = 'search';
+    inp.placeholder = 'Type a word, for example potassium';
+    inp.autocomplete = 'off';
+    inp.spellcheck = false;
+    c.appendChild(inp);
+    app.appendChild(c);
+    var out = el('div', 'pick');
+    app.appendChild(out);
+    function run() {
+      out.innerHTML = '';
+      var res = searchRun(inp.value);
+      if (!inp.value.trim() || inp.value.trim().length < 2) {
+        out.appendChild(el('p', 'sub', 'Type at least two letters. The search covers chapter summaries, definitions, recall questions, MCQs, patient cases, tables and the exam-night pages.'));
+        return;
+      }
+      if (!res.length) { out.appendChild(el('p', 'sub', 'Nothing matched that word.')); return; }
+      out.appendChild(el('p', 'sub', res.length + (res.length === 1 ? ' match' : ' matches')));
+      res.slice(0, 60).forEach(function (r) {
+        var b = el('button', 'scard');
+        b.type = 'button';
+        b.appendChild(el('span', 'n', String(r.e.num)));
+        var body = el('div', 'body');
+        body.appendChild(el('h3', null, esc(r.e.title)));
+        body.appendChild(el('span', 'sub', r.e.partTitle));
+        body.appendChild(el('span', 'sub', r.snip));
+        b.appendChild(body);
+        b.addEventListener('click', function () {
+          location.hash = (r.e.part === 'rev') ? ('#/rev/' + r.e.num) : ('#/c/' + r.e.num + '/' + r.e.part);
+        });
+        out.appendChild(b);
+      });
+    }
+    inp.addEventListener('input', run);
+    run();
+    setTimeout(function () { try { inp.focus(); } catch (e) {} }, 60);
+  }
+
   function route() {
     var h = location.hash || '#/';
     if (h === '#/about') return about();
@@ -1526,6 +1644,7 @@
     if (h === '#/rev') return revList();
     var rm = h.match(/^#\/rev\/(\d+)$/);
     if (rm) return revPage(Number(rm[1]));
+    if (h === '#/search') return searchPage();
     if (h === '#/night') return nightHome();
     var nm = h.match(/^#\/night\/(\d+)$/);
     if (nm) return nightChapter(Number(nm[1]));
