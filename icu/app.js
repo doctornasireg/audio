@@ -283,7 +283,7 @@
       document.head.appendChild(stl);
     }
     var sheetHost = el('div', 'pick');
-    var sheetBox = searchField('Search this sheet', sheetHost, [], { def: 'page', page: { type: 'sheet', num: num } });
+    var sheetBox = searchField('Search sheet', sheetHost, [], { def: 'page', page: { type: 'sheet', num: num } });
     app.appendChild(sheetBox);
     app.appendChild(sheetHost);
     var d = el('div', 'revx');
