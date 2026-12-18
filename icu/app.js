@@ -286,7 +286,7 @@
     if (!document.getElementById('revtight')) {
       var t2 = document.createElement('style');
       t2.id = 'revtight';
-      t2.textContent = '.revx .card.tight{padding:10px 12px;margin-bottom:8px}.revx .card.tight h2{font-size:12px;letter-spacing:.04em;margin:0 0 6px}.revx .chips.tight{display:flex;flex-wrap:wrap;gap:5px}.revx .chips.tight .chip{font-size:12.5px;padding:3px 7px;line-height:1.25}.searchrow{display:flex;gap:8px;align-items:center}.searchrow input{flex:1;min-width:0}.searchrow .scopesel{font-size:14px;padding:10px 6px;border-radius:12px;border:2px solid #1F5C4A;background:#FFFFFF;color:#14332A;font-family:inherit;max-width:44%}.revx .card.sheet{padding:11px 13px;margin-bottom:9px}.revx .card.sheet h2{font-size:13px;letter-spacing:.03em;margin:0 0 4px}.revx .card.sheet .gist{font-size:13.5px;color:#14332A;font-weight:700;margin:0 0 5px}.revx ul.tightlist{margin:0;padding-inline-start:16px}.revx ul.tightlist li{font-size:13px;line-height:1.35;margin-bottom:2px}.revx ul.deflist{margin:0;padding-inline-start:16px}.revx ul.deflist li{font-size:12.5px;line-height:1.4;margin-bottom:4px}.revx ul.deflist b{color:#1F5C4A}';
+      t2.textContent = '.revx .card.tight{padding:10px 12px;margin-bottom:8px}.revx .card.tight h2{font-size:12px;letter-spacing:.04em;margin:0 0 6px}.revx .chips.tight{display:flex;flex-wrap:wrap;gap:5px}.revx .chips.tight .chip{font-size:12.5px;padding:3px 7px;line-height:1.25}.searchhost{display:flex;flex-direction:column;gap:8px;margin-top:10px;width:100%}.searchhost .scard,.searchhost .card{width:100%;max-width:none}.searchrow{display:flex;gap:8px;align-items:center}.searchrow input{flex:1;min-width:0}.searchrow .scopesel{font-size:14px;padding:10px 6px;border-radius:12px;border:2px solid #1F5C4A;background:#FFFFFF;color:#14332A;font-family:inherit;max-width:44%}.revx .card.sheet{padding:11px 13px;margin-bottom:9px}.revx .card.sheet h2{font-size:13px;letter-spacing:.03em;margin:0 0 4px}.revx .card.sheet .gist{font-size:13.5px;color:#14332A;font-weight:700;margin:0 0 5px}.revx ul.tightlist{margin:0;padding-inline-start:16px}.revx ul.tightlist li{font-size:13px;line-height:1.35;margin-bottom:2px}.revx ul.deflist{margin:0;padding-inline-start:16px}.revx ul.deflist li{font-size:12.5px;line-height:1.4;margin-bottom:4px}.revx ul.deflist b{color:#1F5C4A}';
       document.head.appendChild(t2);
     }
       document.head.appendChild(stl);
@@ -1537,7 +1537,6 @@
           }
         }
         if (!hits0.length) { host.appendChild(el('p', 'sub', 'Nothing on this sheet matches that.')); return; }
-        host.appendChild(el('p', 'sub', hits0.length + (hits0.length === 1 ? ' place on this sheet' : ' places on this sheet')));
         hits0.forEach(function (h) {
           var d = el('div', 'card'); d.appendChild(el('p', 'sub', '\u2026 ' + h + ' \u2026')); host.appendChild(d);
         });
@@ -1550,7 +1549,6 @@
         hits0.push({ num: e.num, title: e.title, snip: '\u2026 ' + e.text.slice(Math.max(0, at - 45), at + 110) + ' \u2026' });
       });
       if (!hits0.length) { host.appendChild(el('p', 'sub', 'No exam-night sheet carries that word.')); return; }
-      host.appendChild(el('p', 'sub', hits0.length + (hits0.length === 1 ? ' sheet' : ' sheets')));
       hits0.slice(0, 40).forEach(function (h) {
         var b = el('button', 'scard');
         b.type = 'button';
@@ -1574,7 +1572,6 @@
         });
       });
       if (!hits.length) { host.appendChild(el('p', 'sub', 'No chapter or section title carries that word.')); return; }
-      host.appendChild(el('p', 'sub', hits.length + (hits.length === 1 ? ' title matches' : ' title matches')));
       hits.forEach(function (h) {
         var b = el('button', 'scard');
         b.type = 'button';
@@ -1591,7 +1588,6 @@
     var res = searchRun(q);
     if (!q || q.length < 2) return;
     if (!res.length) { host.appendChild(el('p', 'sub', 'Nothing matched that word.')); return; }
-    host.appendChild(el('p', 'sub', res.length + (res.length === 1 ? ' match' : ' matches')));
     res.slice(0, 60).forEach(function (r) {
       var b = el('button', 'scard');
       b.type = 'button';
@@ -1617,6 +1613,8 @@
       sc.textContent = '.searchrow{display:flex;gap:8px;align-items:center}.searchrow input{flex:1;min-width:0}.searchrow .scopesel{font-size:14px;padding:10px 6px;border-radius:12px;border:2px solid #1F5C4A;background:#FFFFFF;color:#14332A;font-family:inherit;max-width:44%}';
       document.head.appendChild(sc);
     }
+    host.className = 'searchhost';
+    host.innerHTML = '';
     var c = el('div', 'card');
     var inp = document.createElement('input');
     inp.className = 'codeinput';
