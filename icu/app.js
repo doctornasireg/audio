@@ -1519,7 +1519,7 @@
     });
     return out;
   }
-  function scopeGet() { try { return localStorage.getItem('icu-scope') || 'all'; } catch (e) { return 'all'; } }
+  function scopeGet() { try { return localStorage.getItem('icu-scope') || 'chapters'; } catch (e) { return 'chapters'; } }
   function scopeSet(v) { try { localStorage.setItem('icu-scope', v); } catch (e) {} }
   function renderResults(q, host) {
     host.innerHTML = '';
