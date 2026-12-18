@@ -286,7 +286,7 @@
     if (!document.getElementById('revtight')) {
       var t2 = document.createElement('style');
       t2.id = 'revtight';
-      t2.textContent = '.revx .card.tight{padding:10px 12px;margin-bottom:8px}.revx .card.tight h2{font-size:12px;letter-spacing:.04em;margin:0 0 6px}.revx .chips.tight{display:flex;flex-wrap:wrap;gap:5px}.revx .chips.tight .chip{font-size:12.5px;padding:3px 7px;line-height:1.25}';
+      t2.textContent = '.revx .card.tight{padding:10px 12px;margin-bottom:8px}.revx .card.tight h2{font-size:12px;letter-spacing:.04em;margin:0 0 6px}.revx .chips.tight{display:flex;flex-wrap:wrap;gap:5px}.revx .chips.tight .chip{font-size:12.5px;padding:3px 7px;line-height:1.25}.revx .card.sheet{padding:11px 13px;margin-bottom:9px}.revx .card.sheet h2{font-size:13px;letter-spacing:.03em;margin:0 0 4px}.revx .card.sheet .gist{font-size:13.5px;color:#14332A;font-weight:700;margin:0 0 5px}.revx ul.tightlist{margin:0;padding-inline-start:16px}.revx ul.tightlist li{font-size:13px;line-height:1.35;margin-bottom:2px}';
       document.head.appendChild(t2);
     }
       document.head.appendChild(stl);
