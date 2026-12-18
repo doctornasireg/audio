@@ -243,7 +243,7 @@
     head.appendChild(el('h1', null, 'Exam night revision'));
     app.appendChild(head);
     var revHost = el('div', 'list');
-    var revBox = searchField('Search the whole book - a word, a drug, a number', revHost, []);
+    var revBox = searchField('Search these revision topics', revHost, [], { def: 'page', page: { type: 'revList' } });
     app.appendChild(revBox);
     app.appendChild(revHost);
     var list = el('div', 'list');
@@ -292,7 +292,7 @@
       document.head.appendChild(stl);
     }
     var sheetHost = el('div', 'pick');
-    var sheetBox = searchField('Search from here - a word, a drug, a number', sheetHost, []);
+    var sheetBox = searchField('Search this sheet', sheetHost, [], { def: 'page', page: { type: 'sheet', num: num } });
     app.appendChild(sheetBox);
     app.appendChild(sheetHost);
     var d = el('div', 'revx');
@@ -308,7 +308,7 @@
     app.appendChild(header(S.length + ' sections \u00B7 ' + total + ' chapters'));
     app.appendChild(authorBlock());
     var homeHost = el('div', 'pick');
-    var homeBox = searchField('Search the whole book - a word, a drug, a number', homeHost, []);
+    var homeBox = searchField('Search the whole book - a word, a drug, a number', homeHost, [], { def: 'chapters' });
     app.appendChild(homeBox);
     app.appendChild(homeHost);
     var pick = el('div', 'pick home');
@@ -1521,9 +1521,50 @@
   }
   function scopeGet() { try { return localStorage.getItem('icu-scope') || 'chapters'; } catch (e) { return 'chapters'; } }
   function scopeSet(v) { try { localStorage.setItem('icu-scope', v); } catch (e) {} }
-  function renderResults(q, host) {
+  function renderResults(q, host, scope, page) {
     host.innerHTML = '';
-    if (scopeGet() === 'chapters') {
+    if (scope === 'page') {
+      if (!q || q.length < 2) return;
+      var low0 = q.toLowerCase(), hits0 = [];
+      if (page && page.type === 'sheet') {
+        var rr = (window.REV && window.REV[page.num]) || null;
+        if (rr) {
+          var txt = rr.html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ');
+          var idx = txt.toLowerCase().indexOf(low0);
+          while (idx >= 0 && hits0.length < 20) {
+            hits0.push(txt.slice(Math.max(0, idx - 45), idx + 110).trim());
+            idx = txt.toLowerCase().indexOf(low0, idx + 1);
+          }
+        }
+        if (!hits0.length) { host.appendChild(el('p', 'sub', 'Nothing on this sheet matches that.')); return; }
+        host.appendChild(el('p', 'sub', hits0.length + (hits0.length === 1 ? ' place on this sheet' : ' places on this sheet')));
+        hits0.forEach(function (h) {
+          var d = el('div', 'card'); d.appendChild(el('p', 'sub', '\u2026 ' + h + ' \u2026')); host.appendChild(d);
+        });
+        return;
+      }
+      buildIndex().forEach(function (e) {
+        if (e.part !== 'rev') return;
+        if (e.text.toLowerCase().indexOf(low0) < 0) return;
+        var at = e.text.toLowerCase().indexOf(low0);
+        hits0.push({ num: e.num, title: e.title, snip: '\u2026 ' + e.text.slice(Math.max(0, at - 45), at + 110) + ' \u2026' });
+      });
+      if (!hits0.length) { host.appendChild(el('p', 'sub', 'No exam-night sheet carries that word.')); return; }
+      host.appendChild(el('p', 'sub', hits0.length + (hits0.length === 1 ? ' sheet' : ' sheets')));
+      hits0.slice(0, 40).forEach(function (h) {
+        var b = el('button', 'scard');
+        b.type = 'button';
+        b.appendChild(el('span', 'n', String(h.num)));
+        var body = el('div', 'body');
+        body.appendChild(el('h3', null, esc(h.title)));
+        body.appendChild(el('span', 'sub', h.snip));
+        b.appendChild(body);
+        b.addEventListener('click', function () { location.hash = '#/rev/' + h.num; });
+        host.appendChild(b);
+      });
+      return;
+    }
+    if (scope === 'chapters') {
       if (!q || q.length < 2) return;
       var low = q.toLowerCase(), hits = [];
       S.forEach(function (sec) {
@@ -1566,7 +1607,10 @@
       host.appendChild(b);
     });
   }
-  function searchField(placeholder, host, hide) {
+  function searchField(placeholder, host, hide, opts) {
+    opts = opts || {};
+    var defScope = opts.def || 'chapters';
+    var pageCtx = opts.page || null;
     if (!document.getElementById('searchcss')) {
       var sc = document.createElement('style');
       sc.id = 'searchcss';
@@ -1585,8 +1629,8 @@
     var sel = document.createElement('select');
     sel.className = 'scopesel';
     sel.setAttribute('aria-label', 'Search scope');
-    sel.innerHTML = '<option value="chapters">Chapters</option><option value="all">Everything</option>';
-    sel.value = scopeGet();
+    sel.innerHTML = '<option value="page">This page</option><option value="chapters">Chapters</option><option value="all">Everything</option>';
+    sel.value = defScope;
     sel.addEventListener('change', function () { scopeSet(sel.value); inp.dispatchEvent(new Event('input')); });
     sw.appendChild(sel);
     c.appendChild(sw);
@@ -1598,7 +1642,7 @@
         return;
       }
       (hide || []).forEach(function (x) { if (x) x.style.display = 'none'; });
-      renderResults(q, host);
+      renderResults(q, host, sel.value, pageCtx);
     });
     c.searchInput = inp;
     return c;
