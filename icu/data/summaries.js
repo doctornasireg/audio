@@ -5540,3 +5540,133 @@ window.SUMMARIES[59] = {"style": "flow", "map": {"c": "Post resuscitation care",
 {"h": "The numbers", "flow": ["94 to 98 percent SpO2", "PaCO2 35 to 45", "Systolic above 100, mean above 65", "32 to 36 degrees for 24 hours", "Glucose 140 to 180, avoid below 70", "NSE above 60 micrograms per litre"]},
 {"h": "One line", "flow": ["Oxygenate and ventilate", "Restore the pressure", "Cool to 32 to 36", "Find and treat the cause", "Wait 72 hours before prognostication"]}
 ]};
+
+// Chapter 65 - Stress ulcer prophylaxis protocol, condensed from the chapter's own pages.
+window.SUMMARIES[65] = {
+ "style": "flow",
+ "map": {
+  "c": "Stress ulcer prophylaxis protocol",
+  "b": [
+   {
+    "t": "The goal",
+    "l": [
+     "Prevent bleeding from gastric erosions",
+     "Routine prophylaxis for every patient is not recommended: the risk differs between patients",
+     "Enteral feeding is increasingly reported as protective to the gastric mucosa"
+    ]
+   },
+   {
+    "t": "Acute risk factors: any one starts prophylaxis",
+    "l": [
+     "Mechanical ventilation",
+     "Coagulopathy",
+     "Hypoperfusion state and organ dysfunction, septic, hemorrhagic, cardiogenic or shock",
+     "Severe head injury or spinal cord injury",
+     "Severe burn above 35 percent",
+     "High dose corticosteroids, above 250 hydrocortisone a day or its equivalent"
+    ]
+   },
+   {
+    "t": "Potential risk factors: two of them, in the patient who is not fed",
+    "l": [
+     "Concomitant non-steroidal anti-inflammatory drugs",
+     "Concomitant corticosteroids",
+     "History of peptic ulcers or upper GIT disease",
+     "Mild to moderate brain or spinal cord injury"
+    ]
+   },
+   {
+    "t": "The regimen",
+    "l": [
+     "IV ranitidine 50 mg every 8 hours",
+     "Oral ranitidine 150 mg every 12 hours once the patient is enterally fed",
+     "Renal failure: IV 50 mg every 12 hours, or oral 150 mg every 24 hours"
+    ]
+   },
+   {
+    "t": "When the proton pump inhibitor",
+    "l": [
+     "Indicated with proven ulcers and in patients already on PPI treatment",
+     "No renal dose adjustment: not eliminated by the renal route",
+     "Active upper GI bleeding: 80 mg loading dose, then 8 mg an hour for 48 to 72 hours, beside endoscopic or surgical management",
+     "At least 2 weeks after a clinically significant bleed"
+    ]
+   },
+   {
+    "t": "The flow chart",
+    "l": [
+     "Consider stress ulcer prophylaxis",
+     "No risk factor: no prophylaxis, observe for development of risk factors",
+     "Risk factor and evidence of GI bleeding: intravenous PPI",
+     "Risk factor, no bleeding, on home PPI: intravenous or oral PPI",
+     "Risk factor, no bleeding, no home PPI: oral or intravenous ranitidine"
+    ]
+   },
+   {
+    "t": "Stopping",
+    "l": [
+     "Discontinue once the patient tolerates full feeds and has no more risk factors"
+    ]
+   }
+  ]
+ },
+ "blocks": [
+  {
+   "h": "The order to work in",
+   "flow": [
+    "Decide whether a risk factor is present at all: no risk factor means no prophylaxis, only observation",
+    "Any acute risk factor means start prophylaxis now",
+    "In the patient who is not fed, two potential risk factors are enough",
+    "Choose ranitidine as the routine, and drop the dose in renal failure",
+    "Move to a PPI when there is a proven ulcer, the patient is already on one, or there is active bleeding",
+    "Stop when full feeds are tolerated and the risk factors are gone"
+   ]
+  },
+  {
+   "h": "Who gets prophylaxis",
+   "groups": [
+    {
+     "t": "Any acute risk factor",
+     "chips": [
+      "Mechanical ventilation",
+      "Coagulopathy",
+      "Hypoperfusion and organ dysfunction",
+      "Severe head or spinal cord injury",
+      "Burn above 35 percent",
+      "High dose corticosteroids, above 250 hydrocortisone a day"
+     ]
+    },
+    {
+     "t": "Two potential risk factors, and not fed",
+     "chips": [
+      "NSAIDs",
+      "Corticosteroids",
+      "Peptic ulcer or upper GIT disease",
+      "Mild to moderate brain or spinal cord injury"
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Doses",
+   "groups": [
+    {
+     "t": "Ranitidine",
+     "chips": [
+      "IV 50 mg every 8 hours",
+      "Oral 150 mg every 12 hours when fed",
+      "Renal failure: IV 50 mg every 12 hours or oral 150 mg every 24 hours"
+     ]
+    },
+    {
+     "t": "Proton pump inhibitor",
+     "chips": [
+      "80 mg loading dose, then 8 mg an hour for 48 to 72 hours in active bleeding",
+      "At least 2 weeks after a clinically significant bleed",
+      "No renal dose adjustment"
+     ]
+    }
+   ]
+  }
+ ]
+};
