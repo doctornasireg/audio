@@ -1519,8 +1519,34 @@
     });
     return out;
   }
+  function scopeGet() { try { return localStorage.getItem('icu-scope') || 'all'; } catch (e) { return 'all'; } }
+  function scopeSet(v) { try { localStorage.setItem('icu-scope', v); } catch (e) {} }
   function renderResults(q, host) {
     host.innerHTML = '';
+    if (scopeGet() === 'chapters') {
+      if (!q || q.length < 2) return;
+      var low = q.toLowerCase(), hits = [];
+      S.forEach(function (sec) {
+        if ((sec.title || '').toLowerCase().indexOf(low) >= 0) hits.push({ num: sec.chapters[0].num, title: sec.title, sub: 'Section', go: '#/s/' + sec.n });
+        sec.chapters.forEach(function (c) {
+          if ((c.title || '').toLowerCase().indexOf(low) >= 0) hits.push({ num: c.num, title: c.title, sub: sec.title, go: '#/c/' + c.num });
+        });
+      });
+      if (!hits.length) { host.appendChild(el('p', 'sub', 'No chapter or section title carries that word.')); return; }
+      host.appendChild(el('p', 'sub', hits.length + (hits.length === 1 ? ' title matches' : ' title matches')));
+      hits.forEach(function (h) {
+        var b = el('button', 'scard');
+        b.type = 'button';
+        b.appendChild(el('span', 'n', String(h.num)));
+        var body = el('div', 'body');
+        body.appendChild(el('h3', null, esc(h.title)));
+        body.appendChild(el('span', 'sub', esc(h.sub)));
+        b.appendChild(body);
+        b.addEventListener('click', function () { location.hash = h.go; });
+        host.appendChild(b);
+      });
+      return;
+    }
     var res = searchRun(q);
     if (!q || q.length < 2) return;
     if (!res.length) { host.appendChild(el('p', 'sub', 'Nothing matched that word.')); return; }
@@ -1549,6 +1575,22 @@
     inp.autocomplete = 'off';
     inp.spellcheck = false;
     c.appendChild(inp);
+    var sw = el('div', 'linkrow');
+    var bCh = el('button', 'back', 'Chapters');
+    var bAll = el('button', 'back', 'Everything');
+    bCh.type = 'button'; bAll.type = 'button';
+    function paint() {
+      var on = scopeGet();
+      bCh.style.opacity = on === 'chapters' ? '1' : '.55';
+      bAll.style.opacity = on === 'all' ? '1' : '.55';
+      bCh.style.fontWeight = on === 'chapters' ? '700' : '400';
+      bAll.style.fontWeight = on === 'all' ? '700' : '400';
+    }
+    bCh.addEventListener('click', function () { scopeSet('chapters'); paint(); inp.dispatchEvent(new Event('input')); });
+    bAll.addEventListener('click', function () { scopeSet('all'); paint(); inp.dispatchEvent(new Event('input')); });
+    sw.appendChild(bCh); sw.appendChild(bAll);
+    c.appendChild(sw);
+    paint();
     inp.addEventListener('input', function () {
       var q = inp.value.trim();
       if (q.length < 2) {
