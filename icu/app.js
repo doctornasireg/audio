@@ -250,7 +250,6 @@
     revBox.searchInput.addEventListener('input', function () {
       var hide = revBox.searchInput.value.trim().length >= 2;
       list.style.display = hide ? 'none' : '';
-      runRow.style.display = hide ? 'none' : '';
     });
     S.forEach(function (s) {
       s.chapters.forEach(function (ch) {
@@ -268,12 +267,6 @@
     });
     if (!list.children.length) list.appendChild(el('p', 'note', 'Not built yet.'));
     app.appendChild(list);
-    var runRow = el('div', 'linkrow');
-    var runB = el('button', 'back', 'Run-through, chapter by chapter');
-    runB.type = 'button';
-    runB.addEventListener('click', function () { location.hash = '#/night'; });
-    runRow.appendChild(runB);
-    app.appendChild(runRow);
   }
 
   function revPage(num) {
@@ -1446,121 +1439,12 @@
     }
   }
 
-  // ---- Exam night revision: pick chapters, then run them one page at a time ----
-  var NIGHT_KEY = 'icu-night';
-  function nightSel() {
-    try {
-      var a = JSON.parse(localStorage.getItem(NIGHT_KEY) || '[]');
-      return Array.isArray(a) ? a.map(Number) : [];
-    } catch (e) { return []; }
-  }
-  function nightSave(a) { try { localStorage.setItem(NIGHT_KEY, JSON.stringify(a)); } catch (e) {} }
+  // ---- Chapter order, used by search and by the revision list ----
   function nightOrder() {
     var out = [];
     S.forEach(function (s) { s.chapters.forEach(function (c) { out.push(c); }); });
     return out;
   }
-  function nightHome() {
-    app.innerHTML = '';
-    var head = el('div', 'head');
-    var back = el('button', 'back', 'All sections');
-    back.type = 'button';
-    back.addEventListener('click', function () { location.hash = '#/'; });
-    head.appendChild(back);
-    head.appendChild(el('h1', null, 'Exam night revision'));
-    app.appendChild(head);
-    app.appendChild(el('p', 'sub', 'Pick the chapters you want to run through. Each one opens on a single page with its summary, its definitions and its ten questions.'));
-    var sel = nightSel();
-    var start = el('button', 'scard wide');
-    start.type = 'button';
-    var sbody = el('div', 'body');
-    sbody.appendChild(el('h3', null, sel.length ? ('Start \u00B7 ' + sel.length + (sel.length === 1 ? ' chapter' : ' chapters')) : 'Pick at least one chapter'));
-    sbody.appendChild(el('span', 'sub', sel.length ? 'Runs in chapter order, next and back on every page' : 'Tap a chapter below to add it'));
-    start.appendChild(sbody);
-    if (sel.length) start.addEventListener('click', function () { location.hash = '#/night/' + sel[0]; });
-    app.appendChild(start);
-    var nightHost = el('div', 'pick');
-    var nightBox = searchField('Search the whole book from here too', nightHost, []);
-    app.appendChild(nightBox);
-    app.appendChild(nightHost);
-    nightBox.searchInput.addEventListener('input', function () {
-      var hide = nightBox.searchInput.value.trim().length >= 2;
-      start.style.display = hide ? 'none' : '';
-      list.style.display = hide ? 'none' : '';
-    });
-    var list = el('div', 'pick');
-    nightOrder().forEach(function (c) {
-      var on = sel.indexOf(c.num) >= 0;
-      var b = el('button', 'scard');
-      b.type = 'button';
-      if (on) b.style.outline = '2px solid var(--ink-2)';
-      b.appendChild(el('span', 'n', String(c.num)));
-      var body = el('div', 'body');
-      body.appendChild(el('h3', null, esc(c.title)));
-      body.appendChild(el('span', 'sub', on ? 'In the run' : 'Tap to add'));
-      b.appendChild(body);
-      b.addEventListener('click', function () {
-        var a = nightSel(), i = a.indexOf(c.num);
-        if (i >= 0) a.splice(i, 1); else a.push(c.num);
-        nightSave(a);
-        nightHome();
-      });
-      list.appendChild(b);
-    });
-    app.appendChild(list);
-    var row = el('div', 'linkrow');
-    var srch2 = el('button', 'back', 'Search');
-    srch2.type = 'button';
-    srch2.addEventListener('click', function () { location.hash = '#/search'; });
-    row.appendChild(srch2);
-    var sheets = el('button', 'back', 'One-page sheets');
-    sheets.type = 'button';
-    sheets.addEventListener('click', function () { location.hash = '#/rev'; });
-    row.appendChild(sheets);
-    if (sel.length) {
-      var clr = el('button', 'back', 'Clear the list');
-      clr.type = 'button';
-      clr.addEventListener('click', function () { nightSave([]); nightHome(); });
-      row.appendChild(clr);
-    }
-    app.appendChild(row);
-  }
-  function nightChapter(num) {
-    var rec = C[num] || {};
-    var title = '';
-    nightOrder().forEach(function (c) { if (c.num === num) title = c.title; });
-    var sel = nightSel();
-    var i = sel.indexOf(num);
-    app.innerHTML = '';
-    var head = el('div', 'head');
-    var back = el('button', 'back', 'Chapter list');
-    back.type = 'button';
-    back.addEventListener('click', function () { location.hash = '#/night'; });
-    head.appendChild(back);
-    head.appendChild(el('h1', null, esc(title || ('Chapter ' + num))));
-    app.appendChild(head);
-    var nav = el('div', 'linkrow');
-    if (i > 0) {
-      var pv = el('button', 'back', '\u2190 ' + (i + 1) + ' of ' + sel.length);
-      pv.type = 'button';
-      pv.addEventListener('click', function () { location.hash = '#/night/' + sel[i - 1]; });
-      nav.appendChild(pv);
-    }
-    if (i >= 0 && i + 1 < sel.length) {
-      var nx = el('button', 'back', 'Next chapter \u2192');
-      nx.type = 'button';
-      nx.addEventListener('click', function () { location.hash = '#/night/' + sel[i + 1]; });
-      nav.appendChild(nx);
-    }
-    if (nav.childNodes.length) app.appendChild(nav);
-    if (rec.voice) app.appendChild(voiceCard(rec, num));
-    if (window.SUMMARIES && window.SUMMARIES[num]) {
-      summaryCards(num).forEach(function (x) { app.appendChild(x); });
-    } else {
-      app.appendChild(el('p', 'sub', 'No summary for this chapter yet.'));
-    }
-  }
-
   // ---- Search across everything the app holds, built locally so it works offline ----
   var SIDX = null;
   function stripTags(h) {
@@ -1689,9 +1573,6 @@
     var rm = h.match(/^#\/rev\/(\d+)$/);
     if (rm) return revPage(Number(rm[1]));
     if (h === '#/search') return searchPage();
-    if (h === '#/night') return nightHome();
-    var nm = h.match(/^#\/night\/(\d+)$/);
-    if (nm) return nightChapter(Number(nm[1]));
     if (h === '#/me') return progressPage();
     if (h === '#/admin') { if (!isAdmin) return home(); return adminPanel(); }
     if (!userCode() && !codeSkipped()) return codeScreen();
