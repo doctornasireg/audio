@@ -286,11 +286,16 @@
     app.innerHTML = '';
     app.appendChild(header(S.length + ' sections \u00B7 ' + total + ' chapters'));
     app.appendChild(authorBlock());
+    var homeHost = el('div', 'pick');
+    var homeBox = searchField('Search the whole book - a word, a drug, a number', homeHost, []);
+    app.appendChild(homeBox);
+    app.appendChild(homeHost);
     var pick = el('div', 'pick home');
     S.forEach(function (s) {
       var href = s.chapters.length === 1 ? ('#/c/' + s.chapters[0].num) : ('#/s/' + s.n);
       pick.appendChild(pickCard(s.n, s.title, s.chapters.length + (s.chapters.length === 1 ? ' chapter' : ' chapters'), href, SECTION_ICONS[s.n]));
     });
+    var linkRowHome = null;
     var revb = el('button', 'scard');
     revb.type = 'button';
     revb.className = 'scard wide';
@@ -318,6 +323,11 @@
     row.appendChild(me);
     row.appendChild(ab);
     app.appendChild(row);
+    homeBox.searchInput.addEventListener('input', function () {
+      var hide = homeBox.searchInput.value.trim().length >= 2;
+      pick.style.display = hide ? 'none' : '';
+      row.style.display = hide ? 'none' : '';
+    });
   }
 
   function authorBlock() {
@@ -1454,6 +1464,15 @@
     start.appendChild(sbody);
     if (sel.length) start.addEventListener('click', function () { location.hash = '#/night/' + sel[0]; });
     app.appendChild(start);
+    var nightHost = el('div', 'pick');
+    var nightBox = searchField('Search the whole book from here too', nightHost, []);
+    app.appendChild(nightBox);
+    app.appendChild(nightHost);
+    nightBox.searchInput.addEventListener('input', function () {
+      var hide = nightBox.searchInput.value.trim().length >= 2;
+      start.style.display = hide ? 'none' : '';
+      list.style.display = hide ? 'none' : '';
+    });
     var list = el('div', 'pick');
     nightOrder().forEach(function (c) {
       var on = sel.indexOf(c.num) >= 0;
@@ -1588,6 +1607,49 @@
     });
     return out;
   }
+  function renderResults(q, host) {
+    host.innerHTML = '';
+    var res = searchRun(q);
+    if (!q || q.length < 2) return;
+    if (!res.length) { host.appendChild(el('p', 'sub', 'Nothing matched that word.')); return; }
+    host.appendChild(el('p', 'sub', res.length + (res.length === 1 ? ' match' : ' matches')));
+    res.slice(0, 60).forEach(function (r) {
+      var b = el('button', 'scard');
+      b.type = 'button';
+      b.appendChild(el('span', 'n', String(r.e.num)));
+      var body = el('div', 'body');
+      body.appendChild(el('h3', null, esc(r.e.title)));
+      body.appendChild(el('span', 'sub', r.e.partTitle));
+      body.appendChild(el('span', 'sub', r.snip));
+      b.appendChild(body);
+      b.addEventListener('click', function () {
+        location.hash = (r.e.part === 'rev') ? ('#/rev/' + r.e.num) : ('#/c/' + r.e.num + '/' + r.e.part);
+      });
+      host.appendChild(b);
+    });
+  }
+  function searchField(placeholder, host, hide) {
+    var c = el('div', 'card');
+    var inp = document.createElement('input');
+    inp.className = 'codeinput';
+    inp.type = 'search';
+    inp.placeholder = placeholder;
+    inp.autocomplete = 'off';
+    inp.spellcheck = false;
+    c.appendChild(inp);
+    inp.addEventListener('input', function () {
+      var q = inp.value.trim();
+      if (q.length < 2) {
+        host.innerHTML = '';
+        (hide || []).forEach(function (x) { if (x) x.style.display = ''; });
+        return;
+      }
+      (hide || []).forEach(function (x) { if (x) x.style.display = 'none'; });
+      renderResults(q, host);
+    });
+    c.searchInput = inp;
+    return c;
+  }
   function searchPage() {
     app.innerHTML = '';
     var head = el('div', 'head');
@@ -1597,44 +1659,11 @@
     head.appendChild(back);
     head.appendChild(el('h1', null, 'Search'));
     app.appendChild(head);
-    var c = el('div', 'card');
-    var inp = document.createElement('input');
-    inp.className = 'codeinput';
-    inp.type = 'search';
-    inp.placeholder = 'Type a word, for example potassium';
-    inp.autocomplete = 'off';
-    inp.spellcheck = false;
-    c.appendChild(inp);
-    app.appendChild(c);
-    var out = el('div', 'pick');
-    app.appendChild(out);
-    function run() {
-      out.innerHTML = '';
-      var res = searchRun(inp.value);
-      if (!inp.value.trim() || inp.value.trim().length < 2) {
-        out.appendChild(el('p', 'sub', 'Type at least two letters. The search covers chapter summaries, definitions, recall questions, MCQs, patient cases, tables and the exam-night pages.'));
-        return;
-      }
-      if (!res.length) { out.appendChild(el('p', 'sub', 'Nothing matched that word.')); return; }
-      out.appendChild(el('p', 'sub', res.length + (res.length === 1 ? ' match' : ' matches')));
-      res.slice(0, 60).forEach(function (r) {
-        var b = el('button', 'scard');
-        b.type = 'button';
-        b.appendChild(el('span', 'n', String(r.e.num)));
-        var body = el('div', 'body');
-        body.appendChild(el('h3', null, esc(r.e.title)));
-        body.appendChild(el('span', 'sub', r.e.partTitle));
-        body.appendChild(el('span', 'sub', r.snip));
-        b.appendChild(body);
-        b.addEventListener('click', function () {
-          location.hash = (r.e.part === 'rev') ? ('#/rev/' + r.e.num) : ('#/c/' + r.e.num + '/' + r.e.part);
-        });
-        out.appendChild(b);
-      });
-    }
-    inp.addEventListener('input', run);
-    run();
-    setTimeout(function () { try { inp.focus(); } catch (e) {} }, 60);
+    var host = el('div', 'pick');
+    var box = searchField('Type a word - it searches summaries, definitions, recall questions, MCQs, cases, tables and the exam-night pages', host, []);
+    app.appendChild(box);
+    app.appendChild(host);
+    setTimeout(function () { try { box.searchInput.focus(); } catch (e) {} }, 60);
   }
 
   function route() {
