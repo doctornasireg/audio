@@ -283,11 +283,24 @@
       var stl = document.createElement('style');
       stl.id = 'revcss';
       stl.textContent = window.REV_CSS || '';
+    if (!document.getElementById('revtight')) {
+      var t2 = document.createElement('style');
+      t2.id = 'revtight';
+      t2.textContent = '.revx .card.tight{padding:10px 12px;margin-bottom:8px}.revx .card.tight h2{font-size:12px;letter-spacing:.04em;margin:0 0 6px}.revx .chips.tight{display:flex;flex-wrap:wrap;gap:5px}.revx .chips.tight .chip{font-size:12.5px;padding:3px 7px;line-height:1.25}';
+      document.head.appendChild(t2);
+    }
       document.head.appendChild(stl);
     }
+    var sheetHost = el('div', 'pick');
+    var sheetBox = searchField('Search from here - a word, a drug, a number', sheetHost, []);
+    app.appendChild(sheetBox);
+    app.appendChild(sheetHost);
     var d = el('div', 'revx');
     d.innerHTML = r.html;
     app.appendChild(d);
+    sheetBox.searchInput.addEventListener('input', function () {
+      d.style.display = sheetBox.searchInput.value.trim().length >= 2 ? 'none' : '';
+    });
   }
 
   function home() {
