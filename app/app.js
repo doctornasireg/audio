@@ -782,6 +782,7 @@ function restoreNav() {
       case 'bookHome': bookHome(); return true;
       case 'bookGroup': bookHome(); return true;
       case 'reviewPage': reviewPage(); return true;
+      case 'friday': fridayPage(); return true;
       case 'player': {
         const t = Number(a[0]) || 0;
         if (t > 3) { beginSession(a[1] || CUR.id, true, t); return true; }
@@ -822,6 +823,7 @@ function bgo(name, args) {
       case 'parentsGate': return parentsGate();
       case 'parentView': return parentView();
       case 'mapHome': return mapHome(a[0]);
+      case 'friday': return fridayPage();
     }
   } catch (e) {}
   return home();
@@ -919,6 +921,19 @@ function about() {
   document.getElementById('back').onclick = home;
 }
 
+function fridayPage() {
+  bpush('friday');
+  const R = window.FRIDAY_REVIEWS || [];
+  h(`<div class="top"><h3>مراجعة الجمعة</h3><button class="btn alt small" id="back">رجوع ↩</button></div>
+  <p>مراجعة الأسبوع في الدراسات الاجتماعية، بالصوت والصورة.</p>
+  <div class="grid">${R.map(r => `<button class="tile" data-fr="${esc(r.id)}"><h3>${esc(r.title)}</h3><p>${esc(r.note || '')}</p></button>`).join('')}</div>`);
+  document.getElementById('back').onclick = () => goBack();
+  document.querySelectorAll('[data-fr]').forEach(b => b.onclick = () => {
+    const r = R.filter(x => x.id === b.dataset.fr)[0];
+    if (r) partsPlay(r.title, [r.src], 'friday-' + r.id, fridayPage);
+  });
+}
+
 function home() {
   remember('home');
   endSession(true);
@@ -926,10 +941,13 @@ function home() {
     <span class="toprow"><button class="btn alt small" id="mon"></button><button class="btn alt small" id="about">عن التطبيق</button><button class="btn alt small" id="par">${IC.family(26)} للأهل</button></span></div>
   <div class="author"><span>تصميم</span><b>د. عبد الناصر المصري</b></div>
   <p>اختار المادة اللي عايز تتعلمها النهارده:</p>
+  <button class="tile" id="fr" style="margin-bottom:12px"><h3>مراجعة الجمعة</h3><p>مراجعة الأسبوع بالصوت والصورة</p></button>
   <div class="grid">${SUBJECTS.map(s => {
     const rd = s.lessons.filter(l => lessonReady(l)).length;
     return `<button class="tile ${rd ? '' : 'off'}" data-s="${s.id}"><div class="big">${s.icon}</div><h2>${s.name}</h2><span class="tag">${rd ? AR(rd) + ' درس جاهز' : 'قريباً'}</span></button>`;
   }).join('')}</div>`);
+  const fr = document.getElementById('fr');
+  if (fr) fr.onclick = fridayPage;
   document.getElementById('par').onclick = parentsGate;
   const ab = document.getElementById('about');
   if (ab) ab.onclick = about;
