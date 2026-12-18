@@ -235,38 +235,29 @@
 
   function revList() {
     app.innerHTML = '';
-    var head = el('div', 'head');
+    var chapters = [];
+    S.forEach(function (s) { s.chapters.forEach(function (ch) { if (window.REV && window.REV[ch.num]) chapters.push(ch); }); });
+    app.appendChild(header('Exam night revision \u00B7 ' + chapters.length + ' chapters'));
+    var top = el('div', 'linkrow');
     var back = el('button', 'back', 'Home');
     back.type = 'button';
     back.addEventListener('click', function () { location.hash = '#/'; });
-    head.appendChild(back);
-    head.appendChild(el('h1', null, 'Exam night revision'));
-    app.appendChild(head);
-    var revHost = el('div', 'list');
+    top.appendChild(back);
+    app.appendChild(top);
+    var revHost = el('div', 'pick');
     var revBox = searchField('Search these revision topics', revHost, [], { def: 'page', page: { type: 'revList' } });
     app.appendChild(revBox);
     app.appendChild(revHost);
-    var list = el('div', 'list');
+    var pick = el('div', 'pick home');
     revBox.searchInput.addEventListener('input', function () {
       var hide = revBox.searchInput.value.trim().length >= 2;
-      list.style.display = hide ? 'none' : '';
+      pick.style.display = hide ? 'none' : '';
     });
-    S.forEach(function (s) {
-      s.chapters.forEach(function (ch) {
-        if (!(window.REV && window.REV[ch.num])) return;
-        var b = el('button', 'row');
-        b.type = 'button';
-        b.appendChild(el('span', 'n', String(ch.num)));
-        var bd = el('div', 'body');
-        bd.appendChild(el('h3', null, esc(ch.title)));
-        b.appendChild(bd);
-        b.appendChild(el('span', 'chev', '\u203A'));
-        b.addEventListener('click', function () { location.hash = '#/rev/' + ch.num; });
-        list.appendChild(b);
-      });
+    chapters.forEach(function (ch) {
+      pick.appendChild(pickCard(ch.num, ch.title, 'One page', '#/rev/' + ch.num));
     });
-    if (!list.children.length) list.appendChild(el('p', 'note', 'Not built yet.'));
-    app.appendChild(list);
+    if (!chapters.length) pick.appendChild(el('p', 'note', 'Not built yet.'));
+    app.appendChild(pick);
   }
 
   function revPage(num) {
