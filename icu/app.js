@@ -286,7 +286,7 @@
     if (!document.getElementById('revtight')) {
       var t2 = document.createElement('style');
       t2.id = 'revtight';
-      t2.textContent = '.revx .card.tight{padding:10px 12px;margin-bottom:8px}.revx .card.tight h2{font-size:12px;letter-spacing:.04em;margin:0 0 6px}.revx .chips.tight{display:flex;flex-wrap:wrap;gap:5px}.revx .chips.tight .chip{font-size:12.5px;padding:3px 7px;line-height:1.25}.revx .card.sheet{padding:11px 13px;margin-bottom:9px}.revx .card.sheet h2{font-size:13px;letter-spacing:.03em;margin:0 0 4px}.revx .card.sheet .gist{font-size:13.5px;color:#14332A;font-weight:700;margin:0 0 5px}.revx ul.tightlist{margin:0;padding-inline-start:16px}.revx ul.tightlist li{font-size:13px;line-height:1.35;margin-bottom:2px}';
+      t2.textContent = '.revx .card.tight{padding:10px 12px;margin-bottom:8px}.revx .card.tight h2{font-size:12px;letter-spacing:.04em;margin:0 0 6px}.revx .chips.tight{display:flex;flex-wrap:wrap;gap:5px}.revx .chips.tight .chip{font-size:12.5px;padding:3px 7px;line-height:1.25}.searchrow{display:flex;gap:8px;align-items:center}.searchrow input{flex:1;min-width:0}.searchrow .scopesel{font-size:14px;padding:10px 6px;border-radius:12px;border:2px solid #1F5C4A;background:#FFFFFF;color:#14332A;font-family:inherit;max-width:44%}.revx .card.sheet{padding:11px 13px;margin-bottom:9px}.revx .card.sheet h2{font-size:13px;letter-spacing:.03em;margin:0 0 4px}.revx .card.sheet .gist{font-size:13.5px;color:#14332A;font-weight:700;margin:0 0 5px}.revx ul.tightlist{margin:0;padding-inline-start:16px}.revx ul.tightlist li{font-size:13px;line-height:1.35;margin-bottom:2px}';
       document.head.appendChild(t2);
     }
       document.head.appendChild(stl);
@@ -1567,6 +1567,12 @@
     });
   }
   function searchField(placeholder, host, hide) {
+    if (!document.getElementById('searchcss')) {
+      var sc = document.createElement('style');
+      sc.id = 'searchcss';
+      sc.textContent = '.searchrow{display:flex;gap:8px;align-items:center}.searchrow input{flex:1;min-width:0}.searchrow .scopesel{font-size:14px;padding:10px 6px;border-radius:12px;border:2px solid #1F5C4A;background:#FFFFFF;color:#14332A;font-family:inherit;max-width:44%}';
+      document.head.appendChild(sc);
+    }
     var c = el('div', 'card');
     var inp = document.createElement('input');
     inp.className = 'codeinput';
@@ -1574,23 +1580,16 @@
     inp.placeholder = placeholder;
     inp.autocomplete = 'off';
     inp.spellcheck = false;
-    c.appendChild(inp);
-    var sw = el('div', 'linkrow');
-    var bCh = el('button', 'back', 'Chapters');
-    var bAll = el('button', 'back', 'Everything');
-    bCh.type = 'button'; bAll.type = 'button';
-    function paint() {
-      var on = scopeGet();
-      bCh.style.opacity = on === 'chapters' ? '1' : '.55';
-      bAll.style.opacity = on === 'all' ? '1' : '.55';
-      bCh.style.fontWeight = on === 'chapters' ? '700' : '400';
-      bAll.style.fontWeight = on === 'all' ? '700' : '400';
-    }
-    bCh.addEventListener('click', function () { scopeSet('chapters'); paint(); inp.dispatchEvent(new Event('input')); });
-    bAll.addEventListener('click', function () { scopeSet('all'); paint(); inp.dispatchEvent(new Event('input')); });
-    sw.appendChild(bCh); sw.appendChild(bAll);
+    var sw = el('div', 'searchrow');
+    sw.appendChild(inp);
+    var sel = document.createElement('select');
+    sel.className = 'scopesel';
+    sel.setAttribute('aria-label', 'Search scope');
+    sel.innerHTML = '<option value="chapters">Chapters</option><option value="all">Everything</option>';
+    sel.value = scopeGet();
+    sel.addEventListener('change', function () { scopeSet(sel.value); inp.dispatchEvent(new Event('input')); });
+    sw.appendChild(sel);
     c.appendChild(sw);
-    paint();
     inp.addEventListener('input', function () {
       var q = inp.value.trim();
       if (q.length < 2) {
