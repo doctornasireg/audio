@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>من فكرة… لفيديو</title>
+<meta name="theme-color" content="#0b0b12" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="glow"></div>
+
+<header class="top">
+  <div class="brand">
+    <span class="dot"></span>
+    <h1>من فكرة… لفيديو</h1>
+  </div>
+  <p class="sub">اكتب فكرتك بالمصري. البرنامج يقطّعها مشاهد، يجيب صورة لكل مشهد، يحكيها بصوت عربي، ويعمل لك فيديو MP4 تنزّله على الموبايل.</p>
+</header>
+
+<main>
+  <section class="card" id="idea-card">
+    <label class="label" for="idea">فكرتك</label>
+    <textarea id="idea" rows="4" placeholder="مثال: المية بتطلع من البحر بخار، البخار يتجمّع ويعمل سحاب، والسحاب يمطر تاني على الأرض، والنبات يشرب ويكبر."></textarea>
+    <div class="chips" id="chips">
+      <button type="button" class="chip" data-idea="المية بتطلع من البحر بخار، البخار يتجمع ويعمل سحاب، والسحاب يمطر تاني على الأرض، والنبات يشرب ويكبر.">دورة المية</button>
+      <button type="button" class="chip" data-idea="الصحرا مكان واسع وجاف، الشمس بتضرب فيها طول النهار، لكن تحت الرمل في مية مخزونة، والجمل يقدر يعيش أسبوع من غير شرب.">الصحرا</button>
+      <button type="button" class="chip" data-idea="الخلية هي أصغر وحدة في جسم الإنسان، جواها نواة فيها المعلومات، وحواليها غشاء بيحميها، ومجموعة الخلايا بتعمل عضو كامل زي القلب.">الخلية</button>
+    </div>
+    <div class="row">
+      <button class="primary" id="go">طلّع الفيديو</button>
+      <span class="hint" id="hint">مجاني بالكامل · بدون حساب</span>
+    </div>
+  </section>
+
+  <section class="card hidden" id="board-card">
+    <div class="card-head">
+      <h2>الستوري بورد</h2>
+      <span class="count" id="board-count"></span>
+    </div>
+    <div class="board" id="board"></div>
+    <div class="row">
+      <button class="primary" id="make" disabled>اعمل الفيديو</button>
+      <button class="ghost" id="reset">ابدأ من جديد</button>
+    </div>
+  </section>
+
+  <section class="card hidden" id="stage-card">
+    <div class="card-head">
+      <h2 id="stage-title">بنشتغل…</h2>
+      <span class="count" id="stage-count"></span>
+    </div>
+    <div class="bar"><i id="bar-fill"></i></div>
+    <ul class="log" id="log"></ul>
+  </section>
+
+  <section class="card hidden" id="result-card">
+    <div class="card-head">
+      <h2>الفيديو جاهز</h2>
+      <span class="count" id="result-meta"></span>
+    </div>
+    <video id="player" controls playsinline></video>
+    <div class="row">
+      <a class="primary" id="download" download="video.mp4">نزّل الـ MP4</a>
+      <button class="ghost" id="again">فيديو تاني</button>
+    </div>
+    <p class="fine">الصور من مولّد صور مجاني، والصوت من محرّك نطق عربي مجاني، والتجميع بيحصل جوّا المتصفح على جهازك. لو النت قطع في النص، اضغط «ابدأ من جديد».</p>
+  </section>
+</main>
+
+<footer class="foot">الصور من ويكيميديا كومنز بترخيص حر · الصوت من Google · التجميع على جهازك<br>اتعمل بالمصري · بلا مفتاح ولا اشتراك</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

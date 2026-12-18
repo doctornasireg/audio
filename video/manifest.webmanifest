@@ -1,0 +1,10 @@
+{
+  "name": "من فكرة… لفيديو",
+  "short_name": "فيديو",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#08080e",
+  "theme_color": "#08080e",
+  "dir": "rtl",
+  "lang": "ar"
+}
