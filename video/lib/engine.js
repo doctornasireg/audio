@@ -151,7 +151,7 @@ const CONCEPTS = [
   [/\b(egypt\w*|nile)\b/i, 'Nile river Egypt'],
   [/\b(pyramid\w*|pharaoh\w*|temple\w*)\b/i, 'pyramids of Giza'],
   [/\b(book\w*|library)\b/i, 'library books'],
-  [/\b(evaporat\w*|vapou?r|steam)\b/i, 'steam water vapour'],
+  [/\b(evaporat\w*|vapou?r|steam|mist|fog)\b/i, 'mist over water'],
 ];
 
 const AR_CONCEPTS = [
@@ -245,6 +245,9 @@ export async function searchPhoto(query, opts = {}) {
     const lower = title.toLowerCase();
     const overlap = tokens.filter((t) => lower.includes(t)).length;
     if (!overlap) continue;
+    // the picture must carry the phrase's main noun, not just any word in it
+    const primary = tokens[0].replace(/s$/, '');
+    if (!lower.includes(primary)) continue;
     scored.push({ ii, overlap, index: p.index || 999, area: (ii.width || 0) * (ii.height || 0) });
   }
   if (!scored.length) return null;
