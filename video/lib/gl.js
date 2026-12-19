@@ -77,6 +77,59 @@ const FinishShader = {
     }`,
 };
 
+const TypeShader = {
+  uniforms: {
+    tDiffuse: { value: null }, tMask: { value: null }, tBlur: { value: null },
+    uNameA: { value: 0 }, uSubA: { value: 0 }, uSweep: { value: -3 },
+    uRes: { value: new THREE.Vector2(1280, 720) },
+  },
+  vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
+  fragmentShader: `
+    uniform sampler2D tDiffuse; uniform sampler2D tMask; uniform sampler2D tBlur;
+    uniform float uNameA; uniform float uSubA; uniform float uSweep; uniform vec2 uRes;
+    varying vec2 vUv;
+    vec3 metal(float a, float nameMix, float y01, float band){
+      float h = 2.2 / uRes.y;
+      float up = texture2D(tMask, vUv + vec2(0.0, h)).a;
+      float dn = texture2D(tMask, vUv - vec2(0.0, h)).a;
+      float topRim = clamp(a - up, 0.0, 1.0);
+      float botRim = clamp(a - dn, 0.0, 1.0);
+      vec3 crown = vec3(1.00, 0.92, 0.68);
+      vec3 mid   = vec3(1.00, 0.70, 0.20);
+      vec3 foot  = vec3(0.50, 0.24, 0.03);
+      vec3 m = mix(foot, mid, smoothstep(0.0, 0.55, y01));
+      m = mix(m, crown, smoothstep(0.55, 1.0, y01));
+      m += topRim * vec3(1.0, 0.96, 0.82) * (0.85 * nameMix + 0.35);
+      m *= (1.0 - 0.42 * botRim);
+      m += band * vec3(1.0, 0.94, 0.78) * (0.55 * nameMix + 0.18);
+      m = mix(m, vec3(1.00, 0.74, 0.30), (1.0 - nameMix) * 0.55);
+      return m * 1.10;
+    }
+    void main(){
+      vec3 col = texture2D(tDiffuse, vUv).rgb;
+      vec4 m = texture2D(tMask, vUv);
+      float aName = m.a * m.r;          // name drawn white
+      float aSub  = m.a * (1.0 - m.r);  // sub line drawn red
+      float a = aName * uNameA + aSub * uSubA;
+      float bl = texture2D(tBlur, vUv).a;
+      float sh = texture2D(tBlur, vUv + vec2(0.0, -7.0 / uRes.y)).a;
+      col *= (1.0 - 0.55 * sh * max(uNameA, uSubA));
+      float ring = clamp(bl - (aName * uNameA + aSub * uSubA), 0.0, 1.0);
+      col *= (1.0 - 0.80 * ring);
+      if (a > 0.002) {
+        float band = exp(-pow((vUv.x - uSweep) / 0.045, 2.0));
+        float yName = smoothstep(0.300, 0.430, vUv.y);
+        float ySub  = smoothstep(0.200, 0.270, vUv.y);
+        float wName = aName / max(a, 0.0001);
+        float y01 = mix(ySub, yName, wName);
+        vec3 c = metal(a, wName, y01, band);
+        vec3 lin = pow(c, vec3(2.2));
+        col = mix(col, lin, clamp(a, 0.0, 1.0));
+      }
+      gl_FragColor = vec4(col, 1.0);
+    }`,
+};
+
 function makeTextTexture(text, { size = 150, font = '"Aref Ruqaa", serif', weight = 700, color = '#f2b74e', glow = '#c8891a', tracking = 0 } = {}) {
   const c = document.createElement('canvas');
   c.width = W; c.height = 320;
@@ -346,7 +399,7 @@ export async function renderGL(sc, { duration = 8, onProgress, width = W, height
       }`,
   });
   const markMesh = new THREE.Mesh(new THREE.PlaneGeometry(markBox.w * 1.20, markBox.h * 1.20), markMat);
-  markMesh.position.set(markBox.cx, markBox.cy + 0.42, 1.6);
+  markMesh.position.set(markBox.cx, markBox.cy + 0.95, 1.6);
   markMesh.renderOrder = 20;
   markMesh.visible = false;
   scene.add(markMesh);
@@ -535,6 +588,45 @@ export async function renderGL(sc, { duration = 8, onProgress, width = W, height
   composer.addPass(bloom);
   const finish = new ShaderPass(FinishShader);
   composer.addPass(finish);
+
+  // ---- the type is composited after the bloom, so no halo can form on it
+  const typeLayer = (() => {
+    const c = document.createElement('canvas'); c.width = RW; c.height = RH;
+    const x = c.getContext('2d');
+    x.clearRect(0, 0, RW, RH);
+    x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.direction = 'rtl';
+    // wordmark: heavy geometric sans, one line, tight tracking, close under the mark
+    const nameSize = Math.round(RH * 0.138);
+    x.font = `900 ${nameSize}px Cairo, sans-serif`;
+    try { x.letterSpacing = '-1.5px'; } catch (e) {}
+    let s2 = nameSize;
+    while (x.measureText(sc.brand).width > RW * 0.78 && s2 > 40) { s2 -= 3; x.font = `900 ${s2}px Cairo, sans-serif`; }
+    x.fillStyle = '#ffffff';
+    x.fillText(sc.brand, RW / 2, Math.round(RH * 0.690));
+    // secondary line: smaller, flatter, letter-spaced
+    try { x.letterSpacing = '4px'; } catch (e) {}
+    x.font = `700 ${Math.round(RH * 0.056)}px Cairo, sans-serif`;
+    x.fillStyle = '#00ff00';
+    x.fillText(sc.line2 || '', RW / 2, Math.round(RH * 0.800));
+    const mask = new THREE.CanvasTexture(c);
+    mask.colorSpace = THREE.NoColorSpace;
+    mask.minFilter = THREE.LinearFilter;
+    mask.magFilter = THREE.LinearFilter;
+    const b = document.createElement('canvas'); b.width = RW; b.height = RH;
+    const bx = b.getContext('2d');
+    try { bx.filter = 'blur(5px)'; } catch (e) {}
+    bx.drawImage(c, 0, 0);
+    const blur = new THREE.CanvasTexture(b);
+    blur.colorSpace = THREE.NoColorSpace;
+    blur.minFilter = THREE.LinearFilter;
+    blur.magFilter = THREE.LinearFilter;
+    return { mask, blur };
+  })();
+  const typePass = new ShaderPass(TypeShader);
+  typePass.uniforms.tMask.value = typeLayer.mask;
+  typePass.uniforms.tBlur.value = typeLayer.blur;
+  typePass.uniforms.uRes.value.set(RW, RH);
+  composer.addPass(typePass);
   composer.addPass(new OutputPass());
 
   // ---- encode
@@ -603,8 +695,11 @@ export async function renderGL(sc, { duration = 8, onProgress, width = W, height
     streak2.scale.set(4.2 + 2.4 * ig, 0.30 + 0.2 * ig, 1);
     streak2Mat.opacity = 0.26 * gauss(0.87, 0.04) + 0.06 * settle;
 
-    nameMat.opacity = 0.55 * sm(0.90, 0.97, p);
-    lineMat.opacity = 0.58 * sm(0.93, 1.0, p);
+    nameMat.opacity = 0;
+    lineMat.opacity = 0;
+    typePass.uniforms.uNameA.value = sm(0.895, 0.945, p);
+    typePass.uniforms.uSubA.value = sm(0.935, 0.985, p);
+    typePass.uniforms.uSweep.value = p > 0.915 ? -0.12 + 1.30 * sm(0.915, 0.995, p) : -3.0;
     bloom.strength = (0.50 + 0.30 * ig + 0.12 * settle) * (1 - 0.55 * Math.min(1, a1 + a2)) * (1 - 0.42 * land);
     godPass.uniforms.uStrength.value = 0.18 + 0.62 * ig + 0.22 * settle;
     godPass.uniforms.uTime.value = t;

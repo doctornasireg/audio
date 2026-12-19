@@ -1,4 +1,5 @@
 import { buildScene, renderGL } from './lib/gl.js';
+import { renderScene } from './lib/scene.js';
 import { splitSegments, translateToEnglish, splitBeats, imagePrompt, pictureFor } from './lib/engine.js';
 import { synthMp3, decodeMp3 } from './lib/tts.js';
 import { renderMp4, mixAudio } from './lib/render.js';
@@ -25,7 +26,8 @@ const state = {
   img2: null,
   color: 'gold',
   style: 'light',
-  duration: 8,
+  camera: 'push',
+  duration: 6,
   busy: false,
   url: null,
 };
@@ -75,7 +77,13 @@ $('file2').addEventListener('change', (e) => loadFile(e.target.files[0], 2));
 $('shot1').addEventListener('click', (e) => { if (e.target.tagName !== 'INPUT') { $('file1').click(); e.preventDefault(); } });
 $('shot2').addEventListener('click', (e) => { if (e.target.tagName !== 'INPUT') { $('file2').click(); e.preventDefault(); } });
 
-$('swap').addEventListener('click', () => {
+document.querySelectorAll('#cams button').forEach((b) => {
+  b.addEventListener('click', () => {
+    state.camera = b.dataset.c;
+    document.querySelectorAll('#cams button').forEach((x) => x.classList.toggle('on', x === b));
+  });
+});
+if ($('swap')) $('swap').addEventListener('click', () => {
   const a = state.img1;
   state.img1 = state.img2;
   state.img2 = a;
@@ -109,13 +117,13 @@ function setBar(p) {
 
 $('go').addEventListener('click', async () => {
   if (state.busy) return;
-  const script = splitScript($('script').value);
-  if (!state.img1 || !state.img2) {
-    $('hint').textContent = 'محتاج صورتين';
+  const line = ($('script').value || '').trim().split('\n').map((x) => x.trim()).filter(Boolean)[0] || '';
+  if (!state.img1) {
+    $('hint').textContent = 'محتاج صورة';
     return;
   }
-  if (!script[0]) {
-    $('hint').textContent = 'اكتب سطر أو سطرين';
+  if (!line) {
+    $('hint').textContent = 'اكتب سطر واحد';
     return;
   }
   state.busy = true;
@@ -125,18 +133,18 @@ $('go').addEventListener('click', async () => {
   $('stage-title').textContent = 'بنعمل المقدمة';
   setBar(0);
   try {
-    const scene = buildScene({
-      brand: $('brand').value.trim() || script[0].split(' ')[0],
-      line1: script[0],
-      line2: script[1] || script[0],
-      images: [state.img1, state.img2],
-    });
-    const blob = await renderGL(scene, { duration: state.duration, onProgress: setBar });
+    const blob = await renderScene({
+      image: state.img1,
+      text: line,
+      duration: state.duration,
+      camera: state.camera,
+      shot: 'medium',
+    }, { onProgress: setBar });
     if (state.url) URL.revokeObjectURL(state.url);
     state.url = URL.createObjectURL(blob);
     $('player').src = state.url;
     $('download').href = state.url;
-    $('download').download = 'intro.mp4';
+    $('download').download = 'scene.mp4';
     $('meta').textContent = (blob.size / 1048576).toFixed(1) + ' ميجا · ' + state.duration + ' ثانية';
     $('result-card').classList.remove('hidden');
     $('stage-card').classList.add('hidden');
@@ -315,4 +323,4 @@ $('sc-make').addEventListener('click', async () => {
 });
 
 if (document.fonts && document.fonts.load) document.fonts.load('900 150px Cairo').catch(() => {});
-window.__app = { buildScene, renderGL };
+window.__app = { buildScene, renderGL, renderScene };

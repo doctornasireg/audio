@@ -26,7 +26,7 @@
   <!-- ===== cinematic ===== -->
   <section id="cine">
     <div class="card">
-      <div class="card-head"><h2>الصور</h2><button class="mini" id="swap" type="button">بدّل الترتيب</button></div>
+      <div class="card-head"><h2>الصورة</h2></div>
       <div class="shots">
         <div class="shot" id="shot1">
           <span class="ph" id="ph1">صورة ١<em>اضغط واختار من الموبايل</em></span>
@@ -34,7 +34,7 @@
           <b class="no">١</b>
           <input type="file" accept="image/*" id="file1" />
         </div>
-        <div class="shot" id="shot2">
+        <div class="shot hidden" id="shot2">
           <span class="ph" id="ph2">صورة ٢<em>اضغط واختار من الموبايل</em></span>
           <img id="img2" alt="" hidden />
           <b class="no">٢</b>
@@ -42,11 +42,21 @@
         </div>
       </div>
 
-      <label class="label" for="brand">اسم البراند</label>
-      <input id="brand" class="inp" type="text" placeholder="Nile &amp; Pearl" />
+      <label class="label" for="script">السطر اللي يظهر على الصورة</label>
+      <textarea id="script" rows="2" placeholder="في كل زاوية حكاية تنتظر"></textarea>
 
-      <label class="label" for="script">السكريبت — سطر للصورة الأولى وسطر للتانية</label>
-      <textarea id="script" rows="3" placeholder="بيتطمن على كل تفصيلة في بيتك&#10;لأن اللي بتحبه يستاهل أحسن حاجة"></textarea>
+      <div class="opts">
+        <div class="opt">
+          <span class="label2">حركة الكاميرا</span>
+          <div class="segs" id="cams">
+            <button type="button" data-c="push" class="on">دخول</button>
+            <button type="button" data-c="orbit">دوران</button>
+            <button type="button" data-c="rise">صعود</button>
+            <button type="button" data-c="parallax">انزلاق</button>
+            <button type="button" data-c="still">ثابتة</button>
+          </div>
+        </div>
+      </div>
 
       <div class="opts">
         <div class="opt">
@@ -56,8 +66,8 @@
         <div class="opt">
           <span class="label2">المدة</span>
           <div class="segs" id="durs">
-            <button type="button" data-d="6">٦ ث</button>
-            <button type="button" data-d="8" class="on">٨ ث</button>
+            <button type="button" data-d="6" class="on">٦ ث</button>
+            <button type="button" data-d="8">٨ ث</button>
             <button type="button" data-d="10">١٠ ث</button>
           </div>
         </div>
