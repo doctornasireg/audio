@@ -120,6 +120,15 @@
 
     <div class="card hidden" id="sc-list-card">
       <div class="card-head"><h2>المشاهد</h2><span class="count" id="sc-count"></span></div>
+      <div class="ordercard">
+        <label class="label" for="sc-order">أمر بالعربي</label>
+        <div class="orderrow">
+          <input id="sc-order" type="text" autocomplete="off" placeholder="مثال: قسّم الأطول لجزئين" />
+          <button class="primary" id="sc-order-go" type="button">نفّذ</button>
+          <button class="ghost" id="sc-undo" type="button" hidden>تراجع</button>
+        </div>
+        <p class="say" id="sc-order-say">اكتب الأمر اللي عايزه على القائمة اللي تحت. مثال: «قسّم الأطول لجزئين» · «قصّر كل المشاهد» · «امسح الأخير» · «اقلب الترتيب» · «خليها 60 ثانية». اضغط على رقم المشهد لتحديده، وبعدها الأمر بيشتغل عليه.</p>
+      </div>
       <div class="sclist" id="sc-list"></div>
       <div class="row">
         <button class="ghost" id="sc-addscene">+ مشهد</button>

@@ -5,6 +5,7 @@ import { saveFilm, listFilms, getFilm, deleteFilm } from './lib/history.js';
 import { splitSegments, translateToEnglish, splitBeats, imagePrompt, pictureFor } from './lib/engine.js';
 import { synthMp3, decodeMp3 } from './lib/tts.js';
 import { renderMp4, mixAudio } from './lib/render.js';
+import { applyOrder } from './lib/orders.js';
 
 const $ = (id) => document.getElementById(id);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -261,7 +262,7 @@ $('again').addEventListener('click', () => {
 
 /* ---------- scenes: his script + his images and clips -> one film ---------- */
 const SCN_CAMS = [['push', 'دخول'], ['orbit', 'دوران'], ['rise', 'صعود'], ['parallax', 'انزلاق'], ['still', 'ثابتة']];
-const sc = { sources: [], scenes: [], url: null, busy: false };
+const sc = { sources: [], scenes: [], url: null, busy: false, sel: null };
 
 const scAr = (n) => Number(n).toLocaleString('en-US', { maximumFractionDigits: 1 });
 
@@ -419,18 +420,69 @@ function scTotals() {
   return sc.scenes.reduce((a, s2) => a + (Number(s2.dur) || 0), 0);
 }
 
+function selectScene(i) {
+  sc.sel = Number.isInteger(i) && i >= 0 && i < sc.scenes.length ? i : null;
+  document.querySelectorAll('.scrow').forEach((el, k) => {
+    el.classList.toggle('sel', sc.sel === k);
+    const num = el.querySelector('.n');
+    if (num) num.classList.toggle('selnum', sc.sel === k);
+  });
+  if (sc.sel != null) {
+    $('sc-order-say').classList.remove('bad');
+    $('sc-order-say').textContent = 'المشهد ' + ordinal(i) + ' محدد. الأمر هيشتغل عليه.';
+  }
+}
+const ordinal = (i) => (['الأول', 'التاني', 'التالت', 'الرابع', 'الخامس', 'السادس', 'السابع', 'التامن', 'التاسع', 'العاشر'][i] || ('رقم ' + scAr(i + 1)));
+
+const scUndo = [];
+function runScOrder() {
+  const inp = $('sc-order');
+  const text = inp.value.trim();
+  if (!text) return;
+  const before = JSON.stringify({ scenes: sc.scenes, sel: sc.sel });
+  const res = applyOrder(text, { scenes: sc.scenes, sources: sc.sources, sel: sc.sel });
+  const say = $('sc-order-say');
+  say.classList.toggle('bad', !res.ok);
+  if (!res.ok) { say.textContent = res.say; return; }
+  scUndo.push(JSON.parse(before));
+  if (scUndo.length > 20) scUndo.shift();
+  sc.scenes = res.scenes;
+  sc.sel = Number.isInteger(res.sel) && res.sel < sc.scenes.length ? res.sel : null;
+  inp.value = '';
+  $('sc-undo').hidden = false;
+  renderScList();
+  const total = scTotals();
+  let extra = '';
+  if (total > DUR_MAX) extra = ' الفيلم بقى ' + fmtDur(total) + '، وده فوق حد التصيير على الموبايل (' + scAr(DUR_MAX) + ' ثانية)؛ التصيير هيرفض لحد ما تقصّر.';
+  else if (total > QUALITY['1080'].max) extra = ' الفيلم بقى ' + fmtDur(total) + '، فنسخة 1080p مش هتتاح (حدها ' + scAr(QUALITY['1080'].max) + ' ثانية)؛ 720p شغال.';
+  say.textContent = res.say + extra;
+}
+$('sc-order-go').addEventListener('click', runScOrder);
+$('sc-order').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); runScOrder(); } });
+$('sc-undo').addEventListener('click', () => {
+  const snap = scUndo.pop();
+  if (!snap) return;
+  sc.scenes = snap.scenes;
+  sc.sel = Number.isInteger(snap.sel) && snap.sel < sc.scenes.length ? snap.sel : null;
+  $('sc-undo').hidden = scUndo.length === 0;
+  $('sc-order-say').classList.remove('bad');
+  $('sc-order-say').textContent = 'رجعت للقائمة اللي قبل الأمر.';
+  renderScList();
+});
+
 function renderScList() {
   const box = $('sc-list');
   box.innerHTML = '';
   sc.scenes.forEach((s2, i) => {
     const src = sc.sources[s2.src] || sc.sources[0];
     const row = document.createElement('div');
-    row.className = 'scrow';
+    row.className = 'scrow' + (sc.sel === i ? ' sel' : '');
 
     const n = document.createElement('b');
     n.className = 'n';
     n.textContent = scAr(i + 1);
-    n.title = 'اسحب لتغيير الترتيب';
+    if (sc.sel === i) n.classList.add('selnum');
+    n.title = 'اضغط لتحديد المشهد · اسحب لتغيير الترتيب';
     n.style.touchAction = 'none';
     n.addEventListener('pointerdown', (ev) => {
       ev.preventDefault();
@@ -455,6 +507,7 @@ function renderScList() {
         document.removeEventListener('pointerup', onUp);
         row.classList.remove('dragging');
         Array.from(box.children).forEach((x) => x.classList.remove('drophere'));
+        if (!moved) { selectScene(i); return; }
         if (moved) {
           const cur = sc.scenes.indexOf(s2);
           if (cur >= 0) {
@@ -642,6 +695,7 @@ function renderScList() {
 
     box.appendChild(row);
   });
+  if (sc.sel != null && sc.sel >= sc.scenes.length) sc.sel = null;
   updateScTotals();
 }
 

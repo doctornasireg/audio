@@ -1,6 +1,6 @@
 // ستوديو: بيخلي التطبيق يفتح من الشاشة الرئيسية ويشتغل والنت ضعيف.
 // نسخة الكاش بتتغير مع كل نشر، وكل طلب بيحاول الشبكة الأول، فالتحديث بيوصل لوحده.
-const BUILD = '2612191402';
+const BUILD = '2612191408';
 const CACHE = 'studio-' + BUILD;
 const SHELL = [
   './',
@@ -10,6 +10,7 @@ const SHELL = [
   './manifest.webmanifest',
   './lib/scene.js',
   './lib/director.js',
+  './lib/orders.js',
   './lib/history.js',
   './lib/gl.js',
   './lib/engine.js',
