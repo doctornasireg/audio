@@ -1,0 +1,33 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>bench</title></head>
+<body><pre id="log"></pre>
+<script type="module">
+import { renderMp4, mixAudio } from './lib/render.js';
+const log = (s) => { document.getElementById('log').textContent += s + "\n"; console.log(s); };
+window.__result = null;
+(async () => {
+  try {
+    const c = document.createElement('canvas'); c.width = 1280; c.height = 720;
+    const ctx = c.getContext('2d');
+    const g = ctx.createLinearGradient(0,0,1280,720); g.addColorStop(0,'#123'); g.addColorStop(1,'#a35');
+    ctx.fillStyle = g; ctx.fillRect(0,0,1280,720);
+    const img = new Image(); img.src = c.toDataURL('image/png');
+    await img.decode();
+    const SECS = 5;
+    const scenes = [{ img, start: 0, dur: SECS, reverse: false, captions: [{ text: 'تجربة سريعة للفيديو', start: 0, end: SECS }], audio: null }];
+    const total = SECS;
+    const audioBuffer = mixAudio(scenes, total);
+    log('codec check: ' + (typeof VideoEncoder));
+    const sup = await VideoEncoder.isConfigSupported({ codec: 'avc1.42001f', width: 1280, height: 720, bitrate: 2000000, framerate: 30 });
+    log('avc supported: ' + JSON.stringify(sup.supported));
+    const t0 = performance.now();
+    const blob = await renderMp4({ timeline: { title: 'تجربة', scenes }, audioBuffer, totalDuration: total, onProgress: (p) => { if (Math.round(p*100) % 20 === 0) log('p=' + Math.round(p*100)); } });
+    const ms = performance.now() - t0;
+    log('done size=' + blob.size + ' ms=' + Math.round(ms) + ' fps=' + (SECS * 30 / (ms/1000)).toFixed(1));
+    window.__result = { ok: true, size: blob.size, ms: Math.round(ms) };
+  } catch (e) {
+    log('FAIL ' + e.message);
+    window.__result = { ok: false, err: e.message };
+  }
+})();
+</script></body></html>

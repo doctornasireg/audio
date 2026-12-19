@@ -1,0 +1,22 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>tts test</title></head>
+<body><pre id="log"></pre>
+<script type="module">
+import { synthMp3, decodeMp3 } from './lib/tts.js';
+const log = (s) => { document.getElementById('log').textContent += s + "\n"; console.log(s); };
+window.__result = null;
+(async () => {
+  try {
+    log('origin=' + location.origin);
+    const t0 = performance.now();
+    const mp3 = await synthMp3('ازيك يا صاحبي، النهاردة هنعمل فيديو حلو عن الماية والدنيا.', { voice: 'ar-EG-SalmaNeural' });
+    log('mp3 bytes=' + mp3.byteLength + ' ms=' + Math.round(performance.now() - t0));
+    const buf = await decodeMp3(mp3);
+    log('decoded dur=' + buf.duration.toFixed(2) + ' sr=' + buf.sampleRate);
+    window.__result = { ok: true, bytes: mp3.byteLength, dur: buf.duration };
+  } catch (e) {
+    log('FAIL ' + (e && e.message));
+    window.__result = { ok: false, err: String(e && e.message) };
+  }
+})();
+</script></body></html>

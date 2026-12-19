@@ -1,0 +1,36 @@
+<!doctype html><html><body><pre id="log"></pre><script type="module">
+const log=(s)=>{document.getElementById('log').textContent+=s+"\n";console.log(s);};
+window.__result=null;
+const out=[];
+async function tryFetch(label,url,opts={}){
+  try{
+    const ctrl=new AbortController(); const t=setTimeout(()=>ctrl.abort(),20000);
+    const r=await fetch(url,{cache:'no-store',signal:ctrl.signal,...opts}); clearTimeout(t);
+    const b=await r.arrayBuffer();
+    const head=new Uint8Array(b.slice(0,4));
+    let kind='?';
+    if(b.byteLength>2000&&head[0]===0x49&&head[1]===0x44) kind='mp3';
+    else if(b.byteLength>2000&&head[0]===0xff&&(head[1]&0xe0)===0xe0) kind='mp3';
+    else if(head[0]===0xff&&head[1]===0xd8) kind='jpeg';
+    else if(head[0]===0x89&&head[1]===0x50) kind='png';
+    out.push({label,status:r.status,size:b.byteLength,kind});
+    log(label+' status='+r.status+' size='+b.byteLength+' kind='+kind);
+  }catch(e){ out.push({label,err:String(e.message).slice(0,90)}); log(label+' ERR '+String(e.message).slice(0,90)); }
+}
+const TT='https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ar&q='+encodeURIComponent('ازيك يا صاحبي')+'&total=1&idx=0&textlen=15';
+const E=encodeURIComponent(TT);
+const P='https://image.pollinations.ai/prompt/'+encodeURIComponent('cinematic photo of the Nile at sunset, detailed')+'?width=1024&height=576&nologo=true&seed=3';
+(async()=>{
+  await tryFetch('img pollinations plain', P);
+  await tryFetch('img pollinations referrer', P+'&referrer=video-studio');
+  await tryFetch('img pollinations noflux', 'https://image.pollinations.ai/prompt/'+encodeURIComponent('cinematic photo of a red apple')+'?width=1024&height=576&seed=5');
+  await tryFetch('img loremflickr', 'https://loremflickr.com/1024/576/river');
+  await tryFetch('tts allorigins','https://api.allorigins.win/raw?url='+E);
+  await tryFetch('tts cors.workers.dev','https://test.cors.workers.dev/?'+TT);
+  await tryFetch('tts codetabs','https://api.codetabs.com/v1/proxy?quest='+E);
+  await tryFetch('tts corsfix','https://proxy.corsfix.com/?'+TT);
+  await tryFetch('tts direct', TT);
+  await tryFetch('tts whateverorigin','https://whateverorigin.org/get?url='+E);
+  window.__result=out;
+})();
+</script></body></html>

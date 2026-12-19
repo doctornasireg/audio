@@ -1,0 +1,20 @@
+<!doctype html><html><body><pre id="log"></pre><script type="module">
+const out = (s) => { document.getElementById('log').textContent += s + "\n"; console.log(s); };
+window.__result = null;
+(async () => {
+  const res = {};
+  for (const cfg of [
+    {codec:'mp4a.40.2', sampleRate:48000, numberOfChannels:1, bitrate:128000},
+    {codec:'mp4a.40.2', sampleRate:44100, numberOfChannels:2, bitrate:128000},
+    {codec:'opus', sampleRate:48000, numberOfChannels:1, bitrate:96000},
+    {codec:'flac', sampleRate:48000, numberOfChannels:1},
+    {codec:'pcm-s16', sampleRate:48000, numberOfChannels:1},
+  ]) {
+    try { const s = await AudioEncoder.isConfigSupported(cfg); res[cfg.codec + '/' + cfg.sampleRate + '/' + cfg.numberOfChannels] = !!s.supported; }
+    catch (e) { res[cfg.codec] = 'err:' + e.message.slice(0,40); }
+  }
+  for (const t of ['video/mp4','video/mp4;codecs=avc1.42001f','video/webm;codecs=vp8','video/webm;codecs=vp9']) res['MR ' + t] = MediaRecorder.isTypeSupported(t);
+  out(JSON.stringify(res, null, 1));
+  window.__result = res;
+})();
+</script></body></html>

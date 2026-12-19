@@ -48,13 +48,6 @@
       <label class="label" for="script">السكريبت — سطر للصورة الأولى وسطر للتانية</label>
       <textarea id="script" rows="3" placeholder="بيتطمن على كل تفصيلة في بيتك&#10;لأن اللي بتحبه يستاهل أحسن حاجة"></textarea>
 
-      <span class="label2" style="display:block;margin-top:14px">الستايل</span>
-      <div class="styles" id="styles">
-        <button type="button" class="st on" data-style="light">الضوء<small>الحرف بيتكوّن من الغبار</small></button>
-        <button type="button" class="st" data-style="cartouche">خرطوش<small>لبيس وذهب ولؤلؤة</small></button>
-        <button type="button" class="st" data-style="impact">صدمة<small>انفجار ونزول تقيل</small></button>
-      </div>
-
       <div class="opts">
         <div class="opt">
           <span class="label2">اللون</span>
@@ -126,6 +119,9 @@
 
 <footer class="foot">الصور والسكريبت بتوعك · التجميع على جهازك<br>mediabunny (MPL-2.0) · خط Cairo (OFL) · صور ويكيميديا كومنز</footer>
 
+<script type="importmap">
+{"imports":{"three":"./lib/three/three.module.js","three/addons/":"./lib/three/"}}
+</script>
 <script type="module" src="app.js"></script>
 </body>
 </html>

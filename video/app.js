@@ -1,4 +1,4 @@
-import { buildScene, renderStyle, STYLE_NAMES } from './lib/styles.js';
+import { buildScene, renderGL } from './lib/gl.js';
 import { splitSegments, translateToEnglish, splitBeats, imagePrompt, pictureFor } from './lib/engine.js';
 import { synthMp3, decodeMp3 } from './lib/tts.js';
 import { renderMp4, mixAudio } from './lib/render.js';
@@ -48,13 +48,6 @@ function renderSwatches() {
   });
 }
 renderSwatches();
-
-document.querySelectorAll('#styles .st').forEach((b) => {
-  b.addEventListener('click', () => {
-    state.style = b.dataset.style;
-    document.querySelectorAll('#styles .st').forEach((x) => x.classList.toggle('on', x === b));
-  });
-});
 
 document.querySelectorAll('#durs button').forEach((b) => {
   b.addEventListener('click', () => {
@@ -133,14 +126,12 @@ $('go').addEventListener('click', async () => {
   setBar(0);
   try {
     const scene = buildScene({
-      style: state.style,
-      img1: state.img1,
-      img2: state.img2,
+      brand: $('brand').value.trim() || script[0].split(' ')[0],
       line1: script[0],
       line2: script[1] || script[0],
-      brand: $('brand').value.trim() || script[0].split(' ')[0],
+      images: [state.img1, state.img2],
     });
-    const blob = await renderStyle(scene, { duration: state.duration, onProgress: setBar });
+    const blob = await renderGL(scene, { duration: state.duration, onProgress: setBar });
     if (state.url) URL.revokeObjectURL(state.url);
     state.url = URL.createObjectURL(blob);
     $('player').src = state.url;
@@ -324,4 +315,4 @@ $('sc-make').addEventListener('click', async () => {
 });
 
 if (document.fonts && document.fonts.load) document.fonts.load('900 150px Cairo').catch(() => {});
-window.__app = { buildScene, renderStyle };
+window.__app = { buildScene, renderGL };
