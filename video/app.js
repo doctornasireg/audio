@@ -842,6 +842,7 @@ async function saveToHistory(blob, total) {
       blob,
     });
     renderHistory();
+updateAltButton();
   } catch (e) {
     $('sc-hist-empty').textContent = 'الفيلم اتعمل، بس مش قادرين نحفظه في السجل: ' + (e && e.message ? e.message : e);
   }
