@@ -241,7 +241,7 @@ export async function renderGL(sc, { duration = 8, onProgress, width = W, height
   const K = Math.min(FIT_H / Math.max(0.001, maxY - minY), FIT_W / Math.max(0.001, maxX - minX));
   for (let i = 0; i < N; i++) {
     target[i * 3] = (target[i * 3] - mcx) * K;
-    target[i * 3 + 1] = (target[i * 3 + 1] - mcy) * K + 0.35;
+    target[i * 3 + 1] = (target[i * 3 + 1] - mcy) * K + 0.30;
   }
   // calligraphic order: the stroke draws right-to-left, the dot lands last
   {
@@ -365,6 +365,50 @@ export async function renderGL(sc, { duration = 8, onProgress, width = W, height
   lineMesh.position.set(0, -3.05, 0.6);
   scene.add(lineMesh);
 
+  // ---- photo beats: the two uploaded images as planes behind the dust
+  const photoMats = [], photoMeshes = [], capMats = [], capMeshes = [];
+  const PW = 26.0, PH = 14.6;
+  const capSpecs = [sc.line1, sc.line2];
+  for (let i = 0; i < 2; i++) {
+    const src = (sc.images || [])[i];
+    const mat = new THREE.MeshBasicMaterial({ color: 0x8e8e8e, transparent: true, opacity: 0, depthWrite: false, depthTest: true });
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(PW, PH), mat);
+    mesh.position.set(0, 0, -1.2 - i * 0.1);
+    if (src) {
+      try {
+        const tex = await new THREE.TextureLoader().loadAsync(src);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        const ar = (tex.image.width || 16) / (tex.image.height || 9), pr = PW / PH;
+        if (ar > pr) { tex.repeat.set(pr / ar, 1); tex.offset.set((1 - pr / ar) / 2, 0); }
+        else { tex.repeat.set(1, ar / pr); tex.offset.set(0, (1 - ar / pr) / 2); }
+        mat.map = tex; mat.needsUpdate = true;
+      } catch (e) { /* missing photo: the beat simply does not show */ }
+    }
+    mesh.visible = false;
+    scene.add(mesh);
+    photoMats.push(mat); photoMeshes.push(mesh);
+
+    if (i === 0) {
+      const sc = document.createElement('canvas'); sc.width = 8; sc.height = 256;
+      const sx = sc.getContext('2d');
+      const g = sx.createLinearGradient(0, 0, 0, 256);
+      g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.45, 'rgba(0,0,0,0.55)'); g.addColorStop(1, 'rgba(0,0,0,0.90)');
+      sx.fillStyle = g; sx.fillRect(0, 0, 8, 256);
+      const st = new THREE.CanvasTexture(sc); st.colorSpace = THREE.SRGBColorSpace;
+      const smat = new THREE.MeshBasicMaterial({ map: st, transparent: true, opacity: 0, depthWrite: false, depthTest: false });
+      const smesh = new THREE.Mesh(new THREE.PlaneGeometry(24, 4.6), smat);
+      smesh.position.set(0, -3.05, 0.5);
+      scene.add(smesh);
+      capMats.push(smat); capMeshes.push(smesh);
+    }
+    const ct = makeTextTexture(capSpecs[i] || '', { size: 84, font: 'Cairo, sans-serif', weight: 700, color: '#ffe6b0', glow: '#c8891a' });
+    const cm = new THREE.MeshBasicMaterial({ color: 0xffffff, map: ct.tex, transparent: true, opacity: 0, depthWrite: false, depthTest: false });
+    const cmesh = new THREE.Mesh(new THREE.PlaneGeometry(9.2, 9.2 / ct.aspect), cm);
+    cmesh.position.set(0, -2.75, 0.75);
+    scene.add(cmesh);
+    capMats.push(cm); capMeshes.push(cmesh);
+  }
+
   // ---- flare + anamorphic streak: visible events, not invisible passes
   const flareTex = makeRadialTexture(256, 3.4);
   const flareMat = new THREE.MeshBasicMaterial({ map: flareTex, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false });
@@ -412,7 +456,7 @@ export async function renderGL(sc, { duration = 8, onProgress, width = W, height
     const t = i / FPS;
     const p = t / duration;
     uniforms.uTime.value = t;
-    uniforms.uForm.value = sm(0.10, 0.46, p);
+    uniforms.uForm.value = sm(0.62, 0.86, p);
     uniforms.uName.value = 0.0; // type is set as gold type, not as dust
     uniforms.uPulse.value = sm(0.7, 1.0, p) * 0.6;
 
@@ -421,28 +465,43 @@ export async function renderGL(sc, { duration = 8, onProgress, width = W, height
     const camY = 0.22 + 0.32 * sm(0.15, 0.85, p) * (1 - 0.35 * sm(0.85, 1, p));
     const camX = Math.sin(p * 1.1) * 0.08;
     camera.position.set(camX, camY, camZ);
-    camera.lookAt(0, -0.22, 0);
+    camera.lookAt(0, -0.38, 0);
 
     // ignition: the moment the stroke completes
-    const ig = Math.exp(-Math.pow((p - 0.47) / 0.075, 2));
-    const settle = sm(0.44, 0.62, p) * (1 - sm(0.86, 1, p));
+    const ig = Math.exp(-Math.pow((p - 0.87) / 0.055, 2));
+    const settle = sm(0.84, 0.93, p) * (1 - sm(0.99, 1, p));
     const gauss = (c, w) => Math.exp(-Math.pow((p - c) / w, 2));
 
+    // two photo beats: dust drifts over them, they cross-dissolve, then clear for the mark
+    const a1 = sm(0.12, 0.24, p) * (1 - sm(0.44, 0.54, p));
+    const a2 = sm(0.54, 0.64, p) * (1 - sm(0.80, 0.88, p));
+    if (photoMats[0]) { photoMeshes[0].visible = a1 > 0.002; photoMats[0].opacity = a1; }
+    if (photoMats[1]) { photoMeshes[1].visible = a2 > 0.002; photoMats[1].opacity = a2; }
+    const c1 = 0.96 * sm(0.16, 0.26, p) * (1 - sm(0.42, 0.50, p));
+    const c2 = 0.96 * sm(0.58, 0.68, p) * (1 - sm(0.78, 0.86, p));
+    if (capMats[0]) capMats[0].opacity = c1;      // scrim
+    if (capMats[1]) capMats[1].opacity = c1;
+    if (capMats[2]) capMats[2].opacity = c2;
+    if (capMats[3]) capMats[3].opacity = c2;
+    // the photos breathe: a slow 3D drift so the beats are not stills
+    if (photoMeshes[0]) photoMeshes[0].position.set(Math.sin(t * 0.35) * 0.35, Math.cos(t * 0.3) * 0.18, -3.2);
+    if (photoMeshes[1]) photoMeshes[1].position.set(Math.sin(t * 0.32 + 1.4) * 0.35, Math.cos(t * 0.28 + 0.7) * 0.18, -3.3);
+
     // travelling flare across the lens
-    const travel = sm(0.46, 0.64, p);
+    const travel = sm(0.84, 0.96, p);
     flare.position.set(-7.5 + travel * 15.0, 0.9 - travel * 0.5, 1.2);
     flare.scale.setScalar(0.9 + 1.8 * ig);
-    flareMat.opacity = 0.30 * gauss(0.55, 0.05) + 0.06 * settle;
+    flareMat.opacity = 0.30 * gauss(0.88, 0.045) + 0.06 * settle;
 
     // anamorphic streaks on the mark, horizontal dominant
     streak.scale.set(15.0 + 6.0 * ig, 0.42 + 0.35 * ig, 1);
-    streakMat.opacity = 0.40 * gauss(0.50, 0.045) + 0.10 * settle * (0.7 + 0.3 * Math.sin(t * 3.1));
+    streakMat.opacity = 0.40 * gauss(0.87, 0.04) + 0.10 * settle * (0.7 + 0.3 * Math.sin(t * 3.1));
     streak2.scale.set(4.2 + 2.4 * ig, 0.30 + 0.2 * ig, 1);
-    streak2Mat.opacity = 0.26 * gauss(0.50, 0.045) + 0.06 * settle;
+    streak2Mat.opacity = 0.26 * gauss(0.87, 0.04) + 0.06 * settle;
 
-    nameMat.opacity = 0.70 * sm(0.58, 0.72, p);
-    lineMat.opacity = 0.62 * sm(0.76, 0.88, p);
-    bloom.strength = 0.50 + 0.22 * ig + 0.10 * settle;
+    nameMat.opacity = 0.92 * sm(0.90, 0.97, p);
+    lineMat.opacity = 0.74 * sm(0.93, 1.0, p);
+    bloom.strength = (0.50 + 0.30 * ig + 0.12 * settle) * (1 - 0.55 * Math.min(1, a1 + a2));
     godPass.uniforms.uStrength.value = 0.18 + 0.62 * ig + 0.22 * settle;
     godPass.uniforms.uTime.value = t;
     finish.uniforms.uTime.value = t;
