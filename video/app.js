@@ -1,6 +1,7 @@
 import { buildScene, renderGL } from './lib/gl.js';
 import { renderScene, renderFilm } from './lib/scene.js';
 import { direct } from './lib/director.js';
+import { saveFilm, listFilms, getFilm, deleteFilm } from './lib/history.js';
 import { splitSegments, translateToEnglish, splitBeats, imagePrompt, pictureFor } from './lib/engine.js';
 import { synthMp3, decodeMp3 } from './lib/tts.js';
 import { renderMp4, mixAudio } from './lib/render.js';
@@ -73,6 +74,7 @@ function arPlural(n, one, two, few, many) {
 const arScenes = (n) => arPlural(n, 'مشهد واحد', 'مشهدان', '%n مشاهد', '%n مشهدًا');
 const arSeconds = (n) => arPlural(n, 'ثانية واحدة', 'ثانيتان', '%n ثواني', '%n ثانية');
 const arMinutes = (n) => arPlural(n, 'دقيقة واحدة', 'دقيقتان', '%n دقايق', '%n دقيقة');
+const arFilms = (n) => arPlural(n, 'فيلم واحد', 'فيلمان', '%n أفلام', '%n فيلم');
 function normDigits(s) {
   return String(s)
     .replace(/[٠-٩]/g, (d) => String(AR_D.indexOf(d)))
@@ -289,12 +291,12 @@ async function addSources(files) {
           await new Promise((res) => { v.onseeked = res; setTimeout(res, 1500); });
         } catch (e) {}
       }
-      sc.sources.push({ kind: 'video', el: v, url, dur: v.duration || 0, thumb: videoThumb(v) });
+      sc.sources.push({ kind: 'video', el: v, url, dur: v.duration || 0, thumb: videoThumb(v), file: f, name: f.name || '' });
     } else {
       const im = new Image();
       im.src = url;
       await new Promise((res) => { im.onload = res; im.onerror = res; });
-      sc.sources.push({ kind: 'image', el: im, url, dur: 0, thumb: url });
+      sc.sources.push({ kind: 'image', el: im, url, dur: 0, thumb: url, file: f, name: f.name || '' });
     }
   }
   renderScShots();
@@ -653,6 +655,7 @@ $('sc-make').addEventListener('click', async () => {
     $('sc-result').classList.remove('hidden');
     $('sc-stage').classList.add('hidden');
     $('sc-result').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    saveToHistory(blob, total);
     try {
       const ms = (performance.now() - t0) / Math.max(1, Math.round(total * 30));
       localStorage.setItem('scene-ms-frame', String(ms));
@@ -666,6 +669,119 @@ $('sc-make').addEventListener('click', async () => {
   }
 });
 
+/* ---- history: every film, with the script and settings that made it ---- */
+async function saveToHistory(blob, total) {
+  try {
+    const withFiles = sc.sources.filter((s2) => s2.file);
+    const bytes = withFiles.reduce((a, s2) => a + (s2.file.size || 0), 0);
+    const keepSources = bytes < 40 * 1024 * 1024;
+    await saveFilm({
+      script: $('sc-script').value,
+      ratio: scSettings.ratio,
+      total,
+      scenes: sc.scenes.map((s2) => ({
+        text: s2.text, src: s2.src, cam: s2.cam, dur: s2.dur, shot: s2.shot, grade: s2.grade,
+        capSize: s2.capSize, capPos: s2.capPos, why: s2.why, roll: s2.roll || 0, over: s2.over || {},
+      })),
+      sources: keepSources ? sc.sources.map((s2) => ({ kind: s2.kind, name: s2.name || '', type: s2.file.type || '', blob: s2.file, thumb: s2.thumb })) : [],
+      keepSources,
+      poster: (sc.sources[0] && sc.sources[0].thumb) || null,
+      blob,
+    });
+    renderHistory();
+  } catch (e) {
+    $('sc-hist-empty').textContent = 'الفيلم اتعمل، بس مش قادرين نحفظه في السجل: ' + (e && e.message ? e.message : e);
+  }
+}
+
+function fmtWhen(ts) {
+  const d = new Date(ts);
+  const pad = (n) => String(n).padStart(2, '0');
+  return pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + ' · ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+}
+
+async function renderHistory() {
+  const box = $('sc-hist');
+  if (!box) return;
+  let rows = [];
+  try { rows = await listFilms(); } catch (e) { rows = []; }
+  box.innerHTML = '';
+  $('sc-hist-empty').style.display = rows.length ? 'none' : 'block';
+  $('sc-hist-count').textContent = rows.length ? arFilms(rows.length) : '';
+  rows.forEach((rec) => {
+    const card = document.createElement('div');
+    card.className = 'histcard';
+    if (rec.poster) {
+      const im = document.createElement('img');
+      im.src = rec.poster;
+      card.appendChild(im);
+    }
+    const body = document.createElement('div');
+    body.className = 'histbody';
+    const title = document.createElement('b');
+    const firstLine = (rec.scenes && rec.scenes[0] && rec.scenes[0].text) || 'فيلم';
+    title.textContent = firstLine.slice(0, 40);
+    const meta = document.createElement('span');
+    meta.textContent = fmtWhen(rec.at) + ' · ' + fmtDur(rec.total || 0) + ' · ' + (rec.ratio || '16:9') + (rec.keepSources ? '' : ' · الصور مش محفوظة');
+    body.append(title, meta);
+    const acts = document.createElement('div');
+    acts.className = 'histacts';
+    const mk = (label, fn) => { const b2 = document.createElement('button'); b2.type = 'button'; b2.textContent = label; b2.addEventListener('click', fn); acts.appendChild(b2); };
+    mk('شغّل', async () => {
+      const full = await getFilm(rec.id);
+      if (!full || !full.blob) return;
+      if (sc.url) URL.revokeObjectURL(sc.url);
+      sc.url = URL.createObjectURL(full.blob);
+      $('sc-player').src = sc.url;
+      $('sc-download').href = sc.url;
+      $('sc-download').download = 'film-' + String(rec.ratio || '16x9').replace(':', 'x') + '.mp4';
+      $('sc-meta').textContent = arDec(Math.round((full.blob.size / 1048576) * 10) / 10) + ' ميجا · ' + fmtDur(rec.total || 0) + ' · ' + (rec.ratio || '16:9');
+      $('sc-result').classList.remove('hidden');
+      $('sc-result').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    mk('افتح في المحرر', async () => {
+      const full = await getFilm(rec.id);
+      if (full) await openInEditor(full);
+    });
+    mk('امسح', async () => { await deleteFilm(rec.id); renderHistory(); });
+    body.appendChild(acts);
+    card.appendChild(body);
+    box.appendChild(card);
+  });
+}
+
+async function openInEditor(rec) {
+  $('sc-script').value = rec.script || '';
+  scSettings.ratio = rec.ratio || '16:9';
+  document.querySelectorAll('#sc-ratio button').forEach((x) => x.classList.toggle('on', x.dataset.r === scSettings.ratio));
+  // restore sources
+  sc.sources.forEach((s2) => { try { URL.revokeObjectURL(s2.url); } catch (e) {} });
+  sc.sources = [];
+  for (const s2 of (rec.sources || [])) {
+    if (!s2.blob) continue;
+    const url = URL.createObjectURL(s2.blob);
+    if (s2.kind === 'video') {
+      const v = document.createElement('video');
+      v.src = url; v.muted = true; v.playsInline = true; v.preload = 'auto';
+      v.style.cssText = 'position:fixed;left:-9999px;top:0;width:2px;height:2px;opacity:0.01';
+      document.body.appendChild(v);
+      await new Promise((res) => { v.onloadeddata = res; v.onerror = res; setTimeout(res, 6000); });
+      sc.sources.push({ kind: 'video', el: v, url, dur: v.duration || s2.dur || 0, thumb: s2.thumb || null, file: s2.blob, name: s2.name || '' });
+    } else {
+      const im = new Image();
+      im.src = url;
+      await new Promise((res) => { im.onload = res; im.onerror = res; });
+      sc.sources.push({ kind: 'image', el: im, url, dur: 0, thumb: url, file: s2.blob, name: s2.name || '' });
+    }
+  }
+  sc.scenes = (rec.scenes || []).map((s2) => ({ ...s2, over: s2.over || {} }));
+  renderScShots();
+  renderScList();
+  $('sc-list-card').classList.remove('hidden');
+  if (!rec.keepSources) $('sc-imghint').textContent = 'الصور والفيديوهات مش محفوظة مع الفيلم ده، ارفعهم تاني لو عايز تعيده.';
+  $('sc-list-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
 $('sc-addscene').addEventListener('click', () => {
   const src = sc.sources.length ? sc.sources[sc.scenes.length % sc.sources.length] : null;
   sc.scenes.push({ text: '', src: sc.scenes.length % Math.max(1, sc.sources.length), cam: 'push', dur: src && src.kind === 'video' ? Math.max(1, Math.round(src.dur * 2) / 2) : 3 });
@@ -674,3 +790,4 @@ $('sc-addscene').addEventListener('click', () => {
 
 if (document.fonts && document.fonts.load) document.fonts.load('900 150px Cairo').catch(() => {});
 window.__app = { buildScene, renderGL, renderScene, renderFilm };
+renderHistory();
