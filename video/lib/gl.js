@@ -131,13 +131,45 @@ function makeStreakTexture(w = 1024, h = 128) {
 
 export function buildScene({ brand, line1, line2, images }) {
   const initial = (brand || 'ب').trim().charAt(0);
-  const drawMark = (ctx) => {
+  // small glyph parts (dots, hamza) are filled, not stroked: a stroke turns a dot into a hollow ring
+  const smallParts = (() => {
+    const S = 8, cw = Math.round(W / S), ch = Math.round(H / S);
+    const c = document.createElement('canvas'); c.width = cw; c.height = ch;
+    const ctx = c.getContext('2d', { willReadFrequently: true });
+    ctx.scale(1 / S, 1 / S);
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.direction = 'rtl';
     ctx.font = `700 820px "Aref Ruqaa", serif`;
     ctx.fillStyle = '#fff';
     ctx.fillText(initial, W / 2, H / 2 + 40);
-    ctx.strokeStyle = '#fff'; ctx.lineWidth = 22; ctx.lineJoin = 'round';
+    const d = ctx.getImageData(0, 0, cw, ch).data;
+    const seen = new Uint8Array(cw * ch), parts = [];
+    const on = (i) => d[i * 4 + 3] > 90;
+    for (let i = 0; i < cw * ch; i++) {
+      if (seen[i] || !on(i)) continue;
+      const st = [i]; seen[i] = 1; let n = 0, x0 = 1e9, x1 = -1, y0 = 1e9, y1 = -1;
+      while (st.length) {
+        const q0 = st.pop(); n++;
+        const x = q0 % cw, y = (q0 / cw) | 0;
+        if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+        for (const q of [q0 - 1, q0 + 1, q0 - cw, q0 + cw]) {
+          if (q >= 0 && q < cw * ch && !seen[q] && on(q)) { seen[q] = 1; st.push(q); }
+        }
+      }
+      parts.push({ x0: x0 * S, y0: y0 * S, x1: (x1 + 1) * S, y1: (y1 + 1) * S });
+    }
+    const glyphH = parts.length ? Math.max(...parts.map((p) => p.y1 - p.y0)) : 0;
+    return parts.filter((p) => Math.max(p.x1 - p.x0, p.y1 - p.y0) < glyphH * 0.30);
+  })();
+  const drawMark = (ctx) => {
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.direction = 'rtl';
+    ctx.font = `700 820px "Aref Ruqaa", serif`;
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 30; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
     ctx.strokeText(initial, W / 2, H / 2 + 40);
+    ctx.fillStyle = '#fff';
+    for (const p of smallParts) {
+      ctx.save(); ctx.beginPath(); ctx.rect(p.x0, p.y0, p.x1 - p.x0, p.y1 - p.y0); ctx.clip();
+      ctx.fillText(initial, W / 2, H / 2 + 40); ctx.restore();
+    }
   };
   const mark = sampleMask(drawMark, 2, 120000);
   // thickness across the stroke: a blurred copy of the glyph peaks along its medial axis
@@ -278,7 +310,7 @@ export async function renderGL(sc, { duration = 8, onProgress, width = W, height
     transparent: true,
     depthWrite: false,
     depthTest: true,
-    blending: THREE.AdditiveBlending,
+    blending: THREE.NormalBlending,
     vertexShader: `
       attribute vec3 aTarget; attribute vec3 aName; attribute float aOrder;
       attribute float aSize; attribute float aSeed; attribute float aLayer; attribute float aThick;
@@ -322,25 +354,25 @@ export async function renderGL(sc, { duration = 8, onProgress, width = W, height
       void main(){
         vec2 c = gl_PointCoord - 0.5;
         float d = length(c);
-        float core = smoothstep(0.5, 0.0, d);
-        float halo = pow(core, 3.0);
+        float core = smoothstep(0.5, 0.30, d);
+        float halo = pow(core, 4.0);
         // molten metal: white hot at the pen, cooling through gold to deep amber
-        vec3 hot   = vec3(1.00, 0.93, 0.74);
-        vec3 gold  = vec3(1.00, 0.62, 0.12);
+        vec3 hot   = vec3(1.00, 0.82, 0.45);
+        vec3 gold  = vec3(1.00, 0.56, 0.08);
         vec3 amber = vec3(0.46, 0.17, 0.02);
         float a = clamp(vAge + (vSeed - 0.5) * 0.18, 0.0, 1.0);
         vec3 warm = mix(gold, amber, smoothstep(0.25, 1.0, a));
-        warm = mix(warm, hot, exp(-a * 4.2) * 0.35);
-        warm = mix(warm, hot, vLead * 0.6);
+        warm = mix(warm, hot, exp(-a * 4.2) * 0.18);
+        warm = mix(warm, hot, vLead * 0.30);
         float soft = clamp(1.0 - (vDepth - 4.0) / 16.0, 0.25, 1.0);
         // light falls off across the stroke: hot core on the medial axis, dimmer at the edge
         float th = clamp(vThick, 0.0, 1.0);
-        float body = mix(0.35, 1.0, th);
+        float body = mix(0.35, 0.66, th);
         warm = mix(warm * 0.75, warm, th);
-        warm = mix(warm, hot, pow(th, 2.0) * 0.26);
-        float heat = (0.80 + 0.40 * exp(-a * 3.0) + 0.55 * vLead) * (0.55 + 0.95 * th);
-        vec3 col = warm * (0.34 + 1.25 * halo) * soft * heat * body;
-        gl_FragColor = vec4(col, core * vAlpha * soft * (0.62 + 0.36 * th));
+        warm = mix(warm, hot, pow(th, 2.0) * 0.02);
+        float heat = (0.58 + 0.18 * exp(-a * 3.0) + 0.22 * vLead) * (0.66 + 0.50 * th);
+        vec3 col = warm * (0.50 + 0.50 * halo) * soft * heat * body;
+        gl_FragColor = vec4(clamp(col, 0.0, 1.0), core * vAlpha * soft * (0.55 + 0.30 * th));
       }`,
   });
 
@@ -435,7 +467,7 @@ export async function renderGL(sc, { duration = 8, onProgress, width = W, height
   const godPass = new ShaderPass(GodRaysShader);
   godPass.uniforms.uCenter.value.set(0.5, 0.62);
   composer.addPass(godPass);
-  const bloom = new UnrealBloomPass(new THREE.Vector2(RW, RH), 0.88, 0.82, 0.24);
+  const bloom = new UnrealBloomPass(new THREE.Vector2(RW, RH), 0.62, 0.62, 0.38);
   composer.addPass(bloom);
   const finish = new ShaderPass(FinishShader);
   composer.addPass(finish);
