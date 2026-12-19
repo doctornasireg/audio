@@ -124,7 +124,7 @@ window.CONTENT = {
        merged: { defs: [240], recall: [240, 241, 242], mcqs: [240, 241, 242] } },
   26: { status: "built", star: true, tables: "CH26_TABLES", voice: "media/ch05.mp3", dur: "5:56", defs: "CH5_DEFS", recall: "CH5_RECALL", mcqs: "CH5_MCQS", case: "CH5_CASE",
        merged: { defs: [234, 237], recall: [234, 235, 236, 237, 238, 239], mcqs: [234, 235, 236, 237, 238, 239] } },
-  28: { status: "built", star: true, tables: "CH28_TABLES", voice: "media/ch06.mp3", dur: "7:26", defs: "CH6_DEFS", recall: "CH6_RECALL", mcqs: "CH6_MCQS", case: "CH6_CASE",
+  28: { status: "built", star: true, tables: "CH28_TABLES", voice: "media/ch06.mp3", dur: "6:55", defs: "CH6_DEFS", recall: "CH6_RECALL", mcqs: "CH6_MCQS", case: "CH6_CASE",
        merged: { defs: [244], recall: [243, 244, 245, 246, 247, 248], mcqs: [243, 244, 245, 246, 247, 248] } },
   29: { status: "built", star: true, tables: "CH29_TABLES", voice: "media/ch07.mp3", dur: "6:01", defs: "CH7_DEFS", recall: "CH7_RECALL", mcqs: "CH7_MCQS", case: "CH7_CASE",
        merged: { defs: [249], recall: [249, 250, 251, 252], mcqs: [249, 250, 251, 252] } },
