@@ -499,8 +499,8 @@ export async function renderGL(sc, { duration = 8, onProgress, width = W, height
     streak2.scale.set(4.2 + 2.4 * ig, 0.30 + 0.2 * ig, 1);
     streak2Mat.opacity = 0.26 * gauss(0.87, 0.04) + 0.06 * settle;
 
-    nameMat.opacity = 0.92 * sm(0.90, 0.97, p);
-    lineMat.opacity = 0.74 * sm(0.93, 1.0, p);
+    nameMat.opacity = 0.55 * sm(0.90, 0.97, p);
+    lineMat.opacity = 0.58 * sm(0.93, 1.0, p);
     bloom.strength = (0.50 + 0.30 * ig + 0.12 * settle) * (1 - 0.55 * Math.min(1, a1 + a2));
     godPass.uniforms.uStrength.value = 0.18 + 0.62 * ig + 0.22 * settle;
     godPass.uniforms.uTime.value = t;
