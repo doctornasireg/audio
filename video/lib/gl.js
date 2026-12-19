@@ -131,20 +131,38 @@ function makeStreakTexture(w = 1024, h = 128) {
 
 export function buildScene({ brand, line1, line2, images }) {
   const initial = (brand || 'ب').trim().charAt(0);
-  const mark = sampleMask((ctx) => {
+  const drawMark = (ctx) => {
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.direction = 'rtl';
     ctx.font = `700 820px "Aref Ruqaa", serif`;
     ctx.fillStyle = '#fff';
     ctx.fillText(initial, W / 2, H / 2 + 40);
     ctx.strokeStyle = '#fff'; ctx.lineWidth = 22; ctx.lineJoin = 'round';
     ctx.strokeText(initial, W / 2, H / 2 + 40);
-  }, 2, 120000);
+  };
+  const mark = sampleMask(drawMark, 2, 120000);
+  // thickness across the stroke: a blurred copy of the glyph peaks along its medial axis
+  const markT = (() => {
+    const S = 4, cw = Math.round(W / S), ch = Math.round(H / S);
+    const c = document.createElement('canvas'); c.width = cw; c.height = ch;
+    const ctx = c.getContext('2d', { willReadFrequently: true });
+    ctx.scale(1 / S, 1 / S);
+    try { ctx.filter = 'blur(12px)'; } catch (e) { /* no filter: thickness falls back to flat */ }
+    drawMark(ctx);
+    const d = ctx.getImageData(0, 0, cw, ch).data;
+    let mx = 1;
+    for (let i = 3; i < d.length; i += 4) if (d[i] > mx) mx = d[i];
+    return mark.map(([x, y]) => {
+      const px = Math.min(cw - 1, Math.max(0, Math.round(x / S)));
+      const py = Math.min(ch - 1, Math.max(0, Math.round(y / S)));
+      return Math.min(1, d[(py * cw + px) * 4 + 3] / mx);
+    });
+  })();
   const namePts = sampleMask((ctx) => {
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.direction = 'rtl';
     ctx.font = `700 130px "Aref Ruqaa", serif`;
     ctx.fillText(brand, W / 2, H - 190);
   }, 3, 26000);
-  return { brand, initial, line1, line2, mark, namePts, images };
+  return { brand, initial, line1, line2, mark, markT, namePts, images };
 }
 
 export async function renderGL(sc, { duration = 8, onProgress, width = W, height = H, frameStart = 0, frameEnd = null } = {}) {
@@ -171,6 +189,7 @@ export async function renderGL(sc, { duration = 8, onProgress, width = W, height
   const size = new Float32Array(N);
   const seed = new Float32Array(N);
   const layer = new Float32Array(N);
+  const thick = new Float32Array(N);
   const nameTarget = new Float32Array(N * 3);
 
   const rnd = (() => { let s = 987654321; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; })();
@@ -206,6 +225,7 @@ export async function renderGL(sc, { duration = 8, onProgress, width = W, height
     size[i] = 0.6 + rnd() * 2.4;
     seed[i] = rnd();
     layer[i] = rnd();
+    thick[i] = sc.markT ? (sc.markT[i % sc.markT.length] || 0) : 0.5;
   }
 
   // centre the mark on the origin and scale it until it is the subject of the shot
@@ -243,6 +263,7 @@ export async function renderGL(sc, { duration = 8, onProgress, width = W, height
   geo.setAttribute('aSize', new THREE.BufferAttribute(size, 1));
   geo.setAttribute('aSeed', new THREE.BufferAttribute(seed, 1));
   geo.setAttribute('aLayer', new THREE.BufferAttribute(layer, 1));
+  geo.setAttribute('aThick', new THREE.BufferAttribute(thick, 1));
 
   const uniforms = {
     uTime: { value: 0 },
@@ -260,10 +281,10 @@ export async function renderGL(sc, { duration = 8, onProgress, width = W, height
     blending: THREE.AdditiveBlending,
     vertexShader: `
       attribute vec3 aTarget; attribute vec3 aName; attribute float aOrder;
-      attribute float aSize; attribute float aSeed; attribute float aLayer;
+      attribute float aSize; attribute float aSeed; attribute float aLayer; attribute float aThick;
       uniform float uTime; uniform float uForm; uniform float uName; uniform float uPulse; uniform float uPixelRatio;
       varying float vAlpha; varying float vDepth; varying float vSeed;
-      varying vec3 vT; varying float vLead; varying float vAge;
+      varying vec3 vT; varying float vLead; varying float vAge; varying float vThick;
       void main(){
         float stagger = 0.55 + aOrder * 0.45;
         float k = clamp((uForm - (aOrder * 0.35)) / stagger, 0.0, 1.0);
@@ -286,6 +307,7 @@ export async function renderGL(sc, { duration = 8, onProgress, width = W, height
         // heat by age: how long ago this particle joined the stroke
         float arrive = aOrder * 0.35 + stagger;   // uForm value at which k reaches 1
         vAge = clamp((uForm - arrive) * 2.2, 0.0, 1.0);
+        vThick = aThick;
         float atten = 1.0 / max(0.6, -mv.z * 0.22);
         float near = smoothstep(18.0, 3.0, -mv.z);
         gl_PointSize = aSize * atten * (0.55 + 0.9 * near) * (1.0 + 0.9 * vLead) * uPixelRatio;
@@ -295,7 +317,7 @@ export async function renderGL(sc, { duration = 8, onProgress, width = W, height
       }`,
     fragmentShader: `
       varying float vAlpha; varying float vDepth; varying float vSeed;
-      varying vec3 vT; varying float vLead; varying float vAge;
+      varying vec3 vT; varying float vLead; varying float vAge; varying float vThick;
       uniform float uTime;
       void main(){
         vec2 c = gl_PointCoord - 0.5;
@@ -304,17 +326,21 @@ export async function renderGL(sc, { duration = 8, onProgress, width = W, height
         float halo = pow(core, 3.0);
         // molten metal: white hot at the pen, cooling through gold to deep amber
         vec3 hot   = vec3(1.00, 0.93, 0.74);
-        vec3 gold  = vec3(1.00, 0.66, 0.16);
+        vec3 gold  = vec3(1.00, 0.62, 0.12);
         vec3 amber = vec3(0.46, 0.17, 0.02);
         float a = clamp(vAge + (vSeed - 0.5) * 0.18, 0.0, 1.0);
         vec3 warm = mix(gold, amber, smoothstep(0.25, 1.0, a));
         warm = mix(warm, hot, exp(-a * 4.2) * 0.35);
         warm = mix(warm, hot, vLead * 0.6);
         float soft = clamp(1.0 - (vDepth - 4.0) / 16.0, 0.25, 1.0);
-        float heat = 0.85 + 0.45 * exp(-a * 3.0) + 0.55 * vLead;
-        // keep additive density from saturating to white: hue survives, bloom carries the glow
-        vec3 col = warm * (0.22 + 1.05 * halo) * soft * heat;
-        gl_FragColor = vec4(col, core * vAlpha * soft * 0.64);
+        // light falls off across the stroke: hot core on the medial axis, dimmer at the edge
+        float th = clamp(vThick, 0.0, 1.0);
+        float body = mix(0.35, 1.0, th);
+        warm = mix(warm * 0.75, warm, th);
+        warm = mix(warm, hot, pow(th, 2.0) * 0.26);
+        float heat = (0.80 + 0.40 * exp(-a * 3.0) + 0.55 * vLead) * (0.55 + 0.95 * th);
+        vec3 col = warm * (0.34 + 1.25 * halo) * soft * heat * body;
+        gl_FragColor = vec4(col, core * vAlpha * soft * (0.62 + 0.36 * th));
       }`,
   });
 
@@ -365,7 +391,7 @@ export async function renderGL(sc, { duration = 8, onProgress, width = W, height
   const godPass = new ShaderPass(GodRaysShader);
   godPass.uniforms.uCenter.value.set(0.5, 0.62);
   composer.addPass(godPass);
-  const bloom = new UnrealBloomPass(new THREE.Vector2(RW, RH), 0.85, 0.80, 0.26);
+  const bloom = new UnrealBloomPass(new THREE.Vector2(RW, RH), 0.88, 0.82, 0.24);
   composer.addPass(bloom);
   const finish = new ShaderPass(FinishShader);
   composer.addPass(finish);
@@ -414,8 +440,8 @@ export async function renderGL(sc, { duration = 8, onProgress, width = W, height
     streak2.scale.set(4.2 + 2.4 * ig, 0.30 + 0.2 * ig, 1);
     streak2Mat.opacity = 0.26 * gauss(0.50, 0.045) + 0.06 * settle;
 
-    nameMat.opacity = 0.94 * sm(0.58, 0.72, p);
-    lineMat.opacity = 0.86 * sm(0.76, 0.88, p);
+    nameMat.opacity = 0.70 * sm(0.58, 0.72, p);
+    lineMat.opacity = 0.62 * sm(0.76, 0.88, p);
     bloom.strength = 0.50 + 0.22 * ig + 0.10 * settle;
     godPass.uniforms.uStrength.value = 0.18 + 0.62 * ig + 0.22 * settle;
     godPass.uniforms.uTime.value = t;
