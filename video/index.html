@@ -6,6 +6,12 @@
 <title>ستوديو — مقدمة سينمائية وفيديو مشاهد</title>
 <meta name="theme-color" content="#07070a" />
 <link rel="manifest" href="manifest.webmanifest" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="ستوديو" />
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
 <link rel="preload" href="fonts/arefruqaa.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/lalezar.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css" />
@@ -16,6 +22,10 @@
 <header class="top">
   <div class="brand"><span class="spark"></span><h1>ستوديو</h1></div>
   <p class="sub">فيديو من غير سيرفر ومن غير مفتاح — كل حاجة بتتحسب على جهازك.</p>
+  <div class="installbar" id="installbar" hidden>
+    <button class="installbtn" id="installbtn" type="button">ثبّت التطبيق</button>
+    <span class="installhint" id="installhint"></span>
+  </div>
   <div class="tabs">
     <button class="tab on" data-mode="cine" type="button">سينمائي</button>
     <button class="tab" data-mode="scenes" type="button">مشاهد</button>

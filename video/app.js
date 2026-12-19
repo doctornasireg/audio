@@ -945,3 +945,51 @@ $('sc-addscene').addEventListener('click', () => {
 if (document.fonts && document.fonts.load) document.fonts.load('900 150px Cairo').catch(() => {});
 window.__app = { buildScene, renderGL, renderScene, renderFilm };
 renderHistory();
+
+/* ---------- install: a real app on his home screen ---------- */
+(() => {
+  if (!('serviceWorker' in navigator)) return;
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js', { scope: './' }).then((reg) => {
+      // ask for a new build on every open; the worker takes over without a reinstall
+      reg.update().catch(() => {});
+    }).catch(() => {});
+  });
+})();
+
+(() => {
+  const bar = $('installbar');
+  const btn = $('installbtn');
+  const hint = $('installhint');
+  if (!bar || !btn) return;
+  let promptEvent = null;
+  const standalone = () => window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  const hide = () => { bar.hidden = true; };
+  if (standalone()) { hide(); return; }
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    promptEvent = e;
+    btn.hidden = false;
+    hint.textContent = '';
+    bar.hidden = false;
+  });
+  window.addEventListener('appinstalled', () => { promptEvent = null; hide(); });
+
+  btn.addEventListener('click', async () => {
+    if (!promptEvent) return;
+    promptEvent.prompt();
+    const choice = await promptEvent.userChoice.catch(() => null);
+    promptEvent = null;
+    if (choice && choice.outcome === 'accepted') hide();
+    else { btn.hidden = true; hint.textContent = 'لو المتصفح مبيديش زرار التثبيت: من قائمة المتصفح ⋮ اختار «إضافة إلى الشاشة الرئيسية».'; }
+  });
+
+  // no prompt offered (some browsers): say how to add it by hand, once, in Arabic
+  setTimeout(() => {
+    if (standalone() || promptEvent) return;
+    btn.hidden = true;
+    hint.textContent = 'تحب تفتحه من الشاشة الرئيسية؟ من قائمة المتصفح ⋮ اختار «إضافة إلى الشاشة الرئيسية».';
+    bar.hidden = false;
+  }, 2500);
+})();
