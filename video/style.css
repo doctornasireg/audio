@@ -360,7 +360,7 @@ video { width: 100%; border-radius: 16px; background: #000; display: block; marg
 .settingsbar { display: flex; flex-wrap: wrap; gap: 14px; margin: 0 0 14px; }
 .settingsbar .set { display: flex; align-items: center; gap: 8px; }
 
-.scrow .dirline { grid-column: 1 / -1; grid-row: 3; display: flex; align-items: center; gap: 6px; }
+.scrow .dirline { grid-column: 1 / -1; grid-row: 4; display: flex; align-items: center; gap: 6px; }
 .scrow .dirline .shot, .scrow .dirline .grade {
   font-size: 11.5px; padding: 5px 4px; border-radius: 8px; border: 1px solid var(--line);
   background: rgba(0,0,0,0.25); color: var(--txt); font-family: inherit;
@@ -390,3 +390,10 @@ video { width: 100%; border-radius: 16px; background: #000; display: block; marg
   border: 1px solid var(--line); background: rgba(255,255,255,0.05); color: var(--txt);
   font-family: inherit;
 }
+
+.scrow .trimline { grid-column: 1 / -1; grid-row: 3; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.scrow .trimline .trimhead { color: var(--dim); font-size: 11px; }
+.scrow .trimline input[type=range] { flex: 1 1 30%; min-width: 90px; height: 18px; accent-color: #d9a521; }
+.scrow .trimline .trimlab { color: var(--dim); font-size: 11px; white-space: nowrap; width: 100%; }
+.scrow.dragging { opacity: 0.55; }
+.scrow.drophere { border-color: #d9a521; }

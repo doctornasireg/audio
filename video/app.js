@@ -395,6 +395,7 @@ function buildScenes() {
       text: t, src: i % sc.sources.length,
       cam: src.kind === 'video' ? 'still' : d.cam,
       dur: src.kind === 'video' ? clipDur : d.dur,
+      trimStart: 0, trimEnd: src.kind === 'video' ? Math.max(1, Math.round(src.dur * 10) / 10) : 0,
       shot: d.shot, grade: d.grade, capSize: d.capSize, capPos: d.capPos,
       why: d.why, roll: 0, over: {},
     };
@@ -426,6 +427,43 @@ function renderScList() {
     const n = document.createElement('b');
     n.className = 'n';
     n.textContent = scAr(i + 1);
+    n.title = 'اسحب لتغيير الترتيب';
+    n.style.touchAction = 'none';
+    n.addEventListener('pointerdown', (ev) => {
+      ev.preventDefault();
+      const startY = ev.clientY;
+      let moved = false;
+      let target = i;
+      const onMove = (e2) => {
+        const dy = e2.clientY - startY;
+        if (Math.abs(dy) > 10) { moved = true; row.classList.add('dragging'); }
+        if (!moved) return;
+        const others = Array.from(box.children).filter((x) => x !== row);
+        let t2 = others.length;
+        for (let k = 0; k < others.length; k++) {
+          const r = others[k].getBoundingClientRect();
+          if (e2.clientY < r.top + r.height / 2) { t2 = k; break; }
+        }
+        target = t2;
+        others.forEach((x, k) => x.classList.toggle('drophere', k === t2));
+      };
+      const onUp = () => {
+        document.removeEventListener('pointermove', onMove);
+        document.removeEventListener('pointerup', onUp);
+        row.classList.remove('dragging');
+        Array.from(box.children).forEach((x) => x.classList.remove('drophere'));
+        if (moved) {
+          const cur = sc.scenes.indexOf(s2);
+          if (cur >= 0) {
+            sc.scenes.splice(cur, 1);
+            sc.scenes.splice(Math.max(0, Math.min(sc.scenes.length, target)), 0, s2);
+            renderScList();
+          }
+        }
+      };
+      document.addEventListener('pointermove', onMove);
+      document.addEventListener('pointerup', onUp);
+    });
     row.appendChild(n);
 
     const pick = document.createElement('button');
@@ -446,7 +484,12 @@ function renderScList() {
     pick.addEventListener('click', () => {
       s2.src = (s2.src + 1) % sc.sources.length;
       const ns = sc.sources[s2.src];
-      if (ns.kind === 'video') { s2.dur = Math.max(1, Math.round(ns.dur * 2) / 2); s2.cam = 'still'; }
+      if (ns.kind === 'video') {
+        s2.cam = 'still';
+        s2.trimStart = 0;
+        s2.trimEnd = Math.max(1, Math.round(ns.dur * 10) / 10);
+        s2.dur = Math.max(1, Math.round((s2.trimEnd - s2.trimStart) * 10) / 10);
+      }
       renderScList();
     });
     row.appendChild(pick);
@@ -547,6 +590,40 @@ function renderScList() {
     dir.append(shotSel, gradeSel, why, re);
     row.appendChild(dir);
 
+    if (src && src.kind === 'video') {
+      dur.disabled = true;
+      dur.title = 'طول المشهد من تريم الفيديو';
+      const trim = document.createElement('div');
+      trim.className = 'trimline';
+      const maxT = Math.max(0.5, Math.round((src.dur || 1) * 10) / 10);
+      if (s2.trimEnd == null || s2.trimEnd > maxT) s2.trimEnd = maxT;
+      if (s2.trimStart == null) s2.trimStart = 0;
+      const mkRange = (cls, val, onSet) => {
+        const r = document.createElement('input');
+        r.type = 'range'; r.className = cls;
+        r.min = '0'; r.max = String(maxT); r.step = '0.1'; r.value = String(val);
+        r.addEventListener('input', () => { onSet(parseFloat(r.value)); });
+        return r;
+      };
+      const lab = document.createElement('span');
+      lab.className = 'trimlab';
+      const sync = () => {
+        const a = Math.min(s2.trimStart, s2.trimEnd - 0.5);
+        const b2 = Math.max(s2.trimEnd, s2.trimStart + 0.5);
+        s2.trimStart = Math.max(0, Math.round(a * 10) / 10);
+        s2.trimEnd = Math.min(maxT, Math.round(b2 * 10) / 10);
+        s2.dur = Math.max(0.5, Math.round((s2.trimEnd - s2.trimStart) * 10) / 10);
+        lab.textContent = 'من ' + scAr(s2.trimStart) + ' لـ ' + scAr(s2.trimEnd) + ' · ' + scAr(s2.dur) + ' ثانية';
+        updateScTotals();
+      };
+      const tin = mkRange('tin', s2.trimStart, (v) => { s2.trimStart = v; if (s2.trimStart > s2.trimEnd - 0.5) s2.trimStart = s2.trimEnd - 0.5; tin.value = String(s2.trimStart); sync(); });
+      const tout = mkRange('tout', s2.trimEnd, (v) => { s2.trimEnd = v; if (s2.trimEnd < s2.trimStart + 0.5) s2.trimEnd = s2.trimStart + 0.5; tout.value = String(s2.trimEnd); sync(); });
+      const head = document.createElement('span'); head.className = 'trimhead'; head.textContent = 'تريم';
+      trim.append(head, tin, tout, lab);
+      row.appendChild(trim);
+      sync();
+    }
+
     const acts = document.createElement('div');
     acts.className = 'acts';
     const mk = (label, fn, cls) => {
@@ -636,6 +713,7 @@ $('sc-make').addEventListener('click', async () => {
           capPos: s2.capPos || 'low',
           duration: Number(s2.dur) || 3,
           trimStart: Number(s2.trimStart) || 0,
+          trimEnd: Number(s2.trimEnd) || 0,
           source: {
             kind: src.kind, url: src.url, el: src.el, thumb: src.thumb,
             w: src.el.naturalWidth || src.el.videoWidth || 0,
@@ -682,6 +760,7 @@ async function saveToHistory(blob, total) {
       scenes: sc.scenes.map((s2) => ({
         text: s2.text, src: s2.src, cam: s2.cam, dur: s2.dur, shot: s2.shot, grade: s2.grade,
         capSize: s2.capSize, capPos: s2.capPos, why: s2.why, roll: s2.roll || 0, over: s2.over || {},
+        trimStart: s2.trimStart || 0, trimEnd: s2.trimEnd || 0,
       })),
       sources: keepSources ? sc.sources.map((s2) => ({ kind: s2.kind, name: s2.name || '', type: s2.file.type || '', blob: s2.file, thumb: s2.thumb })) : [],
       keepSources,
