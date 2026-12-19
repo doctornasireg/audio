@@ -15,7 +15,7 @@ const CAP_TOP = 594;
 
 const PALS = {
   gold: { name: 'gold', light: '#fff6d5', mid: '#f8dc8a', deep: '#d9a521', dark: '#7a5209', bg0: '#131009', bg1: '#030303' },
-  lapis: { name: 'lapis', light: '#f7e7a8', mid: '#e3c261', deep: '#1e3f8f', dark: '#0a1a3a', bg0: '#0b1a35', bg1: '#02060f' },
+  lapis: { name: 'lapis', light: '#fff8e0', mid: '#f0cf7a', deep: '#c08b1e', dark: '#0a1a3a', bg0: '#0b1a35', bg1: '#02060f' },
   amber: { name: 'amber', light: '#fff1c9', mid: '#ffc35c', deep: '#f07b1d', dark: '#7a2c05', bg0: '#1a0d05', bg1: '#050201' },
 };
 export const STYLE_NAMES = ['light', 'cartouche', 'impact'];
@@ -136,7 +136,7 @@ function wrap(ctx, text, maxW) {
 function caption(ctx, text, alpha, pal, opts = {}) {
   if (!text || alpha <= 0.003) return;
   const top = opts.top != null ? opts.top : H - 150;
-  const bottom = H - 26;
+  const bottom = opts.bottom != null ? opts.bottom : H - 26;
   const avail = bottom - top;
   let size = opts.size || 56;
   let lines = [], lh = 0;
@@ -177,10 +177,13 @@ export function buildScene({ style, img1, img2, line1, line2, brand, seed = 7 })
 
   if (style === 'light') {
     scene.mark = maskPoints((ctx) => {
-      ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.direction = 'rtl';
-      ctx.font = `700 380px ${DISPLAY}`;
-      ctx.fillText(initial, W / 2, MARK_Y);
-    }, 3, 5200, seed);
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.direction = 'rtl';
+      ctx.font = `700 400px ${DISPLAY}`;
+      ctx.strokeStyle = '#fff';
+      ctx.lineWidth = 16;
+      ctx.lineJoin = 'round';
+      ctx.strokeText(initial, W / 2, MARK_Y);
+    }, 2, 6000, seed);
     scene.word = textMask(brand, DISPLAY, 700, 80, WORD_Y, 2600, seed + 1);
   } else if (style === 'cartouche') {
     scene.mark = maskPoints((ctx) => {
@@ -236,7 +239,12 @@ function drawLight(ctx, sc, t, d, camera) {
 
   // the letterform itself, built point by point from the top down
   const parts = [];
-  const sorted = mark.slice().sort((a, b) => a[1] - b[1]);
+  const cxg = W / 2, cyg = MARK_Y;
+  const sorted = mark.slice().sort((a, b) => {
+    const aa = Math.atan2(a[1] - cyg, a[0] - cxg);
+    const bb = Math.atan2(b[1] - cyg, b[0] - cxg);
+    return aa - bb;
+  });
   const cap = 4200;
   for (let i = 0; i < Math.min(cap, sorted.length); i++) {
     const h1 = ((i * 9301 + 49297) % 233280) / 233280;
@@ -266,18 +274,26 @@ function drawLight(ctx, sc, t, d, camera) {
   }
   ctx.restore();
 
-  // gold rim as the strokes close
-  const rim = smooth(0.36 * d, 0.50 * d, t) * (1 - smooth(0.86 * d, 0.96 * d, t));
-  if (rim > 0.01) {
+  // the stroke itself drawn in light, revealed around the contour
+  const draw = smooth(0.16 * d, 0.44 * d, t);
+  if (draw > 0.01) {
     ctx.save();
-    ctx.globalAlpha = rim;
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.direction = 'rtl';
-    ctx.font = `700 430px ${DISPLAY}`;
+    ctx.font = `700 400px ${DISPLAY}`;
+    const cx = W / 2, cy = MARK_Y;
+    const start = -Math.PI / 2;
+    const sweep = Math.PI * 2 * draw;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, 460, start, start + sweep);
+    ctx.closePath();
+    ctx.clip();
+    ctx.globalAlpha = 0.9;
     ctx.strokeStyle = pal.light;
-    ctx.lineWidth = 1.6;
+    ctx.lineWidth = 2.6;
     ctx.shadowColor = pal.mid;
-    ctx.shadowBlur = 46;
-    ctx.strokeText(sc.initial, W / 2, H / 2 - 90);
+    ctx.shadowBlur = 34;
+    ctx.strokeText(sc.initial, W / 2, MARK_Y);
     ctx.restore();
   }
 
@@ -295,7 +311,7 @@ function drawLight(ctx, sc, t, d, camera) {
     ctx.fillText(sc.brand, W / 2, WORD_Y);
     ctx.restore();
   }
-  caption(ctx, sc.line1, smooth(0.30 * d, 0.42 * d, t) * (1 - smooth(0.74 * d, 0.82 * d, t)), pal, { top: 26, size: 50, glow: 22 });
+  caption(ctx, sc.line1, smooth(0.30 * d, 0.42 * d, t) * (1 - smooth(0.74 * d, 0.82 * d, t)), pal, { top: 22, bottom: 168, size: 48, glow: 22 });
   caption(ctx, sc.line2, smooth(0.82 * d, 0.92 * d, t), pal, { top: CAP_TOP, size: 44, glow: 18 });
   vignette(ctx, 0.78);
 }
