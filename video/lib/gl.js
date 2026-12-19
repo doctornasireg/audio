@@ -287,6 +287,70 @@ export async function renderGL(sc, { duration = 8, onProgress, width = W, height
     }
   }
 
+  // the glyph's own footprint in world units: the solid mark lands exactly on it
+  let gx0 = 1e9, gx1 = -1e9, gy0 = 1e9, gy1 = -1e9;
+  for (let i = 0; i < N; i++) {
+    const x = target[i * 3], y = target[i * 3 + 1];
+    if (x < gx0) gx0 = x; if (x > gx1) gx1 = x;
+    if (y < gy0) gy0 = y; if (y > gy1) gy1 = y;
+  }
+  const markBox = { w: gx1 - gx0, h: gy1 - gy0, cx: (gx0 + gx1) / 2, cy: (gy0 + gy1) / 2 };
+
+  // the letter itself, as gold metal: a vertical gradient with a bright rim, drawn once at high res
+  const markTex = (() => {
+    const FS = 900, PAD = 0.10;
+    const meas = document.createElement('canvas').getContext('2d');
+    meas.direction = 'rtl'; meas.textAlign = 'center'; meas.textBaseline = 'middle';
+    meas.font = `700 ${FS}px "Aref Ruqaa", serif`;
+    const m = meas.measureText(sc.initial);
+    const gw = Math.max(1, m.actualBoundingBoxLeft + m.actualBoundingBoxRight);
+    const gh = Math.max(1, m.actualBoundingBoxAscent + m.actualBoundingBoxDescent);
+    const cw = Math.round(gw * (1 + PAD * 2)), ch = Math.round(gh * (1 + PAD * 2));
+    const c = document.createElement('canvas'); c.width = cw; c.height = ch;
+    const x = c.getContext('2d');
+    x.direction = 'rtl'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.font = `700 ${FS}px "Aref Ruqaa", serif`;
+    x.translate(cw / 2, ch / 2);
+    const g = x.createLinearGradient(0, -gh / 2, 0, gh / 2);
+    g.addColorStop(0.00, '#f6c574');
+    g.addColorStop(0.30, '#ffc352');
+    g.addColorStop(0.55, '#eda02c');
+    g.addColorStop(0.78, '#bd700b');
+    g.addColorStop(1.00, '#5f2f02');
+    x.fillStyle = g;
+    x.fillText(sc.initial, 0, 0);
+    x.lineWidth = Math.max(2, FS * 0.010);
+    x.strokeStyle = 'rgba(255, 228, 168, 0.55)';
+    x.strokeText(sc.initial, 0, 0);
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = 4;
+    return t;
+  })();
+  const markMat = new THREE.ShaderMaterial({
+    uniforms: { uMap: { value: markTex }, uAlpha: { value: 0 }, uSweep: { value: -3 } },
+    transparent: true, depthWrite: false, depthTest: false, blending: THREE.NormalBlending,
+    vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+    fragmentShader: `
+      uniform sampler2D uMap; uniform float uAlpha; uniform float uSweep;
+      varying vec2 vUv;
+      void main(){
+        vec4 t = texture2D(uMap, vUv);
+        if (t.a < 0.004) discard;
+        vec3 col = t.rgb;
+        // tight specular: a narrow band of light crossing the metal once as it lands
+        float band = exp(-pow((vUv.x - uSweep) / 0.055, 2.0));
+        col += vec3(1.0, 0.94, 0.78) * band * 0.30;
+        col *= 0.54;
+        gl_FragColor = vec4(min(col, vec3(1.0)), t.a * uAlpha * 0.97);
+      }`,
+  });
+  const markMesh = new THREE.Mesh(new THREE.PlaneGeometry(markBox.w * 1.20, markBox.h * 1.20), markMat);
+  markMesh.position.set(markBox.cx, markBox.cy + 0.42, 1.6);
+  markMesh.renderOrder = 20;
+  markMesh.visible = false;
+  scene.add(markMesh);
+
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
   geo.setAttribute('aTarget', new THREE.BufferAttribute(target, 3));
@@ -504,6 +568,14 @@ export async function renderGL(sc, { duration = 8, onProgress, width = W, height
     const settle = sm(0.84, 0.93, p) * (1 - sm(0.99, 1, p));
     const gauss = (c, w) => Math.exp(-Math.pow((p - c) / w, 2));
 
+    // the solid mark lands on the settling particles: a short cross-fade, then it holds
+    const land = sm(0.855, 0.905, p);
+    const pop = 1 + 0.05 * (1 - sm(0.90, 0.965, p));
+    markMesh.visible = land > 0.001;
+    markMat.uniforms.uAlpha.value = land;
+    markMesh.scale.setScalar(0.74 * pop);
+    markMat.uniforms.uSweep.value = p > 0.895 ? -0.15 + 1.35 * sm(0.895, 0.985, p) : -3.0;
+
     // two photo beats: dust drifts over them, they cross-dissolve, then clear for the mark
     const a1 = sm(0.12, 0.24, p) * (1 - sm(0.44, 0.54, p));
     const a2 = sm(0.54, 0.64, p) * (1 - sm(0.80, 0.88, p));
@@ -533,7 +605,7 @@ export async function renderGL(sc, { duration = 8, onProgress, width = W, height
 
     nameMat.opacity = 0.55 * sm(0.90, 0.97, p);
     lineMat.opacity = 0.58 * sm(0.93, 1.0, p);
-    bloom.strength = (0.50 + 0.30 * ig + 0.12 * settle) * (1 - 0.55 * Math.min(1, a1 + a2));
+    bloom.strength = (0.50 + 0.30 * ig + 0.12 * settle) * (1 - 0.55 * Math.min(1, a1 + a2)) * (1 - 0.42 * land);
     godPass.uniforms.uStrength.value = 0.18 + 0.62 * ig + 0.22 * settle;
     godPass.uniforms.uTime.value = t;
     finish.uniforms.uTime.value = t;
