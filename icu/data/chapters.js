@@ -234,7 +234,7 @@ window.CONTENT = {
        voice: "media/ch47d.mp3", dur: "10:10", star: true,
        merged: {defs: [401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412], recall: [401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412, 413], mcqs: [401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412, 413]} },
   48: { status: "built", tables: "CH48_TABLES", star: true, defs: "CH48ACS_DEFS", recall: "CH48ACS_RECALL", mcqs: "CH48ACS_MCQS", case: "CH48ACS_CASE",
-       voice: "media/ch48c.mp3", dur: "7:51",
+       voice: "media/ch48c.mp3", dur: "7:55",
        merged: { defs: [414, 415, 416, 417, 418, 419, 420, 421, 422, 423, 424, 425, 426, 427, 429], recall: [414, 415, 416, 417, 418, 419, 420, 421, 422, 423, 424, 425, 426, 427, 429, 430], mcqs: [414, 415, 416, 417, 418, 419, 420, 421, 422, 423, 424, 425, 426, 427, 429, 430] } },
   49: { status: "built", tables: "CH49_TABLES", star: true, defs: "CH49HE_DEFS", recall: "CH49HE_RECALL", mcqs: "CH49HE_MCQS", case: "CH49HE_CASE",
        voice: "media/ch49c.mp3", dur: "3:22",
