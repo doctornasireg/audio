@@ -675,7 +675,16 @@ document.querySelectorAll('#sc-ratio button').forEach((b) => {
     document.querySelectorAll('#sc-ratio button').forEach((x) => x.classList.toggle('on', x === b));
   });
 });
-const scSize = () => (scSettings.ratio === '9:16' ? { w: 720, h: 1280 } : { w: 1280, h: 720 });
+const QUALITY = {
+  '720': { mbPerSec: 0.67, max: 180 },
+  '1080': { mbPerSec: 1.5, max: 100 },
+};
+function scSize(quality) {
+  const q = quality || '720';
+  if (scSettings.ratio === '9:16') return q === '1080' ? { w: 1080, h: 1920 } : { w: 720, h: 1280 };
+  return q === '1080' ? { w: 1920, h: 1080 } : { w: 1280, h: 720 };
+}
+const scEstMb = (total, q) => Math.round(total * (QUALITY[q] || QUALITY['720']).mbPerSec);
 
 $('sc-make').addEventListener('click', async () => {
   if (sc.busy) return;
@@ -722,14 +731,16 @@ $('sc-make').addEventListener('click', async () => {
         };
       }),
     };
-    const { w, h } = scSize();
+    const { w, h } = scSize('720');
     const blob = await renderFilm(film, { width: w, height: h, onProgress });
+    lastFilm = { film, total, quality: '720' };
     if (sc.url) URL.revokeObjectURL(sc.url);
     sc.url = URL.createObjectURL(blob);
     $('sc-player').src = sc.url;
     $('sc-download').href = sc.url;
     $('sc-download').download = 'film-' + scSettings.ratio.replace(':', 'x') + '.mp4';
-    $('sc-meta').textContent = arDec(Math.round((blob.size / 1048576) * 10) / 10) + ' ميجا · ' + fmtDur(total) + ' · ' + scSettings.ratio;
+    $('sc-meta').textContent = arDec(Math.round((blob.size / 1048576) * 10) / 10) + ' ميجا · ' + fmtDur(total) + ' · ' + scSettings.ratio + ' · 720p';
+    updateAltButton();
     $('sc-result').classList.remove('hidden');
     $('sc-stage').classList.add('hidden');
     $('sc-result').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -744,6 +755,69 @@ $('sc-make').addEventListener('click', async () => {
   } finally {
     sc.busy = false;
     $('sc-make').disabled = false;
+  }
+});
+
+/* ---- the other resolution, rendered on demand ---- */
+let lastFilm = null;
+let altBusy = false;
+
+function updateAltButton() {
+  const btn = $('sc-alt');
+  if (!btn) return;
+  if (!lastFilm) { btn.disabled = true; btn.textContent = 'نزّل نسخة تانية'; return; }
+  const other = lastFilm.quality === '1080' ? '720' : '1080';
+  const total = lastFilm.total;
+  const est = scEstMb(total, other);
+  const max = QUALITY[other].max;
+  if (total > max) {
+    btn.disabled = true;
+    btn.textContent = 'نزّل ' + other + 'p';
+    $('sc-alt-note').textContent = 'نسخة ' + other + 'p مش ممكنة للفيلم ده: ' + other + 'p بياخد ذاكرة أكتر، وأقصى مدة ليه ' + fmtDur(max) + '. قصّر الفيلم أو نزّل 720p.';
+    return;
+  }
+  btn.disabled = false;
+  btn.textContent = 'نزّل ' + other + 'p · حوالي ' + arNum(est) + ' ميجا';
+  $('sc-alt-note').textContent = other === '1080'
+    ? 'نسخة 1080p بتتصيّر تاني من الأول، فبتاخد وقت أطول. 720p أسرع وأخف.'
+    : 'نسخة 720p أخف وأسرع في التصيير.';
+}
+
+$('sc-alt').addEventListener('click', async () => {
+  if (!lastFilm || altBusy) return;
+  const other = lastFilm.quality === '1080' ? '720' : '1080';
+  if (lastFilm.total > QUALITY[other].max) { updateAltButton(); return; }
+  altBusy = true;
+  $('sc-alt').disabled = true;
+  $('sc-result').classList.add('hidden');
+  $('sc-stage').classList.remove('hidden');
+  $('sc-stage-title').textContent = 'بنعمل نسخة ' + other + 'p';
+  const t0 = performance.now();
+  const onProgress = (p) => {
+    $('sc-bar').style.width = Math.round(p * 100) + '%';
+    $('sc-pct').textContent = Math.round(p * 100) + '%';
+    const el = (performance.now() - t0) / 1000;
+    if (p > 0.03) $('sc-eta').textContent = 'فاضل حوالي ' + fmtDur((el / p) * (1 - p));
+  };
+  try {
+    const { w, h } = scSize(other);
+    const blob = await renderFilm(lastFilm.film, { width: w, height: h, onProgress });
+    if (sc.url) URL.revokeObjectURL(sc.url);
+    sc.url = URL.createObjectURL(blob);
+    $('sc-player').src = sc.url;
+    $('sc-download').href = sc.url;
+    $('sc-download').download = 'film-' + scSettings.ratio.replace(':', 'x') + '-' + other + 'p.mp4';
+    $('sc-meta').textContent = arDec(Math.round((blob.size / 1048576) * 10) / 10) + ' ميجا · ' + fmtDur(lastFilm.total) + ' · ' + scSettings.ratio + ' · ' + other + 'p';
+    lastFilm.quality = other;
+    updateAltButton();
+    $('sc-result').classList.remove('hidden');
+    $('sc-stage').classList.add('hidden');
+    $('sc-result').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } catch (e) {
+    $('sc-stage-title').textContent = 'وقفنا: ' + (e && e.message ? e.message : e);
+  } finally {
+    altBusy = false;
+    $('sc-alt').disabled = false;
   }
 });
 
