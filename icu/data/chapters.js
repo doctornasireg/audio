@@ -136,7 +136,7 @@ window.CONTENT = {
        merged: { defs: [266, 267], recall: [266, 267, 268, 269, 270], mcqs: [266, 267, 268, 269, 270] } },
   33: { status: "built", star: true, tables: "CH33_TABLES", voice: "media/ch09.mp3", dur: "12:27", defs: "CH33_DEFS", recall: "CH33_RECALL", mcqs: "CH33_MCQS", case: "CH33_CASE",
        merged: { defs: [271, 274, 275, 276], recall: [271, 272, 273, 274, 275, 276, 277, 278, 279], mcqs: [271, 272, 273, 274, 275, 276, 277, 278, 279] } },
-  34: { status: "built", star: true, tables: "CH34_TABLES", voice: "media/ch10.mp3", dur: "11:27", defs: "CH34_DEFS", recall: "CH34_RECALL", mcqs: "CH34_MCQS", case: "CH34_CASE",
+  34: { status: "built", star: true, tables: "CH34_TABLES", voice: "media/ch10.mp3", dur: "9:32", defs: "CH34_DEFS", recall: "CH34_RECALL", mcqs: "CH34_MCQS", case: "CH34_CASE",
        merged: { defs: [282, 283], recall: [280, 281, 282, 283, 284, 285, 286, 287, 288], mcqs: [280, 281, 282, 283, 284, 285, 286, 287, 288] } },
   2: { status: "built", star: true, defs: "CH2S_DEFS", recall: "CH2S_RECALL", mcqs: "CH2S_MCQS", case: "CH2S_CASE", tables: "CH2S_TABLES",
        voice: "media/ch02c.mp3", dur: "4:33",
