@@ -141,7 +141,7 @@ window.CONTENT = {
   2: { status: "built", star: true, defs: "CH2S_DEFS", recall: "CH2S_RECALL", mcqs: "CH2S_MCQS", case: "CH2S_CASE", tables: "CH2S_TABLES",
        voice: "media/ch02c.mp3", dur: "4:33",
        merged: {defs: [20], recall: [19, 20, 21, 22], mcqs: [19, 20, 21, 22]} },
-  6: { status: "built", star: true, voice: "media/ch06b.mp3", dur: "10:59", defs: "CH6S_DEFS", recall: "CH6S_RECALL", mcqs: "CH6S_MCQS", case: "CH6S_CASE", tables: "CH6_TABLES",
+  6: { status: "built", star: true, voice: "media/ch06b.mp3", dur: "12:00", defs: "CH6S_DEFS", recall: "CH6S_RECALL", mcqs: "CH6S_MCQS", case: "CH6S_CASE", tables: "CH6_TABLES",
        merged: {defs: [63, 64, 70, 73], recall: [63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 75], mcqs: [63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 75]} },
   10: { status: "built", star: true, voice: "media/ch10b.mp3", dur: "10:39", defs: "CH10S_DEFS", recall: "CH10S_RECALL", mcqs: "CH10S_MCQS", case: "CH10S_CASE", tables: "CH10_TABLES",
         merged: {defs: [90, 91, 98], recall: [89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99], mcqs: [89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99]} },
