@@ -321,7 +321,7 @@ video { width: 100%; border-radius: 16px; background: #000; display: block; marg
 .sclist { display: flex; flex-direction: column; gap: 10px; margin: 6px 0 4px; }
 .scrow {
   display: grid;
-  grid-template-columns: 18px 62px 1fr 74px 52px 84px;
+  grid-template-columns: 18px 62px minmax(0, 1fr) 74px 88px;
   grid-template-rows: auto auto;
   gap: 6px 7px; align-items: center;
   background: rgba(255,255,255,0.03); border: 1px solid var(--line);
@@ -340,6 +340,7 @@ video { width: 100%; border-radius: 16px; background: #000; display: block; marg
   color: var(--txt); resize: none; font-family: inherit;
 }
 .scrow .cam, .scrow .dur2 {
+  min-width: 0;
   font-size: 12.5px; padding: 8px 4px; border-radius: 9px;
   border: 1px solid var(--line); background: rgba(0,0,0,0.25); color: var(--txt);
   font-family: inherit; text-align: center;
@@ -347,14 +348,17 @@ video { width: 100%; border-radius: 16px; background: #000; display: block; marg
 .scrow .cam:disabled { opacity: 0.45; }
 .scrow .acts { display: flex; flex-direction: row; gap: 3px; }
 .scrow .acts button {
-  width: 26px; height: 26px; font-size: 11px; line-height: 1;
+  width: 26px; height: 26px; min-width: 0; padding: 0; font-size: 11px; line-height: 1;
   border-radius: 6px; border: 1px solid var(--line);
   background: rgba(255,255,255,0.05); color: var(--txt);
 }
 .scrow .acts .del { color: #f0a08a; }
 @media (max-width: 460px) {
-  .scrow { grid-template-columns: 16px 56px 1fr 66px 48px 80px; gap: 5px; padding: 8px; }
+  .scrow { grid-template-columns: 14px 50px minmax(0, 1fr) 58px 78px; gap: 5px; padding: 8px; }
   .scrow .line { font-size: 13px; }
+  .scrow .cam { padding: 8px 2px; font-size: 11.5px; }
+  .scrow .acts button { width: 24px; height: 26px; }
+  .srcp { width: 50px; height: 44px; }
 }
 
 .settingsbar { display: flex; flex-wrap: wrap; gap: 14px; margin: 0 0 14px; }
