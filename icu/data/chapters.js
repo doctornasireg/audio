@@ -180,9 +180,9 @@ window.CONTENT = {
        merged: { recall: [141, 143], mcqs: [141, 143], case: [141, 143] } },
   65: { status: "built", star: true, voice: "media/ch65sup.mp3", dur: "2:42", defs: "CH65SUP_DEFS", recall: "CH65SUP_RECALL", mcqs: "CH65SUP_MCQS", case: "CH65SUP_CASE", tables: "CH65SUP_TABLES",
        merged: { defs: [151, 152, 153], recall: [151, 152, 153], mcqs: [151, 152, 153], case: [151, 152, 153] } },
-  60: { status: "built", star: true, tables: "CH60_TABLES", voice: "media/ch60d.mp3", dur: "6:05", defs: "CH35S_DEFS", recall: "CH35S_RECALL", mcqs: "CH35S_MCQS", case: "CH35S_CASE",
+  60: { status: "built", star: true, tables: "CH60_TABLES", voice: "media/ch60d.mp3", dur: "11:11", defs: "CH35S_DEFS", recall: "CH35S_RECALL", mcqs: "CH35S_MCQS", case: "CH35S_CASE",
     merged: {defs: [508, 509, 510, 512, 513, 514, 515, 516, 517, 518, 519, 520], recall: [507, 508, 509, 510, 512, 513, 514, 515, 516, 517, 518, 519, 520, 521, 522, 523], mcqs: [507, 508, 509, 512, 513, 514, 515, 516, 517, 518, 519, 520, 521, 522, 523]} },
-  61: { status: "built", tables: "CH61_TABLES", voice: "media/ch61c.mp3", dur: "4:17", defs: "CH61S_DEFS", recall: "CH61S_RECALL", mcqs: "CH61S_MCQS", case: "CH61S_CASE",
+  61: { status: "built", tables: "CH61_TABLES", voice: "media/ch61c.mp3", dur: "3:45", defs: "CH61S_DEFS", recall: "CH61S_RECALL", mcqs: "CH61S_MCQS", case: "CH61S_CASE",
     star: true,
     merged: { defs: [524,526,527,528,529,530,531,532,533], recall: [524,525,526,527,528,529,530,531,532,533,534], mcqs: [524,525,526,527,528,529,530,531,532,533,534] } },
   62: { status: "built", voice: "media/ch62c.mp3", dur: "5:52", defs: "CH62S_DEFS", recall: "CH62S_RECALL", mcqs: "CH62S_MCQS", case: "CH62S_CASE",
@@ -269,5 +269,5 @@ window.CONTENT = {
        star: true,
        merged: { defs: [497, 498, 499], recall: [497, 498, 499], mcqs: [497, 498, 499] } },
   59: { status: "built", star: true, tables: "CH59_TABLES", defs: "CH59PR_DEFS", recall: "CH59PR_RECALL", mcqs: "CH59PR_MCQS", case: "CH59PR_CASE",
-       voice: "media/ch59d.mp3", dur: "5:38",
+       voice: "media/ch59d.mp3", dur: "4:38",
        merged: {defs: [501, 502, 504, 505], recall: [501, 502, 503, 504, 505], mcqs: [501, 502, 503, 504, 505]} }};
