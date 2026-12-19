@@ -189,7 +189,21 @@ export async function renderScene(scene, { width = 1280, height = 720, onProgres
   let photoMat = null, photoMesh = null, backMat = null, backMesh = null;
   if (scene.image) {
     const tex = await new Promise((res, rej) => {
-      const t = new THREE.TextureLoader().load(scene.image, () => res(t), undefined, rej);
+      const src = scene.image;
+      const isEl = src && (src instanceof HTMLImageElement || src instanceof HTMLCanvasElement ||
+        (typeof ImageBitmap !== 'undefined' && src instanceof ImageBitmap));
+      if (isEl) {
+        // normalize any image-like element to a URL the loader can take
+        const c = document.createElement('canvas');
+        c.width = src.naturalWidth || src.width || 1;
+        c.height = src.naturalHeight || src.height || 1;
+        c.getContext('2d').drawImage(src, 0, 0);
+        const url = c.toDataURL('image/jpeg', 0.94);
+        const t = new THREE.TextureLoader().load(url, () => res(t), undefined, rej);
+        t.colorSpace = THREE.SRGBColorSpace;
+        return;
+      }
+      const t = new THREE.TextureLoader().load(src, () => res(t), undefined, rej);
       t.colorSpace = THREE.SRGBColorSpace;
     });
     // backdrop: the same picture, oversized and darkened, so any aspect ratio fills the frame

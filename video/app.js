@@ -134,7 +134,7 @@ $('go').addEventListener('click', async () => {
   setBar(0);
   try {
     const blob = await renderScene({
-      image: state.img1,
+      image: state.img1 && state.img1.src ? state.img1.src : state.img1,
       text: line,
       duration: state.duration,
       camera: state.camera,
