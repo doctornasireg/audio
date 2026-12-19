@@ -50,7 +50,7 @@ const GodRaysShader = {
       }
       vec4 base = texture2D(tDiffuse, vUv);
       float falloff = smoothstep(1.1, 0.15, dist);
-      gl_FragColor = vec4(base.rgb + sum * uStrength * 0.05 * falloff, base.a);
+      gl_FragColor = vec4(base.rgb + sum * uStrength * 0.22 * falloff, base.a);
     }`,
 };
 
@@ -77,7 +77,7 @@ const FinishShader = {
     }`,
 };
 
-function makeTextTexture(text, { size = 150, font = '"Aref Ruqaa", serif', weight = 700, color = '#fff6d5', glow = '#d9a521', tracking = 0 } = {}) {
+function makeTextTexture(text, { size = 150, font = '"Aref Ruqaa", serif', weight = 700, color = '#f2b74e', glow = '#c8891a', tracking = 0 } = {}) {
   const c = document.createElement('canvas');
   c.width = W; c.height = 320;
   const ctx = c.getContext('2d');
@@ -96,14 +96,49 @@ function makeTextTexture(text, { size = 150, font = '"Aref Ruqaa", serif', weigh
   return { tex, aspect: c.width / c.height };
 }
 
+function makeRadialTexture(size = 256, power = 2.6) {
+  const c = document.createElement('canvas'); c.width = c.height = size;
+  const ctx = c.getContext('2d');
+  const img = ctx.createImageData(size, size);
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+    const dx = (x + 0.5) / size * 2 - 1, dy = (y + 0.5) / size * 2 - 1;
+    const r = Math.min(1, Math.sqrt(dx * dx + dy * dy));
+    const v = Math.pow(1 - r, power);
+    const i = (y * size + x) * 4;
+    img.data[i] = 255; img.data[i + 1] = 246; img.data[i + 2] = 225;
+    img.data[i + 3] = Math.round(Math.min(1, v) * 255);
+  }
+  ctx.putImageData(img, 0, 0);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+
+function makeStreakTexture(w = 1024, h = 128) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const ctx = c.getContext('2d');
+  const img = ctx.createImageData(w, h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const nx = (x + 0.5) / w * 2 - 1, ny = (y + 0.5) / h * 2 - 1;
+    const along = Math.pow(Math.max(0, 1 - Math.abs(nx)), 3.2);
+    const across = Math.pow(Math.max(0, 1 - Math.abs(ny)), 1.6);
+    const v = along * across;
+    const i = (y * w + x) * 4;
+    img.data[i] = 255; img.data[i + 1] = 236; img.data[i + 2] = 198;
+    img.data[i + 3] = Math.round(v * 255);
+  }
+  ctx.putImageData(img, 0, 0);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+
 export function buildScene({ brand, line1, line2, images }) {
   const initial = (brand || 'ب').trim().charAt(0);
   const mark = sampleMask((ctx) => {
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.direction = 'rtl';
-    ctx.font = `700 430px "Aref Ruqaa", serif`;
-    ctx.strokeStyle = '#fff'; ctx.lineWidth = 26; ctx.lineJoin = 'round';
-    ctx.strokeText(initial, W / 2, H / 2 - 40);
-  }, 2, 90000);
+    ctx.font = `700 820px "Aref Ruqaa", serif`;
+    ctx.fillStyle = '#fff';
+    ctx.fillText(initial, W / 2, H / 2 + 40);
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 22; ctx.lineJoin = 'round';
+    ctx.strokeText(initial, W / 2, H / 2 + 40);
+  }, 2, 120000);
   const namePts = sampleMask((ctx) => {
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.direction = 'rtl';
     ctx.font = `700 130px "Aref Ruqaa", serif`;
@@ -112,7 +147,7 @@ export function buildScene({ brand, line1, line2, images }) {
   return { brand, initial, line1, line2, mark, namePts, images };
 }
 
-export async function renderGL(sc, { duration = 8, onProgress, width = W, height = H } = {}) {
+export async function renderGL(sc, { duration = 8, onProgress, width = W, height = H, frameStart = 0, frameEnd = null } = {}) {
   const RW = width, RH = height;
   const canvas = document.createElement('canvas');
   canvas.width = RW; canvas.height = RH;
@@ -167,18 +202,38 @@ export async function renderGL(sc, { duration = 8, onProgress, width = W, height
       nameTarget[i * 3 + 2] = target[i * 3 + 2];
     }
 
-    order[i] = rnd();
+    order[i] = 0;
     size[i] = 0.6 + rnd() * 2.4;
     seed[i] = rnd();
     layer[i] = rnd();
   }
 
-  let mcx = 0, mcy = 0;
-  { let n = 0; for (let i = 0; i < N; i++) { if (sc.mark[i % sc.mark.length]) { mcx += target[i * 3]; mcy += target[i * 3 + 1]; n++; } }
-    if (n) { mcx /= n; mcy /= n; }
-    const K = 1.3;
-    for (let i = 0; i < N; i++) { target[i * 3] = (target[i * 3] - mcx) * K; target[i * 3 + 1] = (target[i * 3 + 1] - mcy) * K; }
-    mcx = 0; mcy = 0; }
+  // centre the mark on the origin and scale it until it is the subject of the shot
+  let mcx = 0, mcy = 0, minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
+  for (let i = 0; i < N; i++) {
+    const x = target[i * 3], y = target[i * 3 + 1];
+    if (x < minX) minX = x; if (x > maxX) maxX = x;
+    if (y < minY) minY = y; if (y > maxY) maxY = y;
+  }
+  mcx = (minX + maxX) / 2; mcy = (minY + maxY) / 2;
+  // fit the glyph inside the frame by its larger dimension so wide letters do not clip
+  const FIT_H = 3.5, FIT_W = 8.0;
+  const K = Math.min(FIT_H / Math.max(0.001, maxY - minY), FIT_W / Math.max(0.001, maxX - minX));
+  for (let i = 0; i < N; i++) {
+    target[i * 3] = (target[i * 3] - mcx) * K;
+    target[i * 3 + 1] = (target[i * 3 + 1] - mcy) * K + 0.35;
+  }
+  // calligraphic order: the stroke draws right-to-left, the dot lands last
+  {
+    let x0 = 1e9, x1 = -1e9;
+    for (let i = 0; i < N; i++) { const x = target[i * 3]; if (x < x0) x0 = x; if (x > x1) x1 = x; }
+    const span = Math.max(0.001, x1 - x0);
+    for (let i = 0; i < N; i++) {
+      const nx = (target[i * 3] - x0) / span;            // 0 = right edge
+      const dotBias = target[i * 3 + 1] < -0.55 ? 0.55 : 0; // the dot under the bowl comes later
+      order[i] = Math.min(1, (1 - nx) * 0.82 + dotBias + rnd() * 0.06);
+    }
+  }
 
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
@@ -208,6 +263,7 @@ export async function renderGL(sc, { duration = 8, onProgress, width = W, height
       attribute float aSize; attribute float aSeed; attribute float aLayer;
       uniform float uTime; uniform float uForm; uniform float uName; uniform float uPulse; uniform float uPixelRatio;
       varying float vAlpha; varying float vDepth; varying float vSeed;
+      varying vec3 vT; varying float vLead; varying float vAge;
       void main(){
         float stagger = 0.55 + aOrder * 0.45;
         float k = clamp((uForm - (aOrder * 0.35)) / stagger, 0.0, 1.0);
@@ -224,24 +280,41 @@ export async function renderGL(sc, { duration = 8, onProgress, width = W, height
         vec4 mv = modelViewMatrix * vec4(p, 1.0);
         vDepth = -mv.z;
         vSeed = aSeed;
+        vT = t;
+        // the pen: particles at the leading edge of the stroke burn white
+        vLead = exp(-pow((k - 0.86) / 0.16, 2.0)) * step(0.02, k);
+        // heat by age: how long ago this particle joined the stroke
+        float arrive = aOrder * 0.35 + stagger;   // uForm value at which k reaches 1
+        vAge = clamp((uForm - arrive) * 2.2, 0.0, 1.0);
         float atten = 1.0 / max(0.6, -mv.z * 0.22);
         float near = smoothstep(18.0, 3.0, -mv.z);
-        gl_PointSize = aSize * atten * (0.55 + 0.9 * near) * uPixelRatio;
-        vAlpha = mix(0.35, 1.0, k) * (0.45 + 0.55 * aLayer);
+        gl_PointSize = aSize * atten * (0.55 + 0.9 * near) * (1.0 + 0.9 * vLead) * uPixelRatio;
+        // unformed dust stays sparse and dim so the stroke owns the eye
+        vAlpha = mix(0.10, 1.0, k) * (0.40 + 0.60 * aLayer);
         gl_Position = projectionMatrix * mv;
       }`,
     fragmentShader: `
       varying float vAlpha; varying float vDepth; varying float vSeed;
+      varying vec3 vT; varying float vLead; varying float vAge;
+      uniform float uTime;
       void main(){
         vec2 c = gl_PointCoord - 0.5;
         float d = length(c);
         float core = smoothstep(0.5, 0.0, d);
         float halo = pow(core, 3.0);
-        vec3 warm = mix(vec3(1.0, 0.86, 0.55), vec3(1.0, 0.97, 0.85), vSeed);
-        // far dust is dimmer and softer, near dust sharper and hotter
+        // molten metal: white hot at the pen, cooling through gold to deep amber
+        vec3 hot   = vec3(1.00, 0.93, 0.74);
+        vec3 gold  = vec3(1.00, 0.66, 0.16);
+        vec3 amber = vec3(0.46, 0.17, 0.02);
+        float a = clamp(vAge + (vSeed - 0.5) * 0.18, 0.0, 1.0);
+        vec3 warm = mix(gold, amber, smoothstep(0.25, 1.0, a));
+        warm = mix(warm, hot, exp(-a * 4.2) * 0.35);
+        warm = mix(warm, hot, vLead * 0.6);
         float soft = clamp(1.0 - (vDepth - 4.0) / 16.0, 0.25, 1.0);
-        vec3 col = warm * (0.30 + 0.95 * halo) * soft;
-        gl_FragColor = vec4(col, core * vAlpha * soft * 0.9);
+        float heat = 0.85 + 0.45 * exp(-a * 3.0) + 0.55 * vLead;
+        // keep additive density from saturating to white: hue survives, bloom carries the glow
+        vec3 col = warm * (0.22 + 1.05 * halo) * soft * heat;
+        gl_FragColor = vec4(col, core * vAlpha * soft * 0.64);
       }`,
   });
 
@@ -255,24 +328,44 @@ export async function renderGL(sc, { duration = 8, onProgress, width = W, height
 
   // ---- brand name + line as glowing planes
   const nameTex = makeTextTexture(sc.brand, { size: 150, weight: 700 });
-  const nameMat = new THREE.MeshBasicMaterial({ color: 0xffb84d, map: nameTex.tex, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
-  const nameMesh = new THREE.Mesh(new THREE.PlaneGeometry(8.6, 8.6 / nameTex.aspect), nameMat);
-  nameMesh.position.set(0, -1.45, 0.15);
+  const nameMat = new THREE.MeshBasicMaterial({ color: 0xffffff, map: nameTex.tex, transparent: true, opacity: 0, depthWrite: false, depthTest: false });
+  const nameMesh = new THREE.Mesh(new THREE.PlaneGeometry(11.4, 11.4 / nameTex.aspect), nameMat);
+  nameMesh.position.set(0, -2.05, 0.6);
   scene.add(nameMesh);
 
   const lineTex = makeTextTexture(sc.line2 || '', { size: 74, font: 'Cairo, sans-serif', weight: 700 });
-  const lineMat = new THREE.MeshBasicMaterial({ color: 0xffc476, map: lineTex.tex, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
-  const lineMesh = new THREE.Mesh(new THREE.PlaneGeometry(7.4, 7.4 / lineTex.aspect), lineMat);
-  lineMesh.position.set(0, -2.18, 0.15);
+  const lineMat = new THREE.MeshBasicMaterial({ color: 0xffffff, map: lineTex.tex, transparent: true, opacity: 0, depthWrite: false, depthTest: false });
+  const lineMesh = new THREE.Mesh(new THREE.PlaneGeometry(8.8, 8.8 / lineTex.aspect), lineMat);
+  lineMesh.position.set(0, -3.05, 0.6);
   scene.add(lineMesh);
+
+  // ---- flare + anamorphic streak: visible events, not invisible passes
+  const flareTex = makeRadialTexture(256, 3.4);
+  const flareMat = new THREE.MeshBasicMaterial({ map: flareTex, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false });
+  const flare = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), flareMat);
+  flare.position.set(0, 0, 1.2);
+  scene.add(flare);
+
+  const streakTex = makeStreakTexture();
+  const streakMat = new THREE.MeshBasicMaterial({ map: streakTex, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false });
+  const streak = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), streakMat);
+  streak.position.set(0, 0, 1.1);
+  scene.add(streak);
+
+  const streak2Mat = streakMat.clone();
+  const streak2 = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), streak2Mat);
+  streak2.rotation.z = Math.PI / 2;
+  streak2.position.set(0, 0, 1.05);
+  scene.add(streak2);
 
   // ---- postprocessing
   const composer = new EffectComposer(renderer);
   composer.setSize(RW, RH);
   composer.addPass(new RenderPass(scene, camera));
   const godPass = new ShaderPass(GodRaysShader);
+  godPass.uniforms.uCenter.value.set(0.5, 0.62);
   composer.addPass(godPass);
-  const bloom = new UnrealBloomPass(new THREE.Vector2(RW, RH), 0.38, 0.6, 0.52);
+  const bloom = new UnrealBloomPass(new THREE.Vector2(RW, RH), 0.85, 0.80, 0.26);
   composer.addPass(bloom);
   const finish = new ShaderPass(FinishShader);
   composer.addPass(finish);
@@ -285,35 +378,52 @@ export async function renderGL(sc, { duration = 8, onProgress, width = W, height
   await output.start();
 
   const frames = Math.ceil(duration * FPS);
+  const f0 = Math.max(0, Math.min(frames, frameStart));
+  const f1 = frameEnd == null ? frames : Math.max(f0, Math.min(frames, frameEnd));
   const sm = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 
-  for (let i = 0; i < frames; i++) {
+  for (let i = f0; i < f1; i++) {
     const t = i / FPS;
     const p = t / duration;
     uniforms.uTime.value = t;
     uniforms.uForm.value = sm(0.10, 0.46, p);
-    uniforms.uName.value = sm(0.52, 0.70, p);
+    uniforms.uName.value = 0.0; // type is set as gold type, not as dust
     uniforms.uPulse.value = sm(0.7, 1.0, p) * 0.6;
 
     // camera: a slow 3D push with a slight rise and orbit
-    const camZ = 14 - 4.4 * sm(0, 1, p);
-    const camY = 0.10 + 0.30 * sm(0.15, 0.85, p) * (1 - 0.4 * sm(0.85, 1, p));
-    const camX = Math.sin(p * 1.1) * 0.12;
+    const camZ = 12.4 - 3.2 * sm(0, 1, p);
+    const camY = 0.22 + 0.32 * sm(0.15, 0.85, p) * (1 - 0.35 * sm(0.85, 1, p));
+    const camX = Math.sin(p * 1.1) * 0.08;
     camera.position.set(camX, camY, camZ);
-    camera.lookAt(0, -0.42, 0);
+    camera.lookAt(0, -0.22, 0);
 
-    coreMat.opacity = 0.26 * sm(0.34, 0.50, p) * (0.75 + 0.25 * Math.sin(t * 2.4)) * (1 - sm(0.92, 1, p));
-    core.scale.setScalar(0.5 + 0.9 * sm(0.34, 0.55, p));
-    nameMat.opacity = 0.68 * sm(0.56, 0.70, p);
-    lineMat.opacity = 0.46 * sm(0.74, 0.86, p);
-    bloom.strength = 0.30 + 0.14 * sm(0.4, 0.6, p) * (1 - 0.35 * sm(0.8, 1, p));
-    godPass.uniforms.uStrength.value = 0.45 * sm(0.3, 0.6, p);
+    // ignition: the moment the stroke completes
+    const ig = Math.exp(-Math.pow((p - 0.47) / 0.075, 2));
+    const settle = sm(0.44, 0.62, p) * (1 - sm(0.86, 1, p));
+    const gauss = (c, w) => Math.exp(-Math.pow((p - c) / w, 2));
+
+    // travelling flare across the lens
+    const travel = sm(0.46, 0.64, p);
+    flare.position.set(-7.5 + travel * 15.0, 0.9 - travel * 0.5, 1.2);
+    flare.scale.setScalar(0.9 + 1.8 * ig);
+    flareMat.opacity = 0.30 * gauss(0.55, 0.05) + 0.06 * settle;
+
+    // anamorphic streaks on the mark, horizontal dominant
+    streak.scale.set(15.0 + 6.0 * ig, 0.42 + 0.35 * ig, 1);
+    streakMat.opacity = 0.40 * gauss(0.50, 0.045) + 0.10 * settle * (0.7 + 0.3 * Math.sin(t * 3.1));
+    streak2.scale.set(4.2 + 2.4 * ig, 0.30 + 0.2 * ig, 1);
+    streak2Mat.opacity = 0.26 * gauss(0.50, 0.045) + 0.06 * settle;
+
+    nameMat.opacity = 0.94 * sm(0.58, 0.72, p);
+    lineMat.opacity = 0.86 * sm(0.76, 0.88, p);
+    bloom.strength = 0.50 + 0.22 * ig + 0.10 * settle;
+    godPass.uniforms.uStrength.value = 0.18 + 0.62 * ig + 0.22 * settle;
     godPass.uniforms.uTime.value = t;
     finish.uniforms.uTime.value = t;
 
     composer.render();
-    await video.add(t, 1 / FPS);
-    if (onProgress && i % 5 === 0) onProgress(i / frames);
+    await video.add((i - f0) / FPS, 1 / FPS);
+    if (onProgress && (i - f0) % 5 === 0) onProgress((i - f0) / Math.max(1, f1 - f0));
   }
   video.close();
   await output.finalize();
