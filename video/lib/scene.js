@@ -268,6 +268,12 @@ export async function renderScene(scene, { width = 1280, height = 720, onProgres
   output.addVideoTrack(video);
   await output.start();
 
+  // timing in seconds, clamped so a 2s clip and a 90s clip both read right:
+  // the picture is on screen from the first frame and settles fast; the caption lands early and holds.
+  const fadeIn = Math.min(0.35, Math.max(0.12, duration * 0.12));
+  const capStart = Math.min(0.45, duration * 0.08);
+  const capLen = Math.min(0.90, Math.max(0.35, duration * 0.10));
+
   const camFn = CAMERAS[scene.camera] || CAMERAS.push;
   const shot = scene.shot || 'medium';
   const frames = Math.ceil(duration * FPS);
@@ -301,14 +307,15 @@ export async function renderScene(scene, { width = 1280, height = 720, onProgres
       const hh = Math.min(byH, byW / imgAspect);
       photoMesh.scale.set(hh * imgAspect, hh, 1);
       photoMesh.position.y = 0.02 * Math.sin(t * 0.4);
-      photoMat.opacity = sm(0.0, 0.18, p);
-      backMat.opacity = 0.9 * sm(0.0, 0.18, p);
+      photoMat.opacity = 0.45 + 0.55 * sm(0, fadeIn, t);
+      backMat.opacity = 0.9 * (0.45 + 0.55 * sm(0, fadeIn, t));
     }
 
     // caption: lands early, holds, and is the only type on screen
-    const a = sm(0.10, 0.24, p);
+    const a = sm(capStart, capStart + capLen, t);
     typePass.uniforms.uA.value = a;
-    typePass.uniforms.uSweep.value = a > 0.5 ? -0.15 + 1.3 * sm(0.22, 0.46, p) : -3.0;
+    const sweepP = sm(capStart + capLen * 0.4, capStart + capLen * 1.6, t);
+    typePass.uniforms.uSweep.value = a > 0.5 ? -0.15 + 1.3 * sweepP : -3.0;
 
     composer.render();
     await video.add((i - f0) / FPS, 1 / FPS);
