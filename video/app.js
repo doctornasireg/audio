@@ -338,8 +338,11 @@ function renderScShots() {
   add.innerHTML = '<span class="ph">+ صورة أو فيديو<em>اضغط واختار</em></span>';
   add.addEventListener('click', () => $('sc-file').click());
   box.appendChild(add);
-  $('sc-imgcount').textContent = sc.sources.length
-    ? scAr(sc.sources.length) + ' مصدر · ' + scAr(sc.sources.filter((x) => x.kind === 'video').length) + ' فيديو'
+  const nSrc = sc.sources.length;
+  const nVid = sc.sources.filter((x) => x.kind === 'video').length;
+  const cnt = (n, one, two, few, many) => (n === 1 ? one : n === 2 ? two : n <= 10 ? scAr(n) + ' ' + few : scAr(n) + ' ' + many);
+  $('sc-imgcount').textContent = nSrc
+    ? cnt(nSrc, 'مصدر واحد', 'مصدرين', 'مصادر', 'مصدر') + (nVid ? ' · ' + cnt(nVid, 'فيديو واحد', 'فيديوهين', 'فيديوهات', 'فيديو') : '')
     : '';
 }
 
@@ -945,6 +948,8 @@ $('sc-addscene').addEventListener('click', () => {
 if (document.fonts && document.fonts.load) document.fonts.load('900 150px Cairo').catch(() => {});
 window.__app = { buildScene, renderGL, renderScene, renderFilm };
 renderHistory();
+// the upload tile must be there on first paint, before he has touched anything
+renderScShots();
 
 /* ---------- install: a real app on his home screen ---------- */
 (() => {
