@@ -149,7 +149,7 @@ window.CONTENT = {
         merged: {defs: [100, 104, 106], recall: [100, 101, 102, 103, 104, 105, 106, 107, 108], mcqs: [100, 101, 102, 103, 104, 105, 106, 107, 108]} },
   12: { status: "built", tables: "CH12_TABLES", star: true, voice: "media/ch12c.mp3", dur: "6:18", defs: "CH12S_DEFS", recall: "CH12S_RECALL", mcqs: "CH12S_MCQS", case: "CH12S_CASE",
         merged: {defs: [109, 110, 115], recall: [109, 110, 111, 112, 113, 114, 115, 116, 117], mcqs: [109, 110, 111, 112, 113, 114, 115, 116, 117]} },
-  13: { status: "built", tables: "CH13_TABLES", star: true, voice: "media/ch13d.mp3", dur: "8:04", defs: "CH13S_DEFS", recall: "CH13S_RECALL", mcqs: "CH13S_MCQS", case: "CH13S_CASE",
+  13: { status: "built", tables: "CH13_TABLES", star: true, voice: "media/ch13d.mp3", dur: "7:32", defs: "CH13S_DEFS", recall: "CH13S_RECALL", mcqs: "CH13S_MCQS", case: "CH13S_CASE",
         merged: {defs: [118, 119, 120], recall: [118, 119, 120, 121, 122, 123, 124, 125, 126, 127], mcqs: [118, 119, 120, 121, 122, 123, 124, 125, 126, 127]} },
   14: { status: "built", tables: "CH14_TABLES", star: true, voice: "media/ch14d.mp3", dur: "6:00", defs: "CH14S_DEFS", recall: "CH14S_RECALL", mcqs: "CH14S_MCQS", case: "CH14S_CASE",
         merged: {defs: [128, 129, 130, 132], recall: [128, 129, 130, 131, 132, 133], mcqs: [128, 129, 130, 131, 132, 133]} },
