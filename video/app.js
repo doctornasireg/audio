@@ -1,4 +1,4 @@
-import { makeTimeline, renderIntro, previewStill, PALETTE_NAMES } from './lib/brand.js';
+import { buildScene, renderStyle, STYLE_NAMES } from './lib/styles.js';
 import { splitSegments, translateToEnglish, splitBeats, imagePrompt, pictureFor } from './lib/engine.js';
 import { synthMp3, decodeMp3 } from './lib/tts.js';
 import { renderMp4, mixAudio } from './lib/render.js';
@@ -24,6 +24,7 @@ const state = {
   img1: null,
   img2: null,
   color: 'gold',
+  style: 'light',
   duration: 8,
   busy: false,
   url: null,
@@ -32,8 +33,8 @@ const state = {
 function renderSwatches() {
   const box = $('swatches');
   box.innerHTML = '';
-  const dots = { gold: '#f7d774', silver: '#dfe6ef', emerald: '#25c281', violet: '#a855f7', blue: '#3b82f6', rose: '#ec4899' };
-  PALETTE_NAMES.forEach((n) => {
+  const dots = { gold: '#f7d774' };
+  ['gold'].forEach((n) => {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'sw' + (n === state.color ? ' on' : '');
@@ -47,6 +48,13 @@ function renderSwatches() {
   });
 }
 renderSwatches();
+
+document.querySelectorAll('#styles .st').forEach((b) => {
+  b.addEventListener('click', () => {
+    state.style = b.dataset.style;
+    document.querySelectorAll('#styles .st').forEach((x) => x.classList.toggle('on', x === b));
+  });
+});
 
 document.querySelectorAll('#durs button').forEach((b) => {
   b.addEventListener('click', () => {
@@ -124,15 +132,15 @@ $('go').addEventListener('click', async () => {
   $('stage-title').textContent = 'بنعمل المقدمة';
   setBar(0);
   try {
-    const tl = makeTimeline({
+    const scene = buildScene({
+      style: state.style,
       img1: state.img1,
       img2: state.img2,
       line1: script[0],
       line2: script[1] || script[0],
-      color: state.color,
-      logoImg: null,
+      brand: $('brand').value.trim() || script[0].split(' ')[0],
     });
-    const blob = await renderIntro(tl, { duration: state.duration, onProgress: setBar });
+    const blob = await renderStyle(scene, { duration: state.duration, onProgress: setBar });
     if (state.url) URL.revokeObjectURL(state.url);
     state.url = URL.createObjectURL(blob);
     $('player').src = state.url;
@@ -316,4 +324,4 @@ $('sc-make').addEventListener('click', async () => {
 });
 
 if (document.fonts && document.fonts.load) document.fonts.load('900 150px Cairo').catch(() => {});
-window.__app = { makeTimeline, renderIntro, previewStill };
+window.__app = { buildScene, renderStyle };

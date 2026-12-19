@@ -1,9 +1,37 @@
 @font-face {
+  font-family: 'Aref Ruqaa';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url('fonts/arefruqaa.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Lalezar';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('fonts/lalezar.woff2') format('woff2');
+}
+@font-face {
   font-family: 'Cairo';
   font-style: normal;
   font-weight: 700;
   font-display: swap;
   src: url('fonts/cairo-arabic.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Aref Ruqaa';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url('fonts/arefruqaa.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Lalezar';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('fonts/lalezar.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Cairo';
@@ -246,3 +274,18 @@ video { width: 100%; border-radius: 16px; background: #000; display: block; marg
   body { max-width: 780px; margin: 0 auto; padding-top: 8px; }
   h1 { font-size: 30px; }
 }
+
+.styles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+.st {
+  background: rgba(255,255,255,0.05); border: 1px solid var(--line); border-radius: 14px;
+  padding: 10px 6px; color: var(--dim); font-size: 14px; font-weight: 700;
+}
+.st small { display: block; font-size: 10.5px; font-weight: 400; opacity: 0.75; margin-top: 3px; }
+.st.on { color: #1a1206; background: linear-gradient(135deg, #fff6d5, #d9a521); border-color: transparent; }
+.st.on small { opacity: 0.8; }
+
+.inp {
+  width: 100%; background: rgba(0,0,0,0.35); border: 1px solid var(--line); border-radius: 14px;
+  color: var(--txt); font-family: inherit; font-size: 17px; padding: 12px 14px; outline: none;
+}
+.inp:focus { border-color: rgba(217,165,33,0.7); }

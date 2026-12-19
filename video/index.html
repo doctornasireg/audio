@@ -6,6 +6,8 @@
 <title>ستوديو — مقدمة سينمائية وفيديو مشاهد</title>
 <meta name="theme-color" content="#07070a" />
 <link rel="manifest" href="manifest.webmanifest" />
+<link rel="preload" href="fonts/arefruqaa.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/lalezar.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -40,8 +42,18 @@
         </div>
       </div>
 
+      <label class="label" for="brand">اسم البراند</label>
+      <input id="brand" class="inp" type="text" placeholder="Nile &amp; Pearl" />
+
       <label class="label" for="script">السكريبت — سطر للصورة الأولى وسطر للتانية</label>
       <textarea id="script" rows="3" placeholder="بيتطمن على كل تفصيلة في بيتك&#10;لأن اللي بتحبه يستاهل أحسن حاجة"></textarea>
+
+      <span class="label2" style="display:block;margin-top:14px">الستايل</span>
+      <div class="styles" id="styles">
+        <button type="button" class="st on" data-style="light">الضوء<small>الحرف بيتكوّن من الغبار</small></button>
+        <button type="button" class="st" data-style="cartouche">خرطوش<small>لبيس وذهب ولؤلؤة</small></button>
+        <button type="button" class="st" data-style="impact">صدمة<small>انفجار ونزول تقيل</small></button>
+      </div>
 
       <div class="opts">
         <div class="opt">
