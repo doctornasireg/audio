@@ -12,10 +12,10 @@ export const FPS = 30;
 const sm = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 
 const FinishShader = {
-  uniforms: { tDiffuse: { value: null }, uTime: { value: 0 }, uGrain: { value: 0.045 }, uCA: { value: 0.0012 } },
+  uniforms: { tDiffuse: { value: null }, uTime: { value: 0 }, uGrain: { value: 0.045 }, uCA: { value: 0.0012 }, uGrade: { value: 0 } },
   vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
   fragmentShader: `
-    uniform sampler2D tDiffuse; uniform float uTime; uniform float uGrain; uniform float uCA;
+    uniform sampler2D tDiffuse; uniform float uTime; uniform float uGrain; uniform float uCA; uniform float uGrade;
     varying vec2 vUv;
     float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
     void main(){
@@ -29,8 +29,13 @@ const FinishShader = {
       float vig = smoothstep(0.92, 0.30, length(d));
       col *= mix(0.55, 1.0, vig);
       col *= mix(0.42, 1.0, smoothstep(0.0, 0.46, vUv.y));
-      float g = hash(vUv * vec2(1920.0, 1080.0) + uTime * 60.0) - 0.5;
-      col += g * uGrain;
+      // 0 warm, 1 cool, 2 contrast, 3 soft
+      if (uGrade > 2.5) { col = (col - 0.5) * 0.90 + 0.5 + 0.02; col *= vec3(1.02, 1.0, 0.99); }
+      else if (uGrade > 1.5) { col = (col - 0.5) * 1.16 + 0.5; col = max(col, 0.0); }
+      else if (uGrade > 0.5) { col *= vec3(0.93, 0.99, 1.08); }
+      else { col *= vec3(1.06, 1.0, 0.93); }
+      float g = hash(vUv * vec2(1920.0, 1080.0) + uTime * 60.0) * 0.5;
+      col += (g - 0.5) * uGrain;
       gl_FragColor = vec4(col, 1.0);
     }`,
 };
@@ -76,12 +81,14 @@ const TypeShader = {
     }`,
 };
 
-function captionLayer(text, RW, RH) {
+function captionLayer(text, RW, RH, opts) {
+  const o = opts || {};
   const c = document.createElement('canvas'); c.width = RW; c.height = RH;
   const x = c.getContext('2d');
   x.clearRect(0, 0, RW, RH);
   x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.direction = 'rtl';
-  const size = Math.round(RH * 0.068);
+  const sizeF = o.size === 'lg' ? 0.086 : o.size === 'sm' ? 0.052 : 0.068;
+  const size = Math.round(RH * sizeF);
   x.font = `900 ${size}px Cairo, sans-serif`;
   // wrap to at most two lines on word boundaries
   const words = String(text || '').split(/\s+/).filter(Boolean);
@@ -94,7 +101,8 @@ function captionLayer(text, RW, RH) {
   if (cur) lines.push(cur);
   const shown = lines.slice(0, 2);
   const lh = size * 1.22;
-  const baseY = Math.round(RH * 0.845) - (shown.length - 1) * lh;
+  const posF = o.pos === 'mid' ? 0.66 : o.pos === 'high' ? 0.47 : 0.845;
+  const baseY = Math.round(RH * posF) - (shown.length - 1) * lh;
   x.fillStyle = '#ffffff';
   shown.forEach((l, i) => x.fillText(l, RW / 2, baseY + i * lh));
   let lo = 1e9, hi = -1e9;
@@ -462,12 +470,14 @@ export async function renderFilm(film, { width = 1280, height = 720, onProgress,
       sc.add(photoMesh);
     }
 
-    const cap = captionLayer(scene.text || '', RW, RH);
+    const cap = captionLayer(scene.text || '', RW, RH, { size: scene.capSize, pos: scene.capPos });
     typePass.uniforms.tMask.value = cap.mask;
     typePass.uniforms.tBlur.value = cap.blur;
     typePass.uniforms.uBandLo.value = cap.bandLo;
     typePass.uniforms.uBandHi.value = cap.bandHi;
 
+    finish.uniforms.uGrade.value = ({ warm: 0, cool: 1, contrast: 2, soft: 3 })[scene.grade] || 0;
+    const shotFit = scene.shot === 'close' ? 1.24 : scene.shot === 'wide' ? 0.80 : 1.0;
     const imgAspect = src.kind === 'video'
       ? ((src.el.videoWidth || 16) / (src.el.videoHeight || 9))
       : (src.w && src.h ? src.w / src.h : 1.6);
@@ -497,8 +507,8 @@ export async function renderFilm(film, { width = 1280, height = 720, onProgress,
       if (photoMesh) {
         const frameH = (z) => 2 * Math.tan((camera.fov * Math.PI / 180) / 2) * Math.abs(camera.position.z - z);
         const fh = frameH(photoMesh.position.z);
-        const byH = fh;
-        const byW = fh * (RW / RH);
+        const byH = fh * shotFit;
+        const byW = fh * (RW / RH) * shotFit;
         const hh = Math.min(byH, byW / imgAspect);
         photoMesh.scale.set(hh * imgAspect, hh, 1);
         photoMat.opacity = 0.45 + 0.55 * sm(0, fadeIn, t);

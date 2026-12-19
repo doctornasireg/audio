@@ -359,3 +359,17 @@ video { width: 100%; border-radius: 16px; background: #000; display: block; marg
 
 .settingsbar { display: flex; flex-wrap: wrap; gap: 14px; margin: 0 0 14px; }
 .settingsbar .set { display: flex; align-items: center; gap: 8px; }
+
+.scrow .dirline { grid-column: 1 / -1; grid-row: 3; display: flex; align-items: center; gap: 6px; }
+.scrow .dirline .shot, .scrow .dirline .grade {
+  font-size: 11.5px; padding: 5px 4px; border-radius: 8px; border: 1px solid var(--line);
+  background: rgba(0,0,0,0.25); color: var(--txt); font-family: inherit;
+}
+.scrow .dirline .why {
+  flex: 1; color: var(--dim); font-size: 11px; line-height: 1.5;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.scrow .dirline .reroll {
+  font-size: 11px; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line);
+  background: rgba(255,255,255,0.05); color: var(--txt); font-family: inherit; white-space: nowrap;
+}

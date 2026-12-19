@@ -1,5 +1,6 @@
 import { buildScene, renderGL } from './lib/gl.js';
 import { renderScene, renderFilm } from './lib/scene.js';
+import { direct } from './lib/director.js';
 import { splitSegments, translateToEnglish, splitBeats, imagePrompt, pictureFor } from './lib/engine.js';
 import { synthMp3, decodeMp3 } from './lib/tts.js';
 import { renderMp4, mixAudio } from './lib/render.js';
@@ -386,7 +387,15 @@ function buildScenes() {
   if (!sc.sources.length) { $('sc-hint').textContent = 'زوّد صورة أو فيديو واحد على الأقل'; return; }
   sc.scenes = lines.map((t, i) => {
     const src = sc.sources[i % sc.sources.length];
-    return { text: t, src: i % sc.sources.length, cam: 'push', dur: src.kind === 'video' ? Math.max(1, Math.round(src.dur * 2) / 2) : durFor(t) };
+    const d = direct(t, { hasClip: src.kind === 'video', index: i });
+    const clipDur = Math.max(1, Math.round(src.dur * 2) / 2);
+    return {
+      text: t, src: i % sc.sources.length,
+      cam: src.kind === 'video' ? 'still' : d.cam,
+      dur: src.kind === 'video' ? clipDur : d.dur,
+      shot: d.shot, grade: d.grade, capSize: d.capSize, capPos: d.capPos,
+      why: d.why, roll: 0, over: {},
+    };
   });
   renderScList();
   $('sc-list-card').classList.remove('hidden');
@@ -444,7 +453,18 @@ function renderScList() {
     ta.className = 'line';
     ta.rows = 2;
     ta.value = s2.text;
-    ta.addEventListener('input', () => { s2.text = ta.value; updateScTotals(); });
+    ta.addEventListener('input', () => {
+      s2.text = ta.value;
+      const srcNow = sc.sources[s2.src] || sc.sources[0];
+      const d = direct(s2.text, { hasClip: srcNow && srcNow.kind === 'video', index: i, roll: s2.roll || 0 });
+      const over = s2.over || {};
+      if (!over.shot) s2.shot = d.shot;
+      if (!over.grade) s2.grade = d.grade;
+      if (!over.cam && !(srcNow && srcNow.kind === 'video')) s2.cam = d.cam;
+      if (!over.dur && !(srcNow && srcNow.kind === 'video')) s2.dur = d.dur;
+      s2.capSize = d.capSize; s2.capPos = d.capPos; s2.why = d.why;
+      updateScTotals();
+    });
     row.appendChild(ta);
 
     const cam = document.createElement('select');
@@ -457,7 +477,15 @@ function renderScList() {
     });
     cam.disabled = src && src.kind === 'video';
     cam.title = src && src.kind === 'video' ? 'المشهد من فيديو، بيتحرك بحركته' : 'حركة الكاميرا';
-    cam.addEventListener('change', () => { s2.cam = cam.value; });
+    cam.addEventListener('change', () => {
+      s2.cam = cam.value;
+      s2.over = s2.over || {}; s2.over.cam = true;
+      try {
+        const log = JSON.parse(localStorage.getItem('sc-overrides') || '[]');
+        log.push({ at: Date.now(), field: 'cam', from: '', to: cam.value, line: s2.text.slice(0, 60) });
+        localStorage.setItem('sc-overrides', JSON.stringify(log.slice(-100)));
+      } catch (e) {}
+    });
     row.appendChild(cam);
 
     const dur = document.createElement('input');
@@ -467,9 +495,55 @@ function renderScList() {
     dur.addEventListener('input', () => {
       const v = parseFloat(normDigits(dur.value).replace(/[^\d.]/g, ''));
       s2.dur = Number.isFinite(v) && v > 0 ? v : 0;
+      s2.over = s2.over || {}; s2.over.dur = true;
       updateScTotals();
     });
     row.appendChild(dur);
+
+    const dir = document.createElement('div');
+    dir.className = 'dirline';
+    const mkSel = (cls, opts, cur, onPick, overKey) => {
+      const sel = document.createElement('select');
+      sel.className = cls;
+      opts.forEach(([v, label]) => {
+        const o = document.createElement('option');
+        o.value = v; o.textContent = label;
+        if (v === cur) o.selected = true;
+        sel.appendChild(o);
+      });
+      sel.addEventListener('change', () => {
+        onPick(sel.value);
+        s2.over = s2.over || {};
+        s2.over[overKey] = true;
+        try {
+          const log = JSON.parse(localStorage.getItem('sc-overrides') || '[]');
+          log.push({ at: Date.now(), field: overKey, from: cur, to: sel.value, line: s2.text.slice(0, 60) });
+          localStorage.setItem('sc-overrides', JSON.stringify(log.slice(-100)));
+        } catch (e) {}
+        renderScList();
+      });
+      return sel;
+    };
+    const shotSel = mkSel('shot', [['wide', 'واسع'], ['medium', 'وسط'], ['close', 'قريب']], s2.shot || 'medium', (v) => { s2.shot = v; }, 'shot');
+    const gradeSel = mkSel('grade', [['warm', 'دافي'], ['cool', 'بارد'], ['contrast', 'حاد'], ['soft', 'ناعم']], s2.grade || 'warm', (v) => { s2.grade = v; }, 'grade');
+    const why = document.createElement('span');
+    why.className = 'why';
+    why.textContent = s2.why || '';
+    why.title = s2.why || '';
+    const re = document.createElement('button');
+    re.type = 'button'; re.className = 'reroll'; re.textContent = 'اقترح تاني';
+    re.addEventListener('click', () => {
+      s2.roll = (s2.roll || 0) + 1;
+      const srcNow = sc.sources[s2.src] || sc.sources[0];
+      const d = direct(s2.text, { hasClip: srcNow && srcNow.kind === 'video', index: i, roll: s2.roll });
+      s2.over = {};
+      s2.shot = d.shot; s2.grade = d.grade; s2.capSize = d.capSize; s2.capPos = d.capPos;
+      if (!(srcNow && srcNow.kind === 'video')) { s2.cam = d.cam; s2.dur = d.dur; }
+      s2.why = d.why;
+      renderScList();
+    });
+    dir.append(shotSel, gradeSel, why, re);
+    row.appendChild(dir);
 
     const acts = document.createElement('div');
     acts.className = 'acts';
@@ -554,6 +628,10 @@ $('sc-make').addEventListener('click', async () => {
         return {
           text: s2.text,
           camera: s2.cam,
+          shot: s2.shot || 'medium',
+          grade: s2.grade || 'warm',
+          capSize: s2.capSize || 'md',
+          capPos: s2.capPos || 'low',
           duration: Number(s2.dur) || 3,
           trimStart: Number(s2.trimStart) || 0,
           source: {
