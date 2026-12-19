@@ -313,6 +313,8 @@ export async function renderScene(scene, { width = 1280, height = 720, onProgres
     composer.render();
     await video.add((i - f0) / FPS, 1 / FPS);
     if (onProgress && (i - f0) % 5 === 0) onProgress((i - f0) / Math.max(1, f1 - f0));
+    // long scenes: hand the frame back to the browser now and then so the bar and the ETA repaint
+    if ((i - f0) % 20 === 19) await new Promise((r) => setTimeout(r, 0));
   }
   video.close();
   await output.finalize();

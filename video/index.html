@@ -65,13 +65,14 @@
         </div>
         <div class="opt">
           <span class="label2">المدة</span>
-          <div class="segs" id="durs">
-            <button type="button" data-d="6" class="on">٦ ث</button>
-            <button type="button" data-d="8">٨ ث</button>
-            <button type="button" data-d="10">١٠ ث</button>
+          <div class="durwrap">
+            <input id="dur" type="text" inputmode="numeric" autocomplete="off" value="6" aria-label="مدة الفيديو بالثواني" />
+            <span class="unit">ثانية</span>
           </div>
         </div>
       </div>
+      <p class="est" id="est"></p>
+      <p class="warn hidden" id="warn"></p>
 
       <div class="row">
         <button class="primary" id="go">طلّع الفيديو</button>
@@ -115,6 +116,7 @@
   <section class="card hidden" id="stage-card">
     <div class="card-head"><h2 id="stage-title">بنشتغل…</h2><span class="count" id="stage-pct"></span></div>
     <div class="bar"><i id="bar-fill"></i></div>
+    <p class="eta" id="stage-eta"></p>
   </section>
 
   <section class="card hidden" id="result-card">

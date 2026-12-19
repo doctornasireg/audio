@@ -51,12 +51,69 @@ function renderSwatches() {
 }
 renderSwatches();
 
-document.querySelectorAll('#durs button').forEach((b) => {
-  b.addEventListener('click', () => {
-    state.duration = Number(b.dataset.d);
-    document.querySelectorAll('#durs button').forEach((x) => x.classList.toggle('on', x === b));
-  });
-});
+/* ---------- duration: free field, honest estimate ---------- */
+const DUR_MAX = 180;          // hard ceiling: past this the in-memory encode outgrows a phone
+const DUR_WARN = 60;          // from here the page warns about time and memory
+const MB_PER_SEC = 0.67;      // measured from a real render at the current quality
+
+const AR_D = '٠١٢٣٤٥٦٧٨٩';
+const AR_P = '۰۱۲۳۴۵۶۷۸۹';
+const arNum = (n) => Number(n).toLocaleString('ar-EG', { maximumFractionDigits: 0 });
+function normDigits(s) {
+  return String(s)
+    .replace(/[٠-٩]/g, (d) => String(AR_D.indexOf(d)))
+    .replace(/[۰-۹]/g, (d) => String(AR_P.indexOf(d)));
+}
+function readDur() {
+  const raw = normDigits(($('dur').value || '').trim()).replace(/[^\d.]/g, '');
+  const n = parseFloat(raw);
+  return Number.isFinite(n) ? n : null;
+}
+function fmtDur(sec) {
+  const s = Math.max(0, Math.round(sec));
+  if (s < 60) return arNum(s) + ' ثانية';
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return arNum(m) + ' دقيقة' + (r ? ' و' + arNum(r) + ' ثانية' : '');
+}
+function msPerFrame() {
+  try {
+    const v = Number(localStorage.getItem('scene-ms-frame'));
+    return v > 0 ? v : null;
+  } catch (e) { return null; }
+}
+function updateEst() {
+  const d = readDur();
+  const est = $('est');
+  const warn = $('warn');
+  if (d === null || d <= 0) {
+    est.textContent = 'اكتب المدة بالثواني، أي رقم.';
+    warn.classList.add('hidden');
+    return;
+  }
+  const frames = Math.ceil(d * 30);
+  const mb = Math.round(d * MB_PER_SEC);
+  const measured = msPerFrame();
+  let timeTxt;
+  if (measured) {
+    const t = (frames * measured) / 1000;
+    timeTxt = 'التصيير على جهازك حوالي ' + fmtDur(t * 0.85) + ' لـ ' + fmtDur(t * 1.25);
+  } else {
+    timeTxt = 'التصيير ممكن ياخد ' + fmtDur(frames * 0.08) + ' لـ ' + fmtDur(frames * 0.30) + '، حسب سرعة الموبايل';
+  }
+  est.textContent = fmtDur(d) + ' · ' + arNum(frames) + ' فريم · الحجم المتوقع حوالي ' + arNum(mb) + ' ميجا · ' + timeTxt;
+  if (d > DUR_MAX) {
+    warn.textContent = 'أقصى مدة ٣ دقايق (١٨٠ ثانية). فوق كده الفيديو بيكبر أكتر من ذاكرة الموبايل والتصيير بيفشل في النص. اقسمه لمشاهد.';
+    warn.classList.remove('hidden');
+  } else if (d > DUR_WARN) {
+    warn.textContent = 'مدة طويلة: سيب الصفحة مفتوحة على الشاشة لحد ما يخلص. لو قفلت التاب أو خرجت من البراوزر التصيير بيقف.';
+    warn.classList.remove('hidden');
+  } else {
+    warn.classList.add('hidden');
+  }
+}
+$('dur').addEventListener('input', updateEst);
+updateEst();
 
 function loadFile(file, which) {
   if (!file) return;
@@ -126,12 +183,31 @@ $('go').addEventListener('click', async () => {
     $('hint').textContent = 'اكتب سطر واحد';
     return;
   }
+  const dur = readDur();
+  if (dur === null || dur <= 0) {
+    $('hint').textContent = 'اكتب المدة بالثواني';
+    return;
+  }
+  if (dur > DUR_MAX) {
+    $('hint').textContent = 'أقصى مدة ٣ دقايق (' + arNum(DUR_MAX) + ' ثانية). اقسمه لمشاهد.';
+    $('warn').classList.remove('hidden');
+    return;
+  }
+  state.duration = dur;
+  $('hint').textContent = 'بدون موسيقى ولا تعليق صوتي';
   state.busy = true;
   $('go').disabled = true;
   $('result-card').classList.add('hidden');
   $('stage-card').classList.remove('hidden');
   $('stage-title').textContent = 'بنعمل المقدمة';
+  $('stage-eta').textContent = '';
   setBar(0);
+  const t0 = performance.now();
+  const onProgress = (p) => {
+    setBar(p);
+    const el = (performance.now() - t0) / 1000;
+    if (p > 0.03) $('stage-eta').textContent = 'فاضل حوالي ' + fmtDur((el / p) * (1 - p));
+  };
   try {
     const blob = await renderScene({
       image: state.img1 && state.img1.src ? state.img1.src : state.img1,
@@ -139,13 +215,18 @@ $('go').addEventListener('click', async () => {
       duration: state.duration,
       camera: state.camera,
       shot: 'medium',
-    }, { onProgress: setBar });
+    }, { onProgress });
     if (state.url) URL.revokeObjectURL(state.url);
     state.url = URL.createObjectURL(blob);
     $('player').src = state.url;
     $('download').href = state.url;
     $('download').download = 'scene.mp4';
-    $('meta').textContent = (blob.size / 1048576).toFixed(1) + ' ميجا · ' + state.duration + ' ثانية';
+    $('meta').textContent = arNum(Math.round((blob.size / 1048576) * 10) / 10) + ' ميجا · ' + fmtDur(state.duration);
+    try {
+      const ms = (performance.now() - t0) / Math.max(1, Math.ceil(state.duration * 30));
+      localStorage.setItem('scene-ms-frame', String(ms));
+    } catch (e) {}
+    updateEst();
     $('result-card').classList.remove('hidden');
     $('stage-card').classList.add('hidden');
     $('result-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
