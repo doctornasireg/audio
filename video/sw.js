@@ -1,6 +1,6 @@
 // ستوديو: بيخلي التطبيق يفتح من الشاشة الرئيسية ويشتغل والنت ضعيف.
 // نسخة الكاش بتتغير مع كل نشر، وكل طلب بيحاول الشبكة الأول، فالتحديث بيوصل لوحده.
-const BUILD = '2612191336';
+const BUILD = '2612191340';
 const CACHE = 'studio-' + BUILD;
 const SHELL = [
   './',
@@ -67,7 +67,9 @@ self.addEventListener('fetch', (e) => {
   e.respondWith((async () => {
     const cache = await caches.open(CACHE);
     try {
-      const fresh = await fetch(req);
+      // no-cache: always revalidate with the server, so a new deploy reaches an installed copy
+      // on the next open instead of sitting behind the browser's HTTP cache
+      const fresh = await fetch(req, { cache: 'no-cache' });
       if (fresh && fresh.ok) cache.put(req, fresh.clone());
       return fresh;
     } catch (err) {
