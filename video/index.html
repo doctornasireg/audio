@@ -81,34 +81,54 @@
     </div>
   </section>
 
-  <!-- ===== scenes ===== -->
+  <!-- ===== scenes: his images + his script ===== -->
   <section id="scenes" class="hidden">
     <div class="card">
-      <label class="label" for="sc-idea">الفكرة — اكتبها بالمصري</label>
-      <textarea id="sc-idea" rows="4" placeholder="المية بتطلع من البحر بخار، البخار يتجمّع ويعمل سحاب، والسحاب يمطر تاني على الأرض."></textarea>
+      <div class="card-head"><h2>الصور</h2><span class="count" id="sc-imgcount"></span></div>
+      <div class="shots" id="sc-shots"></div>
+      <input type="file" accept="image/*" multiple id="sc-file" hidden />
+      <p class="est" id="sc-imghint">زوّد صورك. لو الصور أقل من المشاهد بنعيد استخدامها بالترتيب.</p>
+    </div>
+
+    <div class="card">
+      <div class="settingsbar">
+        <div class="set">
+          <span class="label2">المقاس</span>
+          <div class="segs" id="sc-ratio">
+            <button type="button" data-r="16:9" class="on">16:9</button>
+            <button type="button" data-r="9:16">9:16</button>
+          </div>
+        </div>
+      </div>
+      <label class="label" for="sc-script">السكريبت</label>
+      <textarea id="sc-script" rows="8" placeholder="اكتب سكريبت الفيديو. كل سطر بيبقى مشهد لوحده، ولو كتبت كلام متواصل بنقسمه عند آخر الجملة.&#10;&#10;مثال:&#10;المية بتطلع من البحر بخار.&#10;البخار يتجمّع فوق ويعمل سحاب.&#10;والسحاب يمطر تاني على الأرض."></textarea>
       <div class="row">
-        <button class="primary" id="sc-go">جهّز المشاهد</button>
-        <span class="hint">صور حقيقية + تعليق صوتي عربي + كابشن</span>
+        <button class="primary" id="sc-parse">جهّز المشاهد</button>
+        <span class="hint" id="sc-hint">كل سطر في السكريبت بيبقى مشهد</span>
       </div>
     </div>
 
-    <div class="card hidden" id="sc-board-card">
-      <div class="card-head"><h2>الستوري بورد</h2><span class="count" id="sc-count"></span></div>
-      <div class="board" id="sc-board"></div>
+    <div class="card hidden" id="sc-list-card">
+      <div class="card-head"><h2>المشاهد</h2><span class="count" id="sc-count"></span></div>
+      <div class="sclist" id="sc-list"></div>
       <div class="row">
-        <button class="primary" id="sc-make" disabled>اعمل الفيديو</button>
+        <button class="ghost" id="sc-addscene">+ مشهد</button>
+        <button class="primary" id="sc-make">طلّع الفيديو</button>
       </div>
+      <p class="est" id="sc-est"></p>
+      <p class="warn hidden" id="sc-warn"></p>
     </div>
 
     <div class="card hidden" id="sc-stage">
-      <div class="card-head"><h2>بنشتغل…</h2></div>
-      <ul class="log" id="sc-log"></ul>
+      <div class="card-head"><h2 id="sc-stage-title">بنعمل المشاهد</h2><span class="count" id="sc-pct"></span></div>
+      <div class="bar"><i id="sc-bar"></i></div>
+      <p class="eta" id="sc-eta"></p>
     </div>
 
     <div class="card hidden" id="sc-result">
       <div class="card-head"><h2>جاهز</h2><span class="count" id="sc-meta"></span></div>
       <video id="sc-player" controls playsinline></video>
-      <div class="row"><a class="primary" id="sc-download" download="video.mp4">نزّل الـ MP4</a></div>
+      <div class="row"><a class="primary" id="sc-download" download="film.mp4">نزّل الـ MP4</a></div>
     </div>
   </section>
 

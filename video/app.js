@@ -1,5 +1,5 @@
 import { buildScene, renderGL } from './lib/gl.js';
-import { renderScene } from './lib/scene.js';
+import { renderScene, renderFilm } from './lib/scene.js';
 import { splitSegments, translateToEnglish, splitBeats, imagePrompt, pictureFor } from './lib/engine.js';
 import { synthMp3, decodeMp3 } from './lib/tts.js';
 import { renderMp4, mixAudio } from './lib/render.js';
@@ -58,7 +58,20 @@ const MB_PER_SEC = 0.67;      // measured from a real render at the current qual
 
 const AR_D = '٠١٢٣٤٥٦٧٨٩';
 const AR_P = '۰۱۲۳۴۵۶۷۸۹';
-const arNum = (n) => Number(n).toLocaleString('ar-EG', { maximumFractionDigits: 0 });
+// western digits on purpose: Arabic-Indic ٥ reads like a zero, and a scene count is not the place to argue about it
+const arNum = (n) => Number(n).toLocaleString('en-US', { maximumFractionDigits: 0 });
+const arDec = (n) => Number(n).toLocaleString('en-US', { maximumFractionDigits: 1 });
+function arPlural(n, one, two, few, many) {
+  const v = Math.round(Number(n) || 0);
+  if (v === 0) return many.replace('%n', '0');
+  if (v === 1) return one;
+  if (v === 2) return two;
+  if (v >= 3 && v <= 10) return few.replace('%n', String(v));
+  return many.replace('%n', String(v));
+}
+const arScenes = (n) => arPlural(n, 'مشهد واحد', 'مشهدان', '%n مشاهد', '%n مشهدًا');
+const arSeconds = (n) => arPlural(n, 'ثانية واحدة', 'ثانيتان', '%n ثواني', '%n ثانية');
+const arMinutes = (n) => arPlural(n, 'دقيقة واحدة', 'دقيقتان', '%n دقايق', '%n دقيقة');
 function normDigits(s) {
   return String(s)
     .replace(/[٠-٩]/g, (d) => String(AR_D.indexOf(d)))
@@ -71,10 +84,10 @@ function readDur() {
 }
 function fmtDur(sec) {
   const s = Math.max(0, Math.round(sec));
-  if (s < 60) return arNum(s) + ' ثانية';
+  if (s < 60) return arSeconds(s);
   const m = Math.floor(s / 60);
   const r = s % 60;
-  return arNum(m) + ' دقيقة' + (r ? ' و' + arNum(r) + ' ثانية' : '');
+  return arMinutes(m) + (r ? ' و' + arSeconds(r) : '');
 }
 function msPerFrame() {
   try {
@@ -243,165 +256,343 @@ $('again').addEventListener('click', () => {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 
-/* ---------- scenes mode (the narrated explainer) ---------- */
-const sc = { beats: [], segments: [], scenes: [], url: null, busy: false };
+/* ---------- scenes: his script + his images and clips -> one film ---------- */
+const SCN_CAMS = [['push', 'دخول'], ['orbit', 'دوران'], ['rise', 'صعود'], ['parallax', 'انزلاق'], ['still', 'ثابتة']];
+const sc = { sources: [], scenes: [], url: null, busy: false };
 
-function logLine(t) {
-  const el = $('sc-log');
-  if (!el) return;
-  const li = document.createElement('li');
-  li.textContent = t;
-  el.appendChild(li);
-}
+const scAr = (n) => Number(n).toLocaleString('en-US', { maximumFractionDigits: 1 });
 
-function captionChunks(text, n) {
-  const words = String(text).split(/\s+/).filter(Boolean);
-  if (n <= 1 || words.length <= n) return [text];
-  const per = Math.ceil(words.length / n);
-  const out = [];
-  for (let i = 0; i < words.length; i += per) out.push(words.slice(i, i + per).join(' '));
-  while (out.length > n) out[out.length - 2] += ' ' + out.pop();
-  return out;
-}
-
-function renderBoard() {
-  const board = $('sc-board');
-  board.innerHTML = '';
-  sc.beats.forEach((b, i) => {
-    const el = document.createElement('div');
-    el.className = 'scene';
-    el.innerHTML = `<div class="thumb loading" id="thumb-${i}"></div>
-      <div class="txt"><div class="cap">${esc(b.caption)}</div><div class="pr">${esc(b.prompt.slice(0, 80))}</div></div>`;
-    board.appendChild(el);
-  });
-  $('sc-count').textContent = sc.beats.length + ' مشهد';
-}
-
-function esc(s) {
-  return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-}
-
-$('sc-go').addEventListener('click', async () => {
-  if (sc.busy) return;
-  const idea = $('sc-idea').value.trim();
-  if (!idea) return;
-  sc.busy = true;
-  $('sc-go').disabled = true;
-  $('sc-board-card').classList.remove('hidden');
-  $('sc-result').classList.add('hidden');
-  $('sc-stage').classList.add('hidden');
-  $('sc-log').innerHTML = '';
-  $('sc-board').innerHTML = '';
-  sc.beats = [];
-  sc.segments = splitSegments(idea);
+function videoThumb(v) {
   try {
-    for (let si = 0; si < sc.segments.length; si++) {
-      const seg = sc.segments[si];
-      logLine('بنترجم: ' + seg.slice(0, 30));
-      const en = await translateToEnglish(seg);
-      let parts = splitBeats(en);
-      if (!parts.length) parts = [en || seg];
-      const caps = captionChunks(seg, parts.length);
-      parts.forEach((p, k) => {
-        sc.beats.push({ caption: caps[k] || seg, prompt: imagePrompt(p, k, parts.length), search: p, seg: si });
-      });
-    }
-    renderBoard();
-    for (let i = 0; i < sc.beats.length; i++) {
-      const b = sc.beats[i];
-      logLine(`صورة ${i + 1} من ${sc.beats.length}`);
-      let img = null;
-      for (let a = 0; a < 2 && !img; a++) {
-        try { img = await pictureFor(b, i + a); } catch (e) {}
+    const c = document.createElement('canvas');
+    c.width = 240; c.height = 135;
+    const g = c.getContext('2d');
+    g.drawImage(v, 0, 0, c.width, c.height);
+    return c.toDataURL('image/jpeg', 0.8);
+  } catch (e) { return null; }
+}
+
+async function addSources(files) {
+  for (const f of files) {
+    const url = URL.createObjectURL(f);
+    if ((f.type || '').startsWith('video')) {
+      const v = document.createElement('video');
+      v.src = url; v.muted = true; v.playsInline = true; v.preload = 'auto';
+      v.crossOrigin = 'anonymous';
+      v.style.cssText = 'position:fixed;left:-9999px;top:0;width:2px;height:2px;opacity:0.01';
+      document.body.appendChild(v);
+      await new Promise((res) => { v.onloadeddata = res; v.onerror = res; setTimeout(res, 8000); });
+      if (v.readyState >= 1) {
+        try {
+          v.currentTime = Math.min(0.1, (v.duration || 1) / 10);
+          await new Promise((res) => { v.onseeked = res; setTimeout(res, 1500); });
+        } catch (e) {}
       }
-      b.img = img || fallbackCard(b.caption);
-      const th = $('thumb-' + i);
-      if (th) {
-        th.classList.remove('loading');
-        th.innerHTML = '';
-        const im = document.createElement('img');
-        im.src = b.img.src;
-        th.appendChild(im);
-      }
+      sc.sources.push({ kind: 'video', el: v, url, dur: v.duration || 0, thumb: videoThumb(v) });
+    } else {
+      const im = new Image();
+      im.src = url;
+      await new Promise((res) => { im.onload = res; im.onerror = res; });
+      sc.sources.push({ kind: 'image', el: im, url, dur: 0, thumb: url });
     }
-    $('sc-make').disabled = false;
-  } catch (e) {
-    logLine('وقفنا: ' + (e && e.message ? e.message : e));
-  } finally {
-    sc.busy = false;
-    $('sc-go').disabled = false;
   }
+  renderScShots();
+  if (sc.scenes.length) relabelScenes();
+}
+
+function renderScShots() {
+  const box = $('sc-shots');
+  box.innerHTML = '';
+  sc.sources.forEach((src, i) => {
+    const d = document.createElement('div');
+    d.className = 'shot src' + (src.kind === 'video' ? ' vid' : '');
+    const img = document.createElement('img');
+    if (src.thumb) img.src = src.thumb;
+    d.appendChild(img);
+    const no = document.createElement('b');
+    no.className = 'no';
+    no.textContent = scAr(i + 1);
+    d.appendChild(no);
+    if (src.kind === 'video') {
+      const tag = document.createElement('span');
+      tag.className = 'vtag';
+      tag.textContent = 'فيديو ' + (src.dur ? scAr(Math.round(src.dur)) + 'ث' : '');
+      d.appendChild(tag);
+    }
+    const del = document.createElement('button');
+    del.type = 'button'; del.className = 'x'; del.textContent = '✕';
+    del.addEventListener('click', (e) => {
+      e.stopPropagation();
+      sc.sources.splice(i, 1);
+      sc.scenes.forEach((s2) => { if (s2.src >= sc.sources.length) s2.src = 0; });
+      renderScShots(); if (sc.scenes.length) renderScList();
+    });
+    d.appendChild(del);
+    box.appendChild(d);
+  });
+  const add = document.createElement('div');
+  add.className = 'shot add';
+  add.innerHTML = '<span class="ph">+ صورة أو فيديو<em>اضغط واختار</em></span>';
+  add.addEventListener('click', () => $('sc-file').click());
+  box.appendChild(add);
+  $('sc-imgcount').textContent = sc.sources.length
+    ? scAr(sc.sources.length) + ' مصدر · ' + scAr(sc.sources.filter((x) => x.kind === 'video').length) + ' فيديو'
+    : '';
+}
+
+$('sc-file').addEventListener('change', async (e) => {
+  const files = Array.from(e.target.files || []);
+  e.target.value = '';
+  $('sc-imghint').textContent = 'بنقرا الملفات…';
+  await addSources(files);
+  $('sc-imghint').textContent = sc.sources.length
+    ? 'اضغط على المصدر في أي مشهد لتغييره. المصادر بتتوزع بالترتيب.'
+    : 'زوّد صورك. لو الصور أقل من المشاهد بنعيد استخدامها بالترتيب.';
 });
 
-function fallbackCard(text) {
-  const c = document.createElement('canvas');
-  c.width = 1280; c.height = 720;
-  const ctx = c.getContext('2d');
-  const g = ctx.createLinearGradient(0, 0, 1280, 720);
-  g.addColorStop(0, '#2a1a4a'); g.addColorStop(1, '#5b1f43');
-  ctx.fillStyle = g; ctx.fillRect(0, 0, 1280, 720);
-  const img = new Image();
-  img.src = c.toDataURL('image/png');
-  return img;
+/* ---- script -> scenes ---- */
+function splitSentences(s) {
+  const parts = [];
+  let cur = '';
+  for (const ch of s) {
+    cur += ch;
+    if ('.!?؟…'.indexOf(ch) >= 0) { const t = cur.trim(); if (t) parts.push(t); cur = ''; }
+  }
+  if (cur.trim()) parts.push(cur.trim());
+  return parts;
 }
+function parseScript(raw) {
+  const text = (raw || '').replace(/\r/g, '').trim();
+  if (!text) return [];
+  const lines = text.split(/\n+/).map((x) => x.trim()).filter(Boolean);
+  const out = [];
+  lines.forEach((ln) => {
+    if (ln.length <= 150) { out.push(ln); return; }
+    let cur = '';
+    splitSentences(ln).forEach((p) => {
+      if (!cur) cur = p;
+      else if ((cur + ' ' + p).length <= 150) cur += ' ' + p;
+      else { out.push(cur); cur = p; }
+    });
+    if (cur) out.push(cur);
+  });
+  return out;
+}
+const durFor = (t) => Math.min(12, Math.max(2.5, Math.round((String(t).length / 13) * 2) / 2));
+
+function buildScenes() {
+  const lines = parseScript($('sc-script').value);
+  if (!lines.length) { $('sc-hint').textContent = 'اكتب السكريبت الأول'; return; }
+  if (!sc.sources.length) { $('sc-hint').textContent = 'زوّد صورة أو فيديو واحد على الأقل'; return; }
+  sc.scenes = lines.map((t, i) => {
+    const src = sc.sources[i % sc.sources.length];
+    return { text: t, src: i % sc.sources.length, cam: 'push', dur: src.kind === 'video' ? Math.max(1, Math.round(src.dur * 2) / 2) : durFor(t) };
+  });
+  renderScList();
+  $('sc-list-card').classList.remove('hidden');
+  $('sc-hint').textContent = 'كل سطر في السكريبت بيبقى مشهد';
+  $('sc-list-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+$('sc-parse').addEventListener('click', buildScenes);
+
+function relabelScenes() {
+  sc.scenes.forEach((s2, i) => { if (s2.src >= sc.sources.length) s2.src = i % sc.sources.length; });
+  renderScList();
+}
+
+function scTotals() {
+  return sc.scenes.reduce((a, s2) => a + (Number(s2.dur) || 0), 0);
+}
+
+function renderScList() {
+  const box = $('sc-list');
+  box.innerHTML = '';
+  sc.scenes.forEach((s2, i) => {
+    const src = sc.sources[s2.src] || sc.sources[0];
+    const row = document.createElement('div');
+    row.className = 'scrow';
+
+    const n = document.createElement('b');
+    n.className = 'n';
+    n.textContent = scAr(i + 1);
+    row.appendChild(n);
+
+    const pick = document.createElement('button');
+    pick.type = 'button';
+    pick.className = 'srcp' + (src && src.kind === 'video' ? ' vid' : '');
+    pick.title = 'اضغط لتغيير الصورة أو الفيديو';
+    if (src && src.thumb) {
+      const im = document.createElement('img');
+      im.src = src.thumb;
+      pick.appendChild(im);
+    }
+    if (src && src.kind === 'video') {
+      const t = document.createElement('span');
+      t.className = 'vtag';
+      t.textContent = 'فيديو';
+      pick.appendChild(t);
+    }
+    pick.addEventListener('click', () => {
+      s2.src = (s2.src + 1) % sc.sources.length;
+      const ns = sc.sources[s2.src];
+      if (ns.kind === 'video') { s2.dur = Math.max(1, Math.round(ns.dur * 2) / 2); s2.cam = 'still'; }
+      renderScList();
+    });
+    row.appendChild(pick);
+
+    const ta = document.createElement('textarea');
+    ta.className = 'line';
+    ta.rows = 2;
+    ta.value = s2.text;
+    ta.addEventListener('input', () => { s2.text = ta.value; updateScTotals(); });
+    row.appendChild(ta);
+
+    const cam = document.createElement('select');
+    cam.className = 'cam';
+    SCN_CAMS.forEach(([v, label]) => {
+      const o = document.createElement('option');
+      o.value = v; o.textContent = label;
+      if (v === s2.cam) o.selected = true;
+      cam.appendChild(o);
+    });
+    cam.disabled = src && src.kind === 'video';
+    cam.title = src && src.kind === 'video' ? 'المشهد من فيديو، بيتحرك بحركته' : 'حركة الكاميرا';
+    cam.addEventListener('change', () => { s2.cam = cam.value; });
+    row.appendChild(cam);
+
+    const dur = document.createElement('input');
+    dur.className = 'dur2';
+    dur.inputMode = 'decimal';
+    dur.value = String(s2.dur);
+    dur.addEventListener('input', () => {
+      const v = parseFloat(normDigits(dur.value).replace(/[^\d.]/g, ''));
+      s2.dur = Number.isFinite(v) && v > 0 ? v : 0;
+      updateScTotals();
+    });
+    row.appendChild(dur);
+
+    const acts = document.createElement('div');
+    acts.className = 'acts';
+    const mk = (label, fn, cls) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = label; if (cls) b.className = cls;
+      b.addEventListener('click', fn);
+      acts.appendChild(b);
+    };
+    mk('↑', () => { if (i > 0) { [sc.scenes[i - 1], sc.scenes[i]] = [sc.scenes[i], sc.scenes[i - 1]]; renderScList(); } });
+    mk('↓', () => { if (i < sc.scenes.length - 1) { [sc.scenes[i + 1], sc.scenes[i]] = [sc.scenes[i], sc.scenes[i + 1]]; renderScList(); } });
+    mk('✕', () => { sc.scenes.splice(i, 1); renderScList(); }, 'del');
+    row.appendChild(acts);
+
+    box.appendChild(row);
+  });
+  updateScTotals();
+}
+
+function updateScTotals() {
+  const total = scTotals();
+  $('sc-count').textContent = arScenes(sc.scenes.length) + ' · ' + fmtDur(total);
+  const frames = Math.ceil(total * 30);
+  const mb = Math.round(total * MB_PER_SEC);
+  const measured = msPerFrame();
+  let tTxt;
+  if (measured) {
+    const t = (frames * measured) / 1000;
+    tTxt = 'التصيير على جهازك حوالي ' + fmtDur(t * 0.85) + ' لـ ' + fmtDur(t * 1.25);
+  } else {
+    tTxt = 'التصيير ممكن ياخد ' + fmtDur(frames * 0.08) + ' لـ ' + fmtDur(frames * 0.30) + '، حسب سرعة الموبايل';
+  }
+  $('sc-est').textContent = fmtDur(total) + ' · ' + scAr(frames) + ' فريم · الحجم المتوقع حوالي ' + scAr(mb) + ' ميجا · ' + tTxt;
+  if (total > DUR_MAX) {
+    $('sc-warn').textContent = 'المجموع فوق ٣ دقايق (' + scAr(DUR_MAX) + ' ثانية). الفيلم هيكبر أكتر من ذاكرة الموبايل. قصّر المشاهد أو اقسمه لفيلمين.';
+    $('sc-warn').classList.remove('hidden');
+  } else if (total > DUR_WARN) {
+    $('sc-warn').textContent = 'فيلم طويل: سيب الصفحة مفتوحة على الشاشة لحد ما يخلص.';
+    $('sc-warn').classList.remove('hidden');
+  } else {
+    $('sc-warn').classList.add('hidden');
+  }
+}
+
+/* ---- ratio + film render ---- */
+const scSettings = { ratio: '16:9' };
+document.querySelectorAll('#sc-ratio button').forEach((b) => {
+  b.addEventListener('click', () => {
+    scSettings.ratio = b.dataset.r;
+    document.querySelectorAll('#sc-ratio button').forEach((x) => x.classList.toggle('on', x === b));
+  });
+});
+const scSize = () => (scSettings.ratio === '9:16' ? { w: 720, h: 1280 } : { w: 1280, h: 720 });
 
 $('sc-make').addEventListener('click', async () => {
   if (sc.busy) return;
+  if (!sc.scenes.length) return;
+  const total = scTotals();
+  if (total > DUR_MAX) {
+    $('sc-warn').classList.remove('hidden');
+    $('sc-warn').textContent = 'المجموع فوق ٣ دقايق (' + DUR_MAX + ' ثانية). قصّر المشاهد أو اقسمه لفيلمين.';
+    return;
+  }
+  if (total <= 0) return;
   sc.busy = true;
   $('sc-make').disabled = true;
-  $('sc-stage').classList.remove('hidden');
-  $('sc-log').innerHTML = '';
   $('sc-result').classList.add('hidden');
+  $('sc-stage').classList.remove('hidden');
+  $('sc-stage-title').textContent = 'بنعمل المشاهد';
+  const t0 = performance.now();
+  const onProgress = (p) => {
+    $('sc-bar').style.width = Math.round(p * 100) + '%';
+    $('sc-pct').textContent = Math.round(p * 100) + '%';
+    const el = (performance.now() - t0) / 1000;
+    if (p > 0.03) $('sc-eta').textContent = 'فاضل حوالي ' + fmtDur((el / p) * (1 - p));
+  };
+  onProgress(0);
   try {
-    for (let i = 0; i < sc.segments.length; i++) {
-      const seg = sc.segments[i];
-      logLine('بنسجّل الصوت ' + (i + 1) + ' من ' + sc.segments.length);
-      let audio = null;
-      for (let a = 0; a < 3 && !audio; a++) {
-        try { audio = await decodeMp3(await synthMp3(seg)); } catch (e) { await sleep(900); }
-      }
-      if (!audio) throw new Error('الصوت مش راضي يشتغل');
-      sc.segments[i] = { text: seg, audio };
-    }
-    const scenes = [];
-    let t = 0;
-    sc.segments.forEach((seg, si) => {
-      const segDur = seg.audio.duration + 0.45;
-      const beats = sc.beats.filter((b) => b.seg === si);
-      const n = beats.length || 1;
-      const each = segDur / n;
-      beats.forEach((b, bi) => {
-        const start = t + bi * each;
-        scenes.push({
-          img: b.img, start, dur: each, reverse: (si + bi) % 2 === 1,
-          captions: [{ text: b.caption, start, end: start + each }],
-          audio: bi === 0 ? seg.audio : null, audioStart: bi === 0 ? start : 0,
-        });
-      });
-      t += segDur;
-    });
-    logLine('بنعمل الفيديو…');
-    const audioBuffer = mixAudio(scenes, t);
-    const blob = await renderMp4({
-      timeline: { title: sc.segments[0].text.slice(0, 40), scenes },
-      audioBuffer, totalDuration: t,
-      onProgress: (p) => logLine('… ' + Math.round(p * 100) + '%'),
-    });
+    const film = {
+      scenes: sc.scenes.map((s2) => {
+        const src = sc.sources[s2.src] || sc.sources[0];
+        return {
+          text: s2.text,
+          camera: s2.cam,
+          duration: Number(s2.dur) || 3,
+          trimStart: Number(s2.trimStart) || 0,
+          source: {
+            kind: src.kind, url: src.url, el: src.el, thumb: src.thumb,
+            w: src.el.naturalWidth || src.el.videoWidth || 0,
+            h: src.el.naturalHeight || src.el.videoHeight || 0,
+          },
+        };
+      }),
+    };
+    const { w, h } = scSize();
+    const blob = await renderFilm(film, { width: w, height: h, onProgress });
     if (sc.url) URL.revokeObjectURL(sc.url);
     sc.url = URL.createObjectURL(blob);
     $('sc-player').src = sc.url;
     $('sc-download').href = sc.url;
-    $('sc-meta').textContent = (blob.size / 1048576).toFixed(1) + ' ميجا · ' + Math.round(t) + ' ثانية';
+    $('sc-download').download = 'film-' + scSettings.ratio.replace(':', 'x') + '.mp4';
+    $('sc-meta').textContent = arDec(Math.round((blob.size / 1048576) * 10) / 10) + ' ميجا · ' + fmtDur(total) + ' · ' + scSettings.ratio;
     $('sc-result').classList.remove('hidden');
     $('sc-stage').classList.add('hidden');
     $('sc-result').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    try {
+      const ms = (performance.now() - t0) / Math.max(1, Math.round(total * 30));
+      localStorage.setItem('scene-ms-frame', String(ms));
+    } catch (e) {}
+    updateScTotals();
   } catch (e) {
-    logLine('وقفنا: ' + (e && e.message ? e.message : e));
+    $('sc-stage-title').textContent = 'وقفنا: ' + (e && e.message ? e.message : e);
   } finally {
     sc.busy = false;
     $('sc-make').disabled = false;
   }
 });
 
+$('sc-addscene').addEventListener('click', () => {
+  const src = sc.sources.length ? sc.sources[sc.scenes.length % sc.sources.length] : null;
+  sc.scenes.push({ text: '', src: sc.scenes.length % Math.max(1, sc.sources.length), cam: 'push', dur: src && src.kind === 'video' ? Math.max(1, Math.round(src.dur * 2) / 2) : 3 });
+  renderScList();
+});
+
 if (document.fonts && document.fonts.load) document.fonts.load('900 150px Cairo').catch(() => {});
-window.__app = { buildScene, renderGL, renderScene };
+window.__app = { buildScene, renderGL, renderScene, renderFilm };

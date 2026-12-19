@@ -329,3 +329,210 @@ export async function renderScene(scene, { width = 1280, height = 720, onProgres
   renderer.dispose();
   return new Blob([output.target.buffer], { type: 'video/mp4' });
 }
+
+/* ---------- a film: his scenes in order, one continuous MP4 ---------- */
+function loadTex(url) {
+  return new Promise((res, rej) => {
+    const t = new THREE.TextureLoader().load(url, () => res(t), undefined, rej);
+    t.colorSpace = THREE.SRGBColorSpace;
+  });
+}
+function seekVideo(v, t) {
+  return new Promise((res) => {
+    if (Math.abs((v.currentTime || 0) - t) < 0.004 && v.readyState >= 2) return res();
+    let done = false;
+    const ok = () => { if (!done) { done = true; res(); } };
+    v.addEventListener('seeked', ok, { once: true });
+    setTimeout(ok, 700);
+    try { v.currentTime = Math.max(0, t); } catch (e) { ok(); }
+  });
+}
+
+export async function renderFilm(film, { width = 1280, height = 720, onProgress, sceneStart = 0, sceneEnd = null } = {}) {
+  const RW = width, RH = height;
+  const all = (film.scenes || []).filter((s) => s && s.duration > 0);
+  const s0 = Math.max(0, Math.min(all.length, sceneStart));
+  const s1 = sceneEnd == null ? all.length : Math.max(s0, Math.min(all.length, sceneEnd));
+  const scenes = all.slice(s0, s1);
+  const totalFrames = Math.max(1, scenes.reduce((a, s) => a + Math.ceil(s.duration * FPS), 0));
+
+  const canvas = document.createElement('canvas');
+  canvas.width = RW; canvas.height = RH;
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true, alpha: false });
+  renderer.setSize(RW, RH, false);
+  renderer.setPixelRatio(1);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 0.58;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+  const sc = new THREE.Scene();
+  sc.background = new THREE.Color(0x050505);
+  const camera = new THREE.PerspectiveCamera(40, RW / RH, 0.1, 200);
+  if (document.fonts && document.fonts.load) { try { await document.fonts.load('900 120px Cairo'); } catch (e) {} }
+
+  const dust = new THREE.Points(dustField(12000, 30, 16), new THREE.ShaderMaterial({
+    uniforms: { uTime: { value: 0 }, uPixelRatio: { value: 1 }, uColor: { value: new THREE.Color(0xffcf7a) }, uFade: { value: 1 } },
+    transparent: true, depthWrite: false, blending: THREE.NormalBlending,
+    vertexShader: `
+      attribute float aSeed; attribute float aSize;
+      uniform float uTime; uniform float uPixelRatio;
+      varying float vA;
+      void main(){
+        vec3 p = position;
+        p.x += sin(uTime * 0.32 + aSeed * 6.283) * 0.42;
+        p.y += cos(uTime * 0.26 + aSeed * 6.283) * 0.34;
+        vec4 mv = modelViewMatrix * vec4(p, 1.0);
+        gl_PointSize = aSize * (22.0 / max(1.0, -mv.z)) * uPixelRatio;
+        vA = 0.30 + 0.70 * abs(sin(uTime * 0.8 + aSeed * 9.0));
+        gl_Position = projectionMatrix * mv;
+      }`,
+    fragmentShader: `
+      varying float vA; uniform vec3 uColor; uniform float uFade;
+      void main(){
+        float d = length(gl_PointCoord - 0.5);
+        float a = smoothstep(0.5, 0.06, d);
+        if (a < 0.01) discard;
+        gl_FragColor = vec4(uColor, a * vA * 0.55 * uFade);
+      }`,
+  }));
+  sc.add(dust);
+
+  const composer = new EffectComposer(renderer);
+  composer.setSize(RW, RH);
+  composer.addPass(new RenderPass(sc, camera));
+  composer.addPass(new UnrealBloomPass(new THREE.Vector2(RW, RH), 0.24, 0.55, 0.62));
+  const finish = new ShaderPass(FinishShader);
+  composer.addPass(finish);
+  const typePass = new ShaderPass(TypeShader);
+  typePass.uniforms.uRes.value.set(RW, RH);
+  composer.addPass(typePass);
+  composer.addPass(new OutputPass());
+
+  const output = new Output({ format: new Mp4OutputFormat({ fastStart: 'in-memory' }), target: new BufferTarget() });
+  const video = new CanvasSource(canvas, { codec: 'avc', quality: QUALITY_VERY_HIGH, keyFrameInterval: 2 });
+  output.addVideoTrack(video);
+  await output.start();
+
+  let g = 0;
+  for (let si = 0; si < scenes.length; si++) {
+    const scene = scenes[si];
+    const duration = scene.duration;
+    const src = scene.source || {};
+
+    let photoMat = null, photoMesh = null, backMat = null, backMesh = null, vtex = null;
+    const clean = [];
+    if (src.kind === 'video' && src.el) {
+      // draw the clip into a canvas each frame: more predictable than a VideoTexture on a hidden element
+      const vw = src.el.videoWidth || 1280;
+      const vh = src.el.videoHeight || 720;
+      const capW = Math.min(1280, vw);
+      const capH = Math.round(capW * (vh / vw));
+      const vc = document.createElement('canvas');
+      vc.width = capW; vc.height = capH;
+      const vctx = vc.getContext('2d');
+      vtex = new THREE.CanvasTexture(vc);
+      vtex.colorSpace = THREE.SRGBColorSpace;
+      vtex.minFilter = THREE.LinearFilter;
+      vtex.magFilter = THREE.LinearFilter;
+      vtex.__vctx = vctx; vtex.__vc = vc;
+      photoMat = new THREE.MeshBasicMaterial({ map: vtex, color: 0xd2d2d2, transparent: true, opacity: 1, depthWrite: false });
+      clean.push(vtex, photoMat);
+      if (src.thumb) {
+        try {
+          const bt = await loadTex(src.thumb);
+          backMat = new THREE.MeshBasicMaterial({ map: blurredBackdrop(bt), color: 0xffffff, transparent: true, opacity: 1, depthWrite: false });
+          backMesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), backMat);
+          backMesh.position.set(0, 0, -6.0);
+          sc.add(backMesh);
+          clean.push(bt, backMat);
+        } catch (e) {}
+      }
+    } else if (src.url) {
+      const tex = await loadTex(src.url);
+      photoMat = new THREE.MeshBasicMaterial({ map: tex, color: 0xd2d2d2, transparent: true, opacity: 1, depthWrite: false });
+      backMat = new THREE.MeshBasicMaterial({ map: blurredBackdrop(tex), color: 0xffffff, transparent: true, opacity: 1, depthWrite: false });
+      backMesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), backMat);
+      backMesh.position.set(0, 0, -6.0);
+      sc.add(backMesh);
+      clean.push(tex, photoMat, backMat);
+    }
+    if (photoMat) {
+      photoMesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), photoMat);
+      photoMesh.position.set(0, 0, -4.0);
+      sc.add(photoMesh);
+    }
+
+    const cap = captionLayer(scene.text || '', RW, RH);
+    typePass.uniforms.tMask.value = cap.mask;
+    typePass.uniforms.tBlur.value = cap.blur;
+    typePass.uniforms.uBandLo.value = cap.bandLo;
+    typePass.uniforms.uBandHi.value = cap.bandHi;
+
+    const imgAspect = src.kind === 'video'
+      ? ((src.el.videoWidth || 16) / (src.el.videoHeight || 9))
+      : (src.w && src.h ? src.w / src.h : 1.6);
+    const fadeIn = Math.min(0.35, Math.max(0.12, duration * 0.12));
+    const capStart = Math.min(0.45, duration * 0.08);
+    const capLen = Math.min(0.90, Math.max(0.35, duration * 0.10));
+    const camFn = src.kind === 'video' ? CAMERAS.still : (CAMERAS[scene.camera] || CAMERAS.push);
+    const frames = Math.ceil(duration * FPS);
+
+    for (let i = 0; i < frames; i++) {
+      const t = i / FPS;
+      const p = t / duration;
+      const gt = g / FPS;
+      dust.material.uniforms.uTime.value = gt;
+      finish.uniforms.uTime.value = gt;
+
+      if (vtex && vtex.__vctx) {
+        await seekVideo(src.el, (scene.trimStart || 0) + t);
+        try { vtex.__vctx.drawImage(src.el, 0, 0, vtex.__vc.width, vtex.__vc.height); } catch (e) {}
+        vtex.needsUpdate = true;
+      }
+
+      const c = camFn(p);
+      camera.position.set(c.pos[0], c.pos[1], c.pos[2]);
+      camera.lookAt(c.look[0], c.look[1], c.look[2]);
+
+      if (photoMesh) {
+        const frameH = (z) => 2 * Math.tan((camera.fov * Math.PI / 180) / 2) * Math.abs(camera.position.z - z);
+        const fh = frameH(photoMesh.position.z);
+        const byH = fh;
+        const byW = fh * (RW / RH);
+        const hh = Math.min(byH, byW / imgAspect);
+        photoMesh.scale.set(hh * imgAspect, hh, 1);
+        photoMat.opacity = 0.45 + 0.55 * sm(0, fadeIn, t);
+        if (backMesh) {
+          const bh = frameH(backMesh.position.z);
+          const bw = bh * (RW / RH);
+          const coverH = Math.max(bw / imgAspect, bh) * 1.06;
+          backMesh.scale.set(coverH * imgAspect, coverH, 1);
+          backMat.opacity = 0.9 * (0.45 + 0.55 * sm(0, fadeIn, t));
+        }
+      }
+
+      const a = sm(capStart, capStart + capLen, t);
+      typePass.uniforms.uA.value = a;
+      const sweepP = sm(capStart + capLen * 0.4, capStart + capLen * 1.6, t);
+      typePass.uniforms.uSweep.value = a > 0.5 ? -0.15 + 1.3 * sweepP : -3.0;
+
+      composer.render();
+      await video.add(g / FPS, 1 / FPS);
+      g++;
+      if (onProgress && g % 4 === 0) onProgress(g / totalFrames);
+      if (g % 20 === 19) await new Promise((r) => setTimeout(r, 0));
+    }
+
+    if (photoMesh) sc.remove(photoMesh);
+    if (backMesh) sc.remove(backMesh);
+    if (cap && cap.mask && cap.mask.dispose) cap.mask.dispose();
+    if (cap && cap.blur && cap.blur.dispose) cap.blur.dispose();
+    clean.forEach((x) => { try { x.dispose(); } catch (e) {} });
+  }
+
+  video.close();
+  await output.finalize();
+  if (onProgress) onProgress(1);
+  renderer.dispose();
+  return new Blob([output.target.buffer], { type: 'video/mp4' });
+}
