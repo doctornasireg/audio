@@ -11,7 +11,7 @@ window.U2L5 = {
  { id: 'r1', name: 'محافظات مصر', page: 110 , img: 'img/u2l5_r1.jpg'},
  { id: 'r2', name: 'عاصمة مصر', page: 111 , img: 'img/u2l5_r2.jpg'},
  { id: 'r3', name: 'العاصمة الإدارية الجديدة', page: 112 , img: 'img/u2l5_r3.jpg'},
- { id: 'r4', name: 'شعار المحافظة والعيد القومي', page: 112 , img: 'img/u2l5_c9.jpg'}
+ { id: 'r4', name: 'شعار المحافظة والعيد القومي', page: 112 , img: 'img/u2l5_c8.jpg'}
  ],
  cards: {
  c1: {img: 'img/u2l5_c1.jpg', 
