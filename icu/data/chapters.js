@@ -172,7 +172,7 @@ window.CONTENT = {
         merged: {defs: [186, 187, 189], recall: [185, 186, 187, 188, 189, 190, 191], mcqs: [185, 186, 187, 188, 189, 190, 191]} },
   22: { status: "built", tables: "CH22_TABLES", star: true, voice: "media/ch22c.mp3", dur: "4:50", defs: "CH22S_DEFS", recall: "CH22S_RECALL", mcqs: "CH22S_MCQS", case: "CH22S_CASE",
     merged: {defs: [194, 195, 196], recall: [192, 193, 194, 195, 196, 197], mcqs: [192, 193, 194, 195, 196, 197]} },
-  23: { status: "built", tables: "CH23_TABLES", star: true, voice: "media/ch23c.mp3", dur: "6:07", defs: "CH23S_DEFS", recall: "CH23S_RECALL", mcqs: "CH23S_MCQS", case: "CH23S_CASE",
+  23: { status: "built", tables: "CH23_TABLES", star: true, voice: "media/ch23c.mp3", dur: "6:03", defs: "CH23S_DEFS", recall: "CH23S_RECALL", mcqs: "CH23S_MCQS", case: "CH23S_CASE",
     merged: {defs: [199, 201, 203, 208], recall: [199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210], mcqs: [199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210]} },
   70: { status: "built", star: true, voice: "media/ch70.mp3", dur: "2:36", defs: "CH70AS_DEFS", recall: "CH70AS_RECALL", mcqs: "CH70AS_MCQS", case: "CH70AS_CASE", tables: "CH70AS_TABLES",
        merged: {defs: [138, 139], recall: [138, 139, 140], mcqs: [138, 139, 140], case: [138, 139, 140]} },
