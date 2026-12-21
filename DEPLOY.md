@@ -26,3 +26,21 @@ with no new link and no reinstall, every single time we push.
 6. **Check it live after the push.** Fetch both `sw.js` files and confirm the
    new cache names, and fetch the changed files and compare byte sizes. Pages
    takes one to five minutes; early 404s are normal.
+
+## The French course app (`/audio/french/`)
+
+A third app on the same base: `https://doctornasireg.github.io/audio/french/`.
+
+- **It is built elsewhere.** The source is an Instinct File; the built bundle is
+  downloaded from the File's preview origin and dropped in whole (`index.html`,
+  `main.js`, `main.css`, `assets/`, icons, `manifest.webmanifest`, `sw.js`).
+  Never edit `main.js` or `main.css` by hand except one thing: the font `url()`s
+  in `main.css` must stay relative (`./assets/...`), never absolute.
+- **`index.html` is ours, not the File's.** It adds `window.instinctFile`
+  (`initialRoute`, `route`) because the bundle expects the File viewer, and it
+  registers `sw.js`. Progress uses `localStorage`; audio is bundled.
+- **Bump `CACHE` in `french/sw.js` on every push** (`french-vN`), same rule as
+  the other two apps. The shell is network-first so a new push lands on the next
+  launch; audio and fonts are cache-first because they never change.
+- **Never change `name`, `short_name`, `start_url` or `scope`** in
+  `french/manifest.webmanifest`.
