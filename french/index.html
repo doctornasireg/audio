@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>فرنساوي من الصفر</title>
+<meta name="theme-color" content="#f4efec">
+<meta name="description" content="برنامج فرنساوي من الصفر: تسمع موقف حقيقي، وبعدين تقول اللي محتاجه بصوتك.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="فرنساوي">
+<script>
+/* Standalone host bridge: the app was built for the File viewer, which supplies
+   these two members. Off the viewer it routes itself and keeps progress in
+   localStorage. */
+window.instinctFile = window.instinctFile || {
+  initialRoute: (location.pathname + location.search + location.hash) || '/',
+  route: function (path) {
+    try { history.replaceState(null, '', path || '/'); } catch (e) {}
+  }
+};
+</script>
+<link rel="stylesheet" href="./main.css">
+</head>
+<body>
+<div id="root"></div>
+<script src="./main.js" defer></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
