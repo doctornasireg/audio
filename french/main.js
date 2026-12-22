@@ -16128,7 +16128,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
 
   // src/screens/Home.tsx
   var import_jsx_runtime28 = __toESM(require_jsx_runtime());
-  function Home({ units, isDone, onOpen, onTab }) {
+  function Home({ units, isDone, onOpen, onTab, onExam }) {
     const done = units.filter((u) => isDone(u.n)).length;
     const nextUnit = units.find((u) => !isDone(u.n)) || units[units.length - 1];
     return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, { children: [
