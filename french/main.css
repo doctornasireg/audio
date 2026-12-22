@@ -6048,4 +6048,171 @@ body {
   margin: 0 0 6px;
   font-size: 14px;
 }
+.fz-ex-head {
+  margin: 8px 0 18px;
+}
+.fz-ex-count {
+  font-size: 12px;
+  color: var(--ds-ink-2);
+  margin: 0 0 10px;
+}
+.fz-ex-card {
+  border: 1px solid var(--ds-hairline);
+  background: var(--ds-raised);
+  border-radius: 18px;
+  padding: 16px;
+}
+.fz-ex-tag {
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ds-teal);
+}
+.fz-ex-q {
+  margin: 16px 0 2px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ds-ink);
+}
+.fz-ex-qar {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: var(--ds-ink-2);
+}
+.fz-ex-text {
+  margin: 10px 0;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--ds-ink);
+  white-space: pre-wrap;
+}
+.fz-card.is-exam {
+  border-color: var(--ds-teal);
+}
+.fz-opts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+}
+.fz-opt {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: start;
+  font: inherit;
+  cursor: pointer;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--ds-hairline);
+  background: var(--ds-bg1);
+  color: var(--ds-ink);
+}
+.fz-opt:hover {
+  background: var(--ds-hover);
+}
+.fz-opt.is-right {
+  border-color: var(--ds-teal);
+  background: var(--ds-success-wash);
+}
+.fz-opt.is-wrong {
+  border-color: var(--ds-red);
+}
+.fz-opt-fr {
+  font-size: 15px;
+}
+.fz-opt-ar {
+  font-size: 12px;
+  color: var(--ds-ink-2);
+}
+.fz-timer {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--ds-raised);
+  font-size: 13px;
+  color: var(--ds-ink-2);
+}
+.fz-timer b {
+  font-size: 15px;
+  color: var(--ds-ink);
+}
+.fz-bullets {
+  margin: 10px 0;
+  padding-inline-start: 18px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--ds-ink-2);
+}
+.fz-ta {
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid var(--ds-hairline);
+  background: var(--ds-bg1);
+  color: var(--ds-ink);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.8;
+  resize: vertical;
+}
+.fz-ta:focus {
+  outline: 2px solid var(--ds-teal);
+  outline-offset: 1px;
+}
+.fz-words {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--ds-ink-2);
+}
+.fz-words .is-ok {
+  color: var(--ds-teal);
+  font-weight: 600;
+}
+.fz-model {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--ds-hairline);
+}
+.fz-model-line {
+  margin-bottom: 14px;
+}
+.fz-shape {
+  margin: 10px 0 4px;
+}
+.fz-shape-test {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ds-ink);
+}
+.fz-band-row {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--ds-hairline);
+}
+.fz-band-skill {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+.fz-band-score {
+  margin: 2px 0;
+  font-size: 13px;
+  color: var(--ds-ink-2);
+}
+.fz-band-lvl {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ds-ink-2);
+}
+.fz-band-lvl.is-ok {
+  color: var(--ds-teal);
+  font-weight: 600;
+}
 /*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/

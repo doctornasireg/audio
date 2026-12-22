@@ -12439,7 +12439,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   }
 
   // src/App.tsx
-  var import_react42 = __toESM(require_react());
+  var import_react45 = __toESM(require_react());
 
   // src/data/course.ts
   var COURSE = {
@@ -15497,6 +15497,562 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     ]
   };
 
+  // src/data/exam.ts
+  var EXAM = {
+    "listening": [
+      {
+        "id": "co1",
+        "clip": "e-co1",
+        "fr": "Bonjour, je voudrais un caf\xE9 et un croissant, s'il vous pla\xEEt. \u2014 C'est tout ? \u2014 Oui, \xE7a fait combien ? \u2014 Quatre euros cinquante.",
+        "title": "\u0641\u064A \u0627\u0644\u0642\u0647\u0648\u0629",
+        "q": "Combien doit-il payer ?",
+        "qAr": "\u064A\u062F\u0641\u0639 \u0643\u0627\u0645\u061F",
+        "options": [
+          {
+            "fr": "4,50 \u20AC",
+            "ar": "\u0664\u066B\u0665\u0660 \u064A\u0648\u0631\u0648"
+          },
+          {
+            "fr": "5,40 \u20AC",
+            "ar": "\u0665\u066B\u0664\u0660 \u064A\u0648\u0631\u0648"
+          },
+          {
+            "fr": "14 \u20AC",
+            "ar": "\u0661\u0664 \u064A\u0648\u0631\u0648"
+          }
+        ],
+        "correct": 0,
+        "why": "\u0642\u0627\u0644 \xE7a fait quatre euros cinquante: \u0623\u0631\u0628\u0639\u0629 \u064A\u0648\u0631\u0648 \u0648\u062E\u0645\u0633\u064A\u0646 \u0633\u0646\u062A. \u0623\u0631\u0642\u0627\u0645 \u0627\u0644\u0623\u0633\u0639\u0627\u0631 \u0628\u062A\u062A\u0642\u0627\u0644 \u0628\u0633\u0631\u0639\u0629\u060C \u0641\u062E\u062F \u0628\u0627\u0644\u0643 \u0645\u0646 \u0627\u0644\u0641\u0627\u0635\u0644\u0629."
+      },
+      {
+        "id": "co2",
+        "clip": "e-co2",
+        "fr": "Le train pour Lyon part \xE0 quinze heures trente, voie num\xE9ro quatre. Attention, le quai est loin.",
+        "title": "\u0641\u064A \u0627\u0644\u0645\u062D\u0637\u0629",
+        "q": "\xC0 quelle heure part le train ?",
+        "qAr": "\u0627\u0644\u0642\u0637\u0631 \u0628\u064A\u0642\u0648\u0645 \u0627\u0644\u0633\u0627\u0639\u0629 \u0643\u0627\u0645\u061F",
+        "options": [
+          {
+            "fr": "\xE0 15 h 30",
+            "ar": "\u0663:\u0663\u0660 \u0628\u0639\u062F \u0627\u0644\u0636\u0647\u0631"
+          },
+          {
+            "fr": "\xE0 13 h 30",
+            "ar": "\u0661:\u0663\u0660 \u0628\u0639\u062F \u0627\u0644\u0636\u0647\u0631"
+          },
+          {
+            "fr": "\xE0 5 h 30",
+            "ar": "\u0665:\u0663\u0660 \u0627\u0644\u0635\u0628\u062D"
+          }
+        ],
+        "correct": 0,
+        "why": "quinze heures trente \u0647\u064A \u0661\u0665:\u0663\u0660\u060C \u064A\u0639\u0646\u064A \u0663:\u0663\u0660 \u0628\u0639\u062F \u0627\u0644\u0636\u0647\u0631. \u0627\u0644\u0641\u0631\u0646\u0633\u0627\u0648\u064A \u0628\u064A\u0639\u062F \u0628\u0627\u0644\u0633\u0627\u0639\u0629 \u0662\u0664 \u0641\u064A \u0627\u0644\u0645\u062D\u0637\u0627\u062A."
+      },
+      {
+        "id": "co3",
+        "clip": "e-co3",
+        "fr": "Vous prenez la premi\xE8re rue \xE0 droite, puis tout droit. La pharmacie est en face de la banque, \xE0 c\xF4t\xE9 du kiosque.",
+        "title": "\u0641\u064A \u0627\u0644\u0634\u0627\u0631\u0639",
+        "q": "O\xF9 est la pharmacie ?",
+        "qAr": "\u0627\u0644\u0635\u064A\u062F\u0644\u064A\u0629 \u0641\u064A\u0646\u061F",
+        "options": [
+          {
+            "fr": "en face de la banque",
+            "ar": "\u0642\u0635\u0627\u062F \u0627\u0644\u0628\u0646\u0643"
+          },
+          {
+            "fr": "\xE0 gauche de la gare",
+            "ar": "\u0634\u0645\u0627\u0644 \u0627\u0644\u0645\u062D\u0637\u0629"
+          },
+          {
+            "fr": "derri\xE8re l'\xE9cole",
+            "ar": "\u0648\u0631\u0627 \u0627\u0644\u0645\u062F\u0631\u0633\u0629"
+          }
+        ],
+        "correct": 0,
+        "why": "\u0642\u0627\u0644 en face de la banque: \u0642\u0635\u0627\u062F \u0627\u0644\u0628\u0646\u0643. \u0627\u0644\u0623\u0648\u0644 \u0642\u0627\u0644 \u0623\u0648\u0644 \u0634\u0627\u0631\u0639 \u064A\u0645\u064A\u0646 \u0648\u0628\u0639\u062F\u064A\u0646 \u0639\u0644\u0649 \u0637\u0648\u0644\u060C \u0648\u0622\u062E\u0631 \u062D\u0627\u062C\u0629 \u0627\u0644\u0645\u0643\u0627\u0646 \u0646\u0641\u0633\u0647."
+      },
+      {
+        "id": "co4",
+        "clip": "e-co4",
+        "fr": "L'appartement fait deux pi\xE8ces, au troisi\xE8me \xE9tage, avec un balcon. Le loyer est de six cents euros par mois, chauffage compris.",
+        "title": "\u0634\u0642\u0629 \u0644\u0644\u0625\u064A\u062C\u0627\u0631",
+        "q": "Combien co\xFBte le loyer ?",
+        "qAr": "\u0627\u0644\u0625\u064A\u062C\u0627\u0631 \u0628\u0643\u0627\u0645\u061F",
+        "options": [
+          {
+            "fr": "600 \u20AC par mois",
+            "ar": "\u0666\u0660\u0660 \u064A\u0648\u0631\u0648 \u0641\u064A \u0627\u0644\u0634\u0647\u0631"
+          },
+          {
+            "fr": "300 \u20AC par mois",
+            "ar": "\u0663\u0660\u0660 \u064A\u0648\u0631\u0648 \u0641\u064A \u0627\u0644\u0634\u0647\u0631"
+          },
+          {
+            "fr": "650 \u20AC par mois",
+            "ar": "\u0666\u0665\u0660 \u064A\u0648\u0631\u0648 \u0641\u064A \u0627\u0644\u0634\u0647\u0631"
+          }
+        ],
+        "correct": 0,
+        "why": "\u0642\u0627\u0644 six cents euros par mois. six cents \u0647\u064A \u0666\u0660\u0660. \u0627\u0644\u0631\u0642\u0645 \u0627\u0644\u0644\u064A \u0642\u0628\u0644\u0647 (deux pi\xE8ces, troisi\xE8me \xE9tage) \u0645\u0634 \u0641\u0644\u0648\u0633."
+      },
+      {
+        "id": "co5",
+        "clip": "e-co5",
+        "fr": "Cabinet m\xE9dical, bonjour. \u2014 Bonjour, je voudrais un rendez-vous. \u2014 Jeudi \xE0 dix heures, \xE7a vous va ? \u2014 Parfait, merci.",
+        "title": "\u0645\u0643\u0627\u0644\u0645\u0629 \u0627\u0644\u0639\u064A\u0627\u062F\u0629",
+        "q": "Le rendez-vous est quand ?",
+        "qAr": "\u0627\u0644\u0645\u064A\u0639\u0627\u062F \u0625\u0645\u062A\u0649\u061F",
+        "options": [
+          {
+            "fr": "jeudi \xE0 10 h",
+            "ar": "\u0627\u0644\u062E\u0645\u064A\u0633 \u0627\u0644\u0633\u0627\u0639\u0629 \u0661\u0660"
+          },
+          {
+            "fr": "mardi \xE0 10 h",
+            "ar": "\u0627\u0644\u062A\u0644\u0627\u062A \u0627\u0644\u0633\u0627\u0639\u0629 \u0661\u0660"
+          },
+          {
+            "fr": "jeudi \xE0 12 h",
+            "ar": "\u0627\u0644\u062E\u0645\u064A\u0633 \u0627\u0644\u0633\u0627\u0639\u0629 \u0661\u0662"
+          }
+        ],
+        "correct": 0,
+        "why": "jeudi \xE0 dix heures: \u0627\u0644\u062E\u0645\u064A\u0633 \u0627\u0644\u0633\u0627\u0639\u0629 \u0639\u0634\u0631\u0629. dix \u0642\u0635\u064A\u0631\u0629\u060C \u0648 douze \u0647\u064A \u0661\u0662. \u0627\u0644\u064A\u0648\u0645 \u0648\u0627\u0644\u0631\u0642\u0645 \u0644\u0627\u0632\u0645 \u064A\u0637\u0644\u0639\u0648\u0627 \u0633\u0644\u064A\u0645\u064A\u0646."
+      },
+      {
+        "id": "co6",
+        "clip": "e-co6",
+        "fr": "Je suis d\xE9sol\xE9, il n'y a plus de billets pour samedi. Il reste des places pour dimanche matin, \xE0 huit heures.",
+        "title": "\u062A\u0630\u0627\u0643\u0631",
+        "q": "Quand reste-t-il des places ?",
+        "qAr": "\u0641\u064A\u0647 \u0623\u0645\u0627\u0643\u0646 \u0641\u0627\u0636\u0644\u0629 \u0625\u0645\u062A\u0649\u061F",
+        "options": [
+          {
+            "fr": "dimanche matin",
+            "ar": "\u0627\u0644\u0623\u062D\u062F \u0627\u0644\u0635\u0628\u062D"
+          },
+          {
+            "fr": "samedi soir",
+            "ar": "\u0627\u0644\u0633\u0628\u062A \u0628\u0627\u0644\u0644\u064A\u0644"
+          },
+          {
+            "fr": "lundi matin",
+            "ar": "\u0627\u0644\u0627\u062A\u0646\u064A\u0646 \u0627\u0644\u0635\u0628\u062D"
+          }
+        ],
+        "correct": 0,
+        "why": "\u0642\u0627\u0644 il n'y a plus de billets pour samedi (\u0645\u0641\u064A\u0634 \u062A\u0630\u0627\u0643\u0631 \u0644\u0644\u0633\u0628\u062A) \u0648 il reste des places pour dimanche matin (\u0641\u064A\u0647 \u0623\u0645\u0627\u0643\u0646 \u0644\u0644\u0623\u062D\u062F \u0627\u0644\u0635\u0628\u062D)."
+      },
+      {
+        "id": "co7",
+        "clip": "e-co7",
+        "fr": "Vous pouvez prendre ce m\xE9dicament deux fois par jour, apr\xE8s les repas. Si la douleur continue, revenez me voir.",
+        "title": "\u0641\u064A \u0627\u0644\u0635\u064A\u062F\u0644\u064A\u0629",
+        "q": "Combien de fois par jour ?",
+        "qAr": "\u0643\u0627\u0645 \u0645\u0631\u0629 \u0641\u064A \u0627\u0644\u064A\u0648\u0645\u061F",
+        "options": [
+          {
+            "fr": "deux fois",
+            "ar": "\u0645\u0631\u062A\u064A\u0646"
+          },
+          {
+            "fr": "trois fois",
+            "ar": "\u062A\u0644\u0627\u062A \u0645\u0631\u0627\u062A"
+          },
+          {
+            "fr": "une fois",
+            "ar": "\u0645\u0631\u0629 \u0648\u0627\u062D\u062F\u0629"
+          }
+        ],
+        "correct": 0,
+        "why": "deux fois par jour: \u0645\u0631\u062A\u064A\u0646 \u0641\u064A \u0627\u0644\u064A\u0648\u0645. \u0628\u0639\u062F\u0647\u0627 \u0642\u0627\u0644 \u0628\u0639\u062F \u0627\u0644\u0623\u0643\u0644\u060C \u0648\u0644\u0648 \u0627\u0644\u0623\u0644\u0645 \u0643\u0645\u0644 \u064A\u0631\u062C\u0639 \u0644\u0647."
+      },
+      {
+        "id": "co8",
+        "clip": "e-co8",
+        "fr": "Il fait tr\xE8s beau aujourd'hui, mais il va pleuvoir demain. Prenez un parapluie si vous sortez le matin.",
+        "title": "\u0627\u0644\u0637\u0642\u0633",
+        "q": "Quel temps fera-t-il demain ?",
+        "qAr": "\u0627\u0644\u062C\u0648 \u0628\u0643\u0631\u0629 \u0647\u064A\u0628\u0642\u0649 \u0625\u064A\u0647\u061F",
+        "options": [
+          {
+            "fr": "il va pleuvoir",
+            "ar": "\u0647\u062A\u0645\u0637\u0631"
+          },
+          {
+            "fr": "il fera beau",
+            "ar": "\u0647\u064A\u0628\u0642\u0649 \u062C\u0645\u064A\u0644"
+          },
+          {
+            "fr": "il va neiger",
+            "ar": "\u0647\u062A\u0644\u062C"
+          }
+        ],
+        "correct": 0,
+        "why": "\u0642\u0627\u0644 il fait tr\xE8s beau aujourd'hui, mais il va pleuvoir demain: \u0627\u0644\u0646\u0647\u0627\u0631\u062F\u0629 \u062C\u0645\u064A\u0644\u060C \u0644\u0643\u0646 \u0628\u0643\u0631\u0629 \u0647\u062A\u0645\u0637\u0631. \u0627\u0644\u0633\u0624\u0627\u0644 \u0639\u0646 \u0628\u0643\u0631\u0629 \u0645\u0634 \u0627\u0644\u0646\u0647\u0627\u0631\u062F\u0629."
+      }
+    ],
+    "reading": [
+      {
+        "id": "ce1",
+        "title": "\u0625\u0639\u0644\u0627\u0646 \u0634\u0642\u0629",
+        "ar": "\u0625\u0639\u0644\u0627\u0646 \u0625\u064A\u062C\u0627\u0631 \u0642\u0635\u064A\u0631. \u0627\u0642\u0631\u0627 \u0627\u0644\u0623\u0631\u0642\u0627\u0645 \u0648\u0627\u0644\u062A\u0641\u0627\u0635\u064A\u0644.",
+        "text": "\xC0 louer \u2014 Studio 25 m\xB2, centre-ville, 4e \xE9tage sans ascenseur. 450 \u20AC par mois, charges comprises. Libre \xE0 partir du 1er septembre. T\xE9l. 06 12 34 56 78.",
+        "questions": [
+          {
+            "q": "Combien co\xFBte le loyer ?",
+            "qAr": "\u0627\u0644\u0625\u064A\u062C\u0627\u0631 \u0628\u0643\u0627\u0645\u061F",
+            "options": [
+              {
+                "fr": "450 \u20AC par mois",
+                "ar": "\u0664\u0665\u0660 \u064A\u0648\u0631\u0648 \u0641\u064A \u0627\u0644\u0634\u0647\u0631"
+              },
+              {
+                "fr": "540 \u20AC par mois",
+                "ar": "\u0665\u0664\u0660 \u064A\u0648\u0631\u0648 \u0641\u064A \u0627\u0644\u0634\u0647\u0631"
+              },
+              {
+                "fr": "415 \u20AC par mois",
+                "ar": "\u0664\u0661\u0665 \u064A\u0648\u0631\u0648 \u0641\u064A \u0627\u0644\u0634\u0647\u0631"
+              }
+            ],
+            "correct": 0,
+            "why": "450 \u20AC par mois, charges comprises: \u0664\u0665\u0660 \u064A\u0648\u0631\u0648 \u0648\u0627\u0644\u0634\u0627\u0645\u0644 \u0641\u064A\u0647."
+          },
+          {
+            "q": "\xC0 quel \xE9tage est le studio ?",
+            "qAr": "\u0627\u0644\u0634\u0642\u0629 \u0641\u064A \u0627\u0644\u062F\u0648\u0631 \u0627\u0644\u0643\u0627\u0645\u061F",
+            "options": [
+              {
+                "fr": "au 4e, sans ascenseur",
+                "ar": "\u0627\u0644\u0631\u0627\u0628\u0639\u060C \u0645\u0646 \u063A\u064A\u0631 \u0623\u0633\u0627\u0646\u0633\u064A\u0631"
+              },
+              {
+                "fr": "au 1er, avec ascenseur",
+                "ar": "\u0627\u0644\u0623\u0648\u0644\u060C \u0641\u064A\u0647 \u0623\u0633\u0627\u0646\u0633\u064A\u0631"
+              },
+              {
+                "fr": "au 5e, sans ascenseur",
+                "ar": "\u0627\u0644\u062E\u0627\u0645\u0633\u060C \u0645\u0646 \u063A\u064A\u0631 \u0623\u0633\u0627\u0646\u0633\u064A\u0631"
+              }
+            ],
+            "correct": 0,
+            "why": "4e \xE9tage sans ascenseur: \u0627\u0644\u062F\u0648\u0631 \u0627\u0644\u0631\u0627\u0628\u0639 \u0648\u0645\u0646 \u063A\u064A\u0631 \u0623\u0633\u0627\u0646\u0633\u064A\u0631. sans \u0645\u0639\u0646\u0627\u0647\u0627 \xAB\u0645\u0646 \u063A\u064A\u0631\xBB."
+          }
+        ]
+      },
+      {
+        "id": "ce2",
+        "title": "\u0631\u0633\u0627\u0644\u0629",
+        "ar": "\u0631\u0633\u0627\u0644\u0629 \u0642\u0635\u064A\u0631\u0629 \u0645\u0646 \u0648\u0627\u062D\u062F \u0644\u0645\u062F\u064A\u0631\u062A\u0647. \u062F\u0648\u0651\u0631 \u0639\u0644\u0649 \u0627\u0644\u0633\u0628\u0628 \u0648\u0627\u0644\u0637\u0644\u0628.",
+        "text": "Bonjour Madame, Je ne pourrai pas venir \xE0 la r\xE9union de mardi, parce que je travaille ce jour-l\xE0. Est-ce qu'on peut la d\xE9placer \xE0 mercredi matin ? Merci beaucoup. Karim",
+        "questions": [
+          {
+            "q": "Pourquoi Karim ne vient pas mardi ?",
+            "qAr": "\u0643\u0631\u064A\u0645 \u0645\u0634 \u0647\u064A\u062C\u064A \u0627\u0644\u062A\u0644\u0627\u062A \u0644\u064A\u0647\u061F",
+            "options": [
+              {
+                "fr": "parce qu'il travaille",
+                "ar": "\u0639\u0634\u0627\u0646 \u0628\u064A\u0634\u062A\u063A\u0644"
+              },
+              {
+                "fr": "parce qu'il est malade",
+                "ar": "\u0639\u0634\u0627\u0646 \u062A\u0639\u0628\u0627\u0646"
+              },
+              {
+                "fr": "parce qu'il voyage",
+                "ar": "\u0639\u0634\u0627\u0646 \u0645\u0633\u0627\u0641\u0631"
+              }
+            ],
+            "correct": 0,
+            "why": "parce que je travaille: \u0639\u0634\u0627\u0646 \u0628\u0634\u062A\u063A\u0644. malade \u062A\u0639\u0628\u0627\u0646\u060C \u0648 voyage \u0645\u0633\u0627\u0641\u0631."
+          },
+          {
+            "q": "Qu'est-ce qu'il propose ?",
+            "qAr": "\u0628\u064A\u0642\u062A\u062D \u0625\u064A\u0647\u061F",
+            "options": [
+              {
+                "fr": "d\xE9placer la r\xE9union \xE0 mercredi matin",
+                "ar": "\u064A\u0623\u062C\u0644\u0648\u0627 \u0627\u0644\u0627\u062C\u062A\u0645\u0627\u0639 \u0644\u0623\u0631\u0628\u0639 \u0627\u0644\u0635\u0628\u062D"
+              },
+              {
+                "fr": "annuler la r\xE9union",
+                "ar": "\u064A\u0644\u063A\u0648\u0627 \u0627\u0644\u0627\u062C\u062A\u0645\u0627\u0639"
+              },
+              {
+                "fr": "venir jeudi",
+                "ar": "\u064A\u062C\u064A \u0627\u0644\u062E\u0645\u064A\u0633"
+              }
+            ],
+            "correct": 0,
+            "why": "d\xE9placer \xE0 mercredi matin: \u064A\u0623\u062C\u0644\u0648\u0627 \u0644\u0623\u0631\u0628\u0639 \u0627\u0644\u0635\u0628\u062D. annuler \u0645\u0639\u0646\u0627\u0647\u0627 \u064A\u0644\u063A\u064A."
+          }
+        ]
+      },
+      {
+        "id": "ce3",
+        "title": "\u0625\u0639\u0644\u0627\u0646 \u0634\u063A\u0644",
+        "ar": "\u0625\u0639\u0644\u0627\u0646 \u0648\u0638\u064A\u0641\u0629 \u0641\u064A \u0635\u064A\u062F\u0644\u064A\u0629. \u0645\u064A\u0646 \u0645\u0637\u0644\u0648\u0628 \u0648\u0625\u0632\u0627\u064A \u062A\u062A\u0642\u062F\u0645.",
+        "text": "Pharmacie du Centre cherche un vendeur. Vous parlez fran\xE7ais et arabe. Travail du lundi au samedi, de 9 h \xE0 18 h. Envoyez votre CV \xE0 pharmacie.centre@mail.fr",
+        "questions": [
+          {
+            "q": "Quel poste est propos\xE9 ?",
+            "qAr": "\u0627\u0644\u0648\u0638\u064A\u0641\u0629 \u0625\u064A\u0647\u061F",
+            "options": [
+              {
+                "fr": "vendeur",
+                "ar": "\u0628\u064A\u0651\u0627\u0639"
+              },
+              {
+                "fr": "pharmacien",
+                "ar": "\u0635\u064A\u062F\u0644\u064A"
+              },
+              {
+                "fr": "professeur",
+                "ar": "\u0645\u062F\u0631\u0651\u0633"
+              }
+            ],
+            "correct": 0,
+            "why": "cherche un vendeur: \u0628\u064A\u062F\u0648\u0631 \u0639\u0644\u0649 \u0628\u064A\u0651\u0627\u0639. pharmacien \u0647\u064A \u0627\u0644\u0635\u064A\u062F\u0644\u064A \u0646\u0641\u0633\u0647."
+          },
+          {
+            "q": "Comment postuler ?",
+            "qAr": "\u064A\u062A\u0642\u062F\u0645 \u0625\u0632\u0627\u064A\u061F",
+            "options": [
+              {
+                "fr": "envoyer un CV par email",
+                "ar": "\u064A\u0628\u0639\u062A \u0627\u0644\u0633\u064A\u0631\u0629 \u0627\u0644\u0630\u0627\u062A\u064A\u0629 \u0628\u0627\u0644\u0625\u064A\u0645\u064A\u0644"
+              },
+              {
+                "fr": "t\xE9l\xE9phoner le matin",
+                "ar": "\u064A\u062A\u0635\u0644 \u0627\u0644\u0635\u0628\u062D"
+              },
+              {
+                "fr": "passer \xE0 la pharmacie",
+                "ar": "\u064A\u0631\u0648\u062D \u0627\u0644\u0635\u064A\u062F\u0644\u064A\u0629"
+              }
+            ],
+            "correct": 0,
+            "why": "Envoyez votre CV \xE0 \u2026 : \u0627\u0628\u0639\u062A \u0627\u0644\u0633\u064A\u0631\u0629 \u0627\u0644\u0630\u0627\u062A\u064A\u0629 \u0639\u0644\u0649 \u0627\u0644\u0625\u064A\u0645\u064A\u0644 \u062F\u0647."
+          }
+        ]
+      }
+    ],
+    "writing": [
+      {
+        "id": "ee1",
+        "test": "TEF Canada",
+        "format": "Section A \u2014 \xE9crire la suite d'un article",
+        "minutes": 25,
+        "minWords": 80,
+        "task": "Un journal publie : \xAB Un nouveau caf\xE9 a ouvert dans mon quartier. \xBB \xC9crivez la suite de cet article (80 mots minimum).",
+        "ar": "\u062F\u0647 \u0634\u0643\u0644 \u0627\u0644\u0633\u0624\u0627\u0644 \u0627\u0644\u0623\u0648\u0644 \u0641\u064A TEF: \u062A\u0643\u0645\u0644 \u0645\u0642\u0627\u0644 \u062E\u0628\u0631 \u0642\u0635\u064A\u0631. \u0662\u0665 \u062F\u0642\u064A\u0642\u0629 \u0648\u0668\u0660 \u0643\u0644\u0645\u0629 \u0639\u0644\u0649 \u0627\u0644\u0623\u0642\u0644. \u0627\u0643\u062A\u0628 \u0628\u0635\u064A\u063A\u0629 \u0627\u0644\u062E\u0628\u0631: \u0625\u064A\u0647 \u0627\u0644\u0644\u064A \u062D\u0635\u0644\u060C \u0645\u064A\u0646\u060C \u0625\u0645\u062A\u0649\u060C \u0648\u0625\u064A\u0647 \u0631\u0623\u064A \u0627\u0644\u0646\u0627\u0633.",
+        "model": "Un nouveau caf\xE9 a ouvert dans mon quartier lundi dernier. Il s'appelle Le Petit Coin et il se trouve en face de la pharmacie, dans une ancienne boulangerie. Le premier jour, beaucoup de voisins sont venus. Le patron, un jeune homme tr\xE8s gentil, offre un caf\xE9 gratuit \xE0 tous les clients. Les prix sont corrects : deux euros pour un caf\xE9 et quatre euros pour un sandwich. Le soir, l'endroit est plein et tout le monde parle. Je pense que ce caf\xE9 va devenir un lieu important pour le quartier.",
+        "modelAr": "\u0634\u0648\u0641 \u0627\u0644\u062A\u0631\u062A\u064A\u0628: \u062C\u0645\u0644\u0629 \u0623\u0648\u0644\u0649 \u062A\u0642\u0648\u0644 \u0625\u064A\u0647 \u0627\u0644\u0644\u064A \u062D\u0635\u0644 \u0648\u0625\u0645\u062A\u0649 (a ouvert lundi dernier)\u060C \u0628\u0639\u062F\u064A\u0646 \u0627\u0644\u0645\u0643\u0627\u0646 (se trouve en face de\u2026)\u060C \u0628\u0639\u062F\u064A\u0646 \u0623\u0648\u0644 \u064A\u0648\u0645 \u0648\u0627\u0644\u0646\u0627\u0633\u060C \u0628\u0639\u062F\u064A\u0646 \u0635\u0627\u062D\u0628 \u0627\u0644\u0645\u0643\u0627\u0646 \u0648\u0627\u0644\u0623\u0633\u0639\u0627\u0631\u060C \u0648\u0622\u062E\u0631 \u0633\u0637\u0631 \u0631\u0623\u064A. \u0627\u0644\u0623\u0631\u0642\u0627\u0645 \u0648\u0627\u0644\u0645\u0643\u0627\u0646 \u0647\u0645 \u0627\u0644\u0644\u064A \u0628\u064A\u062B\u0628\u062A\u0648\u0627 \u0625\u0646\u0643 \u0641\u0647\u0645\u062A \u0627\u0644\u062E\u0628\u0631.",
+        "checklist": [
+          "\u062C\u0645\u0644\u0629 \u0623\u0648\u0644\u0649 \u0641\u064A\u0647\u0627 \u0625\u064A\u0647 \u0627\u0644\u0644\u064A \u062D\u0635\u0644 \u0648\u0625\u0645\u062A\u0649",
+          "\u0627\u0644\u0645\u0643\u0627\u0646 \u0628\u0627\u0644\u062A\u0641\u0635\u064A\u0644",
+          "\u0623\u0631\u0642\u0627\u0645 (\u0623\u0633\u0639\u0627\u0631 \u0623\u0648 \u0639\u062F\u062F \u0627\u0644\u0646\u0627\u0633)",
+          "\u0631\u0623\u064A \u0623\u0648 \u062A\u0648\u0642\u0639 \u0641\u064A \u0627\u0644\u0622\u062E\u0631",
+          "\u0668\u0660 \u0643\u0644\u0645\u0629 \u0639\u0644\u0649 \u0627\u0644\u0623\u0642\u0644"
+        ]
+      },
+      {
+        "id": "ee2",
+        "test": "TEF Canada",
+        "format": "Section B \u2014 exprimer et justifier son point de vue",
+        "minutes": 35,
+        "minWords": 200,
+        "task": "\xAB Faut-il interdire les voitures dans le centre-ville ? \xBB Exprimez votre point de vue et justifiez-le (200 mots minimum).",
+        "ar": "\u062F\u0647 \u0627\u0644\u0633\u0624\u0627\u0644 \u0627\u0644\u062A\u0627\u0646\u064A \u0641\u064A TEF: \u0631\u0623\u064A \u0645\u0639 \u062A\u0628\u0631\u064A\u0631\u060C \u0663\u0665 \u062F\u0642\u064A\u0642\u0629 \u0648\u0662\u0660\u0660 \u0643\u0644\u0645\u0629. \u0627\u0644\u0628\u0646\u0627\u0621 \u0627\u0644\u0644\u064A \u0628\u064A\u0643\u0633\u0628: \u0645\u0642\u062F\u0645\u0629 \u0641\u064A\u0647\u0627 \u0627\u0644\u0633\u0624\u0627\u0644\u060C \u0631\u0623\u064A\u0643\u060C \u0633\u0628\u0628\u064A\u0646 \u0645\u0639 \u0645\u062B\u0627\u0644 \u0644\u0643\u0644 \u0648\u0627\u062D\u062F\u060C \u0631\u0623\u064A \u0627\u0644\u0637\u0631\u0641 \u0627\u0644\u062A\u0627\u0646\u064A \u0648\u0631\u062F\u0651\u0643 \u0639\u0644\u064A\u0647\u060C \u0648\u062E\u0627\u062A\u0645\u0629.",
+        "model": "Aujourd'hui, beaucoup de villes discutent de la place de la voiture dans le centre. Personnellement, je pense qu'il faut limiter les voitures au centre-ville, mais pas les interdire compl\xE8tement. D'abord, la pollution est un vrai probl\xE8me de sant\xE9 : dans les rues o\xF9 il y a trop de circulation, les enfants et les personnes \xE2g\xE9es respirent mal. Ensuite, un centre sans voitures est plus agr\xE9able : on peut marcher, s'asseoir et faire ses courses tranquillement. Par exemple, \xE0 Bordeaux, les rues du centre sont devenues pi\xE9tonnes et les commer\xE7ants disent qu'ils vendent mieux. Certains habitants pensent que la voiture est n\xE9cessaire, surtout pour les personnes qui travaillent loin ou qui ont un handicap. Je comprends cette id\xE9e, et c'est pour cela que je pr\xE9f\xE8re une solution progressive : des rues pi\xE9tonnes dans certaines zones, des parkings gratuits \xE0 l'entr\xE9e de la ville et des bus plus fr\xE9quents. En conclusion, il faut changer le centre-ville, mais en donnant \xE0 chacun une autre solution pour se d\xE9placer.",
+        "modelAr": "\u0627\u0644\u0645\u0642\u062F\u0645\u0629 \u0628\u062A\u0639\u064A\u062F \u0627\u0644\u0633\u0624\u0627\u0644 \u0648\u062A\u0642\u0648\u0644 \u0631\u0623\u064A\u0643 \u0628\u0627\u0644\u0638\u0628\u0637 (limiter, pas interdire). \u0628\u0639\u062F\u064A\u0646 D'abord \u0633\u0628\u0628\u060C Ensuite \u0633\u0628\u0628 \u062A\u0627\u0646\u064A\u060C Par exemple \u0645\u062B\u0627\u0644 \u062D\u0642\u064A\u0642\u064A. \u0628\u0639\u062F\u064A\u0646 Certains pensent\u2026 \u0631\u0623\u064A \u0627\u0644\u0637\u0631\u0641 \u0627\u0644\u062A\u0627\u0646\u064A\u060C \u0648\u0628\u0639\u062F\u064A\u0646 Je comprends\u2026 mais\u060C \u0648\u062F\u0647 \u0627\u0644\u0644\u064A \u0628\u064A\u0641\u0631\u0642 \u0641\u064A \u0627\u0644\u062F\u0631\u062C\u0629. \u0627\u0644\u062E\u0627\u062A\u0645\u0629 \u062D\u0644 \u0639\u0645\u0644\u064A. \u0639\u0644\u0627\u0645\u0627\u062A \u0627\u0644\u0631\u0628\u0637 \u062F\u064A \u0647\u064A \u0646\u0635 \u0627\u0644\u062F\u0631\u062C\u0629.",
+        "checklist": [
+          "\u0645\u0642\u062F\u0645\u0629 \u0641\u064A\u0647\u0627 \u0631\u0623\u064A\u0643 \u0635\u0631\u064A\u062D",
+          "\u0633\u0628\u0628\u064A\u0646 \u0639\u0644\u0649 \u0627\u0644\u0623\u0642\u0644",
+          "\u0645\u062B\u0627\u0644 \u0648\u0627\u062D\u062F",
+          "\u0631\u0623\u064A \u0627\u0644\u0637\u0631\u0641 \u0627\u0644\u062A\u0627\u0646\u064A \u0648\u0631\u062F\u0651\u0643",
+          "\u0631\u0648\u0627\u0628\u0637 (d'abord, ensuite, par exemple, en conclusion)",
+          "\u0662\u0660\u0660 \u0643\u0644\u0645\u0629 \u0639\u0644\u0649 \u0627\u0644\u0623\u0642\u0644"
+        ]
+      },
+      {
+        "id": "ee3",
+        "test": "TCF Canada",
+        "format": "T\xE2che 1 \u2014 un message court",
+        "minutes": 15,
+        "minWords": 60,
+        "task": "Vous \xEAtes en vacances chez un ami et vous devez rentrer plus t\xF4t. \xC9crivez un message \xE0 votre ami pour expliquer la situation et le remercier (60 \xE0 120 mots).",
+        "ar": "\u0634\u0643\u0644 \u0627\u0644\u0645\u0647\u0645\u0629 \u0627\u0644\u0623\u0648\u0644\u0649 \u0641\u064A TCF: \u0631\u0633\u0627\u0644\u0629 \u0642\u0635\u064A\u0631\u0629. \u0644\u0627\u0632\u0645 \u0641\u064A\u0647\u0627: \u062A\u062D\u064A\u0629\u060C \u0633\u0628\u0628 \u0627\u0644\u0631\u062C\u0648\u0639\u060C \u0634\u0643\u0631\u060C \u0648\u062E\u062A\u0627\u0645. \u0666\u0660 \u0644\u0640 \u0661\u0662\u0660 \u0643\u0644\u0645\u0629\u060C \u0645\u0634 \u0623\u0643\u062A\u0631.",
+        "model": "Salut Ahmed, J'esp\xE8re que tu vas bien. Je t'\xE9cris parce que je dois rentrer plus t\xF4t que pr\xE9vu : mon fr\xE8re arrive jeudi et je dois aller le chercher \xE0 l'a\xE9roport. Je suis vraiment d\xE9sol\xE9 de partir avant la fin de la semaine. Merci beaucoup pour ton accueil, pour les repas et pour la visite de la ville : j'ai pass\xE9 un tr\xE8s bon moment avec toi. Je t'appelle d\xE8s que je suis rentr\xE9. \xC0 tr\xE8s bient\xF4t, et merci encore ! Karim",
+        "modelAr": "\u0644\u0627\u062D\u0638: Salut + \u0627\u0633\u0645\u060C \u0633\u0628\u0628 \u0648\u0627\u0636\u062D \u0641\u064A \u0633\u0637\u0631\u060C \u0627\u0639\u062A\u0630\u0627\u0631\u060C \u0634\u0643\u0631 \u0645\u062D\u062F\u062F (\u0627\u0644\u0623\u0643\u0644 \u0648\u0627\u0644\u0632\u064A\u0627\u0631\u0629\u060C \u0645\u0634 \u0634\u0643\u0631 \u0639\u0627\u0645)\u060C \u0648\u0648\u0639\u062F \u0628\u0627\u0644\u062A\u0648\u0627\u0635\u0644\u060C \u0648\u062E\u062A\u0627\u0645. \u0627\u0644\u0631\u0633\u0627\u0644\u0629 \u0627\u0644\u0642\u0635\u064A\u0631\u0629 \u0628\u062A\u0643\u0633\u0628 \u0628\u0627\u0644\u062A\u0641\u0627\u0635\u064A\u0644 \u0627\u0644\u0635\u063A\u064A\u0631\u0629 \u0645\u0634 \u0628\u0627\u0644\u0637\u0648\u0644.",
+        "checklist": [
+          "\u062A\u062D\u064A\u0629 \u0628\u0627\u0644\u0627\u0633\u0645",
+          "\u0633\u0628\u0628 \u0627\u0644\u0631\u062C\u0648\u0639 \u0628\u0648\u0636\u0648\u062D",
+          "\u0627\u0639\u062A\u0630\u0627\u0631",
+          "\u0634\u0643\u0631 \u0645\u062D\u062F\u062F",
+          "\u062E\u062A\u0627\u0645 \u0648\u0648\u0639\u062F",
+          "\u0628\u064A\u0646 \u0666\u0660 \u0648\u0661\u0662\u0660 \u0643\u0644\u0645\u0629"
+        ]
+      }
+    ],
+    "speaking": [
+      {
+        "id": "eo1",
+        "test": "TEF Canada",
+        "format": "Section A \u2014 obtenir des renseignements",
+        "prepSeconds": 60,
+        "speakSeconds": 300,
+        "task": "Vous voyez cette annonce : \xAB Cours de fran\xE7ais le soir, 3 fois par semaine, 120 \u20AC par mois. \xBB Vous t\xE9l\xE9phonez pour avoir des informations.",
+        "ar": "\u0665 \u062F\u0642\u0627\u064A\u0642: \u0625\u0646\u062A \u0628\u062A\u0633\u0623\u0644 \u0639\u0646 \u0625\u0639\u0644\u0627\u0646. \u0645\u062A\u0643\u0644\u0645\u0634 \u0639\u0646 \u0646\u0641\u0633\u0643 \u0643\u062A\u064A\u0631\u060C \u0627\u0633\u0623\u0644. \u0643\u0644 \u0633\u0624\u0627\u0644 \u064A\u0628\u062F\u0623 \u0628\u0640 Est-ce que \u0623\u0648 \u0628\u0640 \u0643\u0644\u0645\u0629 \u0633\u0624\u0627\u0644. \u0644\u0627\u0632\u0645 \u062A\u0633\u0623\u0644 \u0639\u0646: \u0627\u0644\u0645\u0648\u0627\u0639\u064A\u062F\u060C \u0627\u0644\u0645\u0633\u062A\u0648\u0649\u060C \u0627\u0644\u0633\u0639\u0631\u060C \u0627\u0644\u0645\u0643\u0627\u0646\u060C \u0648\u0627\u0644\u062A\u0633\u062C\u064A\u0644.",
+        "bullets": [
+          "\u0627\u0644\u0645\u0648\u0627\u0639\u064A\u062F: \u0627\u0644\u0623\u064A\u0627\u0645 \u0648\u0627\u0644\u0633\u0627\u0639\u0629",
+          "\u0627\u0644\u0645\u0633\u062A\u0648\u0649: \u0641\u064A\u0647 \u0645\u0633\u062A\u0648\u0649 \u0644\u0644\u0645\u0628\u062A\u062F\u0626\u064A\u0646\u061F",
+          "\u0627\u0644\u0633\u0639\u0631: \u0627\u0644\u0634\u0647\u0631 \u0634\u0627\u0645\u0644 \u0625\u064A\u0647\u061F",
+          "\u0627\u0644\u0645\u0643\u0627\u0646: \u0642\u0631\u064A\u0628 \u0645\u0646 \u0627\u0644\u0645\u062A\u0631\u0648\u061F",
+          "\u0627\u0644\u062A\u0633\u062C\u064A\u0644: \u0625\u0645\u062A\u0649 \u0648 \u0625\u0632\u0627\u064A"
+        ],
+        "model": [
+          {
+            "fr": "Bonjour, j'ai vu votre annonce pour les cours de fran\xE7ais du soir.",
+            "ar": "\u0635\u0628\u0627\u062D \u0627\u0644\u062E\u064A\u0631\u060C \u0634\u0641\u062A \u0625\u0639\u0644\u0627\u0646\u0643\u0645 \u0639\u0646 \u062F\u0631\u0648\u0633 \u0627\u0644\u0641\u0631\u0646\u0633\u0627\u0648\u064A \u0628\u0627\u0644\u0644\u064A\u0644.",
+            "clip": "e-eo1-0"
+          },
+          {
+            "fr": "Est-ce que les cours sont pour les d\xE9butants complets ?",
+            "ar": "\u0627\u0644\u062F\u0631\u0648\u0633 \u0644\u0644\u0645\u0628\u062A\u062F\u0626\u064A\u0646 \u0645\u0646 \u0627\u0644\u0635\u0641\u0631\u061F",
+            "clip": "e-eo1-1"
+          },
+          {
+            "fr": "Quels jours et \xE0 quelle heure avez-vous des cours ?",
+            "ar": "\u0623\u0646\u0647\u064A \u0623\u064A\u0627\u0645 \u0648\u0627\u0644\u0633\u0627\u0639\u0629 \u0643\u0627\u0645 \u0639\u0646\u062F\u0643\u0645 \u062F\u0631\u0648\u0633\u061F",
+            "clip": "e-eo1-2"
+          },
+          {
+            "fr": "Est-ce que les cent vingt euros comprennent les livres ?",
+            "ar": "\u0627\u0644\u0645\u064A\u0629 \u0648\u0639\u0634\u0631\u064A\u0646 \u064A\u0648\u0631\u0648 \u0634\u0627\u0645\u0644\u064A\u0646 \u0627\u0644\u0643\u062A\u0628\u061F",
+            "clip": "e-eo1-3"
+          }
+        ]
+      },
+      {
+        "id": "eo2",
+        "test": "TEF Canada",
+        "format": "Section B \u2014 argumenter pour convaincre",
+        "prepSeconds": 120,
+        "speakSeconds": 600,
+        "task": "\xAB Les t\xE9l\xE9phones portables devraient \xEAtre interdits dans les \xE9coles. \xBB Qu'en pensez-vous ? Convainquez votre interlocuteur.",
+        "ar": "\u0661\u0660 \u062F\u0642\u0627\u064A\u0642: \u0631\u0623\u064A \u0645\u0639 \u0625\u0642\u0646\u0627\u0639. \u0645\u062A\u0642\u0648\u0644\u0634 \u0631\u0623\u064A\u0643 \u0648\u062E\u0644\u0627\u0635\u060C \u0644\u0627\u0632\u0645 \u062A\u0628\u0631\u0631 \u0648\u062A\u0639\u0637\u064A \u0645\u062B\u0627\u0644 \u0648\u062A\u0631\u062F \u0639\u0644\u0649 \u0627\u0644\u0627\u0639\u062A\u0631\u0627\u0636. \u0627\u0633\u062A\u062E\u062F\u0645: d'abord\u060C ensuite\u060C par exemple\u060C je comprends mais\u2026",
+        "bullets": [
+          "\u0642\u0648\u0644 \u0631\u0623\u064A\u0643 \u0641\u064A \u0623\u0648\u0644 \u0662\u0660 \u062B\u0627\u0646\u064A\u0629",
+          "\u0633\u0628\u0628\u064A\u0646 \u0645\u0639 \u0645\u062B\u0627\u0644",
+          "\u0627\u0639\u062A\u0631\u0641 \u0628\u0627\u0644\u0631\u0623\u064A \u0627\u0644\u062A\u0627\u0646\u064A \u0648\u0631\u062F \u0639\u0644\u064A\u0647",
+          "\u0627\u0642\u062A\u0631\u062D \u062D\u0644 \u0648\u0633\u0637",
+          "\u0627\u062E\u062A\u0645 \u0628\u062C\u0645\u0644\u0629 \u0648\u0627\u062D\u062F\u0629 \u0642\u0648\u064A\u0629"
+        ],
+        "model": [
+          {
+            "fr": "\xC0 mon avis, il faut interdire le portable pendant les cours, mais pas dans toute l'\xE9cole.",
+            "ar": "\u0645\u0646 \u0631\u0623\u064A\u064A \u0644\u0627\u0632\u0645 \u064A\u0645\u0646\u0639\u0648\u0627 \u0627\u0644\u0645\u0648\u0628\u0627\u064A\u0644 \u0641\u064A \u0627\u0644\u062D\u0635\u0635\u060C \u0644\u0643\u0646 \u0645\u0634 \u0641\u064A \u0627\u0644\u0645\u062F\u0631\u0633\u0629 \u0643\u0644\u0647\u0627.",
+            "clip": "e-eo2-0"
+          },
+          {
+            "fr": "D'abord, les \xE9l\xE8ves ne peuvent pas se concentrer quand ils regardent leur t\xE9l\xE9phone.",
+            "ar": "\u0623\u0648\u0644\u0627\u064B\u060C \u0627\u0644\u0637\u0644\u0628\u0629 \u0645\u0634 \u0628\u064A\u0642\u062F\u0631\u0648\u0627 \u064A\u0631\u0643\u0632\u0648\u0627 \u0648\u0647\u0645\u0627 \u0628\u064A\u0628\u0635\u0648\u0627 \u0639\u0644\u0649 \u0627\u0644\u0645\u0648\u0628\u0627\u064A\u0644.",
+            "clip": "e-eo2-1"
+          },
+          {
+            "fr": "Je comprends que les parents veulent appeler leurs enfants, mais l'\xE9cole peut garder les t\xE9l\xE9phones au bureau.",
+            "ar": "\u0641\u0627\u0647\u0645 \u0625\u0646 \u0627\u0644\u0623\u0647\u0644 \u0639\u0627\u064A\u0632\u064A\u0646 \u064A\u062A\u0635\u0644\u0648\u0627 \u0628\u0648\u0644\u0627\u062F\u0647\u0645\u060C \u0644\u0643\u0646 \u0627\u0644\u0645\u062F\u0631\u0633\u0629 \u062A\u0642\u062F\u0631 \u062A\u062D\u062A\u0641\u0638 \u0628\u0627\u0644\u0645\u0648\u0628\u0627\u064A\u0644\u0627\u062A \u0641\u064A \u0627\u0644\u0645\u0643\u062A\u0628.",
+            "clip": "e-eo2-2"
+          },
+          {
+            "fr": "Pour conclure, une r\xE8gle claire est plus juste pour tout le monde.",
+            "ar": "\u0641\u064A \u0627\u0644\u062E\u062A\u0627\u0645\u060C \u0642\u0627\u0639\u062F\u0629 \u0648\u0627\u0636\u062D\u0629 \u0623\u0639\u062F\u0644 \u0644\u0644\u0643\u0644.",
+            "clip": "e-eo2-3"
+          }
+        ]
+      },
+      {
+        "id": "eo3",
+        "test": "TCF Canada",
+        "format": "T\xE2che 1 \u2014 entretien dirig\xE9",
+        "prepSeconds": 0,
+        "speakSeconds": 120,
+        "task": "Sans pr\xE9paration. Pr\xE9sentez-vous : votre nom, votre travail, votre famille, ce que vous aimez et pourquoi vous apprenez le fran\xE7ais.",
+        "ar": "\u0645\u0641\u064A\u0634 \u062A\u062D\u0636\u064A\u0631\u060C \u062F\u0642\u064A\u0642\u062A\u064A\u0646. \u062C\u0627\u0648\u0628 \u0641\u064A \u062C\u0645\u0644 \u0643\u0627\u0645\u0644\u0629\u060C \u0648\u0645\u062A\u0648\u0642\u0641\u0634. \u0627\u0644\u0631\u0627\u062D\u0629 \u0648\u0627\u0644\u0635\u0648\u062A \u0627\u0644\u0648\u0627\u0636\u062D \u0623\u0647\u0645 \u0645\u0646 \u0627\u0644\u062C\u0645\u0644\u0629 \u0627\u0644\u0637\u0648\u064A\u0644\u0629.",
+        "bullets": [
+          "\u0627\u0633\u0645\u0643 \u0648\u0645\u062F\u064A\u0646\u062A\u0643",
+          "\u0634\u063A\u0644\u0643",
+          "\u0623\u0633\u0631\u062A\u0643",
+          "\u062D\u0627\u062C\u0629 \u0628\u062A\u062D\u0628\u0647\u0627",
+          "\u0644\u064A\u0647 \u0628\u062A\u062A\u0639\u0644\u0645 \u0641\u0631\u0646\u0633\u0627\u0648\u064A"
+        ],
+        "model": [
+          {
+            "fr": "Je m'appelle Abdelnaser et j'habite \xE0 Alexandrie, en \xC9gypte.",
+            "ar": "\u0627\u0633\u0645\u064A \u0639\u0628\u062F\u0627\u0644\u0646\u0627\u0635\u0631 \u0648\u0633\u0627\u0643\u0646 \u0641\u064A \u0627\u0633\u0643\u0646\u062F\u0631\u064A\u0629 \u0641\u064A \u0645\u0635\u0631.",
+            "clip": "e-eo3-0"
+          },
+          {
+            "fr": "Je travaille dans la sant\xE9, et j'ai une petite famille.",
+            "ar": "\u0628\u0634\u062A\u063A\u0644 \u0641\u064A \u0645\u062C\u0627\u0644 \u0627\u0644\u0635\u062D\u0629\u060C \u0648\u0639\u0646\u062F\u064A \u0623\u0633\u0631\u0629 \u0635\u063A\u064A\u0631\u0629.",
+            "clip": "e-eo3-1"
+          },
+          {
+            "fr": "J'aime la mer et la cuisine \xE9gyptienne.",
+            "ar": "\u0628\u062D\u0628 \u0627\u0644\u0628\u062D\u0631 \u0648\u0627\u0644\u0623\u0643\u0644 \u0627\u0644\u0645\u0635\u0631\u064A.",
+            "clip": "e-eo3-2"
+          },
+          {
+            "fr": "J'apprends le fran\xE7ais parce que je veux vivre au Canada.",
+            "ar": "\u0628\u062A\u0639\u0644\u0645 \u0641\u0631\u0646\u0633\u0627\u0648\u064A \u0639\u0634\u0627\u0646 \u0639\u0627\u064A\u0632 \u0623\u0639\u064A\u0634 \u0641\u064A \u0643\u0646\u062F\u0627.",
+            "clip": "e-eo3-3"
+          }
+        ]
+      },
+      {
+        "id": "eo4",
+        "test": "TCF Canada",
+        "format": "T\xE2che 3 \u2014 exprimer un point de vue",
+        "prepSeconds": 60,
+        "speakSeconds": 270,
+        "task": "\xAB Le t\xE9l\xE9travail : est-ce une bonne chose ? \xBB Donnez votre point de vue et justifiez-le.",
+        "ar": "\u0664 \u062F\u0642\u0627\u064A\u0642 \u0648\u0646\u0635: \u0631\u0623\u064A. \u0646\u0641\u0633 \u0628\u0646\u0627\u0621 \u0627\u0644\u0645\u0642\u0627\u0644 \u0628\u0633 \u0628\u0635\u0648\u062A\u0643: \u0631\u0623\u064A\u060C \u0633\u0628\u0628\u064A\u0646\u060C \u0645\u062B\u0627\u0644\u060C \u0627\u0639\u062A\u0631\u0627\u0636 \u0648\u0631\u062F\u0651\u060C \u062E\u0627\u062A\u0645\u0629.",
+        "bullets": [
+          "\u0631\u0623\u064A\u0643",
+          "\u0633\u0628\u0628\u064A\u0646",
+          "\u0645\u062B\u0627\u0644 \u0645\u0646 \u062D\u064A\u0627\u062A\u0643",
+          "\u0627\u0639\u062A\u0631\u0627\u0636 \u0648\u0631\u062F\u0651",
+          "\u062E\u0627\u062A\u0645\u0629"
+        ],
+        "model": [
+          {
+            "fr": "\xC0 mon avis, le t\xE9l\xE9travail est une bonne chose, mais pas pour tout le monde.",
+            "ar": "\u0645\u0646 \u0631\u0623\u064A\u064A \u0627\u0644\u0634\u063A\u0644 \u0645\u0646 \u0627\u0644\u0628\u064A\u062A \u062D\u0627\u062C\u0629 \u0643\u0648\u064A\u0633\u0629\u060C \u0644\u0643\u0646 \u0645\u0634 \u0644\u0644\u0643\u0644.",
+            "clip": "e-eo4-0"
+          },
+          {
+            "fr": "On gagne du temps et on est plus tranquille pour travailler.",
+            "ar": "\u0628\u0646\u0648\u0641\u0631 \u0648\u0642\u062A \u0648\u0628\u0646\u0628\u0642\u0649 \u0623\u0647\u062F\u0649 \u0641\u064A \u0627\u0644\u0634\u063A\u0644.",
+            "clip": "e-eo4-1"
+          },
+          {
+            "fr": "Par exemple, mon fr\xE8re travaille de la maison deux jours par semaine.",
+            "ar": "\u0645\u062B\u0644\u0627\u064B \u0623\u062E\u0648\u064A\u0627 \u0628\u064A\u0634\u062A\u063A\u0644 \u0645\u0646 \u0627\u0644\u0628\u064A\u062A \u064A\u0648\u0645\u064A\u0646 \u0641\u064A \u0627\u0644\u0623\u0633\u0628\u0648\u0639.",
+            "clip": "e-eo4-2"
+          },
+          {
+            "fr": "Mais il faut garder des jours au bureau pour les coll\xE8gues.",
+            "ar": "\u0628\u0633 \u0644\u0627\u0632\u0645 \u062A\u0641\u0636\u0644 \u0623\u064A\u0627\u0645 \u0641\u064A \u0627\u0644\u0645\u0643\u062A\u0628 \u0639\u0634\u0627\u0646 \u0627\u0644\u0632\u0645\u0627\u064A\u0644.",
+            "clip": "e-eo4-3"
+          }
+        ]
+      }
+    ]
+  };
+
   // src/lib/store.ts
   var import_react30 = __toESM(require_react());
   function read(key, fallback) {
@@ -15542,6 +16098,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   var import_jsx_runtime27 = __toESM(require_jsx_runtime());
   var TABS = [
     { key: "units", label: "\u0627\u0644\u0648\u062D\u062F\u0627\u062A" },
+    { key: "exam", label: "\u0627\u0644\u0627\u0645\u062A\u062D\u0627\u0646" },
     { key: "progress", label: "\u062A\u0642\u062F\u0645\u064A" },
     { key: "settings", label: "\u0625\u0639\u062F\u0627\u062F\u0627\u062A" }
   ];
@@ -15610,17 +16167,17 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "fz-card-sub", children: unit.place }),
           /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "fz-card-goal", children: mix(unit.goal) })
         ] }, unit.n)),
-        /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "fz-card is-soon", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("button", { type: "button", className: "fz-card is-exam", onClick: onExam, children: [
           /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("span", { className: "fz-card-top", children: [
             /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "fz-card-n", children: "\u2605" }),
-            /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "fz-chip is-soon", children: "\u0628\u064A\u062A\u0628\u0646\u064A" })
+            /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "fz-chip", children: "TEF \xB7 TCF" })
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "fz-card-title", children: "\u062A\u062F\u0631\u064A\u0628 \u0627\u0644\u0627\u0645\u062A\u062D\u0627\u0646" }),
-          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "fz-card-sub", children: "TEF \u0648 TCF: \u0627\u0633\u062A\u0645\u0627\u0639 \u0648\u0642\u0631\u0627\u0621\u0629 \u0648\u0643\u062A\u0627\u0628\u0629 \u0648\u0643\u0644\u0627\u0645\u060C \u0648\u0645\u062D\u0627\u0643\u0627\u0629 \u0643\u0627\u0645\u0644\u0629" })
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "fz-card-sub", children: "\u0645\u0633\u0645\u0648\u0639 \u0648\u0645\u0643\u062A\u0648\u0628 \u0628\u0645\u0624\u0642\u062A\u060C \u0643\u062A\u0627\u0628\u0629 \u0648\u0643\u0644\u0627\u0645 \u0628\u0634\u0643\u0644 \u0627\u0644\u0627\u0645\u062A\u062D\u0627\u0646\u060C \u0648\u0645\u062D\u0627\u0643\u0627\u0629 \u0643\u0627\u0645\u0644\u0629 \u0628\u062F\u0631\u062C\u0629 \u0648\u0645\u0633\u062A\u0648\u0649" })
         ] })
       ] }) }),
       /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Go, { title: "\u0627\u0644\u0637\u0631\u064A\u0642\u0629 \u0641\u064A \u0633\u0637\u0631", tone: "note", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("p", { children: "\u062A\u0633\u0645\u0639 \u0645\u0648\u0642\u0641 \u062D\u0642\u064A\u0642\u064A \u0645\u0646 \u063A\u064A\u0631 \u0646\u0635\u060C \u062A\u062A\u062F\u0631\u0628 \u0639\u0644\u0649 \u0635\u0648\u062A \u0623\u0648 \u0631\u0642\u0645 \u0648\u0627\u062D\u062F \u0628\u064A\u0641\u0631\u0642\u060C \u062A\u0642\u0648\u0644 \u062C\u0645\u0644\u0643 \u0628\u0635\u0648\u062A\u0643 \u0648\u062A\u0642\u0627\u0631\u0646\u0647\u0627 \u0628\u0627\u0644\u0646\u0645\u0648\u0630\u062C\u060C \u0648\u0628\u0639\u062F\u064A\u0646 \u062A\u0639\u0645\u0644 \u0627\u0644\u0645\u0648\u0642\u0641 \u0644\u0648\u062D\u062F\u0643. \u0627\u0644\u0642\u0648\u0627\u0639\u062F \u0628\u062A\u064A\u062C\u064A \u0639\u0644\u0649 \u0642\u062F \u0645\u0627 \u0627\u0644\u0645\u0648\u0642\u0641 \u0645\u062D\u062A\u0627\u062C\u0647. \u0627\u0644\u062A\u0641\u0627\u0635\u064A\u0644 \u0641\u064A \xAB\u0625\u0639\u062F\u0627\u062F\u0627\u062A\xBB." }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Jo, { children: "\u0643\u0644 \u0627\u0644\u0623\u0635\u0648\u0627\u062A \u0645\u0633\u062C\u0651\u0644\u0629 \u062C\u0648\u0647 \u0627\u0644\u062A\u0637\u0628\u064A\u0642\u060C \u0641\u0628\u062A\u0634\u062A\u063A\u0644 \u0639\u0644\u0649 \u0623\u064A \u0645\u0648\u0628\u0627\u064A\u0644 \u0645\u0646 \u063A\u064A\u0631 \u0645\u0627 \u062A\u062D\u062A\u0627\u062C \u0635\u0648\u062A \u0641\u0631\u0646\u0633\u0627\u0648\u064A \u0645\u062A\u0633\u0637\u0628. \u062A\u062F\u0631\u064A\u0628 \u0627\u0645\u062A\u062D\u0627\u0646 TEF \u0648 TCF \u0628\u064A\u062A\u0639\u0645\u0644 \u062F\u0644\u0648\u0642\u062A\u064A." })
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Jo, { children: "\u0643\u0644 \u0627\u0644\u0623\u0635\u0648\u0627\u062A \u0645\u0633\u062C\u0651\u0644\u0629 \u062C\u0648\u0647 \u0627\u0644\u062A\u0637\u0628\u064A\u0642\u060C \u0641\u0628\u062A\u0634\u062A\u063A\u0644 \u0639\u0644\u0649 \u0623\u064A \u0645\u0648\u0628\u0627\u064A\u0644 \u0645\u0646 \u063A\u064A\u0631 \u0645\u0627 \u062A\u062D\u062A\u0627\u062C \u0635\u0648\u062A \u0641\u0631\u0646\u0633\u0627\u0648\u064A \u0645\u062A\u0633\u0637\u0628. \u0648\u062A\u062F\u0631\u064A\u0628 \u0627\u0645\u062A\u062D\u0627\u0646 TEF \u0648 TCF \u062C\u0648\u0647 \u0627\u0644\u0628\u0631\u0646\u0627\u0645\u062C: \u0623\u0631\u0628\u0639 \u0645\u0647\u0627\u0631\u0627\u062A \u0628\u0645\u0624\u0642\u062A\u0627\u062A \u0627\u0644\u0627\u0645\u062A\u062D\u0627\u0646\u060C \u0648\u0645\u062D\u0627\u0643\u0627\u0629 \u0643\u0627\u0645\u0644\u0629 \u062A\u0642\u0648\u0644\u0643 \u0645\u0633\u062A\u0648\u0627\u0643." })
     ] });
   }
 
@@ -16733,6 +17290,78 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   // src/audio/u7-m0.mp3
   var u7_m0_default = "./assets/NFG2WIL4.mp3";
 
+  // src/audio/e-co1.mp3
+  var e_co1_default = "./assets/XJGB7GES.mp3";
+
+  // src/audio/e-co2.mp3
+  var e_co2_default = "./assets/QCELTTV6.mp3";
+
+  // src/audio/e-co3.mp3
+  var e_co3_default = "./assets/YXOKFEI5.mp3";
+
+  // src/audio/e-co4.mp3
+  var e_co4_default = "./assets/IQSRXH64.mp3";
+
+  // src/audio/e-co5.mp3
+  var e_co5_default = "./assets/2KKTR5HG.mp3";
+
+  // src/audio/e-co6.mp3
+  var e_co6_default = "./assets/EYR4AXGU.mp3";
+
+  // src/audio/e-co7.mp3
+  var e_co7_default = "./assets/7BYMPD36.mp3";
+
+  // src/audio/e-co8.mp3
+  var e_co8_default = "./assets/JPI2CBWS.mp3";
+
+  // src/audio/e-eo1-0.mp3
+  var e_eo1_0_default = "./assets/APGULF5O.mp3";
+
+  // src/audio/e-eo1-1.mp3
+  var e_eo1_1_default = "./assets/YAMANOGX.mp3";
+
+  // src/audio/e-eo1-2.mp3
+  var e_eo1_2_default = "./assets/LAL7EN2Z.mp3";
+
+  // src/audio/e-eo1-3.mp3
+  var e_eo1_3_default = "./assets/IWR2DO32.mp3";
+
+  // src/audio/e-eo2-0.mp3
+  var e_eo2_0_default = "./assets/XGBYPIHJ.mp3";
+
+  // src/audio/e-eo2-1.mp3
+  var e_eo2_1_default = "./assets/NMHJ7KCU.mp3";
+
+  // src/audio/e-eo2-2.mp3
+  var e_eo2_2_default = "./assets/GHUOBCH4.mp3";
+
+  // src/audio/e-eo2-3.mp3
+  var e_eo2_3_default = "./assets/W4IT6SHU.mp3";
+
+  // src/audio/e-eo3-0.mp3
+  var e_eo3_0_default = "./assets/H2AU4ZUO.mp3";
+
+  // src/audio/e-eo3-1.mp3
+  var e_eo3_1_default = "./assets/PB4HX32V.mp3";
+
+  // src/audio/e-eo3-2.mp3
+  var e_eo3_2_default = "./assets/3NJWB6XX.mp3";
+
+  // src/audio/e-eo3-3.mp3
+  var e_eo3_3_default = "./assets/RNMT53Z6.mp3";
+
+  // src/audio/e-eo4-0.mp3
+  var e_eo4_0_default = "./assets/HZROY752.mp3";
+
+  // src/audio/e-eo4-1.mp3
+  var e_eo4_1_default = "./assets/KEC4PS76.mp3";
+
+  // src/audio/e-eo4-2.mp3
+  var e_eo4_2_default = "./assets/RU2IJDXU.mp3";
+
+  // src/audio/e-eo4-3.mp3
+  var e_eo4_3_default = "./assets/ZPM4NY5M.mp3";
+
   // src/audio/u1-scene.mp3
   var u1_scene_default = "./assets/6L2RA3ZD.mp3";
 
@@ -17035,6 +17664,30 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     "u7-t0": u7_t0_default,
     "u7-t1": u7_t1_default,
     "u7-m0": u7_m0_default,
+    "e-co1": e_co1_default,
+    "e-co2": e_co2_default,
+    "e-co3": e_co3_default,
+    "e-co4": e_co4_default,
+    "e-co5": e_co5_default,
+    "e-co6": e_co6_default,
+    "e-co7": e_co7_default,
+    "e-co8": e_co8_default,
+    "e-eo1-0": e_eo1_0_default,
+    "e-eo1-1": e_eo1_1_default,
+    "e-eo1-2": e_eo1_2_default,
+    "e-eo1-3": e_eo1_3_default,
+    "e-eo2-0": e_eo2_0_default,
+    "e-eo2-1": e_eo2_1_default,
+    "e-eo2-2": e_eo2_2_default,
+    "e-eo2-3": e_eo2_3_default,
+    "e-eo3-0": e_eo3_0_default,
+    "e-eo3-1": e_eo3_1_default,
+    "e-eo3-2": e_eo3_2_default,
+    "e-eo3-3": e_eo3_3_default,
+    "e-eo4-0": e_eo4_0_default,
+    "e-eo4-1": e_eo4_1_default,
+    "e-eo4-2": e_eo4_2_default,
+    "e-eo4-3": e_eo4_3_default,
     "u1-scene": u1_scene_default,
     "u2-scene": u2_scene_default,
     "u3-scene": u3_scene_default,
@@ -17815,14 +18468,749 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     ] });
   }
 
-  // src/App.tsx
+  // src/screens/Exam.tsx
+  var import_react42 = __toESM(require_react());
   var import_jsx_runtime43 = __toESM(require_jsx_runtime());
+  function clock2(seconds) {
+    const m = Math.floor(Math.max(0, seconds) / 60);
+    const s = Math.max(0, seconds) % 60;
+    return `${m}:${String(s).padStart(2, "0")}`;
+  }
+  function useClock(seconds, running, onEnd) {
+    const [left, setLeft] = import_react42.default.useState(seconds);
+    const end = import_react42.default.useRef(onEnd);
+    end.current = onEnd;
+    import_react42.default.useEffect(() => {
+      if (!running) return;
+      const id2 = window.setInterval(() => {
+        setLeft((value) => {
+          if (value <= 1) {
+            window.clearInterval(id2);
+            end.current();
+            return 0;
+          }
+          return value - 1;
+        });
+      }, 1e3);
+      return () => window.clearInterval(id2);
+    }, [running]);
+    return { left, text: clock2(left) };
+  }
+  function Options({ options, correct, picked, onPick }) {
+    return /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("div", { className: "fz-opts", children: options.map((option, i) => {
+      const state = picked === null ? "" : i === correct ? " is-right" : i === picked ? " is-wrong" : "";
+      return /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)("button", { type: "button", className: `fz-opt${state}`, onClick: () => picked === null && onPick(i), children: [
+        /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("span", { className: "fz-opt-fr", dir: "ltr", lang: "fr", children: option.fr }),
+        /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("span", { className: "fz-opt-ar", children: option.ar })
+      ] }, option.fr);
+    }) });
+  }
+  function Verdict({ right, why, onNext, last }) {
+    return /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)("div", { className: right ? "fz-write-result is-good" : "fz-write-result", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("p", { className: "fz-write-verdict", children: right ? "\u0645\u0638\u0628\u0648\u0637\u0629." : "\u0645\u0634 \u0647\u064A." }),
+      /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("p", { className: "fz-hint", children: mix(why) }),
+      /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("div", { className: "fz-row-btns", children: /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("button", { type: "button", className: "fz-btn is-primary", onClick: onNext, children: last ? "\u062E\u0644\u0635\u062A" : "\u0627\u0644\u0644\u064A \u0628\u0639\u062F\u0647" }) })
+    ] });
+  }
+  function ExamListen({ items, timed, onDone }) {
+    const [index, setIndex] = import_react42.default.useState(0);
+    const [picked, setPicked] = import_react42.default.useState(null);
+    const [right, setRight] = import_react42.default.useState(0);
+    const [replayed, setReplayed] = import_react42.default.useState(false);
+    const [done, setDone] = import_react42.default.useState(false);
+    const item = items[index];
+    const finish = (score) => {
+      setDone(true);
+      onDone?.(score, items.length);
+    };
+    const { text } = useClock(timed ?? 0, Boolean(timed) && !done, () => finish(right));
+    const pick = (i) => {
+      setPicked(i);
+      if (i === item.correct) setRight((n) => n + 1);
+    };
+    const next = () => {
+      const last = index + 1 >= items.length;
+      if (last) {
+        finish(right);
+        return;
+      }
+      setIndex(index + 1);
+      setPicked(null);
+      setReplayed(false);
+    };
+    if (done) {
+      return /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)("div", { className: "fz-done", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("h2", { className: "fz-h2", children: "\u062E\u0644\u0635\u062A \u0627\u0644\u0627\u0633\u062A\u0645\u0627\u0639" }),
+        /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)("p", { className: "fz-body", children: [
+          ar2(right),
+          " \u0645\u0646 ",
+          ar2(items.length),
+          " \u0635\u062D."
+        ] }),
+        onDone ? null : /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("button", { type: "button", className: "fz-btn is-ghost", onClick: () => {
+          setIndex(0);
+          setPicked(null);
+          setRight(0);
+          setDone(false);
+        }, children: "\u0645\u0646 \u0627\u0644\u0623\u0648\u0644" })
+      ] });
+    }
+    return /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)(import_jsx_runtime43.Fragment, { children: [
+      timed ? /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)("div", { className: "fz-timer", children: [
+        "\u0627\u0644\u0648\u0642\u062A \u0627\u0644\u0628\u0627\u0642\u064A ",
+        /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("b", { children: text })
+      ] }) : null,
+      /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)("div", { className: "fz-ex-count", children: [
+        "\u0633\u0624\u0627\u0644 ",
+        ar2(index + 1),
+        " \u0645\u0646 ",
+        ar2(items.length)
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)("div", { className: "fz-ex-card", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("p", { className: "fz-ex-tag", children: item.title }),
+        /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(Clip, { id: item.clip, label: replayed ? "\u0627\u0633\u0645\u0639 \u062A\u0627\u0646\u064A" : "\u0627\u0633\u0645\u0639 \u0627\u0644\u0645\u0642\u0637\u0639", big: true, onEnd: () => setReplayed(true) }),
+        replayed && !timed && /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("p", { className: "fz-hint", children: "\u0641\u064A \u0627\u0644\u0627\u0645\u062A\u062D\u0627\u0646 \u0627\u0644\u062D\u0642\u064A\u0642\u064A \u0627\u0644\u0645\u0642\u0637\u0639 \u0628\u064A\u062A\u0634\u063A\u0644 \u0645\u0631\u0629 \u0648\u0627\u062D\u062F\u0629. \u0627\u0633\u0645\u0639 \u0648\u0628\u0639\u062F\u064A\u0646 \u0627\u062E\u062A\u0627\u0631." }),
+        /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("p", { className: "fz-ex-q", dir: "ltr", lang: "fr", children: item.q }),
+        /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("p", { className: "fz-ex-qar", children: item.qAr }),
+        /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(Options, { options: item.options, correct: item.correct, picked, onPick: pick }),
+        picked !== null && /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(Verdict, { right: picked === item.correct, why: item.why, onNext: next, last: index + 1 >= items.length })
+      ] })
+    ] });
+  }
+  function ExamRead({ texts, timed, onDone }) {
+    const all = texts.flatMap((text2) => text2.questions.map((question) => ({ text: text2, question })));
+    const [index, setIndex] = import_react42.default.useState(0);
+    const [picked, setPicked] = import_react42.default.useState(null);
+    const [right, setRight] = import_react42.default.useState(0);
+    const [done, setDone] = import_react42.default.useState(false);
+    const current = all[index];
+    const finish = (score) => {
+      setDone(true);
+      onDone?.(score, all.length);
+    };
+    const { text } = useClock(timed ?? 0, Boolean(timed) && !done, () => finish(right));
+    const pick = (i) => {
+      setPicked(i);
+      if (i === current.question.correct) setRight((n) => n + 1);
+    };
+    const next = () => {
+      if (index + 1 >= all.length) {
+        finish(right);
+        return;
+      }
+      setIndex(index + 1);
+      setPicked(null);
+    };
+    if (done) {
+      return /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)("div", { className: "fz-done", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("h2", { className: "fz-h2", children: "\u062E\u0644\u0635\u062A \u0627\u0644\u0642\u0631\u0627\u0621\u0629" }),
+        /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)("p", { className: "fz-body", children: [
+          ar2(right),
+          " \u0645\u0646 ",
+          ar2(all.length),
+          " \u0635\u062D."
+        ] })
+      ] });
+    }
+    return /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)(import_jsx_runtime43.Fragment, { children: [
+      timed ? /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)("div", { className: "fz-timer", children: [
+        "\u0627\u0644\u0648\u0642\u062A \u0627\u0644\u0628\u0627\u0642\u064A ",
+        /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("b", { children: text })
+      ] }) : null,
+      /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)("div", { className: "fz-ex-count", children: [
+        "\u0633\u0624\u0627\u0644 ",
+        ar2(index + 1),
+        " \u0645\u0646 ",
+        ar2(all.length)
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)("div", { className: "fz-ex-card", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("p", { className: "fz-ex-tag", children: current.text.title }),
+        /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("p", { className: "fz-ex-text", dir: "ltr", lang: "fr", children: current.text.text }),
+        /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("p", { className: "fz-hint", children: current.text.ar }),
+        /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("p", { className: "fz-ex-q", dir: "ltr", lang: "fr", children: current.question.q }),
+        /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("p", { className: "fz-ex-qar", children: current.question.qAr }),
+        /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(Options, { options: current.question.options, correct: current.question.correct, picked, onPick: pick }),
+        picked !== null && /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(Verdict, { right: picked === current.question.correct, why: current.question.why, onNext: next, last: index + 1 >= all.length })
+      ] })
+    ] });
+  }
+
+  // src/screens/ExamTasks.tsx
+  var import_react43 = __toESM(require_react());
+  var import_jsx_runtime44 = __toESM(require_jsx_runtime());
+  var SHAPE = [
+    { test: "TEF Canada", co: "\u0664\u0660 \u0633\u0624\u0627\u0644 \u0641\u064A \u0664\u0660 \u062F\u0642\u064A\u0642\u0629", ce: "\u0664\u0660 \u0633\u0624\u0627\u0644 \u0641\u064A \u0666\u0660 \u062F\u0642\u064A\u0642\u0629", ee: "\u0642\u0633\u0645\u064A\u0646: A \u0662\u0665 \u062F\u0642\u064A\u0642\u0629 \u0648\u0668\u0660 \u0643\u0644\u0645\u0629\u060C B \u0663\u0665 \u062F\u0642\u064A\u0642\u0629 \u0648\u0662\u0660\u0660 \u0643\u0644\u0645\u0629", eo: "\u0661\u0665 \u062F\u0642\u064A\u0642\u0629: A \u062E\u0645\u0633 \u062F\u0642\u0627\u064A\u0642 \u062A\u062C\u064A\u0628 \u0645\u0639\u0644\u0648\u0645\u0627\u062A\u060C B \u0639\u0634\u0631 \u062F\u0642\u0627\u064A\u0642 \u062A\u0642\u0646\u0639" },
+    { test: "TCF Canada", co: "\u0663\u0669 \u0633\u0624\u0627\u0644 \u0641\u064A \u0663\u0665 \u062F\u0642\u064A\u0642\u0629", ce: "\u0663\u0669 \u0633\u0624\u0627\u0644 \u0641\u064A \u0666\u0660 \u062F\u0642\u064A\u0642\u0629", ee: "\u0663 \u0645\u0647\u0627\u0645 \u0641\u064A \u0666\u0660 \u062F\u0642\u064A\u0642\u0629", eo: "\u062D\u0648\u0627\u0644\u064A \u0661\u0662 \u062F\u0642\u064A\u0642\u0629\u060C \u0663 \u0645\u0647\u0627\u0645" }
+  ];
+  function ExamHome({ exam, onOpen }) {
+    const cards = [
+      { key: "listen", title: "\u0641\u0647\u0645 \u0627\u0644\u0645\u0633\u0645\u0648\u0639", sub: `${ar2(exam.listening.length)} \u0645\u0642\u0627\u0637\u0639 \u0642\u0635\u064A\u0631\u0629\u060C \u062A\u0633\u0645\u0639 \u0648\u062A\u062E\u062A\u0627\u0631`, note: "\u0632\u064A \u0627\u0644\u0627\u0645\u062A\u062D\u0627\u0646: \u0627\u0644\u0645\u0642\u0637\u0639 \u0645\u0631\u0629 \u0648\u0627\u062D\u062F\u0629\u060C \u0648\u0627\u0644\u0633\u0624\u0627\u0644 \u0645\u0643\u062A\u0648\u0628 \u0642\u062F\u0627\u0645\u0643" },
+      { key: "read", title: "\u0641\u0647\u0645 \u0627\u0644\u0645\u0643\u062A\u0648\u0628", sub: `${ar2(exam.reading.length)} \u0646\u0635\u0648\u0635 \u0648${ar2(exam.reading.reduce((n, t) => n + t.questions.length, 0))} \u0623\u0633\u0626\u0644\u0629`, note: "\u0625\u0639\u0644\u0627\u0646\u060C \u0631\u0633\u0627\u0644\u0629\u060C \u0625\u0639\u0644\u0627\u0646 \u0634\u063A\u0644" },
+      { key: "write", title: "\u0627\u0644\u062A\u0639\u0628\u064A\u0631 \u0627\u0644\u0643\u062A\u0627\u0628\u064A", sub: `${ar2(exam.writing.length)} \u0645\u0647\u0627\u0645 \u0628\u0634\u0643\u0644 \u0627\u0644\u0627\u0645\u062A\u062D\u0627\u0646`, note: "\u062A\u0643\u062A\u0628\u060C \u0648\u062A\u0634\u0648\u0641 \u0627\u0644\u0646\u0645\u0648\u0630\u062C \u0648\u0627\u0644\u062A\u0635\u062D\u064A\u062D \u0628\u0639\u062F \u0645\u0627 \u062A\u062E\u0644\u0635" },
+      { key: "speak", title: "\u0627\u0644\u062A\u0639\u0628\u064A\u0631 \u0627\u0644\u0634\u0641\u0647\u064A", sub: `${ar2(exam.speaking.length)} \u0645\u0647\u0627\u0645 \u0628\u0645\u0624\u0642\u062A \u062A\u062D\u0636\u064A\u0631 \u0648\u0643\u0644\u0627\u0645`, note: "\u0648\u0628\u064A\u0633\u0645\u0639\u0643 \u0648\u064A\u0642\u0648\u0644\u0643 \u0627\u0644\u0646\u0627\u0642\u0635 \u0641\u064A \u0627\u0644\u0646\u0637\u0642" }
+    ];
+    return /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)(import_jsx_runtime44.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)("div", { className: "fz-ex-head", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("h2", { className: "fz-h2", children: "\u062A\u062F\u0631\u064A\u0628 \u0627\u0644\u0627\u0645\u062A\u062D\u0627\u0646" }),
+        /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)("p", { className: "fz-lead", children: [
+          "\u0641\u0631\u0646\u0633\u0627 \u0644\u0644\u0647\u062C\u0631\u0629 \u0627\u0644\u0643\u0646\u062F\u064A\u0629 \u0628\u062A\u062A\u0642\u0627\u0633 \u0628\u0627\u0645\u062A\u062D\u0627\u0646 \u0648\u0627\u062D\u062F \u0645\u0646 \u0627\u062A\u0646\u064A\u0646: ",
+          /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("bdi", { children: "TEF Canada" }),
+          " \u0623\u0648 ",
+          /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("bdi", { children: "TCF Canada" }),
+          ". \u0627\u0644\u062A\u062F\u0631\u064A\u0628 \u0647\u0646\u0627 \u0628\u0634\u0643\u0644 \u0627\u0644\u0627\u0645\u062A\u062D\u0627\u0646 \u0646\u0641\u0633\u0647: \u0646\u0641\u0633 \u0623\u0646\u0648\u0627\u0639 \u0627\u0644\u0623\u0633\u0626\u0644\u0629\u060C \u0646\u0641\u0633 \u0627\u0644\u0645\u0624\u0642\u062A\u0627\u062A\u060C \u0648\u0627\u0644\u0623\u0631\u0628\u0639 \u0645\u0647\u0627\u0631\u0627\u062A. \u0627\u0644\u062F\u0631\u062C\u0627\u062A \u0628\u062A\u062A\u062D\u0648\u0644 \u0644\u0645\u0633\u062A\u0648\u064A\u0627\u062A NCLC\u060C \u0648\u0627\u0644\u0644\u064A \u0628\u064A\u0628\u062F\u0623 \u0645\u0646\u0647 \u0627\u0644\u0646\u0642\u0637 \u0647\u0648 \u0627\u0644\u0645\u0633\u062A\u0648\u0649 \u0667."
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)("div", { className: "fz-grid", children: [
+        cards.map((card) => /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)("button", { type: "button", className: "fz-card", onClick: () => onOpen(card.key), children: [
+          /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("span", { className: "fz-card-title", children: card.title }),
+          /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("span", { className: "fz-card-sub", children: card.sub }),
+          /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("span", { className: "fz-card-goal", children: card.note })
+        ] }, card.key)),
+        /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)("button", { type: "button", className: "fz-card is-exam", onClick: () => onOpen("mock"), children: [
+          /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)("span", { className: "fz-card-top", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("span", { className: "fz-card-n", children: "\u2605" }),
+            /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("span", { className: "fz-chip", children: "\u0645\u062D\u0627\u0643\u0627\u0629" })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("span", { className: "fz-card-title", children: "\u0645\u062D\u0627\u0643\u0627\u0629 \u0643\u0627\u0645\u0644\u0629" }),
+          /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("span", { className: "fz-card-sub", children: "\u0645\u0633\u0645\u0648\u0639 \u0648\u0645\u0643\u062A\u0648\u0628 \u0628\u0645\u0624\u0642\u062A\u060C \u0648\u0628\u0639\u062F\u0647\u0627 \u0646\u062A\u064A\u062C\u062A\u0643 \u0648\u0645\u0633\u062A\u0648\u0627\u0643" })
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)("div", { className: "fz-note-line", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("p", { className: "fz-body", children: "\u0634\u0643\u0644 \u0627\u0644\u0627\u0645\u062A\u062D\u0627\u0646 \u0627\u0644\u062D\u0642\u064A\u0642\u064A:" }),
+        SHAPE.map((row) => /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)("div", { className: "fz-shape", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("p", { className: "fz-shape-test", children: row.test }),
+          /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)("p", { className: "fz-hint", children: [
+            "\u0645\u0633\u0645\u0648\u0639: ",
+            row.co,
+            " \xB7 \u0645\u0643\u062A\u0648\u0628: ",
+            row.ce
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)("p", { className: "fz-hint", children: [
+            "\u0643\u062A\u0627\u0628\u0629: ",
+            row.ee
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)("p", { className: "fz-hint", children: [
+            "\u0643\u0644\u0627\u0645: ",
+            row.eo
+          ] })
+        ] }, row.test)),
+        /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("p", { className: "fz-hint", children: "\u0627\u0644\u0623\u0631\u0642\u0627\u0645 \u062F\u064A \u0645\u0646 \u0635\u0641\u062D\u0627\u062A \u0627\u0644\u0645\u0631\u0643\u0632\u064A\u0646 \u0627\u0644\u0631\u0633\u0645\u064A\u064A\u0646\u060C \u0648\u0627\u0644\u0645\u0633\u062A\u0648\u064A\u0627\u062A \u0645\u0646 \u0635\u0641\u062D\u0629 \u0627\u0644\u0647\u062C\u0631\u0629 \u0627\u0644\u0643\u0646\u062F\u064A\u0629." })
+      ] })
+    ] });
+  }
+  function countWords(text) {
+    return text.trim() ? text.trim().split(/\s+/).length : 0;
+  }
+  function ExamWrite({ tasks }) {
+    const [openId, setOpenId] = import_react43.default.useState(null);
+    const task = tasks.find((t) => t.id === openId) || null;
+    const [text, setText] = import_react43.default.useState("");
+    const [show, setShow] = import_react43.default.useState(false);
+    const [running, setRunning] = import_react43.default.useState(false);
+    if (!task) {
+      return /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("div", { className: "fz-grid", children: tasks.map((item) => /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)("button", { type: "button", className: "fz-card", onClick: () => {
+        setOpenId(item.id);
+        setText("");
+        setShow(false);
+        setRunning(false);
+      }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)("span", { className: "fz-card-sub", children: [
+          item.test,
+          " \xB7 ",
+          item.format
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)("span", { className: "fz-card-goal", children: [
+          ar2(item.minutes),
+          " \u062F\u0642\u064A\u0642\u0629 \xB7 ",
+          ar2(item.minWords),
+          " \u0643\u0644\u0645\u0629 \u0639\u0644\u0649 \u0627\u0644\u0623\u0642\u0644"
+        ] })
+      ] }, item.id)) });
+    }
+    const words2 = countWords(text);
+    return /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)(import_jsx_runtime44.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("button", { type: "button", className: "fz-pill", onClick: () => setOpenId(null), children: "\u2192 \u0643\u0644 \u0627\u0644\u0645\u0647\u0627\u0645" }),
+      /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)("div", { className: "fz-ex-card", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)("p", { className: "fz-ex-tag", children: [
+          task.test,
+          " \xB7 ",
+          task.format
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("p", { className: "fz-ex-text", dir: "ltr", lang: "fr", children: task.task }),
+        /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("p", { className: "fz-hint", children: task.ar }),
+        /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("ul", { className: "fz-bullets", children: task.checklist.map((line) => /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("li", { children: line }, line)) }),
+        /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(
+          "textarea",
+          {
+            className: "fz-ta",
+            dir: "ltr",
+            lang: "fr",
+            rows: 8,
+            placeholder: "\u0627\u0643\u062A\u0628 \u0647\u0646\u0627\u2026",
+            value: text,
+            onChange: (event) => setText(event.target.value)
+          }
+        ),
+        /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)("div", { className: "fz-words", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)("span", { className: words2 >= task.minWords ? "is-ok" : "", children: [
+            ar2(words2),
+            " \u0643\u0644\u0645\u0629"
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)("span", { children: [
+            "\u0627\u0644\u0645\u0637\u0644\u0648\u0628 ",
+            ar2(task.minWords),
+            "+ \xB7 ",
+            ar2(task.minutes),
+            " \u062F\u0642\u064A\u0642\u0629"
+          ] })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)("div", { className: "fz-row-btns", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("button", { type: "button", className: "fz-btn is-ghost", onClick: () => setRunning((v) => !v), children: running ? "\u0648\u0642\u0651\u0641 \u0627\u0644\u0645\u0624\u0642\u062A" : "\u0634\u063A\u0651\u0644 \u0645\u0624\u0642\u062A \u0627\u0644\u0627\u0645\u062A\u062D\u0627\u0646" }),
+          /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("button", { type: "button", className: "fz-btn is-primary", onClick: () => setShow(true), disabled: !text.trim(), children: "\u0634\u0648\u0641 \u0627\u0644\u0646\u0645\u0648\u0630\u062C" })
+        ] }),
+        running && /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(Timer, { minutes: task.minutes, onEnd: () => setRunning(false) }),
+        show && /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)("div", { className: "fz-model", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("p", { className: "fz-ex-tag", children: "\u0646\u0645\u0648\u0630\u062C" }),
+          /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("p", { className: "fz-ex-text", dir: "ltr", lang: "fr", children: task.model }),
+          /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("p", { className: "fz-hint", children: task.modelAr })
+        ] })
+      ] })
+    ] });
+  }
+  function Timer({ minutes, onEnd }) {
+    const { text } = useClock(minutes * 60, true, onEnd);
+    return /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)("div", { className: "fz-timer", children: [
+      "\u0627\u0644\u0628\u0627\u0642\u064A ",
+      /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("b", { children: text })
+    ] });
+  }
+  function ExamSpeak({ tasks }) {
+    const [openId, setOpenId] = import_react43.default.useState(null);
+    const task = tasks.find((t) => t.id === openId) || null;
+    const [phase, setPhase] = import_react43.default.useState("idle");
+    const [show, setShow] = import_react43.default.useState(false);
+    if (!task) {
+      return /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("div", { className: "fz-grid", children: tasks.map((item) => /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)("button", { type: "button", className: "fz-card", onClick: () => {
+        setOpenId(item.id);
+        setPhase("idle");
+        setShow(false);
+      }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)("span", { className: "fz-card-sub", children: [
+          item.test,
+          " \xB7 ",
+          item.format
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)("span", { className: "fz-card-goal", children: [
+          "\u062A\u062D\u0636\u064A\u0631 ",
+          ar2(Math.round(item.prepSeconds / 60)),
+          " \u062F \xB7 \u0643\u0644\u0627\u0645 ",
+          ar2(Math.round(item.speakSeconds / 60)),
+          " \u062F"
+        ] })
+      ] }, item.id)) });
+    }
+    return /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)(import_jsx_runtime44.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("button", { type: "button", className: "fz-pill", onClick: () => {
+        setOpenId(null);
+        setPhase("idle");
+      }, children: "\u2192 \u0643\u0644 \u0627\u0644\u0645\u0647\u0627\u0645" }),
+      /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)("div", { className: "fz-ex-card", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)("p", { className: "fz-ex-tag", children: [
+          task.test,
+          " \xB7 ",
+          task.format
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("p", { className: "fz-ex-text", dir: "ltr", lang: "fr", children: task.task }),
+        /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("p", { className: "fz-hint", children: task.ar }),
+        /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("ul", { className: "fz-bullets", children: task.bullets.map((line) => /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("li", { children: line }, line)) }),
+        phase === "idle" && /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("div", { className: "fz-row-btns", children: task.prepSeconds > 0 ? /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)("button", { type: "button", className: "fz-btn is-primary", onClick: () => setPhase("prep"), children: [
+          "\u0627\u0628\u062F\u0623 \u0627\u0644\u062A\u062D\u0636\u064A\u0631 (",
+          ar2(Math.round(task.prepSeconds / 60)),
+          " \u062F)"
+        ] }) : /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)("button", { type: "button", className: "fz-btn is-primary", onClick: () => setPhase("talk"), children: [
+          "\u0627\u0628\u062F\u0623 \u0627\u0644\u0643\u0644\u0627\u0645 (",
+          ar2(Math.round(task.speakSeconds / 60)),
+          " \u062F)"
+        ] }) }),
+        phase === "prep" && /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(Timer, { minutes: Math.max(1, Math.round(task.prepSeconds / 60)), onEnd: () => setPhase("talk") }),
+        phase === "talk" && /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(Timer, { minutes: Math.max(1, Math.round(task.speakSeconds / 60)), onEnd: () => setPhase("idle") }),
+        phase === "talk" && /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("p", { className: "fz-hint", children: "\u0627\u062A\u0643\u0644\u0645 \u0628\u0635\u0648\u062A \u0639\u0627\u0644\u064A \u062F\u0644\u0648\u0642\u062A\u064A. \u0633\u062C\u0651\u0644 \u0646\u0641\u0633\u0643 \u0628\u0627\u0644\u0645\u0648\u0628\u0627\u064A\u0644 \u0644\u0648 \u062A\u062D\u0628 \u062A\u0631\u062C\u0639 \u062A\u0633\u0645\u0639." }),
+        /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("div", { className: "fz-row-btns", children: /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("button", { type: "button", className: "fz-btn is-ghost", onClick: () => setShow((v) => !v), children: show ? "\u062E\u0628\u0651\u064A \u0627\u0644\u0646\u0645\u0648\u0630\u062C" : "\u0634\u0648\u0641 \u062C\u0645\u0644 \u0627\u0644\u0646\u0645\u0648\u0630\u062C" }) }),
+        show && /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)("div", { className: "fz-model", children: [
+          task.model.map((line) => /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)("div", { className: "fz-model-line", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(Clip, { id: line.clip, label: "\u0627\u0633\u0645\u0639" }),
+            /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("p", { className: "fz-ex-text", dir: "ltr", lang: "fr", children: line.fr }),
+            /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("p", { className: "fz-hint", children: line.ar })
+          ] }, line.clip)),
+          /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(Pronounce2, { fr: task.model[0].fr })
+        ] })
+      ] })
+    ] });
+  }
+
+  // src/screens/ExamMock.tsx
+  var import_react44 = __toESM(require_react());
+
+  // src/data/bands.ts
+  var BANDS = {
+    "tef": [
+      {
+        "nclc": 10,
+        "eo": [
+          393,
+          450
+        ],
+        "co": [
+          316,
+          360
+        ],
+        "ce": [
+          263,
+          300
+        ],
+        "ee": [
+          393,
+          450
+        ]
+      },
+      {
+        "nclc": 9,
+        "eo": [
+          371,
+          392
+        ],
+        "co": [
+          298,
+          315
+        ],
+        "ce": [
+          248,
+          262
+        ],
+        "ee": [
+          371,
+          392
+        ]
+      },
+      {
+        "nclc": 8,
+        "eo": [
+          349,
+          370
+        ],
+        "co": [
+          280,
+          297
+        ],
+        "ce": [
+          233,
+          247
+        ],
+        "ee": [
+          349,
+          370
+        ]
+      },
+      {
+        "nclc": 7,
+        "eo": [
+          310,
+          348
+        ],
+        "co": [
+          249,
+          279
+        ],
+        "ce": [
+          207,
+          232
+        ],
+        "ee": [
+          310,
+          348
+        ]
+      },
+      {
+        "nclc": 6,
+        "eo": [
+          271,
+          309
+        ],
+        "co": [
+          217,
+          248
+        ],
+        "ce": [
+          181,
+          206
+        ],
+        "ee": [
+          271,
+          309
+        ]
+      },
+      {
+        "nclc": 5,
+        "eo": [
+          226,
+          270
+        ],
+        "co": [
+          181,
+          216
+        ],
+        "ce": [
+          151,
+          180
+        ],
+        "ee": [
+          226,
+          270
+        ]
+      },
+      {
+        "nclc": 4,
+        "eo": [
+          181,
+          225
+        ],
+        "co": [
+          145,
+          180
+        ],
+        "ce": [
+          121,
+          150
+        ],
+        "ee": [
+          181,
+          225
+        ]
+      }
+    ],
+    "tcf": [
+      {
+        "nclc": 9,
+        "eo": [
+          14,
+          20
+        ],
+        "co": [
+          523,
+          699
+        ],
+        "ce": [
+          524,
+          699
+        ],
+        "ee": [
+          14,
+          20
+        ]
+      },
+      {
+        "nclc": 8,
+        "eo": [
+          12,
+          13
+        ],
+        "co": [
+          503,
+          522
+        ],
+        "ce": [
+          499,
+          523
+        ],
+        "ee": [
+          12,
+          13
+        ]
+      },
+      {
+        "nclc": 7,
+        "eo": [
+          10,
+          11
+        ],
+        "co": [
+          458,
+          502
+        ],
+        "ce": [
+          453,
+          498
+        ],
+        "ee": [
+          10,
+          11
+        ]
+      }
+    ],
+    "crs_points_first_language": {
+      "7": 4,
+      "8": 5,
+      "9plus": 6
+    },
+    "minimums": {
+      "fsw_all_four": 7,
+      "cec_teer01": 7,
+      "cec_teer23": 5,
+      "fst_speaking_listening": 5,
+      "fst_reading_writing": 4
+    }
+  };
+
+  // src/lib/exam.ts
+  var MAX = {
+    tef: { co: 360, ce: 300, eo: 450, ee: 450 },
+    tcf: { co: 699, ce: 699, eo: 20, ee: 20 }
+  };
+  var SKILL_AR = {
+    co: "\u0641\u0647\u0645 \u0627\u0644\u0645\u0633\u0645\u0648\u0639",
+    ce: "\u0641\u0647\u0645 \u0627\u0644\u0645\u0643\u062A\u0648\u0628",
+    eo: "\u0627\u0644\u062A\u0639\u0628\u064A\u0631 \u0627\u0644\u0634\u0641\u0647\u064A",
+    ee: "\u0627\u0644\u062A\u0639\u0628\u064A\u0631 \u0627\u0644\u0643\u062A\u0627\u0628\u064A"
+  };
+  function table(test) {
+    return test === "tef" ? BANDS.tef : BANDS.tcf;
+  }
+  function bandFor(test, skill, score) {
+    let best = null;
+    for (const row of table(test)) {
+      const [lo2, hi] = row[skill];
+      if (score >= lo2 && score <= hi) return row.nclc;
+      if (score >= lo2) best = best === null ? row.nclc : Math.min(best, row.nclc);
+    }
+    return best;
+  }
+  function rangeFor(test, skill, nclc) {
+    const row = table(test).find((r) => r.nclc === nclc);
+    if (!row) return null;
+    const [lo2, hi] = row[skill];
+    return [lo2, hi];
+  }
+  function pointsFor(nclc) {
+    if (nclc === null || nclc < 7) return 0;
+    if (nclc >= 9) return BANDS.crs_points_first_language["9plus"];
+    return BANDS.crs_points_first_language[String(nclc)] ?? 0;
+  }
+  function estimate(test, skill, right, total) {
+    const max = MAX[test][skill];
+    const score = total ? Math.round(right / total * max) : 0;
+    return { score, max, nclc: bandFor(test, skill, score) };
+  }
+
+  // src/screens/ExamMock.tsx
+  var import_jsx_runtime45 = __toESM(require_jsx_runtime());
+  function BandLine({ skill, score }) {
+    const got = estimate("tef", skill, score.right, score.total);
+    const seven = rangeFor("tef", skill, 7);
+    return /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("div", { className: "fz-band-row", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("p", { className: "fz-band-skill", children: SKILL_AR[skill] }),
+      /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("p", { className: "fz-band-score", children: [
+        ar2(got.score),
+        " \u0645\u0646 ",
+        ar2(got.max),
+        " \u062A\u0642\u062F\u064A\u0631\u064A"
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("p", { className: got.nclc && got.nclc >= 7 ? "fz-band-lvl is-ok" : "fz-band-lvl", children: [
+        got.nclc ? `\u0627\u0644\u0645\u0633\u062A\u0648\u0649 ${ar2(got.nclc)}` : "\u062A\u062D\u062A \u0627\u0644\u0645\u0633\u062A\u0648\u0649 \u0667",
+        " \xB7 ",
+        ar2(pointsFor(got.nclc)),
+        " \u0646\u0642\u0637\u0629 \u0644\u0644\u0645\u0647\u0627\u0631\u0629"
+      ] }),
+      seven && /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("p", { className: "fz-hint", children: [
+        "\u0627\u0644\u0645\u0633\u062A\u0648\u0649 \u0667 \u0641\u064A \u0627\u0644\u0645\u0647\u0627\u0631\u0629 \u062F\u064A \u0628\u064A\u0628\u062F\u0623 \u0645\u0646 ",
+        ar2(seven[0]),
+        " \u0641\u064A TEF."
+      ] })
+    ] });
+  }
+  function ExamMock({ exam, onExit }) {
+    const [stage, setStage] = import_react44.default.useState("intro");
+    const [co2, setCo] = import_react44.default.useState(null);
+    const [ce3, setCe] = import_react44.default.useState(null);
+    if (stage === "intro") {
+      return /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(import_jsx_runtime45.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("button", { type: "button", className: "fz-pill", onClick: onExit, children: "\u2192 \u0631\u062C\u0648\u0639" }),
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("div", { className: "fz-ex-card", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("h2", { className: "fz-h2", children: "\u0645\u062D\u0627\u0643\u0627\u0629 \u0643\u0627\u0645\u0644\u0629" }),
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("p", { className: "fz-body", children: [
+            "\u062C\u0648\u0644\u0629 \u0648\u0627\u062D\u062F\u0629 \u0628\u0645\u0624\u0642\u062A\u060C \u0632\u064A \u0642\u0627\u0639\u0629 \u0627\u0644\u0627\u0645\u062A\u062D\u0627\u0646: \u062A\u0633\u0645\u0639 \u0648\u062A\u062E\u062A\u0627\u0631 \u0645\u0646 \u063A\u064A\u0631 \u0645\u0627 \u062A\u0631\u062C\u0639\u060C \u0648\u0628\u0639\u062F\u064A\u0646 \u062A\u0642\u0631\u0627 \u0648\u062A\u062E\u062A\u0627\u0631. \u0645\u0624\u0642\u062A \u0627\u0644\u0645\u0633\u0645\u0648\u0639 ",
+            ar2(8),
+            " \u062F\u0642\u0627\u064A\u0642\u060C \u0648\u0627\u0644\u0645\u0643\u062A\u0648\u0628 ",
+            ar2(9),
+            " \u062F\u0642\u0627\u064A\u0642."
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("p", { className: "fz-hint", children: "\u062F\u0647 \u062A\u062F\u0631\u064A\u0628 \u0639\u0644\u0649 \u0634\u0643\u0644 \u0627\u0644\u0627\u0645\u062A\u062D\u0627\u0646\u060C \u0645\u0634 \u062F\u0631\u062C\u0629 \u0631\u0633\u0645\u064A\u0629. \u0627\u0644\u062F\u0631\u062C\u0629 \u0627\u0644\u0631\u0633\u0645\u064A\u0629 \u0628\u062A\u064A\u062C\u064A \u0645\u0646 \u0645\u0631\u0643\u0632 \u0645\u0639\u062A\u0645\u062F." }),
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("ul", { className: "fz-bullets", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("li", { children: [
+              "\u0645\u0633\u0645\u0648\u0639: ",
+              ar2(exam.listening.length),
+              " \u0633\u0624\u0627\u0644\u060C \u0627\u0644\u0645\u0642\u0637\u0639 \u0628\u064A\u062A\u0634\u063A\u0644 \u0645\u0631\u0629 \u0648\u0627\u062D\u062F\u0629"
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("li", { children: [
+              "\u0645\u0643\u062A\u0648\u0628: ",
+              ar2(exam.reading.reduce((n, t) => n + t.questions.length, 0)),
+              " \u0633\u0624\u0627\u0644 \u0639\u0644\u0649 ",
+              ar2(exam.reading.length),
+              " \u0646\u0635\u0648\u0635"
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("li", { children: "\u0628\u0639\u062F\u0647\u0645 \u0646\u062A\u064A\u062C\u062A\u0643 \u0648\u0645\u0633\u062A\u0648\u0627\u0643 \u0648\u0643\u0644 \u0645\u0647\u0627\u0631\u0629 \u0639\u0644\u0649 \u062D\u062F\u0629" }),
+            /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("li", { children: "\u0627\u0644\u0643\u062A\u0627\u0628\u0629 \u0648\u0627\u0644\u0643\u0644\u0627\u0645 \u0645\u0647\u0627\u0645 \u0645\u0646\u0641\u0635\u0644\u0629 \u0641\u064A \u0627\u0644\u062A\u0639\u0628\u064A\u0631 \u0627\u0644\u0643\u062A\u0627\u0628\u064A \u0648\u0627\u0644\u0634\u0641\u0647\u064A\u060C \u0628\u062A\u062A\u0635\u062D\u062D \u0628\u0627\u0644\u0646\u0645\u0648\u0630\u062C" })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("button", { type: "button", className: "fz-btn is-primary is-wide", onClick: () => setStage("listen"), children: "\u0627\u0628\u062F\u0623 \u0627\u0644\u0645\u0633\u0645\u0648\u0639" })
+        ] })
+      ] });
+    }
+    if (stage === "listen") {
+      return /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(import_jsx_runtime45.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("div", { className: "fz-ex-count", children: "\u0627\u0644\u0645\u0633\u0645\u0648\u0639" }),
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(ExamListen, { items: exam.listening, timed: 8 * 60, onDone: (right, total) => {
+          setCo({ right, total });
+          setStage("read");
+        } })
+      ] });
+    }
+    if (stage === "read") {
+      return /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(import_jsx_runtime45.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("div", { className: "fz-ex-count", children: "\u0627\u0644\u0645\u0643\u062A\u0648\u0628" }),
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(ExamRead, { texts: exam.reading, timed: 9 * 60, onDone: (right, total) => {
+          setCe({ right, total });
+          setStage("result");
+        } })
+      ] });
+    }
+    return /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(import_jsx_runtime45.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("div", { className: "fz-ex-card", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("h2", { className: "fz-h2", children: "\u0627\u0644\u0646\u062A\u064A\u062C\u0629" }),
+      /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("p", { className: "fz-lead", children: "\u0627\u0644\u062F\u0631\u062C\u0627\u062A \u062F\u064A \u062A\u0642\u062F\u064A\u0631 \u0645\u0646 \u0646\u0633\u0628\u0629 \u0625\u062C\u0627\u0628\u0627\u062A\u0643 \u0641\u064A \u0627\u0644\u0645\u062D\u0627\u0643\u0627\u0629\u060C \u0645\u062D\u0633\u0648\u0628\u0629 \u0639\u0644\u0649 \u0633\u0644\u0645 TEF Canada. \u0645\u0634 \u062F\u0631\u062C\u0629 \u0631\u0633\u0645\u064A\u0629." }),
+      co2 && /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(BandLine, { skill: "co", score: co2 }),
+      ce3 && /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(BandLine, { skill: "ce", score: ce3 }),
+      /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("div", { className: "fz-note-line", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("p", { className: "fz-body", children: "\u0625\u064A\u0647 \u0627\u0644\u0644\u064A \u0628\u064A\u0648\u0642\u0641 \u0639\u0646\u062F\u0643 \u0627\u0644\u0646\u0642\u0637\u061F" }),
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("p", { className: "fz-hint", children: "\u0627\u0644\u0647\u062C\u0631\u0629 \u0627\u0644\u0643\u0646\u062F\u064A\u0629 \u0628\u062A\u062D\u0633\u0628 \u0627\u0644\u0646\u0642\u0637 \u0644\u0643\u0644 \u0645\u0647\u0627\u0631\u0629 \u0644\u0648\u062D\u062F\u0647\u0627. \u0627\u0644\u0645\u0633\u062A\u0648\u0649 \u0667 \u0641\u064A \u0627\u0644\u0645\u0647\u0627\u0631\u0629 = \u0664 \u0646\u0642\u0637\u060C \u0668 = \u0665 \u0646\u0642\u0637\u060C \u0669 \u0648\u0623\u0639\u0644\u0649 = \u0666 \u0646\u0642\u0637. \u0644\u0648 \u0645\u0647\u0627\u0631\u0629 \u0648\u0627\u062D\u062F\u0629 \u062A\u062D\u062A \u0667\u060C \u0627\u0644\u0646\u0642\u0637 \u0628\u062A\u0627\u0639\u062A\u0647\u0627 \u0628\u062A\u0636\u064A\u0639 \u0643\u0644\u0647\u0627\u060C \u0641\u0627\u0644\u0645\u0647\u0627\u0631\u0629 \u0627\u0644\u0623\u0636\u0639\u0641 \u0647\u064A \u0627\u0644\u0644\u064A \u0628\u062A\u0648\u0642\u0641 \u0627\u0644\u0645\u0644\u0641." })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("p", { className: "fz-hint", children: mix("\u0643\u0645\u0644 \u0628\u0627\u0644\u0645\u0647\u0627\u0631\u062A\u064A\u0646 \u0627\u0644\u062A\u0627\u0646\u064A\u064A\u0646: \u0627\u0644\u062A\u0639\u0628\u064A\u0631 \u0627\u0644\u0643\u062A\u0627\u0628\u064A \u0648\u0627\u0644\u062A\u0639\u0628\u064A\u0631 \u0627\u0644\u0634\u0641\u0647\u064A\u060C \u0648\u0628\u0639\u062F\u0647\u0627 \u0627\u0639\u0645\u0644 \u0627\u0644\u0645\u062D\u0627\u0643\u0627\u0629 \u062A\u0627\u0646\u064A \u0648\u0634\u0648\u0641 \u0627\u0644\u0645\u0633\u062A\u0648\u0649 \u0627\u062A\u062D\u0631\u0643.") }),
+      /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("div", { className: "fz-row-btns", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("button", { type: "button", className: "fz-btn is-primary", onClick: () => {
+          setCo(null);
+          setCe(null);
+          setStage("listen");
+        }, children: "\u0645\u062D\u0627\u0643\u0627\u0629 \u062A\u0627\u0646\u064A\u0629" }),
+        /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("button", { type: "button", className: "fz-btn is-ghost", onClick: onExit, children: "\u0631\u062C\u0648\u0639 \u0644\u0644\u062A\u062F\u0631\u064A\u0628" })
+      ] })
+    ] }) });
+  }
+
+  // src/App.tsx
+  var import_jsx_runtime46 = __toESM(require_jsx_runtime());
   function App() {
     const { units } = COURSE;
     const { isDone, markDone, reset, saved } = useProgress();
-    const [view, setView] = import_react42.default.useState({ kind: "home" });
-    const top = import_react42.default.useRef(null);
-    import_react42.default.useEffect(() => {
+    const [view, setView] = import_react45.default.useState({ kind: "home" });
+    const top = import_react45.default.useRef(null);
+    import_react45.default.useEffect(() => {
       top.current?.scrollIntoView({ block: "start" });
     }, [view]);
     const unit = view.kind === "unit" || view.kind === "step" ? units.find((u) => u.n === view.n) || units[0] : null;
@@ -17832,32 +19220,45 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       if (unit) setView({ kind: "step", n: unit.n, i });
     };
     const goTab = (tab) => {
-      setView(tab === "units" ? { kind: "home" } : { kind: tab });
+      if (tab === "units") setView({ kind: "home" });
+      else if (tab === "exam") setView({ kind: "exam" });
+      else setView({ kind: tab });
     };
-    return /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)(cu, { lang: "ar", dir: "rtl", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("div", { ref: top }),
-      view.kind === "home" && /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(Home, { units, isDone, onOpen: openUnit, onTab: goTab }),
-      view.kind === "progress" && /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(
-        ProgressScreen,
-        {
-          units,
-          isDone,
-          onOpen: openUnit,
-          onReset: reset,
-          onTab: goTab
-        }
-      ),
-      view.kind === "settings" && /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(SettingsScreen, { onTab: goTab, onReset: reset }),
-      view.kind === "unit" && unit && /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(
-        UnitScreen,
-        {
-          unit,
-          isDone,
-          onBack: () => setView({ kind: "home" }),
-          onOpenStep: openStep
-        }
-      ),
-      view.kind === "step" && unit && step && /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)(
+    const openExam = (where) => {
+      setView({ kind: `exam-${where}` });
+    };
+    const backToExam = () => setView({ kind: "exam" });
+    return /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)(cu, { lang: "ar", dir: "rtl", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("div", { ref: top }),
+      view.kind === "home" && /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(Home, { units, isDone, onOpen: openUnit, onTab: goTab, onExam: () => setView({ kind: "exam" }) }),
+      view.kind === "progress" && /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(ProgressScreen, { units, isDone, onOpen: openUnit, onReset: reset, onTab: goTab }),
+      view.kind === "settings" && /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(SettingsScreen, { onTab: goTab, onReset: reset }),
+      view.kind === "exam" && /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)(import_jsx_runtime46.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(Tabs, { active: "exam", onGo: goTab }),
+        /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(ExamHome, { exam: EXAM, onOpen: openExam })
+      ] }),
+      view.kind === "exam-listen" && /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)(import_jsx_runtime46.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("div", { className: "fz-topbar", children: /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("button", { type: "button", className: "fz-pill", onClick: backToExam, children: "\u2192 \u062A\u062F\u0631\u064A\u0628 \u0627\u0644\u0627\u0645\u062A\u062D\u0627\u0646" }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(ExamListen, { items: EXAM.listening })
+      ] }),
+      view.kind === "exam-read" && /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)(import_jsx_runtime46.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("div", { className: "fz-topbar", children: /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("button", { type: "button", className: "fz-pill", onClick: backToExam, children: "\u2192 \u062A\u062F\u0631\u064A\u0628 \u0627\u0644\u0627\u0645\u062A\u062D\u0627\u0646" }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(ExamRead, { texts: EXAM.reading })
+      ] }),
+      view.kind === "exam-write" && /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)(import_jsx_runtime46.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("div", { className: "fz-topbar", children: /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("button", { type: "button", className: "fz-pill", onClick: backToExam, children: "\u2192 \u062A\u062F\u0631\u064A\u0628 \u0627\u0644\u0627\u0645\u062A\u062D\u0627\u0646" }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(ExamWrite, { tasks: EXAM.writing })
+      ] }),
+      view.kind === "exam-speak" && /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)(import_jsx_runtime46.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("div", { className: "fz-topbar", children: /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("button", { type: "button", className: "fz-pill", onClick: backToExam, children: "\u2192 \u062A\u062F\u0631\u064A\u0628 \u0627\u0644\u0627\u0645\u062A\u062D\u0627\u0646" }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(ExamSpeak, { tasks: EXAM.speaking })
+      ] }),
+      view.kind === "exam-mock" && /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)(import_jsx_runtime46.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("div", { className: "fz-topbar", children: /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("button", { type: "button", className: "fz-pill", onClick: backToExam, children: "\u2192 \u062A\u062F\u0631\u064A\u0628 \u0627\u0644\u0627\u0645\u062A\u062D\u0627\u0646" }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(ExamMock, { exam: EXAM, onExit: backToExam })
+      ] }),
+      view.kind === "unit" && unit && /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(UnitScreen, { unit, isDone, onBack: () => setView({ kind: "home" }), onOpenStep: openStep }),
+      view.kind === "step" && unit && step && /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)(
         StepShell,
         {
           unit,
@@ -17866,16 +19267,16 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           onNext: step.type === "recap" ? void 0 : () => openStep(view.i + 1),
           nextLabel: view.i + 1 < unit.steps.length ? `\u0627\u0644\u0635\u0641\u062D\u0629 \u0627\u0644\u0644\u064A \u0628\u0639\u062F\u0647\u0627: ${unit.steps[view.i + 1].label}` : void 0,
           children: [
-            step.type === "scene" && /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(StepScene, { step }),
-            step.type === "ear" && /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(StepEar, { step }),
-            step.type === "phrases" && /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(StepPhrases, { step }),
-            step.type === "mission" && /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(StepMission, { step }),
-            step.type === "writing" && /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(StepWriting, { step }),
-            step.type === "recap" && /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(StepRecap, { step, onFinish: () => {
+            step.type === "scene" && /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(StepScene, { step }),
+            step.type === "ear" && /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(StepEar, { step }),
+            step.type === "phrases" && /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(StepPhrases, { step }),
+            step.type === "mission" && /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(StepMission, { step }),
+            step.type === "writing" && /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(StepWriting, { step }),
+            step.type === "recap" && /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(StepRecap, { step, onFinish: () => {
               markDone(unit.n);
               setView({ kind: "progress" });
             } }),
-            !saved.ready && /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("p", { className: "fz-hint", children: saved.message })
+            !saved.ready && /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("p", { className: "fz-hint", children: saved.message })
           ]
         }
       )
@@ -17883,8 +19284,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   }
 
   // src/main.tsx
-  var import_jsx_runtime44 = __toESM(require_jsx_runtime());
-  (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime44.jsx)(FileRouter, { children: /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(App, {}) }));
+  var import_jsx_runtime47 = __toESM(require_jsx_runtime());
+  (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime47.jsx)(FileRouter, { children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(App, {}) }));
 })();
 /*! Bundled license information:
 
