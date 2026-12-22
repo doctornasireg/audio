@@ -804,7 +804,7 @@ body {
 }
 @font-face {
   font-family: KMR Melange Grotesk;
-  src: url("./assets/WM77GZQE.ttf") format("truetype");
+  src: url("./assets/3UATDOAT.woff2") format("woff2");
   font-weight: 350;
   font-style: normal;
   font-display: swap;
@@ -828,7 +828,7 @@ body {
 }
 @font-face {
   font-family: KMR Melange Grotesk;
-  src: url("./assets/PQNVRRKH.otf") format("opentype");
+  src: url("./assets/5FBZIF6O.woff2") format("woff2");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
