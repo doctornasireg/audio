@@ -12439,7 +12439,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   }
 
   // src/App.tsx
-  var import_react40 = __toESM(require_react());
+  var import_react42 = __toESM(require_react());
 
   // src/data/course.ts
   var COURSE = {
@@ -12886,6 +12886,45 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
                   "ar": "\u0634\u0643\u0631\u0627\u064B \u062C\u0632\u064A\u0644\u0627\u064B. \u0645\u0639 \u0627\u0644\u0633\u0644\u0627\u0645\u0629!",
                   "clip": "u1-s5"
                 }
+              }
+            ]
+          },
+          {
+            "type": "writing",
+            "key": "writing",
+            "label": "\u0627\u0643\u062A\u0628\u0647\u0627",
+            "sub": "\u062A\u0643\u062A\u0628 \u0625\u0646\u062A\u060C \u0648\u062A\u0627\u062E\u062F \u062A\u0635\u062D\u064A\u062D",
+            "title": "\u0627\u0643\u062A\u0628 \u0627\u0644\u0644\u064A \u0627\u062A\u0639\u0644\u0645\u062A\u0647",
+            "body": "\u0647\u0646\u0627 \u0645\u0634 \u0627\u062E\u062A\u064A\u0627\u0631 \u0645\u0646 \u0645\u062A\u0639\u062F\u062F. \u0647\u062A\u0644\u0627\u0642\u064A \u0627\u0644\u0645\u0648\u0642\u0641 \u0628\u0627\u0644\u0639\u0631\u0628\u064A\u060C \u0648\u0627\u0646\u062A \u062A\u0643\u062A\u0628 \u0627\u0644\u062C\u0645\u0644\u0629 \u0628\u0627\u0644\u0641\u0631\u0646\u0633\u0627\u0648\u064A. \u0627\u0644\u062A\u0635\u062D\u064A\u062D \u0628\u064A\u062A\u062C\u0627\u0647\u0644 \u0627\u0644\u0623\u0643\u0633\u0646\u062A \u0648\u0627\u0644\u0641\u0648\u0627\u0635\u0644\u060C \u0628\u0633 \u0644\u0627\u0632\u0645 \u0627\u0644\u0643\u0644\u0645\u0627\u062A \u062A\u0643\u0648\u0646 \u0645\u0648\u062C\u0648\u062F\u0629.",
+            "items": [
+              {
+                "task": "\u0633\u0644\u0651\u0645 \u0639\u0644\u0649 \u0645\u0648\u0638\u0641\u0629 \u0627\u0644\u062C\u0648\u0627\u0632\u0627\u062A \u0628\u0623\u062F\u0628\u060C \u0643\u0644\u0645\u0629 \u0648\u0627\u062D\u062F\u0629.",
+                "answer": "Bonjour.",
+                "accept": [],
+                "why": "\u0623\u0648\u0644 \u0643\u0644\u0645\u0629 \u0641\u064A \u0623\u064A \u062A\u0639\u0627\u0645\u0644 \u0631\u0633\u0645\u064A."
+              },
+              {
+                "task": "\u0642\u0648\u0644 \xAB\u0644\u0648 \u0633\u0645\u062D\u062A\xBB \u0628\u0639\u062F \u0645\u0627 \u062A\u0637\u0644\u0628 \u062D\u0627\u062C\u0629.",
+                "answer": "S'il vous pla\xEEt.",
+                "accept": [
+                  "sil vous plait",
+                  "s il vous plait"
+                ],
+                "why": "\u0628\u062A\u062A\u062D\u0637 \u0641\u064A \u0622\u062E\u0631 \u0627\u0644\u0637\u0644\u0628."
+              },
+              {
+                "task": "\u0642\u0648\u0644 \u0625\u0646\u0643 \u0645\u0634 \u0641\u0627\u0647\u0645.",
+                "answer": "Je ne comprends pas.",
+                "accept": [
+                  "je comprends pas"
+                ],
+                "why": "\u0641\u064A \u0627\u0644\u0643\u0644\u0627\u0645 \u0627\u0644\u0633\u0631\u064A\u0639 \u0627\u0644\u0640 ne \u0628\u062A\u062A\u0634\u0627\u0644."
+              },
+              {
+                "task": "\u0627\u0633\u0623\u0644 \u062D\u062F \u0625\u0630\u0627 \u0643\u0627\u0646 \u0628\u064A\u062A\u0643\u0644\u0645 \u0625\u0646\u062C\u0644\u064A\u0632\u064A.",
+                "answer": "Vous parlez anglais ?",
+                "accept": [],
+                "why": "vous \u0645\u0639 \u0627\u0644\u063A\u0631\u064A\u0628\u060C \u0645\u0634 tu."
               }
             ]
           },
@@ -13370,6 +13409,45 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             ]
           },
           {
+            "type": "writing",
+            "key": "writing",
+            "label": "\u0627\u0643\u062A\u0628\u0647\u0627",
+            "sub": "\u062A\u0643\u062A\u0628 \u0625\u0646\u062A\u060C \u0648\u062A\u0627\u062E\u062F \u062A\u0635\u062D\u064A\u062D",
+            "title": "\u0627\u0643\u062A\u0628 \u0627\u0644\u0644\u064A \u0627\u062A\u0639\u0644\u0645\u062A\u0647",
+            "body": "\u0647\u0646\u0627 \u0645\u0634 \u0627\u062E\u062A\u064A\u0627\u0631 \u0645\u0646 \u0645\u062A\u0639\u062F\u062F. \u0647\u062A\u0644\u0627\u0642\u064A \u0627\u0644\u0645\u0648\u0642\u0641 \u0628\u0627\u0644\u0639\u0631\u0628\u064A\u060C \u0648\u0627\u0646\u062A \u062A\u0643\u062A\u0628 \u0627\u0644\u062C\u0645\u0644\u0629 \u0628\u0627\u0644\u0641\u0631\u0646\u0633\u0627\u0648\u064A. \u0627\u0644\u062A\u0635\u062D\u064A\u062D \u0628\u064A\u062A\u062C\u0627\u0647\u0644 \u0627\u0644\u0623\u0643\u0633\u0646\u062A \u0648\u0627\u0644\u0641\u0648\u0627\u0635\u0644\u060C \u0628\u0633 \u0644\u0627\u0632\u0645 \u0627\u0644\u0643\u0644\u0645\u0627\u062A \u062A\u0643\u0648\u0646 \u0645\u0648\u062C\u0648\u062F\u0629.",
+            "items": [
+              {
+                "task": "\u0627\u0633\u0623\u0644 \u0627\u0644\u0633\u0648\u0627\u0642 \u0627\u0644\u062D\u0633\u0627\u0628 \u0643\u0627\u0645.",
+                "answer": "Combien \xE7a co\xFBte ?",
+                "accept": [
+                  "c'est combien",
+                  "c est combien"
+                ],
+                "why": "\u0623\u0648 c'est combien\u060C \u0648\u0647\u064A \u0627\u0644\u0623\u0633\u0631\u0639."
+              },
+              {
+                "task": "\u0642\u0648\u0644 \u0644\u0644\u0633\u0648\u0627\u0642 \u064A\u0642\u0641 \u0647\u0646\u0627.",
+                "answer": "Arr\xEAtez-vous ici, s'il vous pla\xEEt.",
+                "accept": [
+                  "arretez vous ici s il vous plait"
+                ],
+                "why": "arr\xEAtez-vous \u0641\u0639\u0644 \u0623\u0645\u0631 \u0645\u062D\u062A\u0631\u0645."
+              },
+              {
+                "task": "\u0642\u0648\u0644 \u0644\u0647 \u062E\u0644\u0651\u064A \u0627\u0644\u0628\u0627\u0642\u064A.",
+                "answer": "Gardez la monnaie.",
+                "accept": [],
+                "why": "\u0628\u062A\u062A\u0642\u0627\u0644 \u0648\u0642\u062A \u0627\u0644\u062F\u0641\u0639."
+              },
+              {
+                "task": "\u0642\u0648\u0644 \u0625\u0646 \u062F\u0647 \u063A\u0627\u0644\u064A \u0623\u0648\u064A.",
+                "answer": "C'est trop cher.",
+                "accept": [],
+                "why": "\u0645\u0646 \u063A\u064A\u0631 \u0645\u0634\u0627\u062F\u0629."
+              }
+            ]
+          },
+          {
             "type": "recap",
             "key": "recap",
             "label": "\u0627\u0644\u0645\u0631\u0627\u062C\u0639\u0629",
@@ -13704,6 +13782,46 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
                   "ar": "\u062A\u0645\u0627\u0645. \u0634\u0643\u0631\u0627\u064B \u062C\u0632\u064A\u0644\u0627\u064B!",
                   "clip": "u3-s5"
                 }
+              }
+            ]
+          },
+          {
+            "type": "writing",
+            "key": "writing",
+            "label": "\u0627\u0643\u062A\u0628\u0647\u0627",
+            "sub": "\u062A\u0643\u062A\u0628 \u0625\u0646\u062A\u060C \u0648\u062A\u0627\u062E\u062F \u062A\u0635\u062D\u064A\u062D",
+            "title": "\u0627\u0643\u062A\u0628 \u0627\u0644\u0644\u064A \u0627\u062A\u0639\u0644\u0645\u062A\u0647",
+            "body": "\u0647\u0646\u0627 \u0645\u0634 \u0627\u062E\u062A\u064A\u0627\u0631 \u0645\u0646 \u0645\u062A\u0639\u062F\u062F. \u0647\u062A\u0644\u0627\u0642\u064A \u0627\u0644\u0645\u0648\u0642\u0641 \u0628\u0627\u0644\u0639\u0631\u0628\u064A\u060C \u0648\u0627\u0646\u062A \u062A\u0643\u062A\u0628 \u0627\u0644\u062C\u0645\u0644\u0629 \u0628\u0627\u0644\u0641\u0631\u0646\u0633\u0627\u0648\u064A. \u0627\u0644\u062A\u0635\u062D\u064A\u062D \u0628\u064A\u062A\u062C\u0627\u0647\u0644 \u0627\u0644\u0623\u0643\u0633\u0646\u062A \u0648\u0627\u0644\u0641\u0648\u0627\u0635\u0644\u060C \u0628\u0633 \u0644\u0627\u0632\u0645 \u0627\u0644\u0643\u0644\u0645\u0627\u062A \u062A\u0643\u0648\u0646 \u0645\u0648\u062C\u0648\u062F\u0629.",
+            "items": [
+              {
+                "task": "\u0642\u0648\u0644 \u0625\u0646 \u0639\u0646\u062F\u0643 \u062D\u062C\u0632.",
+                "answer": "J'ai une r\xE9servation.",
+                "accept": [],
+                "why": "\u0623\u0648\u0644 \u062C\u0645\u0644\u0629 \u0639\u0644\u0649 \u0627\u0644\u0631\u064A\u0633\u0628\u0634\u0646."
+              },
+              {
+                "task": "\u0627\u0637\u0644\u0628 \u0623\u0648\u0636\u0629 \u0644\u0645\u062A\u064A\u0646\u060C \u0628\u0623\u062F\u0628.",
+                "answer": "Une chambre pour deux nuits, s'il vous pla\xEEt.",
+                "accept": [
+                  "une chambre pour deux nuits"
+                ],
+                "why": "\u0627\u0644\u0639\u062F\u062F \u0628\u0639\u062F pour."
+              },
+              {
+                "task": "\u0627\u0633\u0623\u0644 \u0627\u0644\u0641\u0637\u0627\u0631 \u0627\u0644\u0633\u0627\u0639\u0629 \u0643\u0627\u0645.",
+                "answer": "Le petit-d\xE9jeuner, c'est \xE0 quelle heure ?",
+                "accept": [
+                  "a quelle heure est le petit dejeuner"
+                ],
+                "why": "\xE0 quelle heure \u0641\u064A \u0622\u062E\u0631 \u0627\u0644\u0633\u0624\u0627\u0644."
+              },
+              {
+                "task": "\u0627\u0637\u0644\u0628 \u0645\u0646 \u0627\u0644\u0645\u0648\u0638\u0641\u0629 \u062A\u0639\u064A\u062F \u0628\u0627\u0644\u0631\u0627\u062D\u0629.",
+                "answer": "Vous pouvez r\xE9p\xE9ter, s'il vous pla\xEEt ?",
+                "accept": [
+                  "vous pouvez repeter"
+                ],
+                "why": "\u0623\u062F\u0628 \u0623\u0643\u062A\u0631 \u0645\u0646 \xAB\u0645\u0634 \u0641\u0627\u0647\u0645\xBB."
               }
             ]
           },
@@ -14056,6 +14174,44 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
                   "ar": "\u0627\u062A\u0641\u0636\u0644. \u0634\u0643\u0631\u0627\u064B \u062C\u0632\u064A\u0644\u0627\u064B!",
                   "clip": "u4-s7"
                 }
+              }
+            ]
+          },
+          {
+            "type": "writing",
+            "key": "writing",
+            "label": "\u0627\u0643\u062A\u0628\u0647\u0627",
+            "sub": "\u062A\u0643\u062A\u0628 \u0625\u0646\u062A\u060C \u0648\u062A\u0627\u062E\u062F \u062A\u0635\u062D\u064A\u062D",
+            "title": "\u0627\u0643\u062A\u0628 \u0627\u0644\u0644\u064A \u0627\u062A\u0639\u0644\u0645\u062A\u0647",
+            "body": "\u0647\u0646\u0627 \u0645\u0634 \u0627\u062E\u062A\u064A\u0627\u0631 \u0645\u0646 \u0645\u062A\u0639\u062F\u062F. \u0647\u062A\u0644\u0627\u0642\u064A \u0627\u0644\u0645\u0648\u0642\u0641 \u0628\u0627\u0644\u0639\u0631\u0628\u064A\u060C \u0648\u0627\u0646\u062A \u062A\u0643\u062A\u0628 \u0627\u0644\u062C\u0645\u0644\u0629 \u0628\u0627\u0644\u0641\u0631\u0646\u0633\u0627\u0648\u064A. \u0627\u0644\u062A\u0635\u062D\u064A\u062D \u0628\u064A\u062A\u062C\u0627\u0647\u0644 \u0627\u0644\u0623\u0643\u0633\u0646\u062A \u0648\u0627\u0644\u0641\u0648\u0627\u0635\u0644\u060C \u0628\u0633 \u0644\u0627\u0632\u0645 \u0627\u0644\u0643\u0644\u0645\u0627\u062A \u062A\u0643\u0648\u0646 \u0645\u0648\u062C\u0648\u062F\u0629.",
+            "items": [
+              {
+                "task": "\u0627\u0637\u0644\u0628 \u0642\u0647\u0648\u0629 \u0628\u0623\u062F\u0628.",
+                "answer": "Je voudrais un caf\xE9.",
+                "accept": [
+                  "je voudrais un cafe"
+                ],
+                "why": "je voudrais \u0623\u0647\u0630\u0628 \u0645\u0646 je veux."
+              },
+              {
+                "task": "\u0627\u0633\u0623\u0644 \u0625\u0630\u0627 \u0643\u0627\u0646 \u0639\u0646\u062F\u0647\u0645 \u0643\u0631\u0648\u0627\u0633\u0648\u0646.",
+                "answer": "Vous avez des croissants ?",
+                "accept": [],
+                "why": "vous avez = \u0639\u0646\u062F\u0643\u0645."
+              },
+              {
+                "task": "\u0627\u0637\u0644\u0628 \u0627\u0644\u062D\u0633\u0627\u0628.",
+                "answer": "L'addition, s'il vous pla\xEEt.",
+                "accept": [
+                  "l addition s il vous plait"
+                ],
+                "why": "\u0641\u064A \u0627\u0644\u0645\u0637\u0639\u0645 \u0648\u0627\u0644\u0643\u0627\u0641\u064A\u0647."
+              },
+              {
+                "task": "\u0642\u0648\u0644 \u0643\u062F\u0647 \u0643\u0641\u0627\u064A\u0629\u060C \u0634\u0643\u0631\u0627\u064B.",
+                "answer": "C'est tout, merci.",
+                "accept": [],
+                "why": "\u0628\u062A\u0642\u0641\u0644 \u0627\u0644\u0637\u0644\u0628."
               }
             ]
           },
@@ -14439,6 +14595,44 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             ]
           },
           {
+            "type": "writing",
+            "key": "writing",
+            "label": "\u0627\u0643\u062A\u0628\u0647\u0627",
+            "sub": "\u062A\u0643\u062A\u0628 \u0625\u0646\u062A\u060C \u0648\u062A\u0627\u062E\u062F \u062A\u0635\u062D\u064A\u062D",
+            "title": "\u0627\u0643\u062A\u0628 \u0627\u0644\u0644\u064A \u0627\u062A\u0639\u0644\u0645\u062A\u0647",
+            "body": "\u0647\u0646\u0627 \u0645\u0634 \u0627\u062E\u062A\u064A\u0627\u0631 \u0645\u0646 \u0645\u062A\u0639\u062F\u062F. \u0647\u062A\u0644\u0627\u0642\u064A \u0627\u0644\u0645\u0648\u0642\u0641 \u0628\u0627\u0644\u0639\u0631\u0628\u064A\u060C \u0648\u0627\u0646\u062A \u062A\u0643\u062A\u0628 \u0627\u0644\u062C\u0645\u0644\u0629 \u0628\u0627\u0644\u0641\u0631\u0646\u0633\u0627\u0648\u064A. \u0627\u0644\u062A\u0635\u062D\u064A\u062D \u0628\u064A\u062A\u062C\u0627\u0647\u0644 \u0627\u0644\u0623\u0643\u0633\u0646\u062A \u0648\u0627\u0644\u0641\u0648\u0627\u0635\u0644\u060C \u0628\u0633 \u0644\u0627\u0632\u0645 \u0627\u0644\u0643\u0644\u0645\u0627\u062A \u062A\u0643\u0648\u0646 \u0645\u0648\u062C\u0648\u062F\u0629.",
+            "items": [
+              {
+                "task": "\u0627\u0633\u0623\u0644 \u0639\u0646 \u0645\u062D\u0637\u0629 \u0627\u0644\u0645\u062A\u0631\u0648.",
+                "answer": "O\xF9 est la station de m\xE9tro ?",
+                "accept": [
+                  "ou est la station de metro"
+                ],
+                "why": "o\xF9 est + \u0627\u0644\u0645\u0643\u0627\u0646."
+              },
+              {
+                "task": "\u0642\u0648\u0644 \u0625\u0646\u0643 \u062A\u0627\u064A\u0647.",
+                "answer": "Je suis perdu.",
+                "accept": [],
+                "why": "\u062C\u0645\u0644\u0629 \u0635\u063A\u064A\u0631\u0629 \u0628\u062A\u062E\u0644\u064A \u0627\u0644\u0646\u0627\u0633 \u062A\u0633\u0627\u0639\u062F\u0643."
+              },
+              {
+                "task": "\u0627\u0633\u0623\u0644 \u0625\u0630\u0627 \u0643\u0627\u0646\u062A \u0628\u0639\u064A\u062F\u0629.",
+                "answer": "C'est loin ?",
+                "accept": [],
+                "why": "\u0642\u0628\u0644 \u0645\u0627 \u062A\u0645\u0634\u064A."
+              },
+              {
+                "task": "\u0627\u0637\u0644\u0628 \u062A\u0630\u0643\u0631\u0629 \u0648\u0627\u062D\u062F\u0629.",
+                "answer": "Un ticket, s'il vous pla\xEEt.",
+                "accept": [
+                  "un ticket s il vous plait"
+                ],
+                "why": "\u0641\u064A \u0628\u0627\u0631\u064A\u0633 \u0627\u0644\u062A\u0630\u0643\u0631\u0629 \u0627\u0633\u0645\u0647\u0627 ticket."
+              }
+            ]
+          },
+          {
             "type": "recap",
             "key": "recap",
             "label": "\u0627\u0644\u0645\u0631\u0627\u062C\u0639\u0629",
@@ -14713,6 +14907,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     numbers: "\u{1F522}",
     phrases: "\u{1F5E3}",
     mission: "\u{1F3AC}",
+    writing: "\u270D\uFE0F",
     recap: "\u2705"
   };
   function UnitScreen({ unit, isDone, onOpenStep, onBack }) {
@@ -15962,22 +16157,154 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   }
 
   // src/components/SayIt.tsx
+  var import_react39 = __toESM(require_react());
+
+  // src/components/Pronounce.tsx
   var import_react38 = __toESM(require_react());
+
+  // src/lib/score.ts
+  function plain(text) {
+    return text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’‘`]/g, "'").replace(/[^a-z' ]/g, " ").replace(/\s+/g, " ").trim();
+  }
+  function words(text) {
+    const clean = plain(text);
+    return clean ? clean.split(" ") : [];
+  }
+  function compare(said, target) {
+    const a = words(said);
+    const b = words(target);
+    const pool = [...a];
+    const hit = [];
+    const missing = [];
+    for (const word of b) {
+      const index = pool.indexOf(word);
+      if (index >= 0) {
+        hit.push(word);
+        pool.splice(index, 1);
+      } else {
+        missing.push(word);
+      }
+    }
+    const score = b.length ? Math.round(hit.length / b.length * 100) : 0;
+    return { score, said: a, target: b, hit, missing };
+  }
+  function checkTyped(input, answer, accept) {
+    const options = [answer, ...accept || []];
+    let best = compare(input, answer);
+    for (const option of options.slice(1)) {
+      const candidate = compare(input, option);
+      if (candidate.score > best.score) best = candidate;
+    }
+    return { ok: best.score >= 100, diff: best };
+  }
+
+  // src/components/Pronounce.tsx
   var import_jsx_runtime37 = __toESM(require_jsx_runtime());
+  function engine() {
+    const w2 = window;
+    return w2.SpeechRecognition || w2.webkitSpeechRecognition || null;
+  }
+  var ERRORS = {
+    "not-allowed": "\u0627\u0644\u0645\u064A\u0643\u0631\u0648\u0641\u0648\u0646 \u0645\u0642\u0641\u0648\u0644. \u0627\u0641\u062A\u062D \u0625\u0630\u0646 \u0627\u0644\u0645\u064A\u0643\u0631\u0648\u0641\u0648\u0646 \u0644\u0644\u0628\u0631\u0646\u0627\u0645\u062C \u0645\u0646 \u0625\u0639\u062F\u0627\u062F\u0627\u062A \u0643\u0631\u0648\u0645\u060C \u0648\u0628\u0639\u062F\u064A\u0646 \u062C\u0631\u0651\u0628 \u062A\u0627\u0646\u064A.",
+    "service-not-allowed": "\u0643\u0631\u0648\u0645 \u0645\u0634 \u0633\u0627\u0645\u062D \u0628\u0627\u0644\u0627\u0633\u062A\u0645\u0627\u0639 \u0641\u064A \u0627\u0644\u0635\u0641\u062D\u0629 \u062F\u064A. \u0627\u0641\u062A\u062D \u0627\u0644\u0628\u0631\u0646\u0627\u0645\u062C \u0645\u0646 \u0627\u0644\u0634\u0627\u0634\u0629 \u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629 \u0648\u062C\u0631\u0651\u0628 \u062A\u0627\u0646\u064A.",
+    "audio-capture": "\u0645\u0641\u064A\u0634 \u0645\u064A\u0643\u0631\u0648\u0641\u0648\u0646 \u0638\u0627\u0647\u0631. \u0627\u062A\u0623\u0643\u062F \u0625\u0646 \u0645\u0641\u064A\u0634 \u0628\u0631\u0646\u0627\u0645\u062C \u062A\u0627\u0646\u064A \u0634\u063A\u0627\u0644 \u0628\u0627\u0644\u0645\u064A\u0643.",
+    network: "\u0627\u0644\u0642\u064A\u0627\u0633 \u0645\u062D\u062A\u0627\u062C \u0625\u0646\u062A\u0631\u0646\u062A: \u0643\u0631\u0648\u0645 \u0628\u064A\u0628\u0639\u062A\u0647 \u0644\u0644\u0633\u064A\u0631\u0641\u0631 \u0639\u0634\u0627\u0646 \u064A\u0641\u0647\u0645 \u0627\u0644\u0643\u0644\u0627\u0645. \u0645\u0646 \u063A\u064A\u0631 \u0646\u062A\u060C \u0627\u0633\u0645\u0639 \u0627\u0644\u0645\u0648\u062F\u064A\u0644 \u0648\u0642\u0627\u0631\u0646 \u0628\u0646\u0641\u0633\u0643.",
+    "no-speech": "\u0645\u0633\u0650\u0639\u062A\u0634 \u062D\u0627\u062C\u0629. \u0642\u0631\u0651\u0628 \u0627\u0644\u0645\u0648\u0628\u0627\u064A\u0644 \u0648\u0642\u0648\u0644\u0647\u0627 \u062A\u0627\u0646\u064A\u060C \u0648\u0628\u0635\u0648\u062A \u0639\u0627\u0644\u064A \u0634\u0648\u064A\u0629.",
+    "language-not-supported": "\u0627\u0644\u0641\u0631\u0646\u0633\u0627\u0648\u064A \u0645\u0634 \u0645\u062A\u0627\u062D \u0641\u064A \u0627\u0644\u0642\u064A\u0627\u0633 \u0639\u0644\u0649 \u0627\u0644\u062C\u0647\u0627\u0632 \u062F\u0647. \u0627\u0633\u0645\u0639 \u0627\u0644\u0645\u0648\u062F\u064A\u0644 \u0648\u0642\u0627\u0631\u0646 \u0628\u0646\u0641\u0633\u0643."
+  };
+  function Pronounce2({ fr: fr2 }) {
+    const [status, setStatus] = import_react38.default.useState("idle");
+    const [said, setSaid] = import_react38.default.useState("");
+    const [message, setMessage] = import_react38.default.useState("");
+    const rec = import_react38.default.useRef(null);
+    const supported = typeof window !== "undefined" && Boolean(engine());
+    import_react38.default.useEffect(() => () => {
+      rec.current?.abort();
+    }, []);
+    const start = () => {
+      const Engine = engine();
+      if (!Engine) {
+        setStatus("error");
+        setMessage("\u0627\u0644\u0642\u064A\u0627\u0633 \u0645\u062D\u062A\u0627\u062C \u0643\u0631\u0648\u0645 \u0639\u0644\u0649 \u0623\u0646\u062F\u0631\u0648\u064A\u062F \u0648\u0645\u0639\u0627\u0647 \u0625\u0646\u062A\u0631\u0646\u062A. \u0639\u0644\u0649 \u0627\u0644\u0645\u062A\u0635\u0641\u062D \u062F\u0647 \u0645\u0634 \u0645\u062A\u0627\u062D\u060C \u0641\u0627\u0633\u0645\u0639\u0647 \u0648\u0642\u0627\u0631\u0646 \u0628\u0646\u0641\u0633\u0643.");
+        return;
+      }
+      try {
+        const r = new Engine();
+        rec.current = r;
+        r.lang = "fr-FR";
+        r.continuous = false;
+        r.interimResults = false;
+        r.maxAlternatives = 1;
+        r.onresult = (event) => {
+          const text = event.results?.[0]?.[0]?.transcript || "";
+          setSaid(text);
+          setStatus("done");
+        };
+        r.onerror = (event) => {
+          const code = String(event?.error || "");
+          setStatus("error");
+          setMessage(ERRORS[code] || "\u0627\u0644\u0642\u064A\u0627\u0633 \u0648\u0642\u0641. \u062C\u0631\u0651\u0628 \u062A\u0627\u0646\u064A\u060C \u0623\u0648 \u0627\u0633\u0645\u0639 \u0627\u0644\u0645\u0648\u062F\u064A\u0644 \u0648\u0642\u0627\u0631\u0646 \u0628\u0646\u0641\u0633\u0643.");
+        };
+        r.onend = () => {
+          setStatus((s) => s === "listening" ? "error" : s);
+          setMessage((m) => m ? m : "\u0645\u0633\u0650\u0639\u062A\u0634 \u062D\u0627\u062C\u0629. \u062C\u0631\u0651\u0628 \u062A\u0627\u0646\u064A \u0648\u0628\u0635\u0648\u062A \u0623\u0639\u0644\u0649.");
+        };
+        r.start();
+        setStatus("listening");
+        setSaid("");
+        setMessage("");
+      } catch {
+        setStatus("error");
+        setMessage("\u0645\u0634 \u0642\u0627\u062F\u0631 \u0623\u0641\u062A\u062D \u0627\u0644\u0645\u064A\u0643\u0631\u0648\u0641\u0648\u0646. \u062C\u0631\u0651\u0628 \u062A\u0642\u0641\u0644 \u0627\u0644\u0635\u0641\u062D\u0629 \u0648\u062A\u0641\u062A\u062D\u0647\u0627 \u062A\u0627\u0646\u064A.");
+      }
+    };
+    const stop = () => {
+      rec.current?.stop();
+    };
+    const diff = said ? compare(said, fr2) : null;
+    return /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("div", { className: "fz-pron", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("div", { className: "fz-row-btns", children: [
+        status !== "listening" ? /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("button", { type: "button", className: "fz-btn is-ghost", onClick: start, children: "\u0627\u062E\u062A\u0628\u0631 \u0646\u0637\u0642\u0643" }) : /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("button", { type: "button", className: "fz-btn is-primary", onClick: stop, children: "\u062E\u0644\u0635\u062A\u060C \u0635\u062D\u0651\u062D" }),
+        supported && status === "idle" && /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("span", { className: "fz-hint", children: "\u0642\u0648\u0644\u0647\u0627 \u0641\u064A \u0627\u0644\u0645\u064A\u0643\u0631\u0648\u0641\u0648\u0646\u060C \u0648\u0627\u0644\u0628\u0631\u0646\u0627\u0645\u062C \u064A\u0642\u0648\u0644\u0643 \u0627\u0644\u0646\u0627\u0642\u0635." })
+      ] }),
+      status === "listening" && /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("p", { className: "fz-hint", children: "\u0628\u064A\u0633\u0645\u0639\u0643\u2026 \u0642\u0648\u0644\u0647\u0627 \u0628\u0648\u0636\u0648\u062D." }),
+      status === "error" && /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("p", { className: "fz-hint", children: message }),
+      status === "done" && diff && /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("div", { className: diff.score >= 90 ? "fz-pron-card is-good" : "fz-pron-card", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("p", { className: "fz-pron-score", children: [
+          diff.score,
+          "\u066A \u0645\u0646 \u0627\u0644\u062C\u0645\u0644\u0629 \u0637\u0644\u0639\u062A \u0635\u062D"
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("p", { className: "fz-pron-heard", children: [
+          "\u0627\u0644\u0644\u064A \u0633\u0645\u0639\u0647: ",
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("bdi", { dir: "ltr", lang: "fr", children: said })
+        ] }),
+        diff.missing.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("p", { className: "fz-pron-miss", children: [
+          "\u0646\u0627\u0642\u0635\u0643 \u0623\u0648 \u0645\u0634 \u0648\u0627\u0636\u062D: ",
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("bdi", { dir: "ltr", lang: "fr", children: diff.missing.join("\u060C ") })
+        ] }) : /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("p", { className: "fz-pron-miss", children: "\u0643\u0644 \u0627\u0644\u0643\u0644\u0645\u0627\u062A \u0637\u0644\u0639\u062A. \u0643\u0631\u0651\u0631\u0647\u0627 \u062A\u0627\u0646\u064A \u0639\u0634\u0627\u0646 \u062A\u062B\u0628\u062A." }),
+        diff.missing.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("p", { className: "fz-hint", children: "\u0642\u0648\u0644\u0647\u0627 \u0628\u0627\u0644\u0631\u0627\u062D\u0629\u060C \u0643\u0644\u0645\u0629 \u0643\u0644\u0645\u0629\u060C \u0648\u0628\u0639\u062F\u064A\u0646 \u0648\u0635\u0644\u0647\u0645 \u0628\u0628\u0639\u0636." }),
+        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("button", { type: "button", className: "fz-btn is-ghost", onClick: start, children: "\u062C\u0631\u0651\u0628 \u062A\u0627\u0646\u064A" })
+      ] }),
+      status === "idle" && !supported && /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("p", { className: "fz-hint", children: "\u0627\u0644\u0642\u064A\u0627\u0633 \u0634\u063A\u0627\u0644 \u0639\u0644\u0649 \u0643\u0631\u0648\u0645 \u0623\u0646\u062F\u0631\u0648\u064A\u062F. \u0644\u0648 \u0645\u0634 \u0645\u062A\u0627\u062D \u0639\u0646\u062F\u0643\u060C \u0627\u0633\u0645\u0639 \u0627\u0644\u0645\u0648\u062F\u064A\u0644 \u0648\u0642\u0627\u0631\u0646 \u0628\u0646\u0641\u0633\u0643." })
+    ] });
+  }
+
+  // src/components/SayIt.tsx
+  var import_jsx_runtime38 = __toESM(require_jsx_runtime());
   function SayIt({ clip, slow, fr: fr2 }) {
-    const fast = import_react38.default.useRef(null);
-    const careful = import_react38.default.useRef(null);
-    const timer = import_react38.default.useRef(null);
-    const [stage, setStage] = import_react38.default.useState("idle");
-    const [left, setLeft] = import_react38.default.useState(5);
-    const [failed, setFailed] = import_react38.default.useState(false);
+    const fast = import_react39.default.useRef(null);
+    const careful = import_react39.default.useRef(null);
+    const timer = import_react39.default.useRef(null);
+    const [stage, setStage] = import_react39.default.useState("idle");
+    const [left, setLeft] = import_react39.default.useState(5);
+    const [failed, setFailed] = import_react39.default.useState(false);
     const clear = () => {
       if (timer.current !== null) {
         window.clearInterval(timer.current);
         timer.current = null;
       }
     };
-    import_react38.default.useEffect(() => () => {
+    import_react39.default.useEffect(() => () => {
       clear();
       fast.current?.pause();
       careful.current?.pause();
@@ -16030,8 +16357,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         setFailed(true);
       }
     };
-    return /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("div", { className: "fz-say", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)("div", { className: "fz-say", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(
         "audio",
         {
           ref: fast,
@@ -16044,75 +16371,76 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           }
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("audio", { ref: careful, src: clipUrl(slow) || void 0, preload: "metadata", playsInline: true }),
-      /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("div", { className: "fz-say-fr", dir: "ltr", lang: "fr", children: fr2 }),
-      /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("div", { className: "fz-say-actions", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("button", { type: "button", className: "fz-btn is-ghost", onClick: () => {
+      /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("audio", { ref: careful, src: clipUrl(slow) || void 0, preload: "metadata", playsInline: true }),
+      /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("div", { className: "fz-say-fr", dir: "ltr", lang: "fr", children: fr2 }),
+      /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)("div", { className: "fz-say-actions", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("button", { type: "button", className: "fz-btn is-ghost", onClick: () => {
           void hear(fast.current);
         }, children: "\u0627\u0633\u0645\u0639\u0647" }),
-        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("button", { type: "button", className: "fz-btn is-ghost", onClick: () => {
+        /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("button", { type: "button", className: "fz-btn is-ghost", onClick: () => {
           void hear(careful.current);
         }, children: "\u0628\u0627\u0644\u0631\u0627\u062D\u0629" }),
-        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("button", { type: "button", className: "fz-btn is-primary", onClick: () => {
+        /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("button", { type: "button", className: "fz-btn is-primary", onClick: () => {
           void sayIt();
         }, children: "\u0642\u0648\u0644\u0647\u0627 \u0625\u0646\u062A" })
       ] }),
-      stage === "gap" && /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("div", { className: "fz-gap", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("span", { className: "fz-gap-dot" }),
-        /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("span", { children: [
+      stage === "gap" && /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)("div", { className: "fz-gap", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("span", { className: "fz-gap-dot" }),
+        /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)("span", { children: [
           "\u062F\u0648\u0631\u0643\u060C \u0642\u0648\u0644\u0647\u0627 \u0628\u0635\u0648\u062A \u0639\u0627\u0644\u064A: ",
           left > 0 ? left : ""
         ] })
       ] }),
-      stage === "back" && /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("p", { className: "fz-hint", children: "\u062F\u064A \u0627\u0644\u0645\u0631\u0629 \u0627\u0644\u0644\u064A \u0641\u0627\u062A\u062A. \u0642\u0627\u0631\u0646\u0647\u0627 \u0628\u0627\u0644\u0644\u064A \u0642\u0644\u062A\u0647." }),
-      failed && /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("p", { className: "fz-fail", children: "\u0627\u0644\u0635\u0648\u062A \u0645\u0634 \u0628\u064A\u062A\u0634\u063A\u0644 \u0639\u0644\u0649 \u0627\u0644\u062C\u0647\u0627\u0632 \u062F\u0647." })
+      stage === "back" && /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("p", { className: "fz-hint", children: "\u062F\u064A \u0627\u0644\u0645\u0631\u0629 \u0627\u0644\u0644\u064A \u0641\u0627\u062A\u062A. \u0642\u0627\u0631\u0646\u0647\u0627 \u0628\u0627\u0644\u0644\u064A \u0642\u0644\u062A\u0647." }),
+      /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Pronounce2, { fr: fr2 }),
+      failed && /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("p", { className: "fz-fail", children: "\u0627\u0644\u0635\u0648\u062A \u0645\u0634 \u0628\u064A\u062A\u0634\u063A\u0644 \u0639\u0644\u0649 \u0627\u0644\u062C\u0647\u0627\u0632 \u062F\u0647." })
     ] });
   }
 
   // src/screens/StepPhrases.tsx
-  var import_jsx_runtime38 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime39 = __toESM(require_jsx_runtime());
   function StepPhrases({ step }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(import_jsx_runtime38.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("p", { className: "fz-lead", children: mix(step.body) }),
-      /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("ol", { className: "fz-phrases", children: step.phrases.map((phrase, i) => /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)("li", { className: "fz-phrase", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)("div", { className: "fz-phrase-head", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("span", { className: "fz-phrase-n", children: ar2(i + 1) }),
-          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("span", { className: "fz-phrase-ar", children: phrase.ar })
+    return /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(import_jsx_runtime39.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("p", { className: "fz-lead", children: mix(step.body) }),
+      /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("ol", { className: "fz-phrases", children: step.phrases.map((phrase, i) => /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)("li", { className: "fz-phrase", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)("div", { className: "fz-phrase-head", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("span", { className: "fz-phrase-n", children: ar2(i + 1) }),
+          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("span", { className: "fz-phrase-ar", children: phrase.ar })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(SayIt, { clip: phrase.clip, slow: phrase.slow, fr: phrase.fr }),
-        /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("p", { className: "fz-phrase-when", children: mix(phrase.when) })
+        /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(SayIt, { clip: phrase.clip, slow: phrase.slow, fr: phrase.fr }),
+        /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("p", { className: "fz-phrase-when", children: mix(phrase.when) })
       ] }, phrase.clip)) }),
-      step.tip && /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)("div", { className: "fz-tip", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("h2", { className: "fz-h2", children: step.tip.title }),
-        /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("p", { className: "fz-body", children: mix(step.tip.body) }),
-        /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("ul", { className: "fz-tip-examples", children: step.tip.examples.map((example) => /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)("li", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("span", { className: "fz-tip-fr", dir: "ltr", lang: "fr", children: example.fr }),
-          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("span", { className: "fz-tip-ar", children: example.ar }),
-          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Clip, { id: example.clip, label: "\u0627\u0633\u0645\u0639" })
+      step.tip && /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)("div", { className: "fz-tip", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("h2", { className: "fz-h2", children: step.tip.title }),
+        /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("p", { className: "fz-body", children: mix(step.tip.body) }),
+        /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("ul", { className: "fz-tip-examples", children: step.tip.examples.map((example) => /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)("li", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("span", { className: "fz-tip-fr", dir: "ltr", lang: "fr", children: example.fr }),
+          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("span", { className: "fz-tip-ar", children: example.ar }),
+          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Clip, { id: example.clip, label: "\u0627\u0633\u0645\u0639" })
         ] }, example.clip)) })
       ] })
     ] });
   }
 
   // src/screens/StepMission.tsx
-  var import_react39 = __toESM(require_react());
-  var import_jsx_runtime39 = __toESM(require_jsx_runtime());
+  var import_react40 = __toESM(require_react());
+  var import_jsx_runtime40 = __toESM(require_jsx_runtime());
   function StepMission({ step }) {
-    const [i, setI] = import_react39.default.useState(0);
-    const [stage, setStage] = import_react39.default.useState("ready");
-    const [left, setLeft] = import_react39.default.useState(4);
-    const [said, setSaid] = import_react39.default.useState(0);
-    const [failed, setFailed] = import_react39.default.useState(false);
-    const other = import_react39.default.useRef(null);
-    const mine = import_react39.default.useRef(null);
-    const timer = import_react39.default.useRef(null);
+    const [i, setI] = import_react40.default.useState(0);
+    const [stage, setStage] = import_react40.default.useState("ready");
+    const [left, setLeft] = import_react40.default.useState(4);
+    const [said, setSaid] = import_react40.default.useState(0);
+    const [failed, setFailed] = import_react40.default.useState(false);
+    const other = import_react40.default.useRef(null);
+    const mine = import_react40.default.useRef(null);
+    const timer = import_react40.default.useRef(null);
     const clear = () => {
       if (timer.current !== null) {
         window.clearInterval(timer.current);
         timer.current = null;
       }
     };
-    import_react39.default.useEffect(() => () => {
+    import_react40.default.useEffect(() => () => {
       clear();
       other.current?.pause();
       mine.current?.pause();
@@ -16166,25 +16494,25 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       setStage("ready");
     };
     if (stage === "end") {
-      return /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)("div", { className: "fz-done", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("h2", { className: "fz-h2", children: "\u062E\u0644\u0635\u062A \u0627\u0644\u0645\u0634\u0647\u062F" }),
-        /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)("p", { className: "fz-body", children: [
+      return /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("div", { className: "fz-done", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("h2", { className: "fz-h2", children: "\u062E\u0644\u0635\u062A \u0627\u0644\u0645\u0634\u0647\u062F" }),
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("p", { className: "fz-body", children: [
           "\u0639\u062F\u0651\u064A\u062A ",
           ar2(step.steps.length),
           " \u062A\u0628\u062F\u064A\u0644 \u0643\u0644\u0627\u0645\u060C \u0648\u0642\u0644\u062A \u0631\u062F\u0648\u062F\u0643 \u0628\u0646\u0641\u0633\u0643. \u062F\u0647 \u0627\u0644\u0644\u064A \u0628\u064A\u062A\u062D\u0633\u0628\u060C \u0645\u0634 \u0625\u0646\u0643 \u0633\u0645\u0639\u062A."
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("p", { className: "fz-hint", children: "\u0644\u0648 \u062D\u0627\u0633\u0633 \u0625\u0646 \u062D\u0627\u062C\u0629 \u0643\u0627\u0646\u062A \u0635\u0639\u0628\u0629\u060C \u0627\u0631\u062C\u0639 \u0644\u0635\u0641\u062D\u0629 \xAB\u0627\u0644\u0644\u064A \u0647\u062A\u0642\u0648\u0644\u0647\xBB \u0648\u0627\u0639\u0645\u0644\u0647\u0627 \u062A\u0627\u0646\u064A. \u0645\u0641\u064A\u0634 \u062D\u0627\u062C\u0629 \u0628\u062A\u062A\u0639\u0644\u0651\u0645 \u0645\u0646 \u0645\u0631\u0629." })
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("p", { className: "fz-hint", children: "\u0644\u0648 \u062D\u0627\u0633\u0633 \u0625\u0646 \u062D\u0627\u062C\u0629 \u0643\u0627\u0646\u062A \u0635\u0639\u0628\u0629\u060C \u0627\u0631\u062C\u0639 \u0644\u0635\u0641\u062D\u0629 \xAB\u0627\u0644\u0644\u064A \u0647\u062A\u0642\u0648\u0644\u0647\xBB \u0648\u0627\u0639\u0645\u0644\u0647\u0627 \u062A\u0627\u0646\u064A. \u0645\u0641\u064A\u0634 \u062D\u0627\u062C\u0629 \u0628\u062A\u062A\u0639\u0644\u0651\u0645 \u0645\u0646 \u0645\u0631\u0629." })
       ] });
     }
-    return /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)("div", { className: "fz-mission", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("p", { className: "fz-lead", children: mix(step.setup) }),
-      /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)("div", { className: "fz-mission-count", children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("div", { className: "fz-mission", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("p", { className: "fz-lead", children: mix(step.setup) }),
+      /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("div", { className: "fz-mission-count", children: [
         "\u062A\u0628\u062F\u064A\u0644 ",
         ar2(i + 1),
         " \u0645\u0646 ",
         ar2(step.steps.length)
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(
         "audio",
         {
           ref: other,
@@ -16196,70 +16524,176 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           }
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("audio", { ref: mine, src: clipUrl(current.you.clip), preload: "metadata", playsInline: true }),
-      /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)("div", { className: "fz-mission-card", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("span", { className: "fz-line-who", children: "\u0627\u0644\u0644\u064A \u0642\u062F\u0627\u0645\u0643" }),
-        /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("p", { className: "fz-mission-fr", dir: "ltr", lang: "fr", children: current.other.fr }),
-        /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("p", { className: "fz-mission-ar", children: current.other.ar })
+      /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("audio", { ref: mine, src: clipUrl(current.you.clip), preload: "metadata", playsInline: true }),
+      /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("div", { className: "fz-mission-card", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("span", { className: "fz-line-who", children: "\u0627\u0644\u0644\u064A \u0642\u062F\u0627\u0645\u0643" }),
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("p", { className: "fz-mission-fr", dir: "ltr", lang: "fr", children: current.other.fr }),
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("p", { className: "fz-mission-ar", children: current.other.ar })
       ] }),
-      stage === "ready" && /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("button", { type: "button", className: "fz-btn is-primary is-wide", onClick: () => {
+      stage === "ready" && /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("button", { type: "button", className: "fz-btn is-primary is-wide", onClick: () => {
         void playOther();
       }, children: "\u0627\u0633\u0645\u0639 \u0627\u0644\u0644\u064A \u0628\u064A\u062A\u0642\u0627\u0644" }),
-      stage === "other" && /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("p", { className: "fz-hint", children: "\u0628\u064A\u062A\u0643\u0644\u0645\u2026 \u0627\u0633\u062A\u0646\u0649 \u064A\u062E\u0644\u0635." }),
-      stage === "turn" && /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)("div", { className: "fz-turn", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("span", { className: "fz-turn-dot" }),
-        /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("span", { className: "fz-turn-text", children: "\u062F\u0648\u0631\u0643: \u0642\u0648\u0644 \u0631\u062F\u0643 \u0628\u0635\u0648\u062A \u0639\u0627\u0644\u064A" }),
-        /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("span", { className: "fz-turn-count", children: left > 0 ? ar2(left) : "" })
+      stage === "other" && /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("p", { className: "fz-hint", children: "\u0628\u064A\u062A\u0643\u0644\u0645\u2026 \u0627\u0633\u062A\u0646\u0649 \u064A\u062E\u0644\u0635." }),
+      stage === "turn" && /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("div", { className: "fz-turn", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("span", { className: "fz-turn-dot" }),
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("span", { className: "fz-turn-text", children: "\u062F\u0648\u0631\u0643: \u0642\u0648\u0644 \u0631\u062F\u0643 \u0628\u0635\u0648\u062A \u0639\u0627\u0644\u064A" }),
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("span", { className: "fz-turn-count", children: left > 0 ? ar2(left) : "" })
       ] }),
-      stage === "reveal" && /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)("div", { className: "fz-reveal", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)("div", { className: "fz-mission-card is-you", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("span", { className: "fz-line-who", children: "\u0625\u0646\u062A" }),
-          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("p", { className: "fz-mission-fr", dir: "ltr", lang: "fr", children: current.you.fr }),
-          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("p", { className: "fz-mission-ar", children: current.you.ar })
+      stage === "reveal" && /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("div", { className: "fz-reveal", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("div", { className: "fz-mission-card is-you", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("span", { className: "fz-line-who", children: "\u0625\u0646\u062A" }),
+          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("p", { className: "fz-mission-fr", dir: "ltr", lang: "fr", children: current.you.fr }),
+          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("p", { className: "fz-mission-ar", children: current.you.ar })
         ] }),
-        current.note && /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("p", { className: "fz-note-line", children: mix(current.note) }),
-        /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)("div", { className: "fz-row-btns", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("button", { type: "button", className: "fz-btn is-ghost", onClick: () => {
+        current.note && /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("p", { className: "fz-note-line", children: mix(current.note) }),
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Pronounce, { fr: current.you.fr }),
+        /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("div", { className: "fz-row-btns", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("button", { type: "button", className: "fz-btn is-ghost", onClick: () => {
             void playMine();
           }, children: "\u0627\u0633\u0645\u0639 \u0627\u0644\u0645\u0648\u062F\u064A\u0644" }),
-          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("button", { type: "button", className: "fz-btn is-ghost", onClick: () => {
+          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("button", { type: "button", className: "fz-btn is-ghost", onClick: () => {
             setStage("ready");
             setSaid(said + 1);
           }, children: "\u0623\u0639\u0650\u062F \u0627\u0644\u062A\u0628\u062F\u064A\u0644" }),
-          /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("button", { type: "button", className: "fz-btn is-primary", onClick: () => {
+          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("button", { type: "button", className: "fz-btn is-primary", onClick: () => {
             setSaid(said + 1);
             nextStep();
           }, children: i + 1 >= step.steps.length ? "\u062E\u0644\u0635\u062A" : "\u0642\u0644\u062A\u0647\u0627\u060C \u0627\u0644\u0644\u064A \u0628\u0639\u062F\u0647" })
         ] })
       ] }),
-      failed && /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("p", { className: "fz-fail", children: "\u0627\u0644\u0635\u0648\u062A \u0645\u0634 \u0628\u064A\u062A\u0634\u063A\u0644 \u0639\u0644\u0649 \u0627\u0644\u062C\u0647\u0627\u0632 \u062F\u0647." })
+      failed && /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("p", { className: "fz-fail", children: "\u0627\u0644\u0635\u0648\u062A \u0645\u0634 \u0628\u064A\u062A\u0634\u063A\u0644 \u0639\u0644\u0649 \u0627\u0644\u062C\u0647\u0627\u0632 \u062F\u0647." })
     ] });
   }
 
   // src/screens/StepRecap.tsx
-  var import_jsx_runtime40 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime41 = __toESM(require_jsx_runtime());
   function StepRecap({ step, onFinish }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(import_jsx_runtime40.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("ul", { className: "fz-points", children: step.points.map((point) => /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("li", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("span", { "aria-hidden": true, children: "\u2713" }),
-        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("span", { children: mix(point) })
+    return /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(import_jsx_runtime41.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("ul", { className: "fz-points", children: step.points.map((point) => /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("li", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("span", { "aria-hidden": true, children: "\u2713" }),
+        /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("span", { children: mix(point) })
       ] }, point)) }),
-      /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("div", { className: "fz-next-unit", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("span", { className: "fz-next-label", children: "\u0627\u0644\u0644\u064A \u062C\u0627\u064A" }),
-        /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("p", { className: "fz-next-text", children: mix(step.next) })
+      /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("div", { className: "fz-next-unit", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("span", { className: "fz-next-label", children: "\u0627\u0644\u0644\u064A \u062C\u0627\u064A" }),
+        /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("p", { className: "fz-next-text", children: mix(step.next) })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("button", { type: "button", className: "fz-btn is-primary is-wide", onClick: onFinish, children: "\u062E\u0644\u0651\u0635\u062A \u0627\u0644\u0648\u062D\u062F\u0629\u060C \u0631\u062C\u0651\u0639\u0646\u064A \u0644\u0644\u0648\u062D\u062F\u0627\u062A" })
+      /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("button", { type: "button", className: "fz-btn is-primary is-wide", onClick: onFinish, children: "\u062E\u0644\u0651\u0635\u062A \u0627\u0644\u0648\u062D\u062F\u0629\u060C \u0631\u062C\u0651\u0639\u0646\u064A \u0644\u0644\u0648\u062D\u062F\u0627\u062A" })
+    ] });
+  }
+
+  // src/screens/StepWriting.tsx
+  var import_react41 = __toESM(require_react());
+  var import_jsx_runtime42 = __toESM(require_jsx_runtime());
+  function StepWriting({ step }) {
+    const [index, setIndex] = import_react41.default.useState(0);
+    const [value, setValue] = import_react41.default.useState("");
+    const [result, setResult] = import_react41.default.useState(null);
+    const [right, setRight] = import_react41.default.useState(0);
+    const [done, setDone] = import_react41.default.useState(false);
+    const item = step.items[Math.min(index, step.items.length - 1)];
+    const check = () => {
+      if (!value.trim()) return;
+      const { ok, diff } = checkTyped(value, item.answer, item.accept);
+      setResult({ ok, missing: diff.missing });
+      if (ok) setRight((n) => n + 1);
+    };
+    const next = () => {
+      if (index + 1 >= step.items.length) {
+        setDone(true);
+        return;
+      }
+      setIndex(index + 1);
+      setValue("");
+      setResult(null);
+    };
+    const restart = () => {
+      setIndex(0);
+      setValue("");
+      setResult(null);
+      setRight(0);
+      setDone(false);
+    };
+    if (done) {
+      return /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("div", { className: "fz-done", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("h2", { className: "fz-h2", children: "\u062E\u0644\u0635\u062A \u0627\u0644\u0643\u062A\u0627\u0628\u0629" }),
+        /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("p", { className: "fz-body", children: [
+          ar2(right),
+          " \u0645\u0646 ",
+          ar2(step.items.length),
+          " \u0645\u0638\u0628\u0648\u0637\u0629 \u0645\u0646 \u0623\u0648\u0644 \u0645\u0631\u0629. \u0627\u0644\u0628\u0627\u0642\u064A \u0627\u062A\u0639\u0644\u0645\u062A\u0647 \u0645\u0646 \u0627\u0644\u062A\u0635\u062D\u064A\u062D\u060C \u0648\u062F\u0647 \u0627\u0644\u0644\u064A \u0628\u064A\u062B\u0628\u062A."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("button", { type: "button", className: "fz-btn is-ghost", onClick: restart, children: "\u0627\u0643\u062A\u0628\u0647\u0627 \u062A\u0627\u0646\u064A" })
+      ] });
+    }
+    return /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(import_jsx_runtime42.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("p", { className: "fz-lead", children: mix(step.body) }),
+      /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("div", { className: "fz-write-count", children: [
+        "\u0633\u0624\u0627\u0644 ",
+        ar2(index + 1),
+        " \u0645\u0646 ",
+        ar2(step.items.length)
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("div", { className: "fz-write-card", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("p", { className: "fz-write-task", children: mix(item.task) }),
+        /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(
+          "input",
+          {
+            className: "fz-input",
+            dir: "ltr",
+            lang: "fr",
+            autoComplete: "off",
+            autoCorrect: "off",
+            spellCheck: false,
+            placeholder: "\u0627\u0643\u062A\u0628 \u0628\u0627\u0644\u0641\u0631\u0646\u0633\u0627\u0648\u064A\u2026",
+            value,
+            onChange: (event) => {
+              setValue(event.target.value);
+              setResult(null);
+            },
+            onKeyDown: (event) => {
+              if (event.key === "Enter") {
+                event.preventDefault();
+                result ? next() : check();
+              }
+            },
+            disabled: Boolean(result && result.ok)
+          }
+        ),
+        !result && /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("button", { type: "button", className: "fz-btn is-primary is-wide", onClick: check, disabled: !value.trim(), children: "\u0635\u062D\u0651\u062D" }),
+        result && /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("div", { className: result.ok ? "fz-write-result is-good" : "fz-write-result", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("p", { className: "fz-write-verdict", children: result.ok ? "\u0645\u0638\u0628\u0648\u0637\u0629." : "\u0645\u0634 \u0645\u0638\u0628\u0648\u0637\u0629 \u0644\u0633\u0647." }),
+          !result.ok && /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(import_jsx_runtime42.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("p", { className: "fz-write-right", children: [
+              "\u0627\u0644\u0635\u062D: ",
+              /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("bdi", { dir: "ltr", lang: "fr", children: item.answer })
+            ] }),
+            result.missing.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("p", { className: "fz-hint", children: [
+              "\u0646\u0627\u0642\u0635\u0643: ",
+              /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("bdi", { dir: "ltr", lang: "fr", children: result.missing.join("\u060C ") })
+            ] }),
+            item.why && /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("p", { className: "fz-hint", children: mix(item.why) })
+          ] }),
+          result.ok && item.why && /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("p", { className: "fz-hint", children: mix(item.why) }),
+          /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("div", { className: "fz-row-btns", children: [
+            !result.ok && /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("button", { type: "button", className: "fz-btn is-ghost", onClick: () => {
+              setValue("");
+              setResult(null);
+            }, children: "\u062C\u0631\u0651\u0628 \u062A\u0627\u0646\u064A" }),
+            /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("button", { type: "button", className: "fz-btn is-primary", onClick: next, children: index + 1 >= step.items.length ? "\u062E\u0644\u0635\u062A" : "\u0627\u0644\u0644\u064A \u0628\u0639\u062F\u0647" })
+          ] })
+        ] })
+      ] })
     ] });
   }
 
   // src/App.tsx
-  var import_jsx_runtime41 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime43 = __toESM(require_jsx_runtime());
   function App() {
     const { units } = COURSE;
     const { isDone, markDone, reset, saved } = useProgress();
-    const [view, setView] = import_react40.default.useState({ kind: "home" });
-    const top = import_react40.default.useRef(null);
-    import_react40.default.useEffect(() => {
+    const [view, setView] = import_react42.default.useState({ kind: "home" });
+    const top = import_react42.default.useRef(null);
+    import_react42.default.useEffect(() => {
       top.current?.scrollIntoView({ block: "start" });
     }, [view]);
     const unit = view.kind === "unit" || view.kind === "step" ? units.find((u) => u.n === view.n) || units[0] : null;
@@ -16271,10 +16705,10 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const goTab = (tab) => {
       setView(tab === "units" ? { kind: "home" } : { kind: tab });
     };
-    return /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(cu, { lang: "ar", dir: "rtl", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("div", { ref: top }),
-      view.kind === "home" && /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Home, { units, isDone, onOpen: openUnit, onTab: goTab }),
-      view.kind === "progress" && /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)(cu, { lang: "ar", dir: "rtl", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("div", { ref: top }),
+      view.kind === "home" && /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(Home, { units, isDone, onOpen: openUnit, onTab: goTab }),
+      view.kind === "progress" && /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(
         ProgressScreen,
         {
           units,
@@ -16284,8 +16718,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           onTab: goTab
         }
       ),
-      view.kind === "settings" && /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(SettingsScreen, { onTab: goTab, onReset: reset }),
-      view.kind === "unit" && unit && /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(
+      view.kind === "settings" && /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(SettingsScreen, { onTab: goTab, onReset: reset }),
+      view.kind === "unit" && unit && /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(
         UnitScreen,
         {
           unit,
@@ -16294,7 +16728,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           onOpenStep: openStep
         }
       ),
-      view.kind === "step" && unit && step && /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)(
+      view.kind === "step" && unit && step && /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)(
         StepShell,
         {
           unit,
@@ -16303,15 +16737,16 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           onNext: step.type === "recap" ? void 0 : () => openStep(view.i + 1),
           nextLabel: view.i + 1 < unit.steps.length ? `\u0627\u0644\u0635\u0641\u062D\u0629 \u0627\u0644\u0644\u064A \u0628\u0639\u062F\u0647\u0627: ${unit.steps[view.i + 1].label}` : void 0,
           children: [
-            step.type === "scene" && /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(StepScene, { step }),
-            step.type === "ear" && /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(StepEar, { step }),
-            step.type === "phrases" && /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(StepPhrases, { step }),
-            step.type === "mission" && /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(StepMission, { step }),
-            step.type === "recap" && /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(StepRecap, { step, onFinish: () => {
+            step.type === "scene" && /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(StepScene, { step }),
+            step.type === "ear" && /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(StepEar, { step }),
+            step.type === "phrases" && /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(StepPhrases, { step }),
+            step.type === "mission" && /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(StepMission, { step }),
+            step.type === "writing" && /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(StepWriting, { step }),
+            step.type === "recap" && /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(StepRecap, { step, onFinish: () => {
               markDone(unit.n);
               setView({ kind: "progress" });
             } }),
-            !saved.ready && /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("p", { className: "fz-hint", children: saved.message })
+            !saved.ready && /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("p", { className: "fz-hint", children: saved.message })
           ]
         }
       )
@@ -16319,8 +16754,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   }
 
   // src/main.tsx
-  var import_jsx_runtime42 = __toESM(require_jsx_runtime());
-  (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime42.jsx)(FileRouter, { children: /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(App, {}) }));
+  var import_jsx_runtime44 = __toESM(require_jsx_runtime());
+  (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime44.jsx)(FileRouter, { children: /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(App, {}) }));
 })();
 /*! Bundled license information:
 
