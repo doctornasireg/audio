@@ -15901,6 +15901,415 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
      "next": "بعد كده: الوحدة ٩ — الإيجار والشقة. الميعاد، الإيجار الشهري، والكفالة."
     }
    ]
+  },
+  {
+   "n": 9,
+   "title": "الإيجار",
+   "place": "شقة للإيجار",
+   "goal": "تسأل عن الإيجار والكفالة والمصاريف، وتفهم الفرق بين الداخل واللي لوحده، قبل ما تدفع أي حاجة.",
+   "steps": [
+    {
+     "type": "scene",
+     "key": "scene",
+     "label": "المشهد",
+     "sub": "موقف حقيقي، اسمعه الأول",
+     "title": "زيارة شقة",
+     "situation": "إنت في شقة معروضة للإيجار، والراجل اللي بيوريها واقف قدامك. اسمع الموقف مرة كاملة من غير ما تقرا. ركّز في حاجة واحدة: الإيجار كام في الشهر، والكفالة كام؟",
+     "track": "u9-scene",
+     "lines": [
+      {
+       "who": "f",
+       "voice": "f",
+       "fr": "Bonjour, entrez. C'est le deux-pièces au troisième étage.",
+       "ar": "أهلاً، اتفضل. دي شقة أوضتين في الدور التالت.",
+       "clip": "u9-s0"
+      },
+      {
+       "who": "you",
+       "fr": "Bonjour. Elle est à combien par mois ?",
+       "ar": "أهلاً. بكام في الشهر؟",
+       "clip": "u9-s1"
+      },
+      {
+       "who": "f",
+       "voice": "f",
+       "fr": "Huit cent cinquante euros, charges comprises.",
+       "ar": "تمنميه وخمسين يورو، والمصاريف داخلة.",
+       "clip": "u9-s2"
+      },
+      {
+       "who": "you",
+       "fr": "Et le dépôt de garantie ?",
+       "ar": "والكفالة؟",
+       "clip": "u9-s3"
+      },
+      {
+       "who": "f",
+       "voice": "f",
+       "fr": "Deux mois de loyer, donc mille sept cents euros.",
+       "ar": "شهرين إيجار، يعني ألف وسبعمية يورو.",
+       "clip": "u9-s4"
+      },
+      {
+       "who": "you",
+       "fr": "Le chauffage est compris ?",
+       "ar": "التدفئة داخلة؟",
+       "clip": "u9-s5"
+      },
+      {
+       "who": "f",
+       "voice": "f",
+       "fr": "Oui, chauffage et eau. L'électricité est à part.",
+       "ar": "أيوه، التدفئة والمية. الكهربا لوحدها.",
+       "clip": "u9-s6"
+      },
+      {
+       "who": "you",
+       "fr": "D'accord. Je peux visiter samedi ?",
+       "ar": "تمام. أقدر أزور السبت؟",
+       "clip": "u9-s7"
+      }
+     ],
+     "question": {
+      "q": "الإيجار كام في الشهر، والكفالة كام؟",
+      "options": [
+       "تمنميه وخمسين في الشهر، والكفالة شهرين",
+       "تمنميه وخمسين في الشهر، والكفالة شهر",
+       "خمسمية وتمنين في الشهر، والكفالة شهرين"
+      ],
+      "correct": 0,
+      "why": "قال huit cent cinquante euros charges comprises: تمنميه وخمسين والمصاريف داخلة. وقال deux mois de loyer: الكفالة شهرين، يعني ألف وسبعمية. الرقم التاني في الاختيارات بيخلط الشهر بالشهرين."
+     },
+     "trackSeconds": 31.4
+    },
+    {
+     "type": "ear",
+     "key": "ear",
+     "label": "الأصوات",
+     "sub": "دريب ودن على الأرقام والمصاريف",
+     "title": "الشهر والشهرين، والداخل واللي لوحده",
+     "body": "في الإيجار رقمين بيتقالوا ورا بعض بسرعة: الإيجار والكفالة. والفرق بين comprise و à part بيفرق في فلوس كل شهر.",
+     "sounds": [
+      {
+       "title": "deux mois ولا douze mois",
+       "body": "deux mois شهرين، والكفالة في فرنسا غالبًا شهرين. douze mois اتناشر شهر، يعني سنة كاملة. لو سمعت الزاي في الآخر يبقى douze.",
+       "examples": [
+        {
+         "fr": "deux mois",
+         "ar": "شهرين",
+         "clip": "u9-x0"
+        },
+        {
+         "fr": "douze mois",
+         "ar": "اتناشر شهر",
+         "clip": "u9-x1"
+        },
+        {
+         "fr": "un mois",
+         "ar": "شهر",
+         "clip": "u9-x2"
+        },
+        {
+         "fr": "trois mois",
+         "ar": "تلات شهور",
+         "clip": "u9-x3"
+        }
+       ],
+       "items": [
+        {
+         "a": {
+          "clip": "u9-x0",
+          "label": "deux mois",
+          "ar": "شهرين"
+         },
+         "b": {
+          "clip": "u9-x1",
+          "label": "douze mois",
+          "ar": "اتناشر شهر"
+         }
+        },
+        {
+         "a": {
+          "clip": "u9-x2",
+          "label": "un mois",
+          "ar": "شهر"
+         },
+         "b": {
+          "clip": "u9-x3",
+          "label": "trois mois",
+          "ar": "تلات شهور"
+         }
+        },
+        {
+         "a": {
+          "clip": "u9-x1",
+          "label": "douze mois",
+          "ar": "اتناشر شهر"
+         },
+         "b": {
+          "clip": "u9-x0",
+          "label": "deux mois",
+          "ar": "شهرين"
+         }
+        }
+       ]
+      },
+      {
+       "title": "compris ولا à part",
+       "body": "compris داخلة مع الإيجار، و à part لوحدها عليك. الكلمتين بيقفلوا كل جملة في الإيجار، ولو سمعتهم غلط هتحسب مصاريف ناقصة.",
+       "examples": [
+        {
+         "fr": "charges comprises",
+         "ar": "المصاريف داخلة",
+         "clip": "u9-x4"
+        },
+        {
+         "fr": "électricité à part",
+         "ar": "الكهربا لوحدها",
+         "clip": "u9-x5"
+        },
+        {
+         "fr": "chauffage compris",
+         "ar": "التدفئة داخلة",
+         "clip": "u9-x6"
+        },
+        {
+         "fr": "eau comprise",
+         "ar": "المية داخلة",
+         "clip": "u9-x7"
+        }
+       ],
+       "items": [
+        {
+         "a": {
+          "clip": "u9-x4",
+          "label": "charges comprises",
+          "ar": "المصاريف داخلة"
+         },
+         "b": {
+          "clip": "u9-x5",
+          "label": "électricité à part",
+          "ar": "الكهربا لوحدها"
+         }
+        },
+        {
+         "a": {
+          "clip": "u9-x6",
+          "label": "chauffage compris",
+          "ar": "التدفئة داخلة"
+         },
+         "b": {
+          "clip": "u9-x7",
+          "label": "eau comprise",
+          "ar": "المية داخلة"
+         }
+        },
+        {
+         "a": {
+          "clip": "u9-x5",
+          "label": "électricité à part",
+          "ar": "الكهربا لوحدها"
+         },
+         "b": {
+          "clip": "u9-x4",
+          "label": "charges comprises",
+          "ar": "المصاريف داخلة"
+         }
+        }
+       ]
+      }
+     ],
+     "howto": "هتسمع واحدة من اتنين. دوس على اللي سمعته. لو غلطت، هسمعك الاتنين ورا بعض."
+    },
+    {
+     "type": "phrases",
+     "key": "phrases",
+     "label": "اللي هتقوله",
+     "sub": "تمان جمل للإيجار",
+     "title": "تمان جمل للإيجار",
+     "body": "الإيجار كلامه كله أسئلة قصيرة ورا بعض. اسمعها طبيعي، وبعدين بالراحة، وبعدين قولها إنت.",
+     "phrases": [
+      {
+       "fr": "Je cherche un studio à louer.",
+       "ar": "بدور على شقة صغيرة للإيجار",
+       "when": "à louer = للإيجار، cherche = بدور على. أول جملة في أي مكتب عقارات.",
+       "clip": "u9-p0",
+       "slow": "u9-p0s"
+      },
+      {
+       "fr": "C'est combien par mois ?",
+       "ar": "بكام في الشهر؟",
+       "when": "par mois = في الشهر. الإيجار دايمًا بيتقال شهري.",
+       "clip": "u9-p1",
+       "slow": "u9-p1s"
+      },
+      {
+       "fr": "Les charges sont comprises ?",
+       "ar": "المصاريف داخلة؟",
+       "when": "charges = مصاريف العمارة والخدمات، comprises = داخلة. اسألها دايمًا، بتفرق في الشهر.",
+       "clip": "u9-p2",
+       "slow": "u9-p2s"
+      },
+      {
+       "fr": "Et le dépôt de garantie ?",
+       "ar": "والكفالة؟",
+       "when": "dépôt de garantie = الكفالة اللي بترجع لك. في فرنسا غالبًا شهرين.",
+       "clip": "u9-p3",
+       "slow": "u9-p3s"
+      },
+      {
+       "fr": "Le chauffage est compris ?",
+       "ar": "التدفئة داخلة؟",
+       "when": "chauffage = التدفئة. في الشتا بيفرق جداً.",
+       "clip": "u9-p4",
+       "slow": "u9-p4s"
+      },
+      {
+       "fr": "L'électricité est à part ?",
+       "ar": "الكهربا لوحدها؟",
+       "when": "à part = لوحدها، مش داخلة. عكس comprise.",
+       "clip": "u9-p5",
+       "slow": "u9-p5s"
+      },
+      {
+       "fr": "Je peux visiter samedi ?",
+       "ar": "أقدر أزور السبت؟",
+       "when": "visiter = يزور الشقة. بتتقال قبل أي دفع.",
+       "clip": "u9-p6",
+       "slow": "u9-p6s"
+      },
+      {
+       "fr": "Je vais réfléchir, merci.",
+       "ar": "هفكر، شكراً",
+       "when": "réfléchir = يفكر. بيها تخرج من غير ما تقول أيوه أو لأ في وش صاحب الشقة.",
+       "clip": "u9-p7",
+       "slow": "u9-p7s"
+      }
+     ]
+    },
+    {
+     "type": "mission",
+     "key": "mission",
+     "label": "المهمة",
+     "sub": "إنت اللي بتتكلم دلوقتي",
+     "title": "اسأل لوحدك",
+     "setup": "إنت في الشقة. هتسمع اللي بيوريك، وبعدها العدّاد: ٤ ثواني تقول ردك بصوت عالي.",
+     "steps": [
+      {
+       "other": {
+        "fr": "Bonjour, entrez. C'est le deux-pièces au troisième étage.",
+        "ar": "أهلاً، اتفضل. دي شقة أوضتين في الدور التالت.",
+        "clip": "u9-s0",
+        "voice": "f"
+       },
+       "you": {
+        "fr": "Bonjour. Elle est à combien par mois ?",
+        "ar": "أهلاً. بكام في الشهر؟",
+        "clip": "u9-s1"
+       }
+      },
+      {
+       "other": {
+        "fr": "Huit cent cinquante euros, charges comprises.",
+        "ar": "تمنميه وخمسين يورو، والمصاريف داخلة.",
+        "clip": "u9-s2",
+        "voice": "f"
+       },
+       "you": {
+        "fr": "Et le dépôt de garantie ?",
+        "ar": "والكفالة؟",
+        "clip": "u9-s3"
+       }
+      },
+      {
+       "other": {
+        "fr": "Deux mois de loyer, donc mille sept cents euros.",
+        "ar": "شهرين إيجار، يعني ألف وسبعمية يورو.",
+        "clip": "u9-s4",
+        "voice": "f"
+       },
+       "you": {
+        "fr": "Deux mois, d'accord. Le chauffage est compris ?",
+        "ar": "شهرين، تمام. والتدفئة داخلة؟",
+        "clip": "u9-m1"
+       },
+       "note": "أعِد الرقم اللي سمعته قبل ما تسأل السؤال اللي بعده. الإعادة دي بتخلي صاحب الشقة يصححلك لو فهمت غلط."
+      },
+      {
+       "other": {
+        "fr": "Oui, chauffage et eau. L'électricité est à part.",
+        "ar": "أيوه، التدفئة والمية. الكهربا لوحدها.",
+        "clip": "u9-s6",
+        "voice": "f"
+       },
+       "you": {
+        "fr": "D'accord. Je peux visiter samedi ?",
+        "ar": "تمام. أقدر أزور السبت؟",
+        "clip": "u9-s7"
+       }
+      }
+     ]
+    },
+    {
+     "type": "writing",
+     "key": "writing",
+     "label": "اكتبها",
+     "sub": "تكتب إنت، وتاخد تصحيح",
+     "title": "اكتب اللي اتعلمته",
+     "body": "هتلاقي الموقف بالعربي، وانت تكتب الجملة بالفرنساوي. التصحيح بيتجاهل الأكسنت والفواصل، بس لازم الكلمات تكون موجودة.",
+     "items": [
+      {
+       "task": "اسأل: بكام في الشهر؟",
+       "answer": "C'est combien par mois ?",
+       "accept": [
+        "c est combien par mois"
+       ],
+       "why": "par mois = في الشهر."
+      },
+      {
+       "task": "اسأل: المصاريف داخلة؟",
+       "answer": "Les charges sont comprises ?",
+       "accept": [
+        "les charges sont comprises"
+       ],
+       "why": "comprises = داخلة، وبتتطابق مع charges."
+      },
+      {
+       "task": "اسأل: والكفالة؟",
+       "answer": "Et le dépôt de garantie ?",
+       "accept": [
+        "et le depot de garantie",
+        "et le dépôt de garantie"
+       ],
+       "why": "dépôt de garantie = الكفالة."
+      },
+      {
+       "task": "قول: هفكر، شكراً.",
+       "answer": "Je vais réfléchir, merci.",
+       "accept": [
+        "je vais reflechir merci",
+        "je vais réfléchir merci"
+       ],
+       "why": "réfléchir = يفكر."
+      }
+     ]
+    },
+    {
+     "type": "recap",
+     "key": "recap",
+     "label": "المراجعة",
+     "sub": "اللي طلع بيه النهاردة",
+     "title": "بتسأل قبل ما تدفع",
+     "points": [
+      "بتسأل عن الإيجار بـ c'est combien par mois، وعن الكفالة بـ et le dépôt de garantie.",
+      "بتعرف الفرق بين charges comprises و à part، وبتسأل عن التدفئة والكهربا كل واحدة لوحدها.",
+      "بتفرّق بسمعك بين deux mois و douze mois.",
+      "بتطلب زيارة قبل أي دفع: je peux visiter samedi.",
+      "وبتخرج من غير ما تقول أيوه أو لأ بـ je vais réfléchir."
+     ],
+     "next": "بعد كده: الوحدة ١٠ — البنك والبريد. تفتح حساب، تسأل عن التحويل، وتبعت طرد."
+    }
+   ]
   }
  ]
 };
@@ -17860,7 +18269,109 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   var u8_m1_default = "./assets/6FWI7OY4.mp3";
   // src/audio/u8-scene.mp3
   var u8_scene_default = "./assets/TRBKFRYJ.mp3";
+  // src/audio/u9-s0.mp3
+  var u9_s0_default = "./assets/TG7IGYIU.mp3";
+  // src/audio/u9-s1.mp3
+  var u9_s1_default = "./assets/PIKVB4I6.mp3";
+  // src/audio/u9-s2.mp3
+  var u9_s2_default = "./assets/T6XA3EHV.mp3";
+  // src/audio/u9-s3.mp3
+  var u9_s3_default = "./assets/52H75LAM.mp3";
+  // src/audio/u9-s4.mp3
+  var u9_s4_default = "./assets/IMQUBQUH.mp3";
+  // src/audio/u9-s5.mp3
+  var u9_s5_default = "./assets/TCTXBECT.mp3";
+  // src/audio/u9-s6.mp3
+  var u9_s6_default = "./assets/Z4F23GE2.mp3";
+  // src/audio/u9-s7.mp3
+  var u9_s7_default = "./assets/BQX6X5G6.mp3";
+  // src/audio/u9-x0.mp3
+  var u9_x0_default = "./assets/D6WR7M7Q.mp3";
+  // src/audio/u9-x1.mp3
+  var u9_x1_default = "./assets/USFLXY57.mp3";
+  // src/audio/u9-x2.mp3
+  var u9_x2_default = "./assets/AU656KYE.mp3";
+  // src/audio/u9-x3.mp3
+  var u9_x3_default = "./assets/SY375EK2.mp3";
+  // src/audio/u9-x4.mp3
+  var u9_x4_default = "./assets/ZGG6NNCU.mp3";
+  // src/audio/u9-x5.mp3
+  var u9_x5_default = "./assets/5YBRERNV.mp3";
+  // src/audio/u9-x6.mp3
+  var u9_x6_default = "./assets/LJAQSEOG.mp3";
+  // src/audio/u9-x7.mp3
+  var u9_x7_default = "./assets/T4J643UC.mp3";
+  // src/audio/u9-p0.mp3
+  var u9_p0_default = "./assets/D2GO3OKG.mp3";
+  // src/audio/u9-p0s.mp3
+  var u9_p0s_default = "./assets/5VCHJUGR.mp3";
+  // src/audio/u9-p1.mp3
+  var u9_p1_default = "./assets/BSQ4QDAF.mp3";
+  // src/audio/u9-p1s.mp3
+  var u9_p1s_default = "./assets/EKSZHAJ7.mp3";
+  // src/audio/u9-p2.mp3
+  var u9_p2_default = "./assets/BI5KMT5I.mp3";
+  // src/audio/u9-p2s.mp3
+  var u9_p2s_default = "./assets/E74DNBZL.mp3";
+  // src/audio/u9-p3.mp3
+  var u9_p3_default = "./assets/4AQWUKSJ.mp3";
+  // src/audio/u9-p3s.mp3
+  var u9_p3s_default = "./assets/FWQPVMRH.mp3";
+  // src/audio/u9-p4.mp3
+  var u9_p4_default = "./assets/QRSNNS5O.mp3";
+  // src/audio/u9-p4s.mp3
+  var u9_p4s_default = "./assets/PBE77MLO.mp3";
+  // src/audio/u9-p5.mp3
+  var u9_p5_default = "./assets/542BJN2R.mp3";
+  // src/audio/u9-p5s.mp3
+  var u9_p5s_default = "./assets/FSVXUQUX.mp3";
+  // src/audio/u9-p6.mp3
+  var u9_p6_default = "./assets/AVGRN56T.mp3";
+  // src/audio/u9-p6s.mp3
+  var u9_p6s_default = "./assets/USY3ZVUK.mp3";
+  // src/audio/u9-p7.mp3
+  var u9_p7_default = "./assets/A5UC5ROO.mp3";
+  // src/audio/u9-p7s.mp3
+  var u9_p7s_default = "./assets/JJVCVRH2.mp3";
+  // src/audio/u9-m1.mp3
+  var u9_m1_default = "./assets/ZCUEMRUH.mp3";
+  // src/audio/u9-scene.mp3
+  var u9_scene_default = "./assets/ABOH4XW4.mp3";
   var CLIPS = {
+    "u9-s0": u9_s0_default,
+    "u9-s1": u9_s1_default,
+    "u9-s2": u9_s2_default,
+    "u9-s3": u9_s3_default,
+    "u9-s4": u9_s4_default,
+    "u9-s5": u9_s5_default,
+    "u9-s6": u9_s6_default,
+    "u9-s7": u9_s7_default,
+    "u9-x0": u9_x0_default,
+    "u9-x1": u9_x1_default,
+    "u9-x2": u9_x2_default,
+    "u9-x3": u9_x3_default,
+    "u9-x4": u9_x4_default,
+    "u9-x5": u9_x5_default,
+    "u9-x6": u9_x6_default,
+    "u9-x7": u9_x7_default,
+    "u9-p0": u9_p0_default,
+    "u9-p0s": u9_p0s_default,
+    "u9-p1": u9_p1_default,
+    "u9-p1s": u9_p1s_default,
+    "u9-p2": u9_p2_default,
+    "u9-p2s": u9_p2s_default,
+    "u9-p3": u9_p3_default,
+    "u9-p3s": u9_p3s_default,
+    "u9-p4": u9_p4_default,
+    "u9-p4s": u9_p4s_default,
+    "u9-p5": u9_p5_default,
+    "u9-p5s": u9_p5s_default,
+    "u9-p6": u9_p6_default,
+    "u9-p6s": u9_p6s_default,
+    "u9-p7": u9_p7_default,
+    "u9-p7s": u9_p7s_default,
+    "u9-m1": u9_m1_default,
+    "u9-scene": u9_scene_default,
     "u8-s0": u8_s0_default,
     "u8-s1": u8_s1_default,
     "u8-s2": u8_s2_default,
