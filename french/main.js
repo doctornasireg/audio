@@ -17120,6 +17120,413 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
      "next": "بعد كده: الوحدة ١٢ — المواقف الاجتماعية. تعزم حد، تقبل وتعتذر، وتتكلم في مناسبة من غير ما تسكت."
     }
    ]
+  },
+  {
+   "n": 12,
+   "title": "المواقف",
+   "place": "عزومة عند زميل",
+   "goal": "تقبل العزومة وتعتذر عنها بأدب، تسأل عن الميعاد، وتتكلم في مناسبة من غير ما تسكت.",
+   "steps": [
+    {
+     "type": "scene",
+     "key": "scene",
+     "label": "المشهد",
+     "sub": "موقف حقيقي، اسمعه الأول",
+     "title": "عزومة السبت",
+     "situation": "زميلتك في الشغل بتعزمك على العشا. اسمع الموقف مرة كاملة من غير ما تقرا. ركّز في حاجة واحدة: عايزة منك إيه بالظبط؟",
+     "track": "u12-scene",
+     "lines": [
+      {
+       "who": "f",
+       "voice": "f",
+       "fr": "Tu fais quelque chose samedi soir ?",
+       "ar": "عندك حاجة السبت بالليل؟",
+       "clip": "u12-s0"
+      },
+      {
+       "who": "you",
+       "fr": "Non, pourquoi ?",
+       "ar": "لأ، ليه؟",
+       "clip": "u12-s1"
+      },
+      {
+       "who": "f",
+       "voice": "f",
+       "fr": "On dîne chez nous, tu viens ?",
+       "ar": "هنعشى عندنا، تيجي؟",
+       "clip": "u12-s2"
+      },
+      {
+       "who": "you",
+       "fr": "Avec plaisir. Je peux amener quelque chose ?",
+       "ar": "بكل سرور. أجيب حاجة معايا؟",
+       "clip": "u12-s3"
+      },
+      {
+       "who": "f",
+       "voice": "f",
+       "fr": "Une boisson, si tu veux.",
+       "ar": "حاجة نشربها، لو تحب.",
+       "clip": "u12-s4"
+      },
+      {
+       "who": "you",
+       "fr": "D'accord. C'est à quelle heure ?",
+       "ar": "تمام. الساعة كام؟",
+       "clip": "u12-s5"
+      },
+      {
+       "who": "f",
+       "voice": "f",
+       "fr": "Huit heures. Il y aura aussi mes parents.",
+       "ar": "تمانية. هيبقى فيه والديّ كمان.",
+       "clip": "u12-s6"
+      },
+      {
+       "who": "you",
+       "fr": "Super, à samedi alors !",
+       "ar": "جامد، أشوفك السبت!",
+       "clip": "u12-s7"
+      }
+     ],
+     "question": {
+      "q": "هي عايزة منك إيه؟",
+      "options": [
+       "تيجي تعشى عندهم السبت الساعة تمانية",
+       "تيجي الغدا الأحد",
+       "تجب لها حاجة من السوق"
+      ],
+      "correct": 0,
+      "why": "قالت on dîne chez nous: هنعشى عندنا، و huit heures: تمانية. البويسون اللي إنت عرضت تجيبه هو رد على سؤالك إنت، مش طلب منها."
+     },
+     "trackSeconds": 26.8
+    },
+    {
+     "type": "ear",
+     "key": "ear",
+     "label": "الأصوات",
+     "sub": "دريب ودن على الأيام والساعات في العزايم",
+     "title": "samedi ولا dimanche",
+     "body": "أيام الأسبوع في الفرنساوي بتتشابه، والغلطة في يوم واحد معناها إنك تروح في يوم محدش مستنيك فيه.",
+     "sounds": [
+      {
+       "title": "samedi ولا dimanche",
+       "body": "samedi السبت، وفيها «سام» في الأول. dimanche الأحد، وفيها «دي» وفيها شين في الآخر. لو سمعت الشين في الآخر يبقى الأحد.",
+       "examples": [
+        {
+         "fr": "samedi",
+         "ar": "السبت",
+         "clip": "u12-x0"
+        },
+        {
+         "fr": "dimanche",
+         "ar": "الأحد",
+         "clip": "u12-x1"
+        },
+        {
+         "fr": "samedi soir",
+         "ar": "السبت بالليل",
+         "clip": "u12-x2"
+        },
+        {
+         "fr": "dimanche midi",
+         "ar": "الأحد الضهر",
+         "clip": "u12-x3"
+        }
+       ],
+       "items": [
+        {
+         "a": {
+          "clip": "u12-x0",
+          "label": "samedi",
+          "ar": "السبت"
+         },
+         "b": {
+          "clip": "u12-x1",
+          "label": "dimanche",
+          "ar": "الأحد"
+         }
+        },
+        {
+         "a": {
+          "clip": "u12-x1",
+          "label": "dimanche",
+          "ar": "الأحد"
+         },
+         "b": {
+          "clip": "u12-x0",
+          "label": "samedi",
+          "ar": "السبت"
+         }
+        },
+        {
+         "a": {
+          "clip": "u12-x2",
+          "label": "samedi soir",
+          "ar": "السبت بالليل"
+         },
+         "b": {
+          "clip": "u12-x3",
+          "label": "dimanche midi",
+          "ar": "الأحد الضهر"
+         }
+        }
+       ]
+      },
+      {
+       "title": "huit heures ولا dix-huit heures",
+       "body": "huit heures تمانية، و dix-huit heures تمانية بالليل بنظام الـ ٢٤ ساعة، يعني ستة المغرب. في فرنسا المواعيد بتتقال بالاتنين، واسأل لو مش متأكد.",
+       "examples": [
+        {
+         "fr": "huit heures",
+         "ar": "تمانية",
+         "clip": "u12-x4"
+        },
+        {
+         "fr": "dix-huit heures",
+         "ar": "ستة المغرب",
+         "clip": "u12-x5"
+        },
+        {
+         "fr": "vingt heures",
+         "ar": "تمانية بالليل",
+         "clip": "u12-x6"
+        },
+        {
+         "fr": "midi",
+         "ar": "الضهر",
+         "clip": "u12-x7"
+        }
+       ],
+       "items": [
+        {
+         "a": {
+          "clip": "u12-x4",
+          "label": "huit heures",
+          "ar": "تمانية"
+         },
+         "b": {
+          "clip": "u12-x5",
+          "label": "dix-huit heures",
+          "ar": "ستة المغرب"
+         }
+        },
+        {
+         "a": {
+          "clip": "u12-x6",
+          "label": "vingt heures",
+          "ar": "تمانية بالليل"
+         },
+         "b": {
+          "clip": "u12-x7",
+          "label": "midi",
+          "ar": "الضهر"
+         }
+        },
+        {
+         "a": {
+          "clip": "u12-x5",
+          "label": "dix-huit heures",
+          "ar": "ستة المغرب"
+         },
+         "b": {
+          "clip": "u12-x6",
+          "label": "vingt heures",
+          "ar": "تمانية بالليل"
+         }
+        }
+       ]
+      }
+     ],
+     "howto": "هتسمع واحدة من اتنين. دوس على اللي سمعته. لو غلطت، هتسمع الاتنين ورا بعض."
+    },
+    {
+     "type": "phrases",
+     "key": "phrases",
+     "label": "اللي هتقوله",
+     "sub": "تمان جمل للعزايم والمواقف",
+     "title": "تمان جمل للعزايم",
+     "body": "في المناسبات الجمل قصيرة والابتسامة جزء منها. الجمل دي تغطي القبول والاعتذار والسؤال عن الميعاد والخروج من غير حرج.",
+     "phrases": [
+      {
+       "fr": "Avec plaisir, je viens.",
+       "ar": "بكل سرور، هاجي",
+       "when": "أقصر قبول للعزومة، ومفهوم في أي مناسبة.",
+       "clip": "u12-p0",
+       "slow": "u12-p0s"
+      },
+      {
+       "fr": "Je peux amener quelque chose ?",
+       "ar": "أجيب حاجة معايا؟",
+       "when": "amener = يجيب معاه. السؤال ده بيعجب الناس دايمًا.",
+       "clip": "u12-p1",
+       "slow": "u12-p1s"
+      },
+      {
+       "fr": "C'est à quelle heure ?",
+       "ar": "الساعة كام؟",
+       "when": "اسألها قبل ما تقفل الموضوع، مش وإنت على الباب.",
+       "clip": "u12-p2",
+       "slow": "u12-p2s"
+      },
+      {
+       "fr": "Désolé, je ne peux pas samedi.",
+       "ar": "معلش، مش هقدر السبت",
+       "when": "désolé = معلش/آسف. الاعتذار بيبقى قصير ومباشر.",
+       "clip": "u12-p3",
+       "slow": "u12-p3s"
+      },
+      {
+       "fr": "Une autre fois, avec plaisir.",
+       "ar": "مرة تانية بكل سرور",
+       "when": "بتخفف الاعتذار وبتسيب الباب مفتوح.",
+       "clip": "u12-p4",
+       "slow": "u12-p4s"
+      },
+      {
+       "fr": "Merci pour l'invitation.",
+       "ar": "شكراً على العزومة",
+       "when": "بتقولها وإنت بتقبل، وبتقال تاني وإنت ماشي.",
+       "clip": "u12-p5",
+       "slow": "u12-p5s"
+      },
+      {
+       "fr": "Je suis un peu fatigué, je vais rentrer.",
+       "ar": "أنا تعبان شوية، هروح",
+       "when": "أدب الخروج من أي مناسبة من غير ما تستنى حد يمشي.",
+       "clip": "u12-p6",
+       "slow": "u12-p6s"
+      },
+      {
+       "fr": "C'était très bien, merci !",
+       "ar": "كان حلو جداً، شكراً!",
+       "when": "أحسن جملة تسمعها اللي عزموك، وبتتقال وإنت خارج.",
+       "clip": "u12-p7",
+       "slow": "u12-p7s"
+      }
+     ]
+    },
+    {
+     "type": "mission",
+     "key": "mission",
+     "label": "المهمة",
+     "sub": "إنت اللي بتتكلم دلوقتي",
+     "title": "اتكلم في العزومة لوحدك",
+     "setup": "زميلتك بتعزمك. هتسمع جملتها، وبعدها العدّاد: ٤ ثواني تقول ردك بصوت عالي.",
+     "steps": [
+      {
+       "other": {
+        "fr": "Tu fais quelque chose samedi soir ?",
+        "ar": "عندك حاجة السبت بالليل؟",
+        "clip": "u12-s0",
+        "voice": "f"
+       },
+       "you": {
+        "fr": "Non, pourquoi ?",
+        "ar": "لأ، ليه؟",
+        "clip": "u12-s1"
+       }
+      },
+      {
+       "other": {
+        "fr": "On dîne chez nous, tu viens ?",
+        "ar": "هنعشى عندنا، تيجي؟",
+        "clip": "u12-s2",
+        "voice": "f"
+       },
+       "you": {
+        "fr": "Avec plaisir. Je peux amener quelque chose ?",
+        "ar": "بكل سرور. أجيب حاجة معايا؟",
+        "clip": "u12-s3"
+       }
+      },
+      {
+       "other": {
+        "fr": "Huit heures. Il y aura aussi mes parents.",
+        "ar": "تمانية. هيبقى فيه والديّ كمان.",
+        "clip": "u12-s6",
+        "voice": "f"
+       },
+       "you": {
+        "fr": "Huit heures, d'accord. Merci pour l'invitation !",
+        "ar": "تمانية، تمام. شكراً على العزومة!",
+        "clip": "u12-m1"
+       },
+       "note": "أعِد الساعة في جوابك. الساعة هي أكتر حاجة بتتوه في العزايم، وإعادتها بتثبتها."
+      },
+      {
+       "other": {
+        "fr": "Une boisson, si tu veux.",
+        "ar": "حاجة نشربها، لو تحب.",
+        "clip": "u12-s4",
+        "voice": "f"
+       },
+       "you": {
+        "fr": "Super, à samedi alors !",
+        "ar": "جامد، أشوفك السبت!",
+        "clip": "u12-s7"
+       }
+      }
+     ]
+    },
+    {
+     "type": "writing",
+     "key": "writing",
+     "label": "اكتبها",
+     "sub": "تكتب إنت، وتاخد تصحيح",
+     "title": "اكتب اللي اتعلمته",
+     "body": "هتلاقي الموقف بالعربي، وانت تكتب الجملة بالفرنساوي. التصحيح بيتجاهل الأكسنت والفواصل، بس لازم الكلمات تكون موجودة.",
+     "items": [
+      {
+       "task": "اقبل العزومة بأدب.",
+       "answer": "Avec plaisir, je viens.",
+       "accept": [
+        "avec plaisir je viens"
+       ],
+       "why": "avec plaisir = بكل سرور."
+      },
+      {
+       "task": "اسأل: أجيب حاجة معايا؟",
+       "answer": "Je peux amener quelque chose ?",
+       "accept": [
+        "je peux amener quelque chose"
+       ],
+       "why": "amener = يجيب معاه."
+      },
+      {
+       "task": "اعتذر بلطف عن السبت.",
+       "answer": "Désolé, je ne peux pas samedi.",
+       "accept": [
+        "desole je ne peux pas samedi"
+       ],
+       "why": "désolé = معلش، و ne peux pas = مش قادر."
+      },
+      {
+       "task": "اسأل: الساعة كام؟",
+       "answer": "C'est à quelle heure ?",
+       "accept": [
+        "c est a quelle heure"
+       ],
+       "why": "à quelle heure = الساعة كام."
+      }
+     ]
+    },
+    {
+     "type": "recap",
+     "key": "recap",
+     "label": "المراجعة",
+     "sub": "اللي طلع بيه النهارده",
+     "title": "بتتصرف في المناسبات",
+     "points": [
+      "بتقبل العزومة في جملة واحدة: avec plaisir.",
+      "بتسأل عن الميعاد، وبتعرض تجيب حاجة معاك.",
+      "بتعتذر من غير حرج، وبتسيب الباب مفتوح بـ une autre fois.",
+      "بتعرف تخرج من المناسبة بأدب، وبتشكر اللي عزمك.",
+      "وبتفرّق بسمعك بين samedi و dimanche، وبين huit heures و dix-huit heures."
+     ],
+     "next": "بعد كده: راجع الوحدات من «تقدمي»، وبعدها تدريب الامتحان — استماع وقراءة وكتابة وكلام في شكل TEF و TCF."
+    }
+   ]
   }
  ]
 };
@@ -19283,7 +19690,109 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   var u11_m1_default = "./assets/K36H7AP7.mp3";
   // src/audio/u11-scene.mp3
   var u11_scene_default = "./assets/RISSZEY3.mp3";
+  // src/audio/u12-s0.mp3
+  var u12_s0_default = "./assets/AZMENOVL.mp3";
+  // src/audio/u12-s1.mp3
+  var u12_s1_default = "./assets/55WW5VSY.mp3";
+  // src/audio/u12-s2.mp3
+  var u12_s2_default = "./assets/R5YAKE6Z.mp3";
+  // src/audio/u12-s3.mp3
+  var u12_s3_default = "./assets/SJIFWQB5.mp3";
+  // src/audio/u12-s4.mp3
+  var u12_s4_default = "./assets/UPGQYA6G.mp3";
+  // src/audio/u12-s5.mp3
+  var u12_s5_default = "./assets/76ZM3P2L.mp3";
+  // src/audio/u12-s6.mp3
+  var u12_s6_default = "./assets/3B4LFF5S.mp3";
+  // src/audio/u12-s7.mp3
+  var u12_s7_default = "./assets/MVUTI7LU.mp3";
+  // src/audio/u12-x0.mp3
+  var u12_x0_default = "./assets/UHXM3EV7.mp3";
+  // src/audio/u12-x1.mp3
+  var u12_x1_default = "./assets/ZHXGJPQW.mp3";
+  // src/audio/u12-x2.mp3
+  var u12_x2_default = "./assets/HIX5KYCK.mp3";
+  // src/audio/u12-x3.mp3
+  var u12_x3_default = "./assets/C4GEU7Y5.mp3";
+  // src/audio/u12-x4.mp3
+  var u12_x4_default = "./assets/4OF7AJHE.mp3";
+  // src/audio/u12-x5.mp3
+  var u12_x5_default = "./assets/OXGQUFWV.mp3";
+  // src/audio/u12-x6.mp3
+  var u12_x6_default = "./assets/N5R556NJ.mp3";
+  // src/audio/u12-x7.mp3
+  var u12_x7_default = "./assets/BS4ULLTC.mp3";
+  // src/audio/u12-p0.mp3
+  var u12_p0_default = "./assets/AZLI5MCU.mp3";
+  // src/audio/u12-p0s.mp3
+  var u12_p0s_default = "./assets/HZE4EA2R.mp3";
+  // src/audio/u12-p1.mp3
+  var u12_p1_default = "./assets/WLDWBMKX.mp3";
+  // src/audio/u12-p1s.mp3
+  var u12_p1s_default = "./assets/YFYLBB4U.mp3";
+  // src/audio/u12-p2.mp3
+  var u12_p2_default = "./assets/XBJ63Y35.mp3";
+  // src/audio/u12-p2s.mp3
+  var u12_p2s_default = "./assets/GE2GP3NS.mp3";
+  // src/audio/u12-p3.mp3
+  var u12_p3_default = "./assets/3Y2D24VI.mp3";
+  // src/audio/u12-p3s.mp3
+  var u12_p3s_default = "./assets/BSLUQ5BS.mp3";
+  // src/audio/u12-p4.mp3
+  var u12_p4_default = "./assets/GQ7MH36A.mp3";
+  // src/audio/u12-p4s.mp3
+  var u12_p4s_default = "./assets/D2QTQCMM.mp3";
+  // src/audio/u12-p5.mp3
+  var u12_p5_default = "./assets/C6MG4NIX.mp3";
+  // src/audio/u12-p5s.mp3
+  var u12_p5s_default = "./assets/QIFOXHPJ.mp3";
+  // src/audio/u12-p6.mp3
+  var u12_p6_default = "./assets/MRIDXRJ2.mp3";
+  // src/audio/u12-p6s.mp3
+  var u12_p6s_default = "./assets/A4VBSN27.mp3";
+  // src/audio/u12-p7.mp3
+  var u12_p7_default = "./assets/H2RUWF2E.mp3";
+  // src/audio/u12-p7s.mp3
+  var u12_p7s_default = "./assets/5NG5CB2W.mp3";
+  // src/audio/u12-m1.mp3
+  var u12_m1_default = "./assets/FK3YOIM3.mp3";
+  // src/audio/u12-scene.mp3
+  var u12_scene_default = "./assets/KBDTIGKO.mp3";
   var CLIPS = {
+    "u12-s0": u12_s0_default,
+    "u12-s1": u12_s1_default,
+    "u12-s2": u12_s2_default,
+    "u12-s3": u12_s3_default,
+    "u12-s4": u12_s4_default,
+    "u12-s5": u12_s5_default,
+    "u12-s6": u12_s6_default,
+    "u12-s7": u12_s7_default,
+    "u12-x0": u12_x0_default,
+    "u12-x1": u12_x1_default,
+    "u12-x2": u12_x2_default,
+    "u12-x3": u12_x3_default,
+    "u12-x4": u12_x4_default,
+    "u12-x5": u12_x5_default,
+    "u12-x6": u12_x6_default,
+    "u12-x7": u12_x7_default,
+    "u12-p0": u12_p0_default,
+    "u12-p0s": u12_p0s_default,
+    "u12-p1": u12_p1_default,
+    "u12-p1s": u12_p1s_default,
+    "u12-p2": u12_p2_default,
+    "u12-p2s": u12_p2s_default,
+    "u12-p3": u12_p3_default,
+    "u12-p3s": u12_p3s_default,
+    "u12-p4": u12_p4_default,
+    "u12-p4s": u12_p4s_default,
+    "u12-p5": u12_p5_default,
+    "u12-p5s": u12_p5s_default,
+    "u12-p6": u12_p6_default,
+    "u12-p6s": u12_p6s_default,
+    "u12-p7": u12_p7_default,
+    "u12-p7s": u12_p7s_default,
+    "u12-m1": u12_m1_default,
+    "u12-scene": u12_scene_default,
     "u11-s0": u11_s0_default,
     "u11-s1": u11_s1_default,
     "u11-s2": u11_s2_default,
