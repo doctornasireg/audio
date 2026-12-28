@@ -1,6 +1,6 @@
 /* French from zero — self-updating shell.
    Bump CACHE on every push (deploy rule for the /audio apps). */
-const CACHE = 'french-v8';
+const CACHE = 'french-v9';
 const SHELL = [
   './',
   './index.html',
