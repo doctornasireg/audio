@@ -1,6 +1,6 @@
 /* French from zero — self-updating shell.
    Bump CACHE on every push (deploy rule for the /audio apps). */
-const CACHE = 'french-v7';
+const CACHE = 'french-v8';
 const SHELL = [
   './',
   './index.html',
@@ -41,8 +41,10 @@ self.addEventListener('fetch', (event) => {
     event.respondWith((async () => {
       try {
         const fresh = await fetch(request, { cache: 'no-store' });
-        const cache = await caches.open(CACHE);
-        cache.put(request, fresh.clone());
+        if (fresh.ok) {
+          const cache = await caches.open(CACHE);
+          cache.put(request, fresh.clone());
+        }
         return fresh;
       } catch {
         const cached = await caches.match(request);
@@ -54,10 +56,12 @@ self.addEventListener('fetch', (event) => {
 
   event.respondWith((async () => {
     const cached = await caches.match(request);
-    if (cached) return cached;
+    if (cached && cached.ok) return cached;
     const fresh = await fetch(request);
-    const cache = await caches.open(CACHE);
-    cache.put(request, fresh.clone());
+    if (fresh.ok) {
+      const cache = await caches.open(CACHE);
+      cache.put(request, fresh.clone());
+    }
     return fresh;
   })());
 });
