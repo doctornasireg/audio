@@ -16713,6 +16713,413 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
      "next": "بعد كده: الوحدة ١١ — الشغل. تعرّف نفسك، تفهم سؤال في مقابلة، وتتكلم عن خبرتك."
     }
    ]
+  },
+  {
+   "n": 11,
+   "title": "الشغل",
+   "place": "مقابلة شغل",
+   "goal": "تعرّف نفسك في مقابلة، تقول خبرتك واللغات اللي بتتكلمها، وتسأل عن المواعيد والراتب.",
+   "steps": [
+    {
+     "type": "scene",
+     "key": "scene",
+     "label": "المشهد",
+     "sub": "موقف حقيقي، اسمعه الأول",
+     "title": "مقابلة شغل",
+     "situation": "إنت في مقابلة شغل، وقدامك المديرة. اسمع المقابلة مرة كاملة من غير ما تقرا. ركّز في حاجة واحدة: المواعيد من كام لكام؟",
+     "track": "u11-scene",
+     "lines": [
+      {
+       "who": "f",
+       "voice": "f",
+       "fr": "Bonjour, asseyez-vous. Vous cherchez un poste ?",
+       "ar": "أهلاً، اتفضل اقعد. بتدور على شغل؟",
+       "clip": "u11-s0"
+      },
+      {
+       "who": "you",
+       "fr": "Oui, je cherche un poste à temps plein.",
+       "ar": "أيوه، بدور على شغل دوام كامل.",
+       "clip": "u11-s1"
+      },
+      {
+       "who": "f",
+       "voice": "f",
+       "fr": "Vous avez de l'expérience ?",
+       "ar": "عندك خبرة؟",
+       "clip": "u11-s2"
+      },
+      {
+       "who": "you",
+       "fr": "Oui, dix ans dans mon domaine.",
+       "ar": "أيوه، عشر سنين في مجالي.",
+       "clip": "u11-s3"
+      },
+      {
+       "who": "f",
+       "voice": "f",
+       "fr": "Vous parlez quelles langues ?",
+       "ar": "بتتكلم إيه لغات؟",
+       "clip": "u11-s4"
+      },
+      {
+       "who": "you",
+       "fr": "Arabe, anglais, et je commence le français.",
+       "ar": "عربي وإنجليزي، وبدأت الفرنساوي.",
+       "clip": "u11-s5"
+      },
+      {
+       "who": "f",
+       "voice": "f",
+       "fr": "Bien. Les horaires sont de neuf heures à six heures.",
+       "ar": "كويس. المواعيد من تسعة لستة.",
+       "clip": "u11-s6"
+      },
+      {
+       "who": "you",
+       "fr": "D'accord. Je peux commencer lundi.",
+       "ar": "تمام. أقدر أبدأ الاتنين.",
+       "clip": "u11-s7"
+      }
+     ],
+     "question": {
+      "q": "المواعيد من كام لكام؟",
+      "options": [
+       "من تسعة الصبح لستة",
+       "من تمنية لخمسة",
+       "من عشرة لسبعة"
+      ],
+      "correct": 0,
+      "why": "قالت les horaires sont de neuf heures à six heures: من تسعة لستة. horaires هي المواعيد، وهي اللي هتتسأل عنها إنت كمان في آخر المقابلة."
+     },
+     "trackSeconds": 29.4
+    },
+    {
+     "type": "ear",
+     "key": "ear",
+     "label": "الأصوات",
+     "sub": "دريب ودن على كلمتين بيتلخبطوا في الشغل",
+     "title": "salaire ولا horaire",
+     "body": "الكلمتين قريبين في النطق، وواحدة الراتب وواحدة المواعيد. لو سمعت واحدة مكان التانية هتتفق على حاجة وإنت فاهم حاجة تانية.",
+     "sounds": [
+      {
+       "title": "salaire ولا horaire",
+       "body": "salaire الراتب، وبيبدأ بصوت s. horaire المواعيد، وبيبدأ بهاء خفيفة من غير صوت s. الراتب فلوس، والمواعيد وقت.",
+       "examples": [
+        {
+         "fr": "salaire",
+         "ar": "راتب",
+         "clip": "u11-x0"
+        },
+        {
+         "fr": "horaire",
+         "ar": "مواعيد",
+         "clip": "u11-x1"
+        },
+        {
+         "fr": "le salaire est correct",
+         "ar": "الراتب معقول",
+         "clip": "u11-x2"
+        },
+        {
+         "fr": "les horaires sont longs",
+         "ar": "المواعيد طويلة",
+         "clip": "u11-x3"
+        }
+       ],
+       "items": [
+        {
+         "a": {
+          "clip": "u11-x0",
+          "label": "salaire",
+          "ar": "راتب"
+         },
+         "b": {
+          "clip": "u11-x1",
+          "label": "horaire",
+          "ar": "مواعيد"
+         }
+        },
+        {
+         "a": {
+          "clip": "u11-x1",
+          "label": "horaire",
+          "ar": "مواعيد"
+         },
+         "b": {
+          "clip": "u11-x0",
+          "label": "salaire",
+          "ar": "راتب"
+         }
+        },
+        {
+         "a": {
+          "clip": "u11-x2",
+          "label": "le salaire est correct",
+          "ar": "الراتب معقول"
+         },
+         "b": {
+          "clip": "u11-x3",
+          "label": "les horaires sont longs",
+          "ar": "المواعيد طويلة"
+         }
+        }
+       ]
+      },
+      {
+       "title": "temps plein ولا temps partiel",
+       "body": "temps plein دوام كامل، و temps partiel دوام جزئي. الفرق كلمة واحدة في الآخر، وبتفرق في الراتب كله.",
+       "examples": [
+        {
+         "fr": "temps plein",
+         "ar": "دوام كامل",
+         "clip": "u11-x4"
+        },
+        {
+         "fr": "temps partiel",
+         "ar": "دوام جزئي",
+         "clip": "u11-x5"
+        },
+        {
+         "fr": "un poste à temps plein",
+         "ar": "وظيفة دوام كامل",
+         "clip": "u11-x6"
+        },
+        {
+         "fr": "un poste à temps partiel",
+         "ar": "وظيفة دوام جزئي",
+         "clip": "u11-x7"
+        }
+       ],
+       "items": [
+        {
+         "a": {
+          "clip": "u11-x4",
+          "label": "temps plein",
+          "ar": "دوام كامل"
+         },
+         "b": {
+          "clip": "u11-x5",
+          "label": "temps partiel",
+          "ar": "دوام جزئي"
+         }
+        },
+        {
+         "a": {
+          "clip": "u11-x7",
+          "label": "un poste à temps partiel",
+          "ar": "وظيفة دوام جزئي"
+         },
+         "b": {
+          "clip": "u11-x6",
+          "label": "un poste à temps plein",
+          "ar": "وظيفة دوام كامل"
+         }
+        },
+        {
+         "a": {
+          "clip": "u11-x5",
+          "label": "temps partiel",
+          "ar": "دوام جزئي"
+         },
+         "b": {
+          "clip": "u11-x4",
+          "label": "temps plein",
+          "ar": "دوام كامل"
+         }
+        }
+       ]
+      }
+     ],
+     "howto": "هتسمع واحدة من اتنين. دوس على اللي سمعته. لو غلطت، هتسمع الاتنين ورا بعض."
+    },
+    {
+     "type": "phrases",
+     "key": "phrases",
+     "label": "اللي هتقوله",
+     "sub": "تمان جمل للمقابلة",
+     "title": "تمان جمل للمقابلة",
+     "body": "المقابلة أسئلة قصيرة، وإنت محتاج جواب واحد واضح لكل سؤال. الجمل دي تغطي أول مقابلة من غير ما تحتاج تفكر في القواعد.",
+     "phrases": [
+      {
+       "fr": "Je cherche un poste à temps plein.",
+       "ar": "بدور على شغل دوام كامل",
+       "when": "أول جواب في المقابلة. poste = وظيفة، temps plein = دوام كامل.",
+       "clip": "u11-p0",
+       "slow": "u11-p0s"
+      },
+      {
+       "fr": "Voici mon CV.",
+       "ar": "اتفضل السيرة الذاتية",
+       "when": "CV بيتنطق «سي في» بالفرنساوي. بتسلّمها في أول دقيقة.",
+       "clip": "u11-p1",
+       "slow": "u11-p1s"
+      },
+      {
+       "fr": "J'ai dix ans d'expérience.",
+       "ar": "عندي عشر سنين خبرة",
+       "when": "expérience = خبرة. غيّر الرقم على قد خبرتك.",
+       "clip": "u11-p2",
+       "slow": "u11-p2s"
+      },
+      {
+       "fr": "Je suis disponible tout de suite.",
+       "ar": "متاح على طول",
+       "when": "tout de suite = على طول. بتفرق لو الشغل مستعجل.",
+       "clip": "u11-p3",
+       "slow": "u11-p3s"
+      },
+      {
+       "fr": "Quels sont les horaires ?",
+       "ar": "المواعيد إيه؟",
+       "when": "اسألها إنت، مش تستنى حد يقولها. horaires = مواعيد الشغل.",
+       "clip": "u11-p4",
+       "slow": "u11-p4s"
+      },
+      {
+       "fr": "C'est combien le salaire ?",
+       "ar": "الراتب كام؟",
+       "when": "سؤال مباشر ومقبول في آخر المقابلة، مش في أولها.",
+       "clip": "u11-p5",
+       "slow": "u11-p5s"
+      },
+      {
+       "fr": "Je peux commencer lundi.",
+       "ar": "أقدر أبدأ الاتنين",
+       "when": "lundi = الاتنين. حدد اليوم اللي تقدر تبدأ فيه.",
+       "clip": "u11-p6",
+       "slow": "u11-p6s"
+      },
+      {
+       "fr": "Merci pour votre temps.",
+       "ar": "شكراً على وقتك",
+       "when": "تقفل بيها المقابلة وإنت واقف.",
+       "clip": "u11-p7",
+       "slow": "u11-p7s"
+      }
+     ]
+    },
+    {
+     "type": "mission",
+     "key": "mission",
+     "label": "المهمة",
+     "sub": "إنت اللي بتتكلم دلوقتي",
+     "title": "اتكلم في المقابلة لوحدك",
+     "setup": "إنت قدام المديرة. هتسمع سؤالها، وبعدها العدّاد: ٤ ثواني تقول ردك بصوت عالي.",
+     "steps": [
+      {
+       "other": {
+        "fr": "Bonjour, asseyez-vous. Vous cherchez un poste ?",
+        "ar": "أهلاً، اتفضل اقعد. بتدور على شغل؟",
+        "clip": "u11-s0",
+        "voice": "f"
+       },
+       "you": {
+        "fr": "Oui, je cherche un poste à temps plein.",
+        "ar": "أيوه، بدور على شغل دوام كامل.",
+        "clip": "u11-s1"
+       }
+      },
+      {
+       "other": {
+        "fr": "Vous avez de l'expérience ?",
+        "ar": "عندك خبرة؟",
+        "clip": "u11-s2",
+        "voice": "f"
+       },
+       "you": {
+        "fr": "Oui, dix ans dans mon domaine.",
+        "ar": "أيوه، عشر سنين في مجالي.",
+        "clip": "u11-s3"
+       }
+      },
+      {
+       "other": {
+        "fr": "Bien. Les horaires sont de neuf heures à six heures.",
+        "ar": "كويس. المواعيد من تسعة لستة.",
+        "clip": "u11-s6",
+        "voice": "f"
+       },
+       "you": {
+        "fr": "D'accord. Neuf heures, c'est bien pour moi.",
+        "ar": "تمام. تسعة ينفع معايا.",
+        "clip": "u11-m1"
+       },
+       "note": "أعِد الرقم اللي سمعته في جوابك. الإعادة دي بتأكد إنك فهمت صح، وبتخلي أي غلط يظهر وإنت لسه قاعد."
+      },
+      {
+       "other": {
+        "fr": "Vous parlez quelles langues ?",
+        "ar": "بتتكلم إيه لغات؟",
+        "clip": "u11-s4",
+        "voice": "f"
+       },
+       "you": {
+        "fr": "Arabe, anglais, et je commence le français.",
+        "ar": "عربي وإنجليزي، وبدأت الفرنساوي.",
+        "clip": "u11-s5"
+       }
+      }
+     ]
+    },
+    {
+     "type": "writing",
+     "key": "writing",
+     "label": "اكتبها",
+     "sub": "تكتب إنت، وتاخد تصحيح",
+     "title": "اكتب اللي اتعلمته",
+     "body": "هتلاقي الموقف بالعربي، وانت تكتب الجملة بالفرنساوي. التصحيح بيتجاهل الأكسنت والفواصل، بس لازم الكلمات تكون موجودة.",
+     "items": [
+      {
+       "task": "قول إنك بتدور على شغل دوام كامل.",
+       "answer": "Je cherche un poste à temps plein.",
+       "accept": [
+        "je cherche un poste a temps plein"
+       ],
+       "why": "poste = وظيفة، temps plein = دوام كامل."
+      },
+      {
+       "task": "قول إن عندك عشر سنين خبرة.",
+       "answer": "J'ai dix ans d'expérience.",
+       "accept": [
+        "j ai dix ans d experience"
+       ],
+       "why": "expérience = خبرة."
+      },
+      {
+       "task": "اسأل: المواعيد إيه؟",
+       "answer": "Quels sont les horaires ?",
+       "accept": [
+        "quels sont les horaires"
+       ],
+       "why": "horaires = مواعيد الشغل."
+      },
+      {
+       "task": "قول إنك تقدر تبدأ الاتنين.",
+       "answer": "Je peux commencer lundi.",
+       "accept": [
+        "je peux commencer lundi"
+       ],
+       "why": "lundi = الاتنين."
+      }
+     ]
+    },
+    {
+     "type": "recap",
+     "key": "recap",
+     "label": "المراجعة",
+     "sub": "اللي طلع بيه النهارده",
+     "title": "بتعدّي المقابلة",
+     "points": [
+      "بتقول اللي بتدور عليه من أول جملة: un poste à temps plein.",
+      "بتقول خبرتك وسنواتها، وبتسلّم الـ CV.",
+      "بتتكلم عن اللغات اللي بتعرفها، وإن الفرنساوي لسه في أوله.",
+      "بتسأل إنت عن المواعيد والراتب بدل ما تستنى.",
+      "وبتفرّق بسمعك بين salaire و horaire، وبين temps plein و temps partiel."
+     ],
+     "next": "بعد كده: الوحدة ١٢ — المواقف الاجتماعية. تعزم حد، تقبل وتعتذر، وتتكلم في مناسبة من غير ما تسكت."
+    }
+   ]
   }
  ]
 };
@@ -18808,7 +19215,109 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   var u10_m1_default = "./assets/CXGUDTJI.mp3";
   // src/audio/u10-scene.mp3
   var u10_scene_default = "./assets/7FLMQNFA.mp3";
+  // src/audio/u11-s0.mp3
+  var u11_s0_default = "./assets/BJ6VU3UM.mp3";
+  // src/audio/u11-s1.mp3
+  var u11_s1_default = "./assets/W7IGKTTZ.mp3";
+  // src/audio/u11-s2.mp3
+  var u11_s2_default = "./assets/GE4RFFDX.mp3";
+  // src/audio/u11-s3.mp3
+  var u11_s3_default = "./assets/CIQ5BWMM.mp3";
+  // src/audio/u11-s4.mp3
+  var u11_s4_default = "./assets/GX3A24IC.mp3";
+  // src/audio/u11-s5.mp3
+  var u11_s5_default = "./assets/JMO4I4GB.mp3";
+  // src/audio/u11-s6.mp3
+  var u11_s6_default = "./assets/3SXWPYIE.mp3";
+  // src/audio/u11-s7.mp3
+  var u11_s7_default = "./assets/LVAW4BTI.mp3";
+  // src/audio/u11-x0.mp3
+  var u11_x0_default = "./assets/E7FO2DSQ.mp3";
+  // src/audio/u11-x1.mp3
+  var u11_x1_default = "./assets/OK3OYKEL.mp3";
+  // src/audio/u11-x2.mp3
+  var u11_x2_default = "./assets/3CMCEP43.mp3";
+  // src/audio/u11-x3.mp3
+  var u11_x3_default = "./assets/OTU2WHLM.mp3";
+  // src/audio/u11-x4.mp3
+  var u11_x4_default = "./assets/PU4B2IZ3.mp3";
+  // src/audio/u11-x5.mp3
+  var u11_x5_default = "./assets/5RQDOFIW.mp3";
+  // src/audio/u11-x6.mp3
+  var u11_x6_default = "./assets/3JTUWESU.mp3";
+  // src/audio/u11-x7.mp3
+  var u11_x7_default = "./assets/36JKHAA2.mp3";
+  // src/audio/u11-p0.mp3
+  var u11_p0_default = "./assets/4SFP4CMB.mp3";
+  // src/audio/u11-p0s.mp3
+  var u11_p0s_default = "./assets/6Q4MS73I.mp3";
+  // src/audio/u11-p1.mp3
+  var u11_p1_default = "./assets/HX4S6OOI.mp3";
+  // src/audio/u11-p1s.mp3
+  var u11_p1s_default = "./assets/AODE6G5E.mp3";
+  // src/audio/u11-p2.mp3
+  var u11_p2_default = "./assets/PQQ55PIQ.mp3";
+  // src/audio/u11-p2s.mp3
+  var u11_p2s_default = "./assets/CVUBT3NC.mp3";
+  // src/audio/u11-p3.mp3
+  var u11_p3_default = "./assets/H7KX4CZ6.mp3";
+  // src/audio/u11-p3s.mp3
+  var u11_p3s_default = "./assets/LPAA3VKP.mp3";
+  // src/audio/u11-p4.mp3
+  var u11_p4_default = "./assets/4CAY6JY2.mp3";
+  // src/audio/u11-p4s.mp3
+  var u11_p4s_default = "./assets/DSUXBKVJ.mp3";
+  // src/audio/u11-p5.mp3
+  var u11_p5_default = "./assets/5ZTKG74E.mp3";
+  // src/audio/u11-p5s.mp3
+  var u11_p5s_default = "./assets/OLZHMUYG.mp3";
+  // src/audio/u11-p6.mp3
+  var u11_p6_default = "./assets/I36GMTSM.mp3";
+  // src/audio/u11-p6s.mp3
+  var u11_p6s_default = "./assets/YERSGLXS.mp3";
+  // src/audio/u11-p7.mp3
+  var u11_p7_default = "./assets/WMHPU3FH.mp3";
+  // src/audio/u11-p7s.mp3
+  var u11_p7s_default = "./assets/6HNA2BR6.mp3";
+  // src/audio/u11-m1.mp3
+  var u11_m1_default = "./assets/K36H7AP7.mp3";
+  // src/audio/u11-scene.mp3
+  var u11_scene_default = "./assets/RISSZEY3.mp3";
   var CLIPS = {
+    "u11-s0": u11_s0_default,
+    "u11-s1": u11_s1_default,
+    "u11-s2": u11_s2_default,
+    "u11-s3": u11_s3_default,
+    "u11-s4": u11_s4_default,
+    "u11-s5": u11_s5_default,
+    "u11-s6": u11_s6_default,
+    "u11-s7": u11_s7_default,
+    "u11-x0": u11_x0_default,
+    "u11-x1": u11_x1_default,
+    "u11-x2": u11_x2_default,
+    "u11-x3": u11_x3_default,
+    "u11-x4": u11_x4_default,
+    "u11-x5": u11_x5_default,
+    "u11-x6": u11_x6_default,
+    "u11-x7": u11_x7_default,
+    "u11-p0": u11_p0_default,
+    "u11-p0s": u11_p0s_default,
+    "u11-p1": u11_p1_default,
+    "u11-p1s": u11_p1s_default,
+    "u11-p2": u11_p2_default,
+    "u11-p2s": u11_p2s_default,
+    "u11-p3": u11_p3_default,
+    "u11-p3s": u11_p3s_default,
+    "u11-p4": u11_p4_default,
+    "u11-p4s": u11_p4s_default,
+    "u11-p5": u11_p5_default,
+    "u11-p5s": u11_p5s_default,
+    "u11-p6": u11_p6_default,
+    "u11-p6s": u11_p6s_default,
+    "u11-p7": u11_p7_default,
+    "u11-p7s": u11_p7s_default,
+    "u11-m1": u11_m1_default,
+    "u11-scene": u11_scene_default,
     "u10-s0": u10_s0_default,
     "u10-s1": u10_s1_default,
     "u10-s2": u10_s2_default,
