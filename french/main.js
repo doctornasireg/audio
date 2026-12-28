@@ -16310,6 +16310,409 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
      "next": "بعد كده: الوحدة ١٠ — البنك والبريد. تفتح حساب، تسأل عن التحويل، وتبعت طرد."
     }
    ]
+  },
+  {
+   "n": 10,
+   "title": "البنك",
+   "place": "فرع بنك",
+   "goal": "تفتح حساب في البنك، تجيب الورق اللي بيتطلب منك، وتسأل عن الكارت والمصاريف والسحب.",
+   "steps": [
+    {
+     "type": "scene",
+     "key": "scene",
+     "label": "المشهد",
+     "sub": "موقف حقيقي، اسمعه الأول",
+     "title": "افتح حساب",
+     "situation": "إنت في فرع بنك في باريس، وعندك ميعاد تفتح حساب. اسمع الموقف مرة كاملة من غير ما تقرا. ركّز في حاجة واحدة: الموظف طلب منك إيه؟",
+     "track": "u10-scene",
+     "lines": [
+      {
+       "who": "m",
+       "fr": "Bonjour, vous avez rendez-vous ?",
+       "ar": "أهلاً، عندك ميعاد؟",
+       "clip": "u10-s0"
+      },
+      {
+       "who": "you",
+       "fr": "Oui, à dix heures, pour ouvrir un compte.",
+       "ar": "أيوه، الساعة عشرة، عشان أفتح حساب.",
+       "clip": "u10-s1"
+      },
+      {
+       "who": "m",
+       "fr": "Vous êtes résident en France ?",
+       "ar": "إنت مقيم في فرنسا؟",
+       "clip": "u10-s2"
+      },
+      {
+       "who": "you",
+       "fr": "Oui, depuis janvier.",
+       "ar": "أيوه، من يناير.",
+       "clip": "u10-s3"
+      },
+      {
+       "who": "m",
+       "fr": "Il me faut une pièce d'identité et un justificatif de domicile.",
+       "ar": "محتاج إثبات هوية وإثبات سكن.",
+       "clip": "u10-s4"
+      },
+      {
+       "who": "you",
+       "fr": "J'ai mon passeport et une facture d'électricité.",
+       "ar": "معايا جواز السفر وفاتورة كهربا.",
+       "clip": "u10-s5"
+      },
+      {
+       "who": "m",
+       "fr": "Parfait. La carte arrive par la poste en une semaine.",
+       "ar": "تمام. الكارت بيوصل بالبريد في أسبوع.",
+       "clip": "u10-s6"
+      },
+      {
+       "who": "you",
+       "fr": "Merci. Je peux retirer de l'argent aujourd'hui ?",
+       "ar": "شكراً. أقدر أسحب فلوس النهارده؟",
+       "clip": "u10-s7"
+      }
+     ],
+     "question": {
+      "q": "الموظف طلب منك إيه؟",
+      "options": [
+       "إثبات هوية وإثبات سكن",
+       "شهادة ميلاد",
+       "كشف حساب من بنك تاني"
+      ],
+      "correct": 0,
+      "why": "قال une pièce d'identité et un justificatif de domicile: إثبات هوية وإثبات سكن. واللي إنت جبته كان passeport و facture d'électricité، والفاتورة دي هي إثبات السكن."
+     },
+     "trackSeconds": 30.1
+    },
+    {
+     "type": "ear",
+     "key": "ear",
+     "label": "الأصوات",
+     "sub": "دريب ودن على الكلمات اللي بتتلخبط في البنك",
+     "title": "carte ولا compte",
+     "body": "الكلمتين بيبدأوا بنفس الصوت، وواحدة كارت وواحدة حساب. لو خلطت بينهم هتتكلم عن حاجة تانية خالص.",
+     "sounds": [
+      {
+       "title": "carte ولا compte",
+       "body": "carte بتتنطق «كارت» وفيها ر واضحة. compte بتتنطق «كونت» وفيها نون من المناخير بدل الر. الكارت هو اللي بتمسكه، والحساب هو اللي فيه الفلوس.",
+       "examples": [
+        {
+         "fr": "carte",
+         "ar": "كارت",
+         "clip": "u10-x0"
+        },
+        {
+         "fr": "compte",
+         "ar": "حساب",
+         "clip": "u10-x1"
+        },
+        {
+         "fr": "carte bancaire",
+         "ar": "كارت البنك",
+         "clip": "u10-x2"
+        },
+        {
+         "fr": "compte courant",
+         "ar": "الحساب الجاري",
+         "clip": "u10-x3"
+        }
+       ],
+       "items": [
+        {
+         "a": {
+          "clip": "u10-x0",
+          "label": "carte",
+          "ar": "كارت"
+         },
+         "b": {
+          "clip": "u10-x1",
+          "label": "compte",
+          "ar": "حساب"
+         }
+        },
+        {
+         "a": {
+          "clip": "u10-x1",
+          "label": "compte",
+          "ar": "حساب"
+         },
+         "b": {
+          "clip": "u10-x0",
+          "label": "carte",
+          "ar": "كارت"
+         }
+        },
+        {
+         "a": {
+          "clip": "u10-x2",
+          "label": "carte bancaire",
+          "ar": "كارت البنك"
+         },
+         "b": {
+          "clip": "u10-x3",
+          "label": "compte courant",
+          "ar": "الحساب الجاري"
+         }
+        }
+       ]
+      },
+      {
+       "title": "une semaine ولا un mois",
+       "body": "une semaine أسبوع، و un mois شهر. في البنك كل حاجة بتتقال بمدة: الكارت بيوصل في أسبوع، والتحويل في تلات أيام، والقرض في شهر.",
+       "examples": [
+        {
+         "fr": "une semaine",
+         "ar": "أسبوع",
+         "clip": "u10-x4"
+        },
+        {
+         "fr": "un mois",
+         "ar": "شهر",
+         "clip": "u10-x5"
+        },
+        {
+         "fr": "trois jours",
+         "ar": "تلات أيام",
+         "clip": "u10-x6"
+        },
+        {
+         "fr": "deux semaines",
+         "ar": "أسبوعين",
+         "clip": "u10-x7"
+        }
+       ],
+       "items": [
+        {
+         "a": {
+          "clip": "u10-x4",
+          "label": "une semaine",
+          "ar": "أسبوع"
+         },
+         "b": {
+          "clip": "u10-x5",
+          "label": "un mois",
+          "ar": "شهر"
+         }
+        },
+        {
+         "a": {
+          "clip": "u10-x6",
+          "label": "trois jours",
+          "ar": "تلات أيام"
+         },
+         "b": {
+          "clip": "u10-x7",
+          "label": "deux semaines",
+          "ar": "أسبوعين"
+         }
+        },
+        {
+         "a": {
+          "clip": "u10-x5",
+          "label": "un mois",
+          "ar": "شهر"
+         },
+         "b": {
+          "clip": "u10-x4",
+          "label": "une semaine",
+          "ar": "أسبوع"
+         }
+        }
+       ]
+      }
+     ],
+     "howto": "هتسمع واحدة من اتنين. دوس على اللي سمعته. لو غلطت، هسمعك الاتنين ورا بعض."
+    },
+    {
+     "type": "phrases",
+     "key": "phrases",
+     "label": "اللي هتقوله",
+     "sub": "تمان جمل للبنك",
+     "title": "تمان جمل للبنك",
+     "body": "البنك كله ورق ومواعيد. الجمل دي تغطي اللي هيتطلب منك، واللي هتسأل عليه، قبل ما تمشي من الشباك.",
+     "phrases": [
+      {
+       "fr": "Je voudrais ouvrir un compte.",
+       "ar": "عايز أفتح حساب",
+       "when": "أول جملة في أي بنك، وبعدها بيطلبوا الورق.",
+       "clip": "u10-p0",
+       "slow": "u10-p0s"
+      },
+      {
+       "fr": "J'ai rendez-vous à dix heures.",
+       "ar": "عندي ميعاد الساعة عشرة",
+       "when": "في البنوك الفرنساوية الدخول بميعاد، والجملة دي بتخليك تدخل من غير لخبطة.",
+       "clip": "u10-p1",
+       "slow": "u10-p1s"
+      },
+      {
+       "fr": "Voici mon passeport.",
+       "ar": "اتفضل جواز السفر",
+       "when": "voici = اتفضل. بتستخدمها وإنت بتسلّم أي ورقة.",
+       "clip": "u10-p2",
+       "slow": "u10-p2s"
+      },
+      {
+       "fr": "J'ai un justificatif de domicile.",
+       "ar": "معايا إثبات سكن",
+       "when": "justificatif de domicile = إثبات سكن، غالبًا فاتورة كهربا أو مية باسمك.",
+       "clip": "u10-p3",
+       "slow": "u10-p3s"
+      },
+      {
+       "fr": "Je peux retirer de l'argent ?",
+       "ar": "أقدر أسحب فلوس؟",
+       "when": "retirer = يسحب. بتتقال للشباك أو للماكينة.",
+       "clip": "u10-p4",
+       "slow": "u10-p4s"
+      },
+      {
+       "fr": "Ma carte est bloquée.",
+       "ar": "الكارت بتاعي متوقف",
+       "when": "bloquée = متوقف. بتقولها لو الكارت اترفض في أي مكان.",
+       "clip": "u10-p5",
+       "slow": "u10-p5s"
+      },
+      {
+       "fr": "Il y a des frais ?",
+       "ar": "فيه مصاريف؟",
+       "when": "frais = مصاريف البنك. اسأل قبل ما تفتح الحساب مش بعده.",
+       "clip": "u10-p6",
+       "slow": "u10-p6s"
+      },
+      {
+       "fr": "Je voudrais envoyer ce colis en Égypte.",
+       "ar": "عايز أبعت الطرد ده لمصر",
+       "when": "في مكتب البريد. colis = طرد، en Égypte = لمصر.",
+       "clip": "u10-p7",
+       "slow": "u10-p7s"
+      }
+     ]
+    },
+    {
+     "type": "mission",
+     "key": "mission",
+     "label": "المهمة",
+     "sub": "إنت اللي بتتكلم دلوقتي",
+     "title": "افتح الحساب لوحدك",
+     "setup": "إنت قدام موظف البنك. هتسمع سؤاله، وبعدها العدّاد: ٤ ثواني تقول ردك بصوت عالي.",
+     "steps": [
+      {
+       "other": {
+        "fr": "Bonjour, vous avez rendez-vous ?",
+        "ar": "أهلاً، عندك ميعاد؟",
+        "clip": "u10-s0",
+        "voice": "f"
+       },
+       "you": {
+        "fr": "Oui, à dix heures, pour ouvrir un compte.",
+        "ar": "أيوه، الساعة عشرة، عشان أفتح حساب.",
+        "clip": "u10-s1"
+       }
+      },
+      {
+       "other": {
+        "fr": "Vous êtes résident en France ?",
+        "ar": "إنت مقيم في فرنسا؟",
+        "clip": "u10-s2",
+        "voice": "f"
+       },
+       "you": {
+        "fr": "Oui, depuis janvier.",
+        "ar": "أيوه، من يناير.",
+        "clip": "u10-s3"
+       }
+      },
+      {
+       "other": {
+        "fr": "Il me faut une pièce d'identité et un justificatif de domicile.",
+        "ar": "محتاج إثبات هوية وإثبات سكن.",
+        "clip": "u10-s4",
+        "voice": "f"
+       },
+       "you": {
+        "fr": "Voici mon passeport et ma facture d'électricité.",
+        "ar": "اتفضل جواز السفر وفاتورة الكهربا.",
+        "clip": "u10-m1"
+       },
+       "note": "لما يطلب ورق، سلّمه وسمّي كل ورقة باسمها. ده بيوفر دقيقة وبيمنع إنه يطلب حاجة إنت جبتها."
+      },
+      {
+       "other": {
+        "fr": "Parfait. La carte arrive par la poste en une semaine.",
+        "ar": "تمام. الكارت بيوصل بالبريد في أسبوع.",
+        "clip": "u10-s6",
+        "voice": "f"
+       },
+       "you": {
+        "fr": "Merci. Je peux retirer de l'argent aujourd'hui ?",
+        "ar": "شكراً. أقدر أسحب فلوس النهارده؟",
+        "clip": "u10-s7"
+       }
+      }
+     ]
+    },
+    {
+     "type": "writing",
+     "key": "writing",
+     "label": "اكتبها",
+     "sub": "تكتب إنت، وتاخد تصحيح",
+     "title": "اكتب اللي اتعلمته",
+     "body": "هتلاقي الموقف بالعربي، وانت تكتب الجملة بالفرنساوي. التصحيح بيتجاهل الأكسنت والفواصل، بس لازم الكلمات تكون موجودة.",
+     "items": [
+      {
+       "task": "قول إنك عايز تفتح حساب.",
+       "answer": "Je voudrais ouvrir un compte.",
+       "accept": [
+        "je voudrais ouvrir un compte"
+       ],
+       "why": "ouvrir un compte = يفتح حساب."
+      },
+      {
+       "task": "اسأل: أقدر أسحب فلوس؟",
+       "answer": "Je peux retirer de l'argent ?",
+       "accept": [
+        "je peux retirer de l argent"
+       ],
+       "why": "retirer de l'argent = يسحب فلوس."
+      },
+      {
+       "task": "اسأل: فيه مصاريف؟",
+       "answer": "Il y a des frais ?",
+       "accept": [
+        "il y a des frais"
+       ],
+       "why": "frais = مصاريف."
+      },
+      {
+       "task": "قول: الكارت بتاعي متوقف.",
+       "answer": "Ma carte est bloquée.",
+       "accept": [
+        "ma carte est bloquee"
+       ],
+       "why": "bloquée = متوقف."
+      }
+     ]
+    },
+    {
+     "type": "recap",
+     "key": "recap",
+     "label": "المراجعة",
+     "sub": "اللي طلع بيه النهارده",
+     "title": "بتخلص ورقك في البنك",
+     "points": [
+      "بتفتح الحساب بـ je voudrais ouvrir un compte، وبتدخل بميعاد.",
+      "بتعرف الورق المطلوب: pièce d'identité و justificatif de domicile.",
+      "بتسأل عن المصاريف قبل ما تفتح: il y a des frais.",
+      "بتفرّق بسمعك بين carte و compte، وبين une semaine و un mois.",
+      "وبتعرف تسأل عن السحب وتقول إن الكارت متوقف."
+     ],
+     "next": "بعد كده: الوحدة ١١ — الشغل. تعرّف نفسك، تفهم سؤال في مقابلة، وتتكلم عن خبرتك."
+    }
+   ]
   }
  ]
 };
@@ -18337,7 +18740,109 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   var u9_m1_default = "./assets/ZCUEMRUH.mp3";
   // src/audio/u9-scene.mp3
   var u9_scene_default = "./assets/ABOH4XW4.mp3";
+  // src/audio/u10-s0.mp3
+  var u10_s0_default = "./assets/6OCZDDKL.mp3";
+  // src/audio/u10-s1.mp3
+  var u10_s1_default = "./assets/JSCWMJLC.mp3";
+  // src/audio/u10-s2.mp3
+  var u10_s2_default = "./assets/MMI6T56W.mp3";
+  // src/audio/u10-s3.mp3
+  var u10_s3_default = "./assets/XBQYKIOU.mp3";
+  // src/audio/u10-s4.mp3
+  var u10_s4_default = "./assets/HZOQUEGT.mp3";
+  // src/audio/u10-s5.mp3
+  var u10_s5_default = "./assets/MDUDH5VY.mp3";
+  // src/audio/u10-s6.mp3
+  var u10_s6_default = "./assets/QOHF6IZI.mp3";
+  // src/audio/u10-s7.mp3
+  var u10_s7_default = "./assets/ZCO5XEX3.mp3";
+  // src/audio/u10-x0.mp3
+  var u10_x0_default = "./assets/FGELHCUX.mp3";
+  // src/audio/u10-x1.mp3
+  var u10_x1_default = "./assets/WDNTLPS3.mp3";
+  // src/audio/u10-x2.mp3
+  var u10_x2_default = "./assets/S7QTQ64V.mp3";
+  // src/audio/u10-x3.mp3
+  var u10_x3_default = "./assets/JTQ6OQYD.mp3";
+  // src/audio/u10-x4.mp3
+  var u10_x4_default = "./assets/ETPMCK4C.mp3";
+  // src/audio/u10-x5.mp3
+  var u10_x5_default = "./assets/D74FDWLS.mp3";
+  // src/audio/u10-x6.mp3
+  var u10_x6_default = "./assets/C5T2HRYR.mp3";
+  // src/audio/u10-x7.mp3
+  var u10_x7_default = "./assets/47AUNAD4.mp3";
+  // src/audio/u10-p0.mp3
+  var u10_p0_default = "./assets/E7UU4PTQ.mp3";
+  // src/audio/u10-p0s.mp3
+  var u10_p0s_default = "./assets/Z3DUZNXV.mp3";
+  // src/audio/u10-p1.mp3
+  var u10_p1_default = "./assets/NEWWTFWQ.mp3";
+  // src/audio/u10-p1s.mp3
+  var u10_p1s_default = "./assets/5PSHO3ZV.mp3";
+  // src/audio/u10-p2.mp3
+  var u10_p2_default = "./assets/RROT4YT6.mp3";
+  // src/audio/u10-p2s.mp3
+  var u10_p2s_default = "./assets/4LBIY5FY.mp3";
+  // src/audio/u10-p3.mp3
+  var u10_p3_default = "./assets/PL2XVHH7.mp3";
+  // src/audio/u10-p3s.mp3
+  var u10_p3s_default = "./assets/ABCXHRVB.mp3";
+  // src/audio/u10-p4.mp3
+  var u10_p4_default = "./assets/JY3XL5FU.mp3";
+  // src/audio/u10-p4s.mp3
+  var u10_p4s_default = "./assets/ITDVECQD.mp3";
+  // src/audio/u10-p5.mp3
+  var u10_p5_default = "./assets/OVNA6H2W.mp3";
+  // src/audio/u10-p5s.mp3
+  var u10_p5s_default = "./assets/ASN55VRQ.mp3";
+  // src/audio/u10-p6.mp3
+  var u10_p6_default = "./assets/NDB2LNG4.mp3";
+  // src/audio/u10-p6s.mp3
+  var u10_p6s_default = "./assets/AE274NMG.mp3";
+  // src/audio/u10-p7.mp3
+  var u10_p7_default = "./assets/7R4SWIY3.mp3";
+  // src/audio/u10-p7s.mp3
+  var u10_p7s_default = "./assets/LFNB2Y6A.mp3";
+  // src/audio/u10-m1.mp3
+  var u10_m1_default = "./assets/CXGUDTJI.mp3";
+  // src/audio/u10-scene.mp3
+  var u10_scene_default = "./assets/7FLMQNFA.mp3";
   var CLIPS = {
+    "u10-s0": u10_s0_default,
+    "u10-s1": u10_s1_default,
+    "u10-s2": u10_s2_default,
+    "u10-s3": u10_s3_default,
+    "u10-s4": u10_s4_default,
+    "u10-s5": u10_s5_default,
+    "u10-s6": u10_s6_default,
+    "u10-s7": u10_s7_default,
+    "u10-x0": u10_x0_default,
+    "u10-x1": u10_x1_default,
+    "u10-x2": u10_x2_default,
+    "u10-x3": u10_x3_default,
+    "u10-x4": u10_x4_default,
+    "u10-x5": u10_x5_default,
+    "u10-x6": u10_x6_default,
+    "u10-x7": u10_x7_default,
+    "u10-p0": u10_p0_default,
+    "u10-p0s": u10_p0s_default,
+    "u10-p1": u10_p1_default,
+    "u10-p1s": u10_p1s_default,
+    "u10-p2": u10_p2_default,
+    "u10-p2s": u10_p2s_default,
+    "u10-p3": u10_p3_default,
+    "u10-p3s": u10_p3s_default,
+    "u10-p4": u10_p4_default,
+    "u10-p4s": u10_p4s_default,
+    "u10-p5": u10_p5_default,
+    "u10-p5s": u10_p5s_default,
+    "u10-p6": u10_p6_default,
+    "u10-p6s": u10_p6s_default,
+    "u10-p7": u10_p7_default,
+    "u10-p7s": u10_p7s_default,
+    "u10-m1": u10_m1_default,
+    "u10-scene": u10_scene_default,
     "u9-s0": u9_s0_default,
     "u9-s1": u9_s1_default,
     "u9-s2": u9_s2_default,
